@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository in your research, please cite this software and acknowledge the upstream openwifi-hw and OpenOFDM projects (see NOTICE.md)."
-title: "RG-BRN Channel Estimator for IEEE 802.11 on the ZCU102"
+title: "FPGA-Based Wi-Fi Channel Estimation with a Reliability-Gated Binary Residual Network"
 type: software
 authors:
   - family-names: Zhou
