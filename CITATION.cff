@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this repository, please cite the paper below and the upstream openwifi-hw and OpenOFDM projects (see NOTICE.md)."
-title: "RG-BRN channel estimator for IEEE 802.11 on the ZCU102: reproduction repository (dataset generation, training, simulation, FPGA build, board tests, power measurement, ablation and baseline experiments, TGn A-F study, design-space sweeps, paper figures and tables)"
+message: "If you use this repository in your research, please cite this software and acknowledge the upstream openwifi-hw and OpenOFDM projects (see NOTICE.md)."
+title: "RG-BRN Channel Estimator for IEEE 802.11 on the ZCU102"
 type: software
 authors:
   - family-names: Zhou
@@ -11,6 +11,7 @@ authors:
     affiliation: "Department of Electrical and Computer Engineering, Worcester Polytechnic Institute, Worcester, MA 01609 USA"
 license: Apache-2.0
 version: "1.0.0"
+abstract: "A reproduction repository for the Reliability-Gated Binary Residual Network (RG-BRN) channel estimator, including dataset generation, training, simulation, FPGA implementation, board-level testing, power measurement, ablation and baseline experiments, TGn A-F channel studies, design-space exploration, and generation of research figures and tables."
 keywords:
   - binary neural network
   - channel estimation
@@ -18,15 +19,3 @@ keywords:
   - OFDM
   - IEEE 802.11
   - hardware accelerator
-preferred-citation:
-  type: article
-  title: "Reliability-Gated Binary Residual Network and Channel-First FPGA Engine for Board-Verified Channel Estimation in IEEE 802.11 Receivers"
-  authors:
-    - family-names: Zhou
-      given-names: Jixing
-    - family-names: Huang
-      given-names: Xinming
-  journal: "IEEE Transactions on Circuits and Systems I: Regular Papers"
-  status: in-preparation
-  year: 2026
-  # volume, issue, pages and DOI are added after acceptance (not known yet)
