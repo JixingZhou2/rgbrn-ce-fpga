@@ -1,0 +1,25 @@
+{
+  "schema": "board.case/1",
+  "name": "m3_snr9_b000",
+  "description": "E8 CE bit-exact coverage expansion (MCS3): REC_MASK=0xBE, CSI enabled, full IQ readback.",
+  "stimulus": "5_board/ce_coverage/stimuli/m3_snr9_b000.txt",
+  "max_samples": 21000,
+  "bit": "5_board/bitstreams/zcu102_jtag_full.bit",
+  "ltx": "5_board/bitstreams/zcu102_jtag_full.ltx",
+  "timeout_s": 900,
+  "rec_bytes": 262144,
+  "settle_ms": 5,
+  "end_timeout_ms": 120000,
+  "dma_timeout_ms": 120000,
+  "poll_interval_ms": 20,
+  "verify_iq_full": 1,
+  "verify_iq_words": 16,
+  "end_record_check": 1,
+  "expect": {
+    "samples": 21000,
+    "pkts": 10,
+    "fcs_ok": 4,
+    "drops": 0,
+    "underflow": 0
+  }
+}

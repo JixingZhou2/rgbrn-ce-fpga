@@ -1,0 +1,120 @@
+{
+ "format": "portable_LS-DNN_v1",
+ "purpose": "Exact tensor copy of best.pt of each run; the run_config record (it holds workstation paths) is omitted, the scrubbed run_config.json of the run is in recorded/runs/<run>/train/.",
+ "checkpoints": {
+  "lsdnn1_s1": {
+   "file": "lsdnn1_s1/model.pt",
+   "source_checkpoint_sha256": "3a08f4415bd815998e2a32808f26c70cd97e05240b9c4482bc3d1cfdb16a37f9",
+   "portable_checkpoint_sha256": "f669e03316f381e7053c631bd012d183014c9f1e8a08c8c1802fe60c3602fe3d",
+   "epoch": 79,
+   "tensor_count": 4,
+   "tensors_unchanged": true,
+   "bytes": 46473,
+   "model_config": {
+    "model": "lsdnn1",
+    "hidden_layers": 1,
+    "hidden_width": 52,
+    "inputs": 104,
+    "outputs": 104,
+    "hidden_activation": "relu",
+    "output_activation": "linear",
+    "gate": "none"
+   }
+  },
+  "lsdnn1_s2": {
+   "file": "lsdnn1_s2/model.pt",
+   "source_checkpoint_sha256": "3a3554ead4df8fc6301fc4813af2664ed2f51dc800f159c9082f746f109adc46",
+   "portable_checkpoint_sha256": "b86011c229e1f4ad8bccfd2f352ecde0c24a90ee750ac90280da67624f76c2e5",
+   "epoch": 80,
+   "tensor_count": 4,
+   "tensors_unchanged": true,
+   "bytes": 46473,
+   "model_config": {
+    "model": "lsdnn1",
+    "hidden_layers": 1,
+    "hidden_width": 52,
+    "inputs": 104,
+    "outputs": 104,
+    "hidden_activation": "relu",
+    "output_activation": "linear",
+    "gate": "none"
+   }
+  },
+  "lsdnn1_s3": {
+   "file": "lsdnn1_s3/model.pt",
+   "source_checkpoint_sha256": "38f25e31289e4fabfd52f8fdf098096824e5127cc6390cb6e37898ca92d2c6d3",
+   "portable_checkpoint_sha256": "1215e2332e3f12be2000f81cb241499906ddcd8a8f7df42dd4c188aa99b40233",
+   "epoch": 80,
+   "tensor_count": 4,
+   "tensors_unchanged": true,
+   "bytes": 46473,
+   "model_config": {
+    "model": "lsdnn1",
+    "hidden_layers": 1,
+    "hidden_width": 52,
+    "inputs": 104,
+    "outputs": 104,
+    "hidden_activation": "relu",
+    "output_activation": "linear",
+    "gate": "none"
+   }
+  },
+  "lsdnn2_s1": {
+   "file": "lsdnn2_s1/model.pt",
+   "source_checkpoint_sha256": "d3cc4e309369f1187d981e7106e6aecd4c19804e07bc8cbd2ae3c14182887973",
+   "portable_checkpoint_sha256": "530c1c0ca56e6938ebffec020f73c3f26e35349bc10582fcfc5b36a8fb7b45b2",
+   "epoch": 78,
+   "tensor_count": 6,
+   "tensors_unchanged": true,
+   "bytes": 134013,
+   "model_config": {
+    "model": "lsdnn2",
+    "hidden_layers": 2,
+    "hidden_width": 104,
+    "inputs": 104,
+    "outputs": 104,
+    "hidden_activation": "relu",
+    "output_activation": "linear",
+    "gate": "none"
+   }
+  },
+  "lsdnn2_s2": {
+   "file": "lsdnn2_s2/model.pt",
+   "source_checkpoint_sha256": "e908b1c70db9d5e98521979c8704796d99f18eee3317142207d29fa6e1ca0448",
+   "portable_checkpoint_sha256": "1d963d5b3d42e3569a2f25fb824b668f7d28b26f0364765aae210e649d86875b",
+   "epoch": 80,
+   "tensor_count": 6,
+   "tensors_unchanged": true,
+   "bytes": 134013,
+   "model_config": {
+    "model": "lsdnn2",
+    "hidden_layers": 2,
+    "hidden_width": 104,
+    "inputs": 104,
+    "outputs": 104,
+    "hidden_activation": "relu",
+    "output_activation": "linear",
+    "gate": "none"
+   }
+  },
+  "lsdnn2_s3": {
+   "file": "lsdnn2_s3/model.pt",
+   "source_checkpoint_sha256": "f4c7c0e21dd42708b1203a715a8c361d4c5edecd3cd417c940cf702853922096",
+   "portable_checkpoint_sha256": "c6d3071337ced9352eed29aaa594a008be350fddb55fec75f169d6df79484af1",
+   "epoch": 80,
+   "tensor_count": 6,
+   "tensors_unchanged": true,
+   "bytes": 134013,
+   "model_config": {
+    "model": "lsdnn2",
+    "hidden_layers": 2,
+    "hidden_width": 104,
+    "inputs": 104,
+    "outputs": 104,
+    "hidden_activation": "relu",
+    "output_activation": "linear",
+    "gate": "none"
+   }
+  }
+ }
+}

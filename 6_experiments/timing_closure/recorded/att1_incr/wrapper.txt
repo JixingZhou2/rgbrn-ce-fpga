@@ -1,0 +1,2 @@
+start ?? 2026/11/25 23:46:36.24 args: att1_incr -incr 1 -incr_dir TimingClosure -place_dir default -physopt_dir default -route_dir Explore -post_dir AggressiveExplore -post2_dir AggressiveFanoutOpt 
+exit=0 end ?? 2026/11/26  1:03:28.36 

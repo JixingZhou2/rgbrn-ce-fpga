@@ -1,0 +1,5 @@
+# Local campaign outputs (never shipped; see README data policy)
+verification/
+__pycache__/
+# Locally cached Viterbi functional simulation model (AMD-generated; not shipped)
+viterbi_v7_0_funcsim.v

@@ -1,0 +1,24 @@
+{
+  "g3": {
+    "clocks": {
+      "clk_out1_system_clk_wiz_0_0": {
+        "period_ns": 9.999,
+        "freq_mhz": 100.01
+      },
+      "clk_out2_system_clk_wiz_0_0": {
+        "period_ns": 4.999,
+        "freq_mhz": 200.02
+      }
+    },
+    "per_clock": {
+      "clk_out1_system_clk_wiz_0_0": {
+        "wns_ns": 1.309,
+        "whs_ns": 93286.0
+      },
+      "clk_out2_system_clk_wiz_0_0": {
+        "wns_ns": 0.029,
+        "whs_ns": 693911.0
+      }
+    }
+  }
+}

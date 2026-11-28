@@ -1,0 +1,169 @@
+{
+ "status": "completed",
+ "case_id": "main2_F_m3_snr15_p15-25",
+ "method": "ls",
+ "mode": 0,
+ "backend": "s04_v3",
+ "profile": "F",
+ "mcs": 3,
+ "segments": [
+  {
+   "snr": 15,
+   "start": 15,
+   "stop": 25
+  }
+ ],
+ "set": "main",
+ "packets": 10,
+ "errors": 0,
+ "clipped": 0,
+ "stimulus_sha256": "aa4e0a5a64bfa5fa4c876cea6d7ff1e1a8121122d9b1a5f5e85970336aea206b",
+ "manifest_sha256": "381f0757647cd129d54d2e93e0a9993eb8fb8d87e6f789a54811084dbea817ef",
+ "raw_case_json": "work/af_per/backends/s04_v3/cases/main2_F_m3_snr15_p15-25_ls__a01/case.json",
+ "wall_seconds": 1426.8247344000265,
+ "finished_utc": "2026-11-26T01:31:29+00:00",
+ "guard": {
+  "rejects": "0",
+  "accepts": "10",
+  "fft_inputs": "12160",
+  "fft_outputs": "12160",
+  "ltf_inputs": "2000",
+  "unknowns": "0"
+ },
+ "complete": "SYSTEM_CASE_COMPLETE iq_count=21300 time_ps=1065095000 fcs_records=10 fcs_ok=10",
+ "weights_sha256": null,
+ "per_packet": [
+  {
+   "packet_id": "tgn_f_mcs3_main:15@15dB",
+   "packet_index": 15,
+   "snr_db": 15.0,
+   "channel_id": "tgn_f:test:635002730",
+   "success": true,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": true,
+   "detected": true,
+   "reasons": []
+  },
+  {
+   "packet_id": "tgn_f_mcs3_main:16@15dB",
+   "packet_index": 16,
+   "snr_db": 15.0,
+   "channel_id": "tgn_f:test:635004273",
+   "success": true,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": true,
+   "detected": true,
+   "reasons": []
+  },
+  {
+   "packet_id": "tgn_f_mcs3_main:17@15dB",
+   "packet_index": 17,
+   "snr_db": 15.0,
+   "channel_id": "tgn_f:test:635008490",
+   "success": true,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": true,
+   "detected": true,
+   "reasons": []
+  },
+  {
+   "packet_id": "tgn_f_mcs3_main:18@15dB",
+   "packet_index": 18,
+   "snr_db": 15.0,
+   "channel_id": "tgn_f:test:635005513",
+   "success": true,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": true,
+   "detected": true,
+   "reasons": []
+  },
+  {
+   "packet_id": "tgn_f_mcs3_main:19@15dB",
+   "packet_index": 19,
+   "snr_db": 15.0,
+   "channel_id": "tgn_f:test:635004287",
+   "success": true,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": true,
+   "detected": true,
+   "reasons": []
+  },
+  {
+   "packet_id": "tgn_f_mcs3_main:20@15dB",
+   "packet_index": 20,
+   "snr_db": 15.0,
+   "channel_id": "tgn_f:test:635007924",
+   "success": true,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": true,
+   "detected": true,
+   "reasons": []
+  },
+  {
+   "packet_id": "tgn_f_mcs3_main:21@15dB",
+   "packet_index": 21,
+   "snr_db": 15.0,
+   "channel_id": "tgn_f:test:635001382",
+   "success": true,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": true,
+   "detected": true,
+   "reasons": []
+  },
+  {
+   "packet_id": "tgn_f_mcs3_main:22@15dB",
+   "packet_index": 22,
+   "snr_db": 15.0,
+   "channel_id": "tgn_f:test:635006498",
+   "success": true,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": true,
+   "detected": true,
+   "reasons": []
+  },
+  {
+   "packet_id": "tgn_f_mcs3_main:23@15dB",
+   "packet_index": 23,
+   "snr_db": 15.0,
+   "channel_id": "tgn_f:test:635011067",
+   "success": true,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": true,
+   "detected": true,
+   "reasons": []
+  },
+  {
+   "packet_id": "tgn_f_mcs3_main:24@15dB",
+   "packet_index": 24,
+   "snr_db": 15.0,
+   "channel_id": "tgn_f:test:635008402",
+   "success": true,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": true,
+   "detected": true,
+   "reasons": []
+  }
+ ],
+ "diagnostics": {
+  "events_outside_transmission_slots": {
+   "header": 0,
+   "byte": 0,
+   "fcs": 0,
+   "demod": 0,
+   "preamble": 0
+  },
+  "iq_count_offset": 0,
+  "traditional_mixed_byte_log_used": false,
+  "simulation_completion_verified_by": "completed_case.json_and_caller"
+ }
+}

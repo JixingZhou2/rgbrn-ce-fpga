@@ -1,0 +1,1368 @@
+{
+  "n_comparisons": 12943,
+  "n_failed": 0,
+  "by_source": {
+    "mlp_baseline_results.csv": {
+      "n": 252,
+      "failed": 0,
+      "max_diff": 6.471926852213983e-07
+    },
+    "training_curves.csv": {
+      "n": 960,
+      "failed": 0,
+      "max_diff": 0.0
+    },
+    "PROTOCOL.md Sec.4 feature statistics": {
+      "n": 6,
+      "failed": 0,
+      "max_diff": 0.000286941483085168
+    },
+    "history.json validation replay": {
+      "n": 12,
+      "failed": 0,
+      "max_diff": 4.955104415671485e-08
+    },
+    "pipeline V3": {
+      "n": 4,
+      "failed": 0,
+      "max_diff": 7.211470105517037e-07
+    },
+    "pipeline LS": {
+      "n": 1,
+      "failed": 0,
+      "max_diff": 0.0
+    },
+    "stock predict V3 eq proxy 5 dB": {
+      "n": 2,
+      "failed": 0,
+      "max_diff": 0.0
+    },
+    "all_runs_values.csv": {
+      "n": 560,
+      "failed": 0,
+      "max_diff": 0.0001272054591225924
+    },
+    "variant_aggregate.csv": {
+      "n": 1774,
+      "failed": 0,
+      "max_diff": 0.0001272054591225924
+    },
+    "differences_vs_comparators.csv": {
+      "n": 952,
+      "failed": 0,
+      "max_diff": 5.944828026116511e-05
+    },
+    "phase_stress.csv": {
+      "n": 864,
+      "failed": 0,
+      "max_diff": 0.0007426234519947172
+    },
+    "af_zero_shot_per_profile.csv": {
+      "n": 144,
+      "failed": 0,
+      "max_diff": 2.12266125458882e-05
+    },
+    "af_zero_shot_summary.csv": {
+      "n": 40,
+      "failed": 0,
+      "max_diff": 2.0223783650408222e-05
+    },
+    "tgnb_macro_summary.csv": {
+      "n": 64,
+      "failed": 0,
+      "max_diff": 1.0688831392215681e-06
+    },
+    "tgnb_summary_rows.csv": {
+      "n": 4928,
+      "failed": 0,
+      "max_diff": 0.000393347989030424
+    },
+    "tgnb_per_snr.csv": {
+      "n": 2016,
+      "failed": 0,
+      "max_diff": 8.078711255921078e-05
+    },
+    "pipeline_check.csv": {
+      "n": 8,
+      "failed": 0,
+      "max_diff": 7.211470105517037e-07
+    },
+    "independent_check.csv": {
+      "n": 132,
+      "failed": 0,
+      "max_diff": 6.471926852213983e-07
+    },
+    "README main table": {
+      "n": 70,
+      "failed": 0,
+      "max_diff": 0.0004909230824310384
+    },
+    "README seed table": {
+      "n": 30,
+      "failed": 0,
+      "max_diff": 4.93977142745905e-05
+    },
+    "README seed SD": {
+      "n": 8,
+      "failed": 0,
+      "max_diff": 0.00047260423041236427
+    },
+    "README text": {
+      "n": 24,
+      "failed": 0,
+      "max_diff": 0.03205053654400203
+    },
+    "README runtimes": {
+      "n": 8,
+      "failed": 0,
+      "max_diff": 0.3781561851501465
+    },
+    "run report table": {
+      "n": 84,
+      "failed": 0,
+      "max_diff": 4.693545655598541e-05
+    }
+  },
+  "failed": [],
+  "n_checks": 124,
+  "failed_checks": [
+    {
+      "check": "protocol: hash recorded before training (preflight.json)",
+      "passed": false,
+      "detail": "informational: preflight.json holds no PROTOCOL.md hash; pre-training state rests on file times"
+    },
+    {
+      "check": "V3 per-sample A-F, own forward vs retained CSV (informational, max dB)",
+      "passed": false,
+      "detail": "max per-sample |diff| 1.19e-01 dB, max linear 5.96e-05"
+    }
+  ],
+  "checks": [
+    {
+      "check": "protocol: last write before first training start and first run artifact",
+      "passed": true,
+      "detail": "protocol mtime 2026-11-26 02:32:30.571780 ctime 2026-11-26 02:32:30.571780; first run file 2026-11-26 02:36:21.683126"
+    },
+    {
+      "check": "protocol: hash at evaluation equals current file",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "protocol: hash recorded before training (preflight.json)",
+      "passed": false,
+      "detail": "informational: preflight.json holds no PROTOCOL.md hash; pre-training state rests on file times"
+    },
+    {
+      "check": "protocol Sec. 6: all file hashes match the files",
+      "passed": true,
+      "detail": "15 files, bad=[]"
+    },
+    {
+      "check": "source unchanged since evaluation: mlp_model.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source unchanged since evaluation: train_mlp.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source unchanged since evaluation: eval_mlp.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source unchanged since preflight: train_mlp.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source unchanged since preflight: mlp_model.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "result CSVs unchanged since evaluation",
+      "passed": true,
+      "detail": "12 files, bad=[]"
+    },
+    {
+      "check": "comparator source files unchanged",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "results CSV lists exactly the six protocol runs",
+      "passed": true,
+      "detail": "['lsdnn1_s1', 'lsdnn1_s2', 'lsdnn1_s3', 'lsdnn2_s1', 'lsdnn2_s2', 'lsdnn2_s3']"
+    },
+    {
+      "check": "lsdnn1_s1: best.pt sha equals summary, job_meta and results CSV",
+      "passed": true,
+      "detail": "3a08f4415bd81599"
+    },
+    {
+      "check": "lsdnn1_s1: 80 epochs, best epoch = validation minimum, best/last/history consistent",
+      "passed": true,
+      "detail": "best epoch 79"
+    },
+    {
+      "check": "lsdnn1_s1: data identity sidecar hash",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lsdnn1_s1: optimiser/scheduler state matches recipe",
+      "passed": true,
+      "detail": "lr end 1.000e-05"
+    },
+    {
+      "check": "lsdnn1_s1: optimiser steps = 80 x 422",
+      "passed": true,
+      "detail": "{33760}"
+    },
+    {
+      "check": "lsdnn1_s1: layer shapes, parameters, MACs, FP32",
+      "passed": true,
+      "detail": "[(52, 104), (104, 52)] 10972 10816"
+    },
+    {
+      "check": "lsdnn1_s1: job.log epoch rows equal history",
+      "passed": true,
+      "detail": "80"
+    },
+    {
+      "check": "lsdnn2_s1: best.pt sha equals summary, job_meta and results CSV",
+      "passed": true,
+      "detail": "d3cc4e309369f118"
+    },
+    {
+      "check": "lsdnn2_s1: 80 epochs, best epoch = validation minimum, best/last/history consistent",
+      "passed": true,
+      "detail": "best epoch 78"
+    },
+    {
+      "check": "lsdnn2_s1: data identity sidecar hash",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lsdnn2_s1: optimiser/scheduler state matches recipe",
+      "passed": true,
+      "detail": "lr end 1.000e-05"
+    },
+    {
+      "check": "lsdnn2_s1: optimiser steps = 80 x 422",
+      "passed": true,
+      "detail": "{33760}"
+    },
+    {
+      "check": "lsdnn2_s1: layer shapes, parameters, MACs, FP32",
+      "passed": true,
+      "detail": "[(104, 104), (104, 104), (104, 104)] 32760 32448"
+    },
+    {
+      "check": "lsdnn2_s1: job.log epoch rows equal history",
+      "passed": true,
+      "detail": "80"
+    },
+    {
+      "check": "lsdnn1_s2: best.pt sha equals summary, job_meta and results CSV",
+      "passed": true,
+      "detail": "3a3554ead4df8fc6"
+    },
+    {
+      "check": "lsdnn1_s2: 80 epochs, best epoch = validation minimum, best/last/history consistent",
+      "passed": true,
+      "detail": "best epoch 80"
+    },
+    {
+      "check": "lsdnn1_s2: data identity sidecar hash",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lsdnn1_s2: optimiser/scheduler state matches recipe",
+      "passed": true,
+      "detail": "lr end 1.000e-05"
+    },
+    {
+      "check": "lsdnn1_s2: optimiser steps = 80 x 422",
+      "passed": true,
+      "detail": "{33760}"
+    },
+    {
+      "check": "lsdnn1_s2: layer shapes, parameters, MACs, FP32",
+      "passed": true,
+      "detail": "[(52, 104), (104, 52)] 10972 10816"
+    },
+    {
+      "check": "lsdnn1_s2: job.log epoch rows equal history",
+      "passed": true,
+      "detail": "80"
+    },
+    {
+      "check": "lsdnn2_s2: best.pt sha equals summary, job_meta and results CSV",
+      "passed": true,
+      "detail": "e908b1c70db9d5e9"
+    },
+    {
+      "check": "lsdnn2_s2: 80 epochs, best epoch = validation minimum, best/last/history consistent",
+      "passed": true,
+      "detail": "best epoch 80"
+    },
+    {
+      "check": "lsdnn2_s2: data identity sidecar hash",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lsdnn2_s2: optimiser/scheduler state matches recipe",
+      "passed": true,
+      "detail": "lr end 1.000e-05"
+    },
+    {
+      "check": "lsdnn2_s2: optimiser steps = 80 x 422",
+      "passed": true,
+      "detail": "{33760}"
+    },
+    {
+      "check": "lsdnn2_s2: layer shapes, parameters, MACs, FP32",
+      "passed": true,
+      "detail": "[(104, 104), (104, 104), (104, 104)] 32760 32448"
+    },
+    {
+      "check": "lsdnn2_s2: job.log epoch rows equal history",
+      "passed": true,
+      "detail": "80"
+    },
+    {
+      "check": "lsdnn1_s3: best.pt sha equals summary, job_meta and results CSV",
+      "passed": true,
+      "detail": "38f25e31289e4fab"
+    },
+    {
+      "check": "lsdnn1_s3: 80 epochs, best epoch = validation minimum, best/last/history consistent",
+      "passed": true,
+      "detail": "best epoch 80"
+    },
+    {
+      "check": "lsdnn1_s3: data identity sidecar hash",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lsdnn1_s3: optimiser/scheduler state matches recipe",
+      "passed": true,
+      "detail": "lr end 1.000e-05"
+    },
+    {
+      "check": "lsdnn1_s3: optimiser steps = 80 x 422",
+      "passed": true,
+      "detail": "{33760}"
+    },
+    {
+      "check": "lsdnn1_s3: layer shapes, parameters, MACs, FP32",
+      "passed": true,
+      "detail": "[(52, 104), (104, 52)] 10972 10816"
+    },
+    {
+      "check": "lsdnn1_s3: job.log epoch rows equal history",
+      "passed": true,
+      "detail": "80"
+    },
+    {
+      "check": "lsdnn2_s3: best.pt sha equals summary, job_meta and results CSV",
+      "passed": true,
+      "detail": "f4c7c0e21dd42708"
+    },
+    {
+      "check": "lsdnn2_s3: 80 epochs, best epoch = validation minimum, best/last/history consistent",
+      "passed": true,
+      "detail": "best epoch 80"
+    },
+    {
+      "check": "lsdnn2_s3: data identity sidecar hash",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lsdnn2_s3: optimiser/scheduler state matches recipe",
+      "passed": true,
+      "detail": "lr end 1.000e-05"
+    },
+    {
+      "check": "lsdnn2_s3: optimiser steps = 80 x 422",
+      "passed": true,
+      "detail": "{33760}"
+    },
+    {
+      "check": "lsdnn2_s3: layer shapes, parameters, MACs, FP32",
+      "passed": true,
+      "detail": "[(104, 104), (104, 104), (104, 104)] 32760 32448"
+    },
+    {
+      "check": "lsdnn2_s3: job.log epoch rows equal history",
+      "passed": true,
+      "detail": "80"
+    },
+    {
+      "check": "training_curves.csv has 480 rows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lsdnn1_s1: recipe differs from bin_pc_s1 only in model/gate/out",
+      "passed": true,
+      "detail": "['gate', 'model', 'out'] other=[]"
+    },
+    {
+      "check": "lsdnn2_s1: recipe differs from bin_pc_s1 only in model/gate/out",
+      "passed": true,
+      "detail": "['gate', 'model', 'out'] other=[]"
+    },
+    {
+      "check": "lsdnn1_s2: recipe differs from bin_pc_s2 only in model/gate/out",
+      "passed": true,
+      "detail": "['gate', 'model', 'out'] other=[]"
+    },
+    {
+      "check": "lsdnn2_s2: recipe differs from bin_pc_s2 only in model/gate/out",
+      "passed": true,
+      "detail": "['gate', 'model', 'out'] other=[]"
+    },
+    {
+      "check": "lsdnn1_s3: recipe differs from bin_pc_s3 only in model/gate/out",
+      "passed": true,
+      "detail": "['gate', 'model', 'out'] other=[]"
+    },
+    {
+      "check": "lsdnn2_s3: recipe differs from bin_pc_s3 only in model/gate/out",
+      "passed": true,
+      "detail": "['gate', 'model', 'out'] other=[]"
+    },
+    {
+      "check": "split sizes",
+      "passed": true,
+      "detail": "{'train': 54000, 'val': 6912, 'test': 13824, 'af': 13824}"
+    },
+    {
+      "check": "train: nine SNR levels, 6000 each",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "val: nine SNR levels, 768 each",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "test: nine SNR levels, 1536 each",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "af: nine SNR levels, 1536 each",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mask equals the 52 tones in every split",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no overlap train / val",
+      "passed": true,
+      "detail": "{'channel_id': 0, 'channel_fingerprint': 0, 'sample_id': 0, 'rows_h1': 0, 'rows_h2': 0, 'rows_href': 0}"
+    },
+    {
+      "check": "no overlap train / test",
+      "passed": true,
+      "detail": "{'channel_id': 0, 'channel_fingerprint': 0, 'sample_id': 0, 'rows_h1': 0, 'rows_h2': 0, 'rows_href': 0}"
+    },
+    {
+      "check": "no overlap train / af",
+      "passed": true,
+      "detail": "{'channel_id': 0, 'channel_fingerprint': 0, 'sample_id': 0, 'rows_h1': 0, 'rows_h2': 0, 'rows_href': 0}"
+    },
+    {
+      "check": "no overlap val / test",
+      "passed": true,
+      "detail": "{'channel_id': 0, 'channel_fingerprint': 0, 'sample_id': 0, 'rows_h1': 0, 'rows_h2': 0, 'rows_href': 0}"
+    },
+    {
+      "check": "no overlap val / af",
+      "passed": true,
+      "detail": "{'channel_id': 0, 'channel_fingerprint': 0, 'sample_id': 0, 'rows_h1': 0, 'rows_h2': 0, 'rows_href': 0}"
+    },
+    {
+      "check": "no overlap test / af",
+      "passed": true,
+      "detail": "{'channel_id': 0, 'channel_fingerprint': 0, 'sample_id': 0, 'rows_h1': 0, 'rows_h2': 0, 'rows_href': 0}"
+    },
+    {
+      "check": "lsdnn1_s1: identity sidecar = train/val identities, none in test or A-F",
+      "passed": true,
+      "detail": "{'train_channel_id': 0, 'train_channel_fingerprint': 0, 'val_channel_id': 0, 'val_channel_fingerprint': 0}"
+    },
+    {
+      "check": "lsdnn2_s1: identity sidecar = train/val identities, none in test or A-F",
+      "passed": true,
+      "detail": "{'train_channel_id': 0, 'train_channel_fingerprint': 0, 'val_channel_id': 0, 'val_channel_fingerprint': 0}"
+    },
+    {
+      "check": "lsdnn1_s2: identity sidecar = train/val identities, none in test or A-F",
+      "passed": true,
+      "detail": "{'train_channel_id': 0, 'train_channel_fingerprint': 0, 'val_channel_id': 0, 'val_channel_fingerprint': 0}"
+    },
+    {
+      "check": "lsdnn2_s2: identity sidecar = train/val identities, none in test or A-F",
+      "passed": true,
+      "detail": "{'train_channel_id': 0, 'train_channel_fingerprint': 0, 'val_channel_id': 0, 'val_channel_fingerprint': 0}"
+    },
+    {
+      "check": "lsdnn1_s3: identity sidecar = train/val identities, none in test or A-F",
+      "passed": true,
+      "detail": "{'train_channel_id': 0, 'train_channel_fingerprint': 0, 'val_channel_id': 0, 'val_channel_fingerprint': 0}"
+    },
+    {
+      "check": "lsdnn2_s3: identity sidecar = train/val identities, none in test or A-F",
+      "passed": true,
+      "detail": "{'train_channel_id': 0, 'train_channel_fingerprint': 0, 'val_channel_id': 0, 'val_channel_fingerprint': 0}"
+    },
+    {
+      "check": "own normalisation equals pipeline normalize_observations (train)",
+      "passed": true,
+      "detail": "max |dx| 4.77e-07, rms rel 1.92e-07"
+    },
+    {
+      "check": "own normalisation equals pipeline normalize_observations (val)",
+      "passed": true,
+      "detail": "max |dx| 4.77e-07, rms rel 1.19e-07"
+    },
+    {
+      "check": "own normalisation equals pipeline normalize_observations (test)",
+      "passed": true,
+      "detail": "max |dx| 4.77e-07, rms rel 1.97e-07"
+    },
+    {
+      "check": "own normalisation equals pipeline normalize_observations (af)",
+      "passed": true,
+      "detail": "max |dx| 4.77e-07, rms rel 1.86e-07"
+    },
+    {
+      "check": "comparator bin_pc_s1: checkpoint hash equals result.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "comparator bin_pc_s2: checkpoint hash equals result.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "comparator bin_pc_s3: checkpoint hash equals result.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "comparator fp32_pc_s1: checkpoint hash equals result.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "comparator fp32_pc_s2: checkpoint hash equals result.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "comparator bin_nogate_s1: checkpoint hash equals result.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "comparator bin_nogate_s2: checkpoint hash equals result.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "V3 per-sample A-F linear NMSE, stock predict vs retained CSV (<=1e-8)",
+      "passed": true,
+      "detail": "0.00e+00"
+    },
+    {
+      "check": "LS per-sample A-F linear NMSE, own code vs retained CSV (<=1e-8)",
+      "passed": true,
+      "detail": "0.00e+00"
+    },
+    {
+      "check": "V3 per-sample A-F, own forward vs retained CSV (informational, max dB)",
+      "passed": false,
+      "detail": "max per-sample |diff| 1.19e-01 dB, max linear 5.96e-05"
+    },
+    {
+      "check": "V3 own forward equals stock predict (val, informational: max |diff| of complex output)",
+      "passed": true,
+      "detail": "3.658e+00; samples differing 1"
+    },
+    {
+      "check": "V3 own forward equals stock predict (test, informational: max |diff| of complex output)",
+      "passed": true,
+      "detail": "7.466e-02; samples differing 0"
+    },
+    {
+      "check": "mlp_baseline_results.csv has every metric column",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "comparator bin_pc_s1: parameter count",
+      "passed": true,
+      "detail": "179544 vs 179544"
+    },
+    {
+      "check": "comparator bin_pc_s2: parameter count",
+      "passed": true,
+      "detail": "179544 vs 179544"
+    },
+    {
+      "check": "comparator bin_pc_s3: parameter count",
+      "passed": true,
+      "detail": "179544 vs 179544"
+    },
+    {
+      "check": "comparator fp32_pc_s1: parameter count",
+      "passed": true,
+      "detail": "179544 vs 179544"
+    },
+    {
+      "check": "comparator fp32_pc_s2: parameter count",
+      "passed": true,
+      "detail": "179544 vs 179544"
+    },
+    {
+      "check": "comparator bin_nogate_s1: parameter count",
+      "passed": true,
+      "detail": "179544 vs 179544"
+    },
+    {
+      "check": "comparator bin_nogate_s2: parameter count",
+      "passed": true,
+      "detail": "179544 vs 179544"
+    },
+    {
+      "check": "all_runs_values.csv has 15 rows",
+      "passed": true,
+      "detail": "15"
+    },
+    {
+      "check": "phase_stress.csv has 8 methods x 9 phases",
+      "passed": true,
+      "detail": "72"
+    },
+    {
+      "check": "af per-profile has 8 methods x 6 profiles",
+      "passed": true,
+      "detail": "48"
+    },
+    {
+      "check": "af summary has 8 rows",
+      "passed": true,
+      "detail": "8"
+    },
+    {
+      "check": "tgnb_macro_summary.csv row count (8 methods x 2 splits x 2 metrics)",
+      "passed": true,
+      "detail": "32"
+    },
+    {
+      "check": "tgnb_summary_rows.csv row count",
+      "passed": true,
+      "detail": "352 vs 352"
+    },
+    {
+      "check": "tgnb_per_snr.csv row count",
+      "passed": true,
+      "detail": "144 vs 144"
+    },
+    {
+      "check": "pipeline_check.csv 2 A-F LS per-sample linear NMSE max abs diff within tolerance",
+      "passed": true,
+      "detail": "9.990923019453923e-17"
+    },
+    {
+      "check": "pipeline_check.csv 2 A-F V3 per-sample linear NMSE max abs diff within tolerance",
+      "passed": true,
+      "detail": "9.996344030316351e-17"
+    },
+    {
+      "check": "pipeline_check.csv hash row lsdnn1_s1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline_check.csv hash row lsdnn2_s1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline_check.csv hash row lsdnn1_s2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline_check.csv hash row lsdnn2_s2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline_check.csv hash row lsdnn1_s3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline_check.csv hash row lsdnn2_s3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "independent_check.csv has 66 values",
+      "passed": true,
+      "detail": "66"
+    },
+    {
+      "check": "README tables parsed (14 + 6 rows)",
+      "passed": true,
+      "detail": "20"
+    },
+    {
+      "check": "README: B better than V3 at 5-20 dB by 0.47..1.76; A better at 10-20 dB",
+      "passed": true,
+      "detail": "{'lsdnn1': [-0.873, -0.1327, 0.6546, 1.2867, 0.6944, -0.5071, -1.1441, -3.811, -9.5104], 'lsdnn2': [-0.3221, 0.468, 1.2381, 1.7618, 0.7592, -0.5694, -1.1026, -3.9054, -9.6804]}"
+    },
+    {
+      "check": "README: set of SNRs where B / A beat V3 is exactly 5-20 / 10-20",
+      "passed": true,
+      "detail": "0.654587080937052"
+    },
+    {
+      "check": "README: >=25 dB points both DNNs behind bin_pc and V3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "README: NMSE rises at 40 dB for A and B; both >10 dB behind LS",
+      "passed": true,
+      "detail": "[10.584391667047942, 10.754410127920291]"
+    }
+  ],
+  "dnn_better_than_rgbrn": [
+    {
+      "variant": "lsdnn1",
+      "comparator": "bin_pc (RG-BRN single stage)",
+      "metric": "tgnb_test_snr10_db",
+      "advantage_db": 0.0906
+    },
+    {
+      "variant": "lsdnn1",
+      "comparator": "bin_pc (RG-BRN single stage)",
+      "metric": "tgnb_test_snr15_db",
+      "advantage_db": 0.3123
+    },
+    {
+      "variant": "lsdnn1",
+      "comparator": "deployed_V3",
+      "metric": "tgnb_test_snr10_db",
+      "advantage_db": 0.6546
+    },
+    {
+      "variant": "lsdnn1",
+      "comparator": "deployed_V3",
+      "metric": "tgnb_test_snr15_db",
+      "advantage_db": 1.2867
+    },
+    {
+      "variant": "lsdnn1",
+      "comparator": "deployed_V3",
+      "metric": "tgnb_test_snr20_db",
+      "advantage_db": 0.6944
+    },
+    {
+      "variant": "lsdnn2",
+      "comparator": "bin_pc (RG-BRN single stage)",
+      "metric": "tgnb_test_snr5_db",
+      "advantage_db": 0.1436
+    },
+    {
+      "variant": "lsdnn2",
+      "comparator": "bin_pc (RG-BRN single stage)",
+      "metric": "tgnb_test_snr10_db",
+      "advantage_db": 0.6742
+    },
+    {
+      "variant": "lsdnn2",
+      "comparator": "bin_pc (RG-BRN single stage)",
+      "metric": "tgnb_test_snr15_db",
+      "advantage_db": 0.7874
+    },
+    {
+      "variant": "lsdnn2",
+      "comparator": "deployed_V3",
+      "metric": "tgnb_test_snr5_db",
+      "advantage_db": 0.468
+    },
+    {
+      "variant": "lsdnn2",
+      "comparator": "deployed_V3",
+      "metric": "tgnb_test_snr10_db",
+      "advantage_db": 1.2381
+    },
+    {
+      "variant": "lsdnn2",
+      "comparator": "deployed_V3",
+      "metric": "tgnb_test_snr15_db",
+      "advantage_db": 1.7618
+    },
+    {
+      "variant": "lsdnn2",
+      "comparator": "deployed_V3",
+      "metric": "tgnb_test_snr20_db",
+      "advantage_db": 0.7592
+    },
+    {
+      "variant": "lsdnn2",
+      "comparator": "deployed_V3",
+      "metric": "af_tgn_b_macro_db",
+      "advantage_db": 0.1213
+    }
+  ],
+  "marked_missing": [
+    "_v3:best_epoch",
+    "_v3:train_seconds",
+    "_v3:tgnb_val_macro_db",
+    "_ls:params",
+    "_ls:real_macs",
+    "_ls:logical_binary_products",
+    "_ls:storage_bytes",
+    "_ls:best_epoch",
+    "_ls:train_seconds",
+    "_ls:tgnb_val_macro_db"
+  ],
+  "peak_working_set": 1984843776,
+  "peak_private": 3401969664,
+  "independent_values": {
+    "lsdnn1_s1": {
+      "tgnb_val_macro_db": -21.9242552060523,
+      "tgnb_test_macro_db": -22.003096984137866,
+      "tgnb_test_ge25_db": -32.34148294266971,
+      "tgnb_test_snr0_db": -14.38277282338005,
+      "tgnb_test_snr5_db": -19.39221568536651,
+      "tgnb_test_snr10_db": -24.11406219632722,
+      "tgnb_test_snr15_db": -28.010699261181262,
+      "tgnb_test_snr20_db": -30.00182055442863,
+      "tgnb_test_snr25_db": -31.52954177852985,
+      "tgnb_test_snr30_db": -33.57360428719683,
+      "tgnb_test_snr35_db": -33.9967825041025,
+      "tgnb_test_snr40_db": -31.011333928534963,
+      "phase0_macro_db": -22.003096984137866,
+      "phase5_macro_db": -21.992798392944636,
+      "phase10_macro_db": -21.964236020175246,
+      "phase15_macro_db": -21.918807740093076,
+      "phase20_macro_db": -21.85622260507021,
+      "phase30_macro_db": -21.675938485246196,
+      "phase40_macro_db": -21.416617110583722,
+      "phase50_macro_db": -21.076457818813523,
+      "phase60_macro_db": -20.65442637931822,
+      "phase60_ge25_db": -32.133268586031186,
+      "af_macro_db": -10.263479149580473,
+      "bf_macro_db": -9.518364452930578,
+      "af_ge25_db": -10.543524154396717,
+      "af_0_15_db": -9.947321471714599,
+      "af_tgn_a_macro_db": -22.190176875036187,
+      "af_tgn_b_macro_db": -22.120038986803333,
+      "af_tgn_c_macro_db": -15.85538119542083,
+      "af_tgn_d_macro_db": -11.429096923310668,
+      "af_tgn_e_macro_db": -7.476374843996817,
+      "af_tgn_f_macro_db": -5.5944163647673815
+    },
+    "lsdnn2_s1": {
+      "tgnb_val_macro_db": -22.463734001956624,
+      "tgnb_test_macro_db": -22.593339354466444,
+      "tgnb_test_ge25_db": -32.46638175332548,
+      "tgnb_test_snr0_db": -14.999103538916705,
+      "tgnb_test_snr5_db": -20.039783618557976,
+      "tgnb_test_snr10_db": -24.73293653544001,
+      "tgnb_test_snr15_db": -28.51798825302222,
+      "tgnb_test_snr20_db": -30.176893179141217,
+      "tgnb_test_snr25_db": -31.520353175957926,
+      "tgnb_test_snr30_db": -34.03433071112108,
+      "tgnb_test_snr35_db": -34.33984103954792,
+      "tgnb_test_snr40_db": -30.97402035280343,
+      "phase0_macro_db": -22.593339354466444,
+      "phase5_macro_db": -22.584090968537268,
+      "phase10_macro_db": -22.555895211586936,
+      "phase15_macro_db": -22.508952085227378,
+      "phase20_macro_db": -22.44304591284184,
+      "phase30_macro_db": -22.25311454841155,
+      "phase40_macro_db": -21.98570821873876,
+      "phase50_macro_db": -21.638625283083375,
+      "phase60_macro_db": -21.203201449118637,
+      "phase60_ge25_db": -32.283675964694694,
+      "af_macro_db": -10.139339766943284,
+      "bf_macro_db": -9.384351528078636,
+      "af_ge25_db": -10.380270756853903,
+      "af_0_15_db": -9.865115533845387,
+      "af_tgn_a_macro_db": -23.092733721911518,
+      "af_tgn_b_macro_db": -22.72617505124697,
+      "af_tgn_c_macro_db": -15.680810980691502,
+      "af_tgn_d_macro_db": -11.193968466898498,
+      "af_tgn_e_macro_db": -7.347051443845082,
+      "af_tgn_f_macro_db": -5.472768250634222
+    },
+    "lsdnn1_s2": {
+      "tgnb_val_macro_db": -21.936616917944363,
+      "tgnb_test_macro_db": -22.023325721894533,
+      "tgnb_test_ge25_db": -32.42849591677341,
+      "tgnb_test_snr0_db": -14.400904255668918,
+      "tgnb_test_snr5_db": -19.411081574774535,
+      "tgnb_test_snr10_db": -24.10481809839358,
+      "tgnb_test_snr15_db": -28.015313316130324,
+      "tgnb_test_snr20_db": -30.09971684777255,
+      "tgnb_test_snr25_db": -31.546977070747474,
+      "tgnb_test_snr30_db": -33.89644720546367,
+      "tgnb_test_snr35_db": -34.393726922407176,
+      "tgnb_test_snr40_db": -30.888101453260347,
+      "phase0_macro_db": -22.023325721894533,
+      "phase5_macro_db": -22.014120369930907,
+      "phase10_macro_db": -21.98668250922975,
+      "phase15_macro_db": -21.940966037498622,
+      "phase20_macro_db": -21.877477760898604,
+      "phase30_macro_db": -21.69378699863342,
+      "phase40_macro_db": -21.42923059155153,
+      "phase50_macro_db": -21.088374309460107,
+      "phase60_macro_db": -20.66389711975772,
+      "phase60_ge25_db": -32.2602062136952,
+      "af_macro_db": -10.21516164224253,
+      "bf_macro_db": -9.46950970764577,
+      "af_ge25_db": -10.489814756561932,
+      "af_0_15_db": -9.906456208600838,
+      "af_tgn_a_macro_db": -22.191844592956205,
+      "af_tgn_b_macro_db": -22.137387275848297,
+      "af_tgn_c_macro_db": -15.740114251934575,
+      "af_tgn_d_macro_db": -11.322324155483221,
+      "af_tgn_e_macro_db": -7.428449516256771,
+      "af_tgn_f_macro_db": -5.5650566002550175
+    },
+    "lsdnn2_s2": {
+      "tgnb_val_macro_db": -22.42454093405407,
+      "tgnb_test_macro_db": -22.51326533084656,
+      "tgnb_test_ge25_db": -32.24087262452075,
+      "tgnb_test_snr0_db": -14.915767503863087,
+      "tgnb_test_snr5_db": -20.000010799711667,
+      "tgnb_test_snr10_db": -24.686461975831186,
+      "tgnb_test_snr15_db": -28.479337835441974,
+      "tgnb_test_snr20_db": -29.96392494168751,
+      "tgnb_test_snr25_db": -31.405664999468744,
+      "tgnb_test_snr30_db": -33.71020710545201,
+      "tgnb_test_snr35_db": -34.002322243573694,
+      "tgnb_test_snr40_db": -30.753603654946936,
+      "phase0_macro_db": -22.51326533084656,
+      "phase5_macro_db": -22.5035478622895,
+      "phase10_macro_db": -22.474594247813112,
+      "phase15_macro_db": -22.42804724841353,
+      "phase20_macro_db": -22.36328865236025,
+      "phase30_macro_db": -22.177575864039618,
+      "phase40_macro_db": -21.91133929552322,
+      "phase50_macro_db": -21.56720540290223,
+      "phase60_macro_db": -21.136490273822474,
+      "phase60_ge25_db": -32.02301628528752,
+      "af_macro_db": -10.205142365971444,
+      "bf_macro_db": -9.451991731274141,
+      "af_ge25_db": -10.45341223098198,
+      "af_0_15_db": -9.922566680785177,
+      "af_tgn_a_macro_db": -22.947965952936737,
+      "af_tgn_b_macro_db": -22.64648189527744,
+      "af_tgn_c_macro_db": -15.77816179052179,
+      "af_tgn_d_macro_db": -11.293081878206552,
+      "af_tgn_e_macro_db": -7.409971923000967,
+      "af_tgn_f_macro_db": -5.535077616423312
+    },
+    "lsdnn1_s3": {
+      "tgnb_val_macro_db": -21.9424638487628,
+      "tgnb_test_macro_db": -22.026491571768236,
+      "tgnb_test_ge25_db": -32.5381581348588,
+      "tgnb_test_snr0_db": -14.403226786720257,
+      "tgnb_test_snr5_db": -19.4085285231658,
+      "tgnb_test_snr10_db": -24.109255770644463,
+      "tgnb_test_snr15_db": -27.983926191637046,
+      "tgnb_test_snr20_db": -30.00718330355633,
+      "tgnb_test_snr25_db": -31.548181408982984,
+      "tgnb_test_snr30_db": -33.90764083351625,
+      "tgnb_test_snr35_db": -34.30184086772937,
+      "tgnb_test_snr40_db": -31.240644560817824,
+      "phase0_macro_db": -22.026491571768236,
+      "phase5_macro_db": -22.018162988183875,
+      "phase10_macro_db": -21.991312767890147,
+      "phase15_macro_db": -21.94605850482485,
+      "phase20_macro_db": -21.882062723050378,
+      "phase30_macro_db": -21.698230737803485,
+      "phase40_macro_db": -21.438070675448294,
+      "phase50_macro_db": -21.100980434140737,
+      "phase60_macro_db": -20.67913710738126,
+      "phase60_ge25_db": -32.29519228806188,
+      "af_macro_db": -10.201935077744501,
+      "bf_macro_db": -9.45642402231518,
+      "af_ge25_db": -10.472789452532865,
+      "af_0_15_db": -9.89106324354572,
+      "af_tgn_a_macro_db": -22.165454119694466,
+      "af_tgn_b_macro_db": -22.119073800819212,
+      "af_tgn_c_macro_db": -15.754345313160062,
+      "af_tgn_d_macro_db": -11.337489388751862,
+      "af_tgn_e_macro_db": -7.414790449123916,
+      "af_tgn_f_macro_db": -5.54237467130677
+    },
+    "lsdnn2_s3": {
+      "tgnb_val_macro_db": -22.41366421917499,
+      "tgnb_test_macro_db": -22.519550602285726,
+      "tgnb_test_ge25_db": -32.34454936299092,
+      "tgnb_test_snr0_db": -14.924732195288325,
+      "tgnb_test_snr5_db": -19.974066290123943,
+      "tgnb_test_snr10_db": -24.659294418893325,
+      "tgnb_test_snr15_db": -28.437970175174495,
+      "tgnb_test_snr20_db": -30.162157427896776,
+      "tgnb_test_snr25_db": -31.51197753524755,
+      "tgnb_test_snr30_db": -33.75767743890519,
+      "tgnb_test_snr35_db": -34.067051314651394,
+      "tgnb_test_snr40_db": -30.90240055224573,
+      "phase0_macro_db": -22.519550602285726,
+      "phase5_macro_db": -22.5070809577168,
+      "phase10_macro_db": -22.478403297277715,
+      "phase15_macro_db": -22.43296396541362,
+      "phase20_macro_db": -22.369284036016104,
+      "phase30_macro_db": -22.183766902493986,
+      "phase40_macro_db": -21.920603676751035,
+      "phase50_macro_db": -21.578750029724375,
+      "phase60_macro_db": -21.147634098877532,
+      "phase60_ge25_db": -32.16399356126527,
+      "af_macro_db": -10.177815286046732,
+      "bf_macro_db": -9.424684467650819,
+      "af_ge25_db": -10.427771378134176,
+      "af_0_15_db": -9.895682261025357,
+      "af_tgn_a_macro_db": -22.91842333985858,
+      "af_tgn_b_macro_db": -22.66475682823844,
+      "af_tgn_c_macro_db": -15.723003876355293,
+      "af_tgn_d_macro_db": -11.247639006775314,
+      "af_tgn_e_macro_db": -7.390920582790798,
+      "af_tgn_f_macro_db": -5.5090009241729065
+    },
+    "deployed_V3": {
+      "tgnb_val_macro_db": -22.505899716632285,
+      "tgnb_test_macro_db": -22.56585610670586,
+      "tgnb_test_ge25_db": -35.26613074393371,
+      "tgnb_test_snr0_db": -15.26858488504595,
+      "tgnb_test_snr5_db": -19.5366274864175,
+      "tgnb_test_snr10_db": -23.45479160751804,
+      "tgnb_test_snr15_db": -26.716601567998175,
+      "tgnb_test_snr20_db": -29.341794559474614,
+      "tgnb_test_snr25_db": -32.04871390293103,
+      "tgnb_test_snr30_db": -34.93666574111983,
+      "tgnb_test_snr35_db": -38.0417640831711,
+      "tgnb_test_snr40_db": -40.55711628596707,
+      "phase0_macro_db": -22.56585610670586,
+      "phase5_macro_db": -22.547504280482592,
+      "phase10_macro_db": -22.52078724291145,
+      "phase15_macro_db": -22.480281260791855,
+      "phase20_macro_db": -22.421512427062282,
+      "phase30_macro_db": -22.233418656284787,
+      "phase40_macro_db": -21.984668359426813,
+      "phase50_macro_db": -21.658104219270445,
+      "phase60_macro_db": -21.248266487472833,
+      "phase60_ge25_db": -34.241226708746915,
+      "af_macro_db": -17.58089626783844,
+      "bf_macro_db": -16.993563523941944,
+      "af_ge25_db": -29.981677733544217,
+      "af_0_15_db": -14.292331228923798,
+      "af_tgn_a_macro_db": -23.172563249220257,
+      "af_tgn_b_macro_db": -22.557808809622525,
+      "af_tgn_c_macro_db": -19.612574289343105,
+      "af_tgn_d_macro_db": -17.65622966219173,
+      "af_tgn_e_macro_db": -15.527129812985747,
+      "af_tgn_f_macro_db": -14.171850523097746
+    },
+    "LS": {
+      "tgnb_val_macro_db": -11.910583293485802,
+      "tgnb_test_macro_db": -11.906135095170868,
+      "tgnb_test_ge25_db": -33.18102850497612,
+      "tgnb_test_snr0_db": -4.012586815008671,
+      "tgnb_test_snr5_db": -9.009668005604754,
+      "tgnb_test_snr10_db": -14.048800004506873,
+      "tgnb_test_snr15_db": -19.036929255216393,
+      "tgnb_test_snr20_db": -24.056708736608584,
+      "tgnb_test_snr25_db": -28.95210464803884,
+      "tgnb_test_snr30_db": -33.70849092308243,
+      "tgnb_test_snr35_db": -38.08046584847614,
+      "tgnb_test_snr40_db": -41.63108498125232,
+      "phase0_macro_db": -11.906135095170868,
+      "phase5_macro_db": -11.897168383077389,
+      "phase10_macro_db": -11.871313390613906,
+      "phase15_macro_db": -11.828482850231623,
+      "phase20_macro_db": -11.768526810356516,
+      "phase30_macro_db": -11.596308368194485,
+      "phase40_macro_db": -11.352077210347773,
+      "phase50_macro_db": -11.03195342081497,
+      "phase60_macro_db": -10.630463377093696,
+      "phase60_ge25_db": -31.968788594460523,
+      "af_macro_db": -11.921065225322922,
+      "bf_macro_db": -11.934830063860453,
+      "af_ge25_db": -33.14211427014333,
+      "af_0_15_db": -8.443619017037543,
+      "af_tgn_a_macro_db": -11.852887934178657,
+      "af_tgn_b_macro_db": -11.862883416450805,
+      "af_tgn_c_macro_db": -11.896105345831707,
+      "af_tgn_d_macro_db": -11.939233285910829,
+      "af_tgn_e_macro_db": -11.988806025305722,
+      "af_tgn_f_macro_db": -11.988561947879353
+    },
+    "bin_pc_s1": {
+      "tgnb_val_macro_db": -22.814511243850973,
+      "tgnb_test_macro_db": -22.89339054714872,
+      "tgnb_test_ge25_db": -35.83315831917024,
+      "tgnb_test_snr0_db": -15.461684258656291,
+      "tgnb_test_snr5_db": -19.876498156307008,
+      "tgnb_test_snr10_db": -24.055680074259595,
+      "tgnb_test_snr15_db": -27.772243427093372,
+      "tgnb_test_snr20_db": -30.64947727631808,
+      "tgnb_test_snr25_db": -32.95943983543667,
+      "tgnb_test_snr30_db": -35.47871933562363,
+      "tgnb_test_snr35_db": -38.0693572493226,
+      "tgnb_test_snr40_db": -40.04303332025768,
+      "phase0_macro_db": -22.89339054714872,
+      "phase5_macro_db": -22.867657346056877,
+      "phase10_macro_db": -22.83834791337625,
+      "phase15_macro_db": -22.797542773275108,
+      "phase20_macro_db": -22.72486094866514,
+      "phase30_macro_db": -22.531299995407238,
+      "phase40_macro_db": -22.25670768525291,
+      "phase50_macro_db": -21.897652645762598,
+      "phase60_macro_db": -21.431925565200807,
+      "phase60_ge25_db": -34.593659348714745,
+      "af_macro_db": -15.857003306973755,
+      "bf_macro_db": -15.198635909159194,
+      "af_ge25_db": -23.70754843626578,
+      "af_0_15_db": -12.959817965817011,
+      "af_tgn_a_macro_db": -23.26686050153991,
+      "af_tgn_b_macro_db": -22.82374937707118,
+      "af_tgn_c_macro_db": -19.287435876111402,
+      "af_tgn_d_macro_db": -16.62765199486737,
+      "af_tgn_e_macro_db": -13.423898236068414,
+      "af_tgn_f_macro_db": -11.749258337166184
+    },
+    "bin_pc_s2": {
+      "tgnb_val_macro_db": -22.72767066342608,
+      "tgnb_test_macro_db": -22.825879115340555,
+      "tgnb_test_ge25_db": -35.69971877153728,
+      "tgnb_test_snr0_db": -15.396350833753647,
+      "tgnb_test_snr5_db": -19.85712168225946,
+      "tgnb_test_snr10_db": -23.96604113960438,
+      "tgnb_test_snr15_db": -27.581094731700126,
+      "tgnb_test_snr20_db": -30.368517738044297,
+      "tgnb_test_snr25_db": -32.785053635120065,
+      "tgnb_test_snr30_db": -35.32163180496989,
+      "tgnb_test_snr35_db": -38.025987602845895,
+      "tgnb_test_snr40_db": -40.04941837908614,
+      "phase0_macro_db": -22.825879115340555,
+      "phase5_macro_db": -22.821541806900786,
+      "phase10_macro_db": -22.78281754027038,
+      "phase15_macro_db": -22.738837508107554,
+      "phase20_macro_db": -22.668350095860028,
+      "phase30_macro_db": -22.470905596335903,
+      "phase40_macro_db": -22.2033996205669,
+      "phase50_macro_db": -21.84228856599656,
+      "phase60_macro_db": -21.37911081810636,
+      "phase60_ge25_db": -34.527792585621235,
+      "af_macro_db": -15.727533064018356,
+      "bf_macro_db": -15.068710481181267,
+      "af_ge25_db": -23.924136497326543,
+      "af_0_15_db": -12.791964465345131,
+      "af_tgn_a_macro_db": -23.15200306469791,
+      "af_tgn_b_macro_db": -22.74073281376392,
+      "af_tgn_c_macro_db": -19.330040968155718,
+      "af_tgn_d_macro_db": -16.611600852250756,
+      "af_tgn_e_macro_db": -13.335709972508045,
+      "af_tgn_f_macro_db": -11.522170283687288
+    },
+    "bin_pc_s3": {
+      "tgnb_val_macro_db": -22.75449506132357,
+      "tgnb_test_macro_db": -22.856766810384727,
+      "tgnb_test_ge25_db": -35.919512585134704,
+      "tgnb_test_snr0_db": -15.414597713959726,
+      "tgnb_test_snr5_db": -19.849461506475123,
+      "tgnb_test_snr10_db": -24.034498764136227,
+      "tgnb_test_snr15_db": -27.719620168963857,
+      "tgnb_test_snr20_db": -30.658277792089702,
+      "tgnb_test_snr25_db": -33.035966995514684,
+      "tgnb_test_snr30_db": -35.56748756214469,
+      "tgnb_test_snr35_db": -38.17415630387974,
+      "tgnb_test_snr40_db": -40.14377985290132,
+      "phase0_macro_db": -22.856766810384727,
+      "phase5_macro_db": -22.838252046359674,
+      "phase10_macro_db": -22.817425188509542,
+      "phase15_macro_db": -22.76943076894337,
+      "phase20_macro_db": -22.700930153209995,
+      "phase30_macro_db": -22.511656062270582,
+      "phase40_macro_db": -22.24850431164764,
+      "phase50_macro_db": -21.888171507599235,
+      "phase60_macro_db": -21.428827333190426,
+      "phase60_ge25_db": -34.65650178855861,
+      "af_macro_db": -15.706698719462954,
+      "bf_macro_db": -15.044935180706831,
+      "af_ge25_db": -23.597238499825302,
+      "af_0_15_db": -12.80318348726338,
+      "af_tgn_a_macro_db": -23.226823971646425,
+      "af_tgn_b_macro_db": -22.78905879290867,
+      "af_tgn_c_macro_db": -19.31916606218836,
+      "af_tgn_d_macro_db": -16.61492368192889,
+      "af_tgn_e_macro_db": -13.280609497577853,
+      "af_tgn_f_macro_db": -11.503200709462995
+    },
+    "fp32_pc_s1": {
+      "tgnb_val_macro_db": -23.24559190002185,
+      "tgnb_test_macro_db": -23.35248626861457,
+      "tgnb_test_ge25_db": -38.21364246238946,
+      "tgnb_test_snr0_db": -15.813451722616282,
+      "tgnb_test_snr5_db": -20.21607819127549,
+      "tgnb_test_snr10_db": -24.66994084922956,
+      "tgnb_test_snr15_db": -28.893926239887215,
+      "tgnb_test_snr20_db": -32.604682495605324,
+      "tgnb_test_snr25_db": -35.55384097890604,
+      "tgnb_test_snr30_db": -37.741715692126306,
+      "tgnb_test_snr35_db": -40.13112483539871,
+      "tgnb_test_snr40_db": -42.22333670267201,
+      "phase0_macro_db": -23.35248626861457,
+      "phase5_macro_db": -23.30540244865047,
+      "phase10_macro_db": -23.174555873009822,
+      "phase15_macro_db": -22.969203754721278,
+      "phase20_macro_db": -22.71051869161262,
+      "phase30_macro_db": -22.043923030692568,
+      "phase40_macro_db": -21.166316333727643,
+      "phase50_macro_db": -20.085261350884483,
+      "phase60_macro_db": -18.80883629617567,
+      "phase60_ge25_db": -31.29245007395676,
+      "af_macro_db": -15.752164388787593,
+      "bf_macro_db": -15.077454749798155,
+      "af_ge25_db": -25.06393832560862,
+      "af_0_15_db": -12.71314909412026,
+      "af_tgn_a_macro_db": -23.72124125354139,
+      "af_tgn_b_macro_db": -23.2571573308048,
+      "af_tgn_c_macro_db": -19.121815364865263,
+      "af_tgn_d_macro_db": -16.3476804763281,
+      "af_tgn_e_macro_db": -13.262144117412474,
+      "af_tgn_f_macro_db": -11.67587641971242
+    },
+    "fp32_pc_s2": {
+      "tgnb_val_macro_db": -23.27747954629838,
+      "tgnb_test_macro_db": -23.382210754862097,
+      "tgnb_test_ge25_db": -38.38292586589099,
+      "tgnb_test_snr0_db": -15.805358737104312,
+      "tgnb_test_snr5_db": -20.31921660219787,
+      "tgnb_test_snr10_db": -24.737134684746454,
+      "tgnb_test_snr15_db": -28.953363559590045,
+      "tgnb_test_snr20_db": -32.735651560806545,
+      "tgnb_test_snr25_db": -35.73107146251782,
+      "tgnb_test_snr30_db": -37.947238614220645,
+      "tgnb_test_snr35_db": -40.246027115216584,
+      "tgnb_test_snr40_db": -42.34333246247947,
+      "phase0_macro_db": -23.382210754862097,
+      "phase5_macro_db": -23.344838323893576,
+      "phase10_macro_db": -23.22702634311165,
+      "phase15_macro_db": -23.04726753217291,
+      "phase20_macro_db": -22.82948993309801,
+      "phase30_macro_db": -22.29737266062181,
+      "phase40_macro_db": -21.6197510268538,
+      "phase50_macro_db": -20.76129093283221,
+      "phase60_macro_db": -19.686342990907836,
+      "phase60_ge25_db": -32.0055815853962,
+      "af_macro_db": -15.526236973499604,
+      "bf_macro_db": -14.845911098659093,
+      "af_ge25_db": -24.872386004326227,
+      "af_0_15_db": -12.490805343083265,
+      "af_tgn_a_macro_db": -23.705965477996113,
+      "af_tgn_b_macro_db": -23.3487750390208,
+      "af_tgn_c_macro_db": -19.187021379217757,
+      "af_tgn_d_macro_db": -16.272266044138817,
+      "af_tgn_e_macro_db": -12.976651933970425,
+      "af_tgn_f_macro_db": -11.357297826217076
+    },
+    "bin_nogate_s1": {
+      "tgnb_val_macro_db": -22.697707009589195,
+      "tgnb_test_macro_db": -22.779099877030188,
+      "tgnb_test_ge25_db": -34.742979468352964,
+      "tgnb_test_snr0_db": -15.317610086038995,
+      "tgnb_test_snr5_db": -19.850254991792365,
+      "tgnb_test_snr10_db": -23.96855098750169,
+      "tgnb_test_snr15_db": -27.867587879367868,
+      "tgnb_test_snr20_db": -31.36053527697467,
+      "tgnb_test_snr25_db": -33.72771326752315,
+      "tgnb_test_snr30_db": -34.85372939951792,
+      "tgnb_test_snr35_db": -35.36633146497956,
+      "tgnb_test_snr40_db": -35.22219176408091,
+      "phase0_macro_db": -22.779099877030188,
+      "phase5_macro_db": -22.774572616288996,
+      "phase10_macro_db": -22.738164438957696,
+      "phase15_macro_db": -22.69036848602849,
+      "phase20_macro_db": -22.625245449386018,
+      "phase30_macro_db": -22.441890979069065,
+      "phase40_macro_db": -22.169183367789714,
+      "phase50_macro_db": -21.813790121214815,
+      "phase60_macro_db": -21.36357787032965,
+      "phase60_ge25_db": -33.15281776713143,
+      "af_macro_db": -14.048705336917749,
+      "bf_macro_db": -13.347757280740995,
+      "af_ge25_db": -15.67790964768358,
+      "af_0_15_db": -12.631336732476688,
+      "af_tgn_a_macro_db": -23.10645109904664,
+      "af_tgn_b_macro_db": -22.696373494003566,
+      "af_tgn_c_macro_db": -19.19297358596204,
+      "af_tgn_d_macro_db": -16.087338699018197,
+      "af_tgn_e_macro_db": -11.633587413946094,
+      "af_tgn_f_macro_db": -9.185657590683585
+    },
+    "bin_nogate_s2": {
+      "tgnb_val_macro_db": -22.667770620783795,
+      "tgnb_test_macro_db": -22.77510114525515,
+      "tgnb_test_ge25_db": -34.38076419287569,
+      "tgnb_test_snr0_db": -15.346446207073354,
+      "tgnb_test_snr5_db": -19.806162203548265,
+      "tgnb_test_snr10_db": -23.97676391423301,
+      "tgnb_test_snr15_db": -27.85965378373316,
+      "tgnb_test_snr20_db": -31.240616846270896,
+      "tgnb_test_snr25_db": -33.42974034808,
+      "tgnb_test_snr30_db": -34.529847850871846,
+      "tgnb_test_snr35_db": -35.03079917623473,
+      "tgnb_test_snr40_db": -34.70551650856068,
+      "phase0_macro_db": -22.77510114525515,
+      "phase5_macro_db": -22.752664522284544,
+      "phase10_macro_db": -22.724582042008635,
+      "phase15_macro_db": -22.681250274534083,
+      "phase20_macro_db": -22.609864505167284,
+      "phase30_macro_db": -22.429817468688327,
+      "phase40_macro_db": -22.153630235033702,
+      "phase50_macro_db": -21.8034091484286,
+      "phase60_macro_db": -21.354890030944237,
+      "phase60_ge25_db": -32.98090365116549,
+      "af_macro_db": -13.669579159408983,
+      "bf_macro_db": -12.960740540190374,
+      "af_ge25_db": -14.975412567245103,
+      "af_0_15_db": -12.462864058241612,
+      "af_tgn_a_macro_db": -23.117918675933247,
+      "af_tgn_b_macro_db": -22.71868690227276,
+      "af_tgn_c_macro_db": -18.797552910064873,
+      "af_tgn_d_macro_db": -15.402687007609348,
+      "af_tgn_e_macro_db": -11.047110237523741,
+      "af_tgn_f_macro_db": -8.96423248691817
+    }
+  }
+}

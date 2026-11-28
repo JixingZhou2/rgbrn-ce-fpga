@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "analysis": "checkpoint_to_rtl_parameter_mem_export",
+  "generated_utc": "2026-11-23T07:13:20Z",
+  "label": "mixed_af",
+  "checkpoint": "6_experiments/tgn_af/runs/mixed_af/best.pt",
+  "checkpoint_sha256": "127248e1db405153bf32ee5fbc33af6286f8822d70d6a8423181cdf758463480",
+  "checkpoint_bytes": 854029,
+  "exporter": "<WS>/rgbrn_tcas2_github_20261119/3_simulation/rtl_cosim/scripts/rtl_checkpoint_export.py",
+  "exporter_sha256": "bcc7b8e1f8eb46507c6e2d01920d00273062c98c2309c15132e06fc9b8610f47",
+  "exporter_repo": "<WS>/rgbrn_tcas2_github_20261119",
+  "command": [
+    "<PYTHON>",
+    "-B",
+    "<WS>/rgbrn_tcas2_github_20261119/3_simulation/rtl_cosim/scripts/rtl_checkpoint_export.py",
+    "--checkpoint",
+    "6_experiments/tgn_af/runs/mixed_af/best.pt",
+    "--out",
+    "6_experiments/tgn_af/eval/hw_synth/exports/mixed_af"
+  ],
+  "exit_code": 0,
+  "stdout_log": "6_experiments/tgn_af/eval/hw_synth/exports/mixed_af_exporter.stdout.json",
+  "stderr_log": "6_experiments/tgn_af/eval/hw_synth/exports/mixed_af_exporter.stderr.txt",
+  "export_dir": "6_experiments/tgn_af/eval/hw_synth/exports/mixed_af",
+  "export_manifest": "6_experiments/tgn_af/eval/hw_synth/exports/mixed_af/export_manifest.json",
+  "export_manifest_sha256": "3d59c894cecea604ad93fbd24d526717507d9469dee66390acbead993b2aa19c",
+  "parameters_dir": "6_experiments/tgn_af/eval/hw_synth/params_mixed_af",
+  "parameters_dir_sha256": {
+    "bnn_affine.mem": "5029fbcff8f12dac7f4aa190ef4b143418754ef63d65e5431d8303ce35789b10",
+    "bnn_fp_layers.mem": "abad9b82236c514f27ebcf55dc9f292eaca30523e25654dc0595f7284dbda304",
+    "bnn_params.json": "d2f5a469361d8f1c76f2d5bf4512c755b93fb61107096762c5a598dd5e1d3d81",
+    "bnn_rprelu.mem": "6f81d47cd8512b55a82333b9e769fb38a316a80aa816da2e91fc54459b34ce83",
+    "bnn_rsign.mem": "5a73afce94038a0a1dc1f164f4c8110f3241ad2a14c4398b6018b2036b0e8316",
+    "bnn_snr.mem": "342a50cfbea254c3b43e78d682fd9d06e55387e842c510aad4dc4fc4ff986336",
+    "bnn_weights.mem": "65f06dc330e795e07aa25444fbb68a2642a2b7fb37571f92af4dc823a71422ce",
+    "ce_core_params_fx.h": "a2f1bfa74272a941a25415812f4aa97477b246bc1c41cdc8587d73c61296a79b"
+  },
+  "parameter_word_count": 7576,
+  "state_tensor_count": 249,
+  "saturation_count": 0,
+  "model_config": {
+    "model": "binary",
+    "gate": "pc",
+    "channels": 64,
+    "blocks": 7,
+    "dilation": "mixed",
+    "uniform_dilation": 1,
+    "padding": "circular",
+    "fixed_gate": 0.5,
+    "mlp_width": 128,
+    "mlp_depth": 2
+  },
+  "matches_canonical_parameters": false,
+  "bnn_params_tag": "checkpoint_127248e1db40",
+  "bnn_params_format": {
+    "NB": 7,
+    "NL": 14,
+    "CH": 64,
+    "NFFT": 64,
+    "K": 3,
+    "KIO": 5,
+    "formats": {
+      "act": "Q6.10 two's complement 16 bit",
+      "slope": "Q5.11 two's complement 16 bit",
+      "scale": "Q4.16 two's complement 20 bit",
+      "w": "Q4.12 two's complement 16 bit",
+      "frac_act": 10,
+      "frac_slope": 11,
+      "frac_scale": 16,
+      "frac_w": 12,
+      "w_act": 16,
+      "w_slope": 16,
+      "w_scale": 20,
+      "w_w": 16
+    }
+  },
+  "memories": {
+    "bnn_weights.mem": {
+      "bytes": 47477,
+      "line_count": 2707,
+      "tokens": 2688,
+      "depth": 2688,
+      "width": 64,
+      "max_address": 2687,
+      "word_sha256": "6799bf2ac96c4432cac1ddbcabf290dd4b46daa7960fa613ac98ce2dfc48c6d3",
+      "file_sha256": "65f06dc330e795e07aa25444fbb68a2642a2b7fb37571f92af4dc823a71422ce"
+    },
+    "bnn_rsign.mem": {
+      "bytes": 24986,
+      "line_count": 913,
+      "tokens": 896,
+      "depth": 896,
+      "width": 16,
+      "max_address": 895,
+      "word_sha256": "e9cd4ab81bab26512be39a588d98cb1fe6de12683c0e968ac2a3dc0c9dfc7e8a",
+      "file_sha256": "5a73afce94038a0a1dc1f164f4c8110f3241ad2a14c4398b6018b2036b0e8316"
+    },
+    "bnn_rprelu.mem": {
+      "bytes": 60980,
+      "line_count": 914,
+      "tokens": 896,
+      "depth": 896,
+      "width": 48,
+      "max_address": 895,
+      "word_sha256": "4569d99060842309274cb9551f80c67b53c7d5ceacb092e6168aef4700af63ac",
+      "file_sha256": "6f81d47cd8512b55a82333b9e769fb38a316a80aa816da2e91fc54459b34ce83"
+    },
+    "bnn_affine.mem": {
+      "bytes": 48190,
+      "line_count": 980,
+      "tokens": 960,
+      "depth": 960,
+      "width": 36,
+      "max_address": 959,
+      "word_sha256": "ffacbf0d5e0e149e7ff3b9b8e959661fe240a8fb3dbf7bd67a290378a5cdeed7",
+      "file_sha256": "5029fbcff8f12dac7f4aa190ef4b143418754ef63d65e5431d8303ce35789b10"
+    },
+    "bnn_fp_layers.mem": {
+      "bytes": 16159,
+      "line_count": 472,
+      "tokens": 2008,
+      "depth": 2008,
+      "width": 16,
+      "max_address": 2007,
+      "word_sha256": "2a8041caa8e352b51fda737ac2c5dc2c5597378f84c91630f328b3811af76915",
+      "file_sha256": "abad9b82236c514f27ebcf55dc9f292eaca30523e25654dc0595f7284dbda304"
+    },
+    "bnn_snr.mem": {
+      "bytes": 5759,
+      "line_count": 133,
+      "tokens": 128,
+      "depth": 128,
+      "width": 60,
+      "max_address": 127,
+      "word_sha256": "a28ef8a9a31bbb15ec5e2e345c70e9e952b46626cb273acb5a933bbe85b1e03a",
+      "file_sha256": "342a50cfbea254c3b43e78d682fd9d06e55387e842c510aad4dc4fc4ff986336"
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "win32"
+  },
+  "scope": "Parameter-only export with the frozen upstream exporter; no training data, no RTL source or packaged parameter file is modified. The mixed A-F checkpoint is expected to differ from the shipped canonical parameters; only the fixed RTL ROM layout/format is asserted identical."
+}

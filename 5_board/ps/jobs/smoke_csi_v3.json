@@ -1,0 +1,144 @@
+{
+ "schema": "p0_2.batch_job/1",
+ "name": "smoke_csi_v3",
+ "kind": "smoke_csi",
+ "weights": "v3",
+ "bitstream_sha256": "2a391aa714f60d0362e14f2b771c4e3747e0f8e1808ce1ba338fefc0c66095e2",
+ "rx_base": "0xA0000000",
+ "bridge_base": "0xA0010000",
+ "dma_base": "0xA0020000",
+ "iq_base": "0x60000000",
+ "rec_base": "0x61000000",
+ "rec_bytes": 262144,
+ "rec_mask": 190,
+ "drain_cycles": 20000,
+ "settle_ms": 5,
+ "end_timeout_ms": 20000,
+ "dma_timeout_ms": 20000,
+ "poll_interval_ms": 2,
+ "pkts_policy": "fatal",
+ "post_verify": "all",
+ "write_case_result": 1,
+ "rec_prefill_bytes": 32768,
+ "reg_writes": [
+  {
+   "name": "rx_slv_reg1_smoothing",
+   "addr": "0xA0000004",
+   "value": "0x00000001"
+  },
+  {
+   "name": "rx_slv_reg2",
+   "addr": "0xA0000008",
+   "value": "0x00400000"
+  },
+  {
+   "name": "rx_sensitivity",
+   "addr": "0xA000000C",
+   "value": "0x00000064"
+  },
+  {
+   "name": "rx_fc",
+   "addr": "0xA0000010",
+   "value": "0x06A4E001"
+  },
+  {
+   "name": "rx_trigger",
+   "addr": "0xA0000014",
+   "value": "0x00000304"
+  },
+  {
+   "name": "rx_sym",
+   "addr": "0xA0000048",
+   "value": "0x00000016"
+  },
+  {
+   "name": "rx_start_1",
+   "addr": "0xA0000000",
+   "value": "0x00000001"
+  },
+  {
+   "name": "rx_start_0",
+   "addr": "0xA0000000",
+   "value": "0x00000000"
+  },
+  {
+   "name": "bridge_ctrl_reset",
+   "addr": "0xA0010000",
+   "value": "0x00000002"
+  },
+  {
+   "name": "bridge_rec_mask",
+   "addr": "0xA0010018",
+   "value": "0x000000BE"
+  },
+  {
+   "name": "bridge_drain",
+   "addr": "0xA001001C",
+   "value": "0x00004E20"
+  },
+  {
+   "name": "dma_s2mm_dmacr",
+   "addr": "0xA0020030",
+   "value": "0x00001001"
+  },
+  {
+   "name": "dma_s2mm_da",
+   "addr": "0xA0020048",
+   "value": "0x61000000"
+  },
+  {
+   "name": "dma_s2mm_da_msb",
+   "addr": "0xA002004C",
+   "value": "0x00000000"
+  },
+  {
+   "name": "dma_s2mm_length",
+   "addr": "0xA0020058",
+   "value": "0x00040000"
+  },
+  {
+   "name": "dma_mm2s_dmacr",
+   "addr": "0xA0020000",
+   "value": "0x00001001"
+  },
+  {
+   "name": "dma_mm2s_sa",
+   "addr": "0xA0020018",
+   "value": "0x60000000"
+  },
+  {
+   "name": "dma_mm2s_sa_msb",
+   "addr": "0xA002001C",
+   "value": "0x00000000"
+  },
+  {
+   "name": "dma_mm2s_length",
+   "addr": "0xA0020028",
+   "value": "0x0000FD20"
+  }
+ ],
+ "batches": [
+  {
+   "case_id": "m7_snr22_b000",
+   "point": "m7_snr22",
+   "mcs": 7,
+   "snr_db": 22.0,
+   "batch": 0,
+   "stimulus_sha256": "62dae1f5f6b5490b2cbdfd7376c6b392920ac23ea8b97da669309dbe28f5279b",
+   "iq_sha256": "f29f612c47ee2fdf967bbdaec187419d5f925bc25f5fccf8492dbb61e986a8e0",
+   "samples": 16200,
+   "mm2s_bytes": 64800,
+   "expected_pkts": 10,
+   "full_verify": 1,
+   "expect": {
+    "pkts": 10,
+    "fcs_ok": 8,
+    "records": 2701,
+    "s2mm_length": 21608
+   },
+   "model_records": "evidence/tgn_b_csi/rtl_reference/m7_snr22_b000/model_records.txt",
+   "model_records_sha256": "61fc5ef8eddab748cda4f5180cbf794fb9b08ad93340dfeaf868f3b2902028d1",
+   "iq_file": "tgnb/m7_snr22_b000.bin"
+  }
+ ]
+}

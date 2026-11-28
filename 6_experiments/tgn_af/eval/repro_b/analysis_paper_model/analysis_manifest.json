@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "tool": "analyze_multiprofile",
+  "tool_version": "1.0.0",
+  "tool_sha256": "9ccd79d2d55c6cc67b10629e5d3727c1951d6b82f76c8a4b1fdb6d0406b745a1",
+  "generated_utc": "2026-11-23T06:24:46.138638+00:00",
+  "command_line": [
+    "<PYTHON>",
+    "6_experiments/tgn_af/scripts/eval/analyze_multiprofile.py",
+    "--runs",
+    "6_experiments/tgn_af/eval/repro_b/paper_model__existing_b_test",
+    "--out",
+    "6_experiments/tgn_af/eval/repro_b/analysis_paper_model",
+    "--bootstrap",
+    "1000"
+  ],
+  "metric_convention": "NMSE per sample is measured on the 52 active legacy L-LTF tones in natural FFT order: sum(|Hhat-Href|^2 over active tones) / sum(|Href|^2 over active tones), linear and dimensionless. A per-(profile, method, SNR) row reports the LINEAR MEAN of the per-sample NMSE converted to dB (10*log10); mean_sample_nmse_db is the mean of per-sample dB values; median_nmse_db and p95_nmse_db are 10*log10 of the linear median / 95th percentile. MACRO NMSE (dB) = 10*log10(mean over SNR levels of the per-SNR linear-mean NMSE), i.e. equal SNR weighting independent of sample count. Uncertainty is a percentile 95% confidence interval from a clustered bootstrap over physical channel_id with N repetitions: each resample averages channel-cluster error-ratio sums over the resampled counts, so the sample-mean NMSE and the channel grouping are preserved. This interval measures test-channel sampling uncertainty only; it is not a training-seed variance and not a cross-validation interval. Exact-zero ratios are floored at -300 dB for reporting only (the linear value stays zero).",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.2",
+    "matplotlib": "3.11.1"
+  },
+  "inputs": [
+    {
+      "run_dir": "6_experiments/tgn_af/eval/repro_b/paper_model__existing_b_test",
+      "csv_path": "6_experiments/tgn_af/eval/repro_b/paper_model__existing_b_test/per_sample_errors.csv",
+      "csv_sha256": "edf8676eeff1c006e07fe5ed2eaafbcd54be6972a784a9095871885e856851cd",
+      "csv_bytes": 2364461,
+      "row_count": 13824,
+      "methods_available": [
+        "ls",
+        "RG-BRN"
+      ],
+      "methods_used": [
+        "ls",
+        "RG-BRN"
+      ],
+      "methods_absent": []
+    }
+  ],
+  "methods": [
+    {
+      "column": "ls",
+      "label": "ls"
+    },
+    {
+      "column": "RG-BRN",
+      "label": "RG-BRN"
+    }
+  ],
+  "reference_method": null,
+  "profile_order": [
+    "tgn_b_nlos"
+  ],
+  "profile_mapping_used": {
+    "tgn_b_nlos": {
+      "model_letter": "B",
+      "rms_delay_spread_ns": 15.6,
+      "display_name": "tgn_b_nlos",
+      "source": "label_heuristic"
+    }
+  },
+  "profile_map": {
+    "path": null,
+    "entries": 0
+  },
+  "default_rms_delay_spread_ns": {
+    "A": 0.0,
+    "B": 15.6,
+    "C": 33.4,
+    "D": 50.0,
+    "E": 99.0,
+    "F": 148.9
+  },
+  "snr_levels": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    40.0
+  ],
+  "snr_bands": [],
+  "bootstrap": {
+    "unit": "physical_channel_id",
+    "repetitions": 1000,
+    "seed": 20261002,
+    "confidence_level": 0.95,
+    "reporting_db_floor": -300.0
+  },
+  "counts": {
+    "records_used": 27648,
+    "samples": 13824,
+    "profiles": 1,
+    "methods": 2,
+    "snr_rows": 18,
+    "macro_rows": 2,
+    "duplicates_ignored": 0,
+    "duplicate_conflicts": 0
+  },
+  "duplicate_conflicts": [],
+  "warnings": [],
+  "outputs": {
+    "table_model_snr.csv": {
+      "sha256": "1ed0413697dff158d7b3d348b8ac334bb3406e51f010a68e3d179239ad05929a",
+      "bytes": 3397
+    },
+    "table_model_macro.csv": {
+      "sha256": "864af12b2c7b2771369adfe583ca9e60e356ce11be8d86623058962545215cf3",
+      "bytes": 493
+    },
+    "fig_nmse_vs_profile.png": {
+      "sha256": "d0d9fb9163564829a7b62b39ced535a69d6448a85319a01fbf7650427fd2862b",
+      "bytes": 23012
+    },
+    "fig_nmse_vs_profile.pdf": {
+      "sha256": "dc273fd68c9762e77da855c179e3aebfd1bb72a827eee18e9243739f25947a07",
+      "bytes": 16009
+    },
+    "fig_nmse_vs_snr_panels.png": {
+      "sha256": "5600e0f932fc2d86cda930bc8223788c2cd3aae6ece5fb4899655e9617ec35fc",
+      "bytes": 49907
+    },
+    "fig_nmse_vs_snr_panels.pdf": {
+      "sha256": "c27323730b1a4964cf6e63e8a737d7b8e2d37c8c06ade8c6c88e8e31e934f890",
+      "bytes": 15599
+    }
+  },
+  "manifest_written_last": true,
+  "output_hashes_exclude_manifest": true
+}

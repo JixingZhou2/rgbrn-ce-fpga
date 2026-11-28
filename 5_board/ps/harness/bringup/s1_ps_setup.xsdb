@@ -1,0 +1,99 @@
+# s1_ps_setup.xsdb -- stage 1: route-B PS setup on the halted, SD-booted ZCU102.
+#
+#   xsdb.bat s1_ps_setup.xsdb [-live] [-check-only] [-prior psfree|none|psaxi] [-no-hb-selftest]
+#   (or run_stage.ps1 -Stage s1 [-Live]).   Without -live this is a DRY RUN.
+#
+# Does: read-only preconditions (four A53 halted, boot mode 0xE, DDR controller/PHY healthy, PL holds no
+# PS design with traffic); writes exactly the five mask_writes of the g3 psu_init.tcl psu_afi_config
+# (AFI block resets released, M_AXI_HPM0_FPD 32 bit, S_AXI_HP0_FPD 64 bit) with read-back; DDR write/read
+# test at the harness buffer addresses with save and restore; PL-TAP heartbeat self-test on the loaded
+# PS-free design (read-only; a failure is a warning here and a STOP in s3).
+# Never: PL AXI access, psu_init, psu_post_config (empty for g3), resume/reset/halt of any processor.
+#
+# DDR addresses: 0x01000000 (power log base, plan phase 7), 0x60000000 and 0x60FFFFC0 (start and end of
+# the IQ window), 0x61000000 and 0x610FFFC0 (start and end of the 1-MiB record buffer). Why they cannot
+# disturb anything that matters: the A53 are halted and never resumed, the R5 are off, PMU firmware runs from
+# PMU RAM, and the words are saved and restored. The plan's 0x00000000 and 0x7FFFF000 are left out on
+# purpose: the bottom and the top of DDR low are where the booted software keeps vectors, relocated boot code
+# and DMA pools, so a bus master still active from that software would be most exposed there, and the harness
+# never uses them. What the booted software keeps at the five tested places is not known (0x01000000 may well
+# lie inside its kernel image); that is acceptable only because the cores are never resumed and the words are
+# restored. If a live master changes a tested word, the script stops.
+
+set bu_here [file dirname [file normalize [info script]]]
+foreach bu_f {bu_regs bu_common bu_hw bu_checks bu_bscan bu_run} { source [file join $bu_here lib $bu_f.tcl] }
+set bu_args [expr {[info exists argv] ? $argv : ""}]
+if {[llength $bu_args] && [file normalize [lindex $bu_args 0]] eq [file normalize [info script]]} {
+    set bu_args [lrange $bu_args 1 end]
+}
+
+::bu::main s1 $bu_here $bu_args {
+    ::bu::begin_session
+    ::bu::check_boot_mode
+    ::bu::check_ddr
+    set prior [::bu::resolve_prior {none psfree psaxi}]
+    ::bu::log "---- PS-PL widths and AFI resets before ----"
+    foreach r {CRF_RST_FPD_TOP CRL_RST_LPD_TOP FPD_AFI_FS AFIFM2_RDCTRL AFIFM2_WRCTRL} {
+        if {[::bu::block_in_reset [set ::bu::reg::$r]]} {
+            ::bu::log "  $r not read yet: AFI_FM2 is held in reset (psu_afi_config releases it)"
+        } else {
+            ::bu::ps_rd [set ::bu::reg::$r]
+        }
+    }
+    foreach r {CRL_RST_LPD_IOU2 AIB_REQ AIB_ACK ATB_RESP_EN ATB_PRESCALE} { ::bu::ps_rd [set ::bu::reg::$r] }
+
+    if {$::bu::o(check_only)} {
+        ::bu::log "check-only: nothing written"
+    } else {
+        ::bu::log "---- width settings: psu_afi_config of the g3 psu_init.tcl ----"
+        ::bu::load_psu_init
+        set ops [::bu::psu_ops psu_afi_config]
+        ::bu::require [expr {$ops eq [::bu::norm_ops $::bu::reg::afi_ops]}] "psu_afi_config holds exactly the five expected mask_writes"
+        foreach op $ops {
+            lassign $op c a m v
+            ::bu::ps_mask_write $a $m $v
+        }
+        ::bu::log "---- read-back ----"
+        ::bu::check_widths 1
+        set x [::bu::ps_rd $::bu::reg::CRL_RST_LPD_TOP]
+        ::bu::require [expr {($x & 0x00080000) == 0}] "AFI_FM6 reset released"
+
+        ::bu::log "---- DDR test (original words saved and restored) ----"
+        set locs {0x01000000 0x60000000 0x60FFFFC0 0x61000000 0x610FFFC0}
+        set nw 16
+        set saved {}
+        foreach a $locs { dict set saved $a [::bu::ddr_rd $a $nw "save original words"] }
+        set bad {}
+        foreach xorv {0xA5A5A5A5 0x5A5A5A5A} {
+            set pats {}
+            foreach a $locs {
+                set p {}
+                for {set i 0} {$i < $nw} {incr i} { lappend p [expr {(($a + 4 * $i) ^ $xorv) & 0xFFFFFFFF}] }
+                dict set pats $a $p
+                ::bu::ddr_wr $a $p "address pattern xor $xorv"
+            }
+            ::bu::nsleep 50
+            foreach a $locs {
+                set got [::bu::ddr_rd $a $nw "verify pattern $xorv"]
+                if {$got ne [dict get $pats $a]} { lappend bad "$a with $xorv" ; ::bu::log "  MISMATCH at $a: $got" }
+            }
+        }
+        foreach a $locs { ::bu::ddr_wr $a [dict get $saved $a] "restore original words" }
+        foreach a $locs {
+            if {[::bu::ddr_rd $a $nw "verify restore"] ne [dict get $saved $a]} { lappend bad "restore at $a" }
+        }
+        ::bu::require [expr {[llength $bad] == 0}] "DDR test passed at [llength $locs] locations (failures: $bad)"
+
+        if {$prior eq "psfree" && $::bu::o(hb_selftest)} {
+            ::bu::log "---- PL-TAP heartbeat self-test on the loaded PS-free design (observe only) ----"
+            if {[catch {::bu::check_config "PS-free heartbeat self-test"; ::bu::bscan_heartbeat 4000 {} s1_selftest} hb]} {
+                ::bu::warn "PL-TAP heartbeat self-test could not complete: $hb. s3 still requires a working heartbeat."
+            } elseif {[dict get $hb ok]} {
+                ::bu::log "  the boundary-scan LED check works on this board (same bridge and LED pins as g3)"
+            } else {
+                ::bu::warn "PL-TAP heartbeat self-test failed: [dict get $hb reason]. s3 will refuse PL access until this is understood."
+            }
+        }
+        ::bu::state_write s1_pass "[::bu::ts] PS widths set and DDR tested"
+    }
+}

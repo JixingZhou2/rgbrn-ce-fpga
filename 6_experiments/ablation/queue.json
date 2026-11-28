@@ -1,0 +1,50 @@
+[
+    {
+        "gate":  "pc",
+        "name":  "bin_pc_s1",
+        "model":  "binary",
+        "seed":  1
+    },
+    {
+        "gate":  "pc",
+        "name":  "fp32_pc_s1",
+        "model":  "fp32",
+        "seed":  1
+    },
+    {
+        "gate":  "none",
+        "name":  "bin_nogate_s1",
+        "model":  "binary",
+        "seed":  1
+    },
+    {
+        "gate":  "pc",
+        "name":  "bin_pc_s2",
+        "model":  "binary",
+        "seed":  2
+    },
+    {
+        "gate":  "pc",
+        "name":  "bin_pc_s3",
+        "model":  "binary",
+        "seed":  3
+    },
+    {
+        "gate":  "l2",
+        "name":  "bin_l2gate_s1",
+        "model":  "binary",
+        "seed":  1
+    },
+    {
+        "gate":  "pc",
+        "name":  "fp32_pc_s2",
+        "model":  "fp32",
+        "seed":  2
+    },
+    {
+        "gate":  "none",
+        "name":  "bin_nogate_s2",
+        "model":  "binary",
+        "seed":  2
+    }
+]

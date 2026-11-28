@@ -1,0 +1,12 @@
+stage,point,shared_packets,v3_outcome_differences,mixed_outcome_differences
+S,D_m3_snr10,40,0,0
+S,D_m3_snr12,40,0,0
+S,D_m3_snr14,40,0,0
+S,F_m3_snr10,40,0,0
+S,F_m3_snr12,40,0,0
+S,F_m3_snr14,40,0,0
+S,F_m3_snr16,40,0,0
+M,D_m3_snr10,160,0,0
+M,D_m3_snr12,160,0,0
+M,F_m3_snr10,160,0,0
+M,F_m3_snr12,160,0,0

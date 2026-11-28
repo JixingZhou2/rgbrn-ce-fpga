@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "source": "MATLAB wlanTGnChannel info()",
+  "models": [
+    {
+      "matlab_profile": "Model-A",
+      "letter": "A",
+      "path_count": 1,
+      "filter_shape": [
+        1,
+        1
+      ],
+      "filter_delay": -0,
+      "path_delays_seconds": 0,
+      "average_path_gains_db": 0,
+      "rms_delay_spread_seconds": 0,
+      "max_delay_seconds": 0,
+      "matlab_version": "26.1.0.3346908 (R2026a) Update 5",
+      "wlan_version": {
+        "Name": "WLAN Toolbox",
+        "Version": "26.1",
+        "Release": "(R2026a)",
+        "Date": "20-Nov-2025"
+      }
+    },
+    {
+      "matlab_profile": "Model-B",
+      "letter": "B",
+      "path_count": 9,
+      "filter_shape": [
+        9,
+        17
+      ],
+      "filter_delay": 7,
+      "path_delays_seconds": [
+        0,
+        1E-8,
+        2E-8,
+        3E-8,
+        4E-8,
+        5E-8,
+        6E-8,
+        7E-8,
+        8E-8
+      ],
+      "average_path_gains_db": [
+        0,
+        -5.428700000000001,
+        -2.5161999999999995,
+        -5.8905000000000012,
+        -9.1603,
+        -12.510500000000002,
+        -15.6126,
+        -18.7147,
+        -21.8168
+      ],
+      "rms_delay_spread_seconds": 1.5648224589509581E-8,
+      "max_delay_seconds": 8E-8,
+      "matlab_version": "26.1.0.3346908 (R2026a) Update 5",
+      "wlan_version": {
+        "Name": "WLAN Toolbox",
+        "Version": "26.1",
+        "Release": "(R2026a)",
+        "Date": "20-Nov-2025"
+      }
+    },
+    {
+      "matlab_profile": "Model-C",
+      "letter": "C",
+      "path_count": 14,
+      "filter_shape": [
+        14,
+        19
+      ],
+      "filter_delay": 7,
+      "path_delays_seconds": [
+        0,
+        1E-8,
+        2E-8,
+        3E-8,
+        4E-8,
+        5E-8,
+        6E-8,
+        7E-8,
+        8E-8,
+        9E-8,
+        1.1E-7,
+        1.4E-7,
+        1.7E-7,
+        2E-7
+      ],
+      "average_path_gains_db": [
+        0,
+        -2.1715,
+        -4.3429,
+        -6.5144,
+        -8.6859,
+        -10.857400000000002,
+        -4.3899,
+        -6.5614000000000008,
+        -8.7329,
+        -10.9043,
+        -13.714700000000002,
+        -15.886200000000002,
+        -18.0577,
+        -20.2291
+      ],
+      "rms_delay_spread_seconds": 3.3432669218089937E-8,
+      "max_delay_seconds": 2E-7,
+      "matlab_version": "26.1.0.3346908 (R2026a) Update 5",
+      "wlan_version": {
+        "Name": "WLAN Toolbox",
+        "Version": "26.1",
+        "Release": "(R2026a)",
+        "Date": "20-Nov-2025"
+      }
+    },
+    {
+      "matlab_profile": "Model-D",
+      "letter": "D",
+      "path_count": 18,
+      "filter_shape": [
+        18,
+        23
+      ],
+      "filter_delay": 7,
+      "path_delays_seconds": [
+        0,
+        1E-8,
+        2E-8,
+        3E-8,
+        4E-8,
+        5E-8,
+        6E-8,
+        7E-8,
+        8E-8,
+        9E-8,
+        1.1E-7,
+        1.4E-7,
+        1.7E-7,
+        2E-7,
+        2.4E-7,
+        2.9E-7,
+        3.4E-7,
+        3.9E-7
+      ],
+      "average_path_gains_db": [
+        0,
+        -0.90000000000000036,
+        -1.7000000000000004,
+        -2.6,
+        -3.5000000000000004,
+        -4.3000000000000007,
+        -5.2,
+        -6.1,
+        -6.9,
+        -7.8000000000000007,
+        -4.7000000000000011,
+        -7.3,
+        -9.9,
+        -12.5,
+        -13.700000000000001,
+        -18,
+        -22.4,
+        -26.7
+      ],
+      "rms_delay_spread_seconds": 4.99530352228785E-8,
+      "max_delay_seconds": 3.9E-7,
+      "matlab_version": "26.1.0.3346908 (R2026a) Update 5",
+      "wlan_version": {
+        "Name": "WLAN Toolbox",
+        "Version": "26.1",
+        "Release": "(R2026a)",
+        "Date": "20-Nov-2025"
+      }
+    },
+    {
+      "matlab_profile": "Model-E",
+      "letter": "E",
+      "path_count": 18,
+      "filter_shape": [
+        18,
+        30
+      ],
+      "filter_delay": 7,
+      "path_delays_seconds": [
+        0,
+        1E-8,
+        2E-8,
+        3E-8,
+        5E-8,
+        8E-8,
+        1.1E-7,
+        1.4E-7,
+        1.8E-7,
+        2.3E-7,
+        2.8E-7,
+        3.3E-7,
+        3.8E-7,
+        4.3E-7,
+        4.9E-7,
+        5.6E-7,
+        6.4E-7,
+        7.3E-7
+      ],
+      "average_path_gains_db": [
+        -2.5,
+        -3.0000000000000004,
+        -3.5000000000000004,
+        -3.9000000000000004,
+        0,
+        -1.3,
+        -2.6,
+        -3.9000000000000004,
+        -3.4000000000000004,
+        -5.6,
+        -7.7,
+        -9.9,
+        -12.1,
+        -14.3,
+        -15.4,
+        -18.4,
+        -20.7,
+        -24.600000000000005
+      ],
+      "rms_delay_spread_seconds": 9.8989778913685179E-8,
+      "max_delay_seconds": 7.3E-7,
+      "matlab_version": "26.1.0.3346908 (R2026a) Update 5",
+      "wlan_version": {
+        "Name": "WLAN Toolbox",
+        "Version": "26.1",
+        "Release": "(R2026a)",
+        "Date": "20-Nov-2025"
+      }
+    },
+    {
+      "matlab_profile": "Model-F",
+      "letter": "F",
+      "path_count": 18,
+      "filter_shape": [
+        18,
+        33
+      ],
+      "filter_delay": 7,
+      "path_delays_seconds": [
+        0,
+        1E-8,
+        2E-8,
+        3E-8,
+        5E-8,
+        8E-8,
+        1.1E-7,
+        1.4E-7,
+        1.8E-7,
+        2.3E-7,
+        2.8E-7,
+        3.3E-7,
+        4E-7,
+        4.9E-7,
+        6E-7,
+        7.3E-7,
+        8.8E-7,
+        1.05E-6
+      ],
+      "average_path_gains_db": [
+        -3.3000000000000003,
+        -3.6000000000000005,
+        -3.9000000000000004,
+        -4.2,
+        0,
+        -0.90000000000000036,
+        -1.7000000000000004,
+        -2.6,
+        -1.5,
+        -3.0000000000000004,
+        -4.4,
+        -5.9,
+        -5.3000000000000007,
+        -7.9,
+        -9.4,
+        -13.200000000000001,
+        -16.3,
+        -21.200000000000003
+      ],
+      "rms_delay_spread_seconds": 1.4891807835952975E-7,
+      "max_delay_seconds": 1.05E-6,
+      "matlab_version": "26.1.0.3346908 (R2026a) Update 5",
+      "wlan_version": {
+        "Name": "WLAN Toolbox",
+        "Version": "26.1",
+        "Release": "(R2026a)",
+        "Date": "20-Nov-2025"
+      }
+    }
+  ]
+}

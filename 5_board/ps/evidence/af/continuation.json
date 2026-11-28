@@ -1,0 +1,21 @@
+{
+ "status": "PASS",
+ "build_report": "<WS>/verification/tcas1_new_psmix_build_20261126/records/results.json",
+ "build_report_sha256": "d497bc4a631ba49d5afb20e3da6e32d1a303f74571b9741e0e0d008b635e8806",
+ "bitstream": "<ABS>/system_wrapper.bit",
+ "sha256": "3ad2dcba7f13fe68d7a542e8da888411e478060dc615d4983d7fc7568848f6e6",
+ "v3_screening": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/phase9_S_v3",
+ "queue_results": [
+  "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/queue/outbox/af_followup_20261127_093301_00_preflight.json",
+  "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/queue/outbox/af_followup_20261127_093301_01_mixed_S.json",
+  "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/queue/outbox/af_followup_20261127_093301_02_v3_M.json",
+  "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/queue/outbox/af_followup_20261127_093301_03_mixed_M.json",
+  "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/queue/outbox/af_followup_20261127_093301_04_mixed_CSI.json"
+ ],
+ "stage_m_plan": "<WS>/verification/tcas1_new_board_af2_20261125/plans/stageM_cases.json",
+ "stage_m_plan_sha256": "6c598be3b1edbcf8e885b8817571c365e02ca722d27b08a24c09a1790e6be1e1",
+ "stage_m_matches_original_plan": true,
+ "stage_m_batches_per_weights": 480,
+ "af_analysis": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/af_followup_20261127_093301/af_analysis",
+ "mixed_csi": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/af_followup_20261127_093301/mixed_CSI/csi_mixed/analysis/ce_all_cases_summary_mixed.json"
+}

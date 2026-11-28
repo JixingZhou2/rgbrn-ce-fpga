@@ -1,0 +1,40 @@
+{
+  "source_checkpoint_sha256": "2d4eedd8d70181b103690041112d6ca6326a540cd9f7958c9ff2b51f9f062076",
+  "selection": {
+    "epoch": 40,
+    "best_linear_nmse": null
+  },
+  "format": "portable_RG-BRN_v1",
+  "purpose": "Exact tensor copy; workstation paths, optimizer, and unrelated run metadata omitted.",
+  "portable_checkpoint_sha256": "6c91310c5af6acf434a83524fdea26310331134b43e45275a1b16c15bb6ed763",
+  "data_identity_sha256": "2e82d46991508943cace117754a248bbc06fa9e4373bf19490c934a822d4780a",
+  "tensor_count": 249,
+  "tensors_unchanged": true,
+  "model_config": {
+    "model": "binary",
+    "gate": "pc",
+    "channels": 64,
+    "blocks": 7,
+    "dilation": "mixed",
+    "uniform_dilation": 1,
+    "padding": "circular",
+    "fixed_gate": 0.5,
+    "mlp_width": 128,
+    "mlp_depth": 2
+  },
+  "training_config": {
+    "epochs": 40,
+    "batch_size": 128,
+    "lr": 5e-05,
+    "seed": 7,
+    "device": "cuda",
+    "threads": 2,
+    "pin_memory": false,
+    "non_blocking": false,
+    "eq_weight": 0.1,
+    "stable_weight": 0.05,
+    "eq_tau": 0.05,
+    "high_snr_db": 25.0,
+    "residual_factor": 2.0
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schema": "p0_2.ce_export_summary/1",
+  "started": "2026-11-21T23:06:19",
+  "case_dir": "5_board/ce_coverage/board",
+  "expected": {
+    "records": 2701,
+    "counts_by_type": {
+      "BYTE": 1370,
+      "FCS": 10,
+      "HDR": 10,
+      "PHYLEN": 10,
+      "CSI": 1280,
+      "SYNC": 20,
+      "END": 1
+    },
+    "rec_mask": "0x000000be",
+    "note": "REC_MASK=0xBE records all event types except EQ; CSI enabled"
+  },
+  "cases": {
+    "m7_snr22_b000": {
+      "case": "m7_snr22_b000",
+      "case_json": "5_board/ce_coverage/cases/m7_snr22_b000.json",
+      "console_log": "5_board/ce_coverage/m7_snr22_b000_console.log",
+      "run_exit": 0,
+      "run_wall_s": 29.4,
+      "records_file": "5_board/ce_coverage/board_records/m7_snr22_b000_records.txt",
+      "records_sha256": "61fc5ef8eddab748cda4f5180cbf794fb9b08ad93340dfeaf868f3b2902028d1",
+      "records": 2701,
+      "counts_by_type": {
+        "BYTE": 1370,
+        "FCS": 10,
+        "HDR": 10,
+        "PHYLEN": 10,
+        "CSI": 1280,
+        "SYNC": 20,
+        "END": 1
+      },
+      "counts_by_type_code": {
+        "1": 1370,
+        "2": 10,
+        "3": 10,
+        "4": 10,
+        "5": 1280,
+        "7": 20,
+        "15": 1
+      },
+      "last_record": "f0003f4800003f48",
+      "expected_counts_match": true,
+      "golden_sha_match": true,
+      "tcl_summary": {
+        "status": "PASS",
+        "iq_verify_mode": "full",
+        "iq_verify_words": 16200,
+        "iq_verify_mismatches": 0,
+        "reg_bridge_samples": "00003f48",
+        "reg_bridge_pkts": "0000000a",
+        "reg_bridge_fcs_ok": "00000008",
+        "reg_bridge_records": "00000a8d",
+        "reg_bridge_drops": "00000000",
+        "reg_bridge_underflow": "00000000",
+        "s2mm_length": 21608,
+        "end_record": "f0003f4800003f48",
+        "program_ms": 23765,
+        "iq_write_ms": 1045,
+        "iq_verify_ms": 578,
+        "records_read_ms": 145
+      },
+      "board_result": "5_board/ce_coverage/board/board_result.json",
+      "board_status": "PASS",
+      "board_comparator": "PASS"
+    },
+    "m7_snr25_b000": {
+      "case": "m7_snr25_b000",
+      "case_json": "5_board/ce_coverage/cases/m7_snr25_b000.json",
+      "console_log": "5_board/ce_coverage/m7_snr25_b000_console.log",
+      "run_exit": 0,
+      "run_wall_s": 29.1,
+      "records_file": "5_board/ce_coverage/board_records/m7_snr25_b000_records.txt",
+      "records_sha256": "96d3e5ed438bc1c6ac5a15deff75482acc556761270065ebc37593a28087377c",
+      "records": 2701,
+      "counts_by_type": {
+        "BYTE": 1370,
+        "FCS": 10,
+        "HDR": 10,
+        "PHYLEN": 10,
+        "CSI": 1280,
+        "SYNC": 20,
+        "END": 1
+      },
+      "counts_by_type_code": {
+        "1": 1370,
+        "2": 10,
+        "3": 10,
+        "4": 10,
+        "5": 1280,
+        "7": 20,
+        "15": 1
+      },
+      "last_record": "f0003f4800003f48",
+      "expected_counts_match": true,
+      "golden_sha_match": null,
+      "tcl_summary": {
+        "status": "PASS",
+        "iq_verify_mode": "full",
+        "iq_verify_words": 16200,
+        "iq_verify_mismatches": 0,
+        "reg_bridge_samples": "00003f48",
+        "reg_bridge_pkts": "0000000a",
+        "reg_bridge_fcs_ok": "00000008",
+        "reg_bridge_records": "00000a8d",
+        "reg_bridge_drops": "00000000",
+        "reg_bridge_underflow": "00000000",
+        "s2mm_length": 21608,
+        "end_record": "f0003f4800003f48",
+        "program_ms": 23564,
+        "iq_write_ms": 972,
+        "iq_verify_ms": 525,
+        "records_read_ms": 211
+      },
+      "board_result": "5_board/ce_coverage/board/board_result.json",
+      "board_status": "PASS",
+      "board_comparator": null
+    }
+  },
+  "status": "PASS",
+  "error": "",
+  "wall_s": 60.3,
+  "finished": "2026-11-21T23:07:20"
+}

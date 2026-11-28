@@ -1,0 +1,84 @@
+{
+  "model_config": {
+    "model": "binary",
+    "gate": "none",
+    "channels": 64,
+    "blocks": 7,
+    "dilation": "mixed",
+    "uniform_dilation": 1,
+    "padding": "circular",
+    "fixed_gate": 0.5,
+    "mlp_width": 128,
+    "mlp_depth": 2
+  },
+  "training_config": {
+    "train": "<WS>/results/receiver_tgnb_v3_20261008/data/train/dataset.npz",
+    "val": "<WS>/results/receiver_tgnb_v3_20261008/data/val/dataset.npz",
+    "out": "<WS>/verification/tcas1_new_ablation_20261125/runs/bin_nogate_s1/train",
+    "model": "binary",
+    "gate": "none",
+    "epochs": 80,
+    "batch_size": 128,
+    "seed": 1,
+    "device": "cuda",
+    "pretrained": null,
+    "lr": 0.0005,
+    "threads": 3,
+    "pin_memory": false,
+    "non_blocking": false,
+    "channels": 64,
+    "blocks": 7,
+    "dilation": "mixed",
+    "uniform_dilation": 1,
+    "padding": "circular",
+    "fixed_gate": 0.5,
+    "mlp_width": 128,
+    "mlp_depth": 2,
+    "freeze_observers_after": null
+  },
+  "data": {
+    "train": {
+      "path": "<WS>/results/receiver_tgnb_v3_20261008/data/train/dataset.npz",
+      "sha256": "e5f87c1e143fdae25dcc45b976aecd875643b0864ef65af227dd0fe31ccfff17",
+      "manifests": {
+        "<WS>/results/receiver_tgnb_v3_20261008/data/train/manifest.json": "93dfe5c4aff0b1ac70e36f6bfafde62bfdcf64983c6ee03238155b8180d36b59"
+      }
+    },
+    "validation": {
+      "path": "<WS>/results/receiver_tgnb_v3_20261008/data/val/dataset.npz",
+      "sha256": "a71ce914841036c4d5a7df6974fb43e99604b135407cb8f3cb7bc6cfde6f5657",
+      "manifests": {
+        "<WS>/results/receiver_tgnb_v3_20261008/data/val/manifest.json": "edad3d7420bc0320605d6320de1427bc82c3511d611e3fe4638b8bff31d7ebda"
+      }
+    }
+  },
+  "selection_metric": "validation linear mean NMSE; 52 tones; no test data",
+  "loss": "masked normalized MSE",
+  "optimizer": "Adam",
+  "scheduler": "cosine",
+  "precision": "FP32 training, W8A8 fake quantization only for int8 convolutions",
+  "initialization": "from_scratch",
+  "pretraining_overlap_audit": "not_applicable",
+  "training_domain": {
+    "reference_plane": "receiver_lltf_replay_approx_v1",
+    "target_definition": "Mean of two noiseless INT16 L-LTF observations, replaying the noisy sample-level frontend's window and integer CFO decisions through the same quantized LUT rotations and approximate FFT; known LTS signs removed; receiver CE integer LSB units. Not the later DATA or HT-LTF channel.",
+    "snr_definition": "Received active-packet time-domain signal power divided by injected complex AWGN variance; not active-tone CE SNR or Eb/N0."
+  },
+  "training_recipe_note": "shared new baseline budget; not legacy EMA/multistage reproduction",
+  "optcomnet_note": null,
+  "torch": "2.14.0+cu130",
+  "numpy": "2.5.2",
+  "device": "cuda",
+  "cuda_runtime": "13.0",
+  "source_sha256": {
+    "training.py": "8c86038a0ec325a810a01e70e762c5ed259d14bd1e71871749ca1fe46416789d",
+    "models.py": "0475eb4b3b4b52f38ca702e1998c81b89f858c6b2419effebe5012ec6d16e2fb",
+    "data.py": "322cb3fb8756a55f87f3075591d9d435eac628ecfb1cfde43d6fad86ac479fa0"
+  },
+  "timing_definition": "completed epoch training+validation wall seconds; excludes setup, checkpoint IO, offline time, and discarded partial epochs",
+  "pause_behavior": "At epoch boundaries, pause while PAPER_TRAINING_PAUSE_FILE (or out/PAUSE_REQUESTED by default) exists; remove it before --resume. CLI exit code 75 means paused.",
+  "data_identity": {
+    "path": "data_identity.npz",
+    "sha256": "4c03c0e331bfd720dedd5ef723b6f2966b89365f90d88e353dfc81d1d7845a43"
+  }
+}

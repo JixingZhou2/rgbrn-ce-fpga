@@ -1,0 +1,60 @@
+# Verilog / SystemVerilog compile list of the C++-in-RTL receiver simulation (XSim).
+# Authored for this repository from the Vivado-generated project of the research workspace
+# (same files, same compile order; only the paths differ).  Paths are relative to this directory.
+# Tokens substituted by scripts/system_error_rate_backend.py at prepare time:
+#   @VIVADO@            the Vivado install directory (contains settings64.bat)
+#   @VITERBI_FUNCSIM@   functional-simulation netlist of the AMD Viterbi IP (never shipped; see cesim_min/README.md)
+# Files below ip_repo/*/sim/ are generated from the shipped .xci (tools/prepare_cesim_min.py).
+verilog xil_defaultlib  -i "../ip/openofdm_rx/verilog" --include "@VIVADO@/data/rsb/busdef" \
+"../ip/openofdm_rx/ip_repo/deinter_lut/sim/deinter_lut.v" \
+"../ip/openofdm_rx/ip_repo/div_gen_new/src/div_gen_xlslice_0_0_standin.v" \
+"../ip/openofdm_rx/ip_repo/atan_lut/sim/atan_lut.v" \
+"../ip/openofdm_rx/ip_repo/rot_lut/sim/rot_lut.v" \
+"../ip/openofdm_rx/verilog/bits_to_bytes.v" \
+"../ip/openofdm_rx/verilog/calc_mean.v" \
+"../ip/openofdm_rx/verilog/chan_est_nn.v" \
+"../ip/openofdm_rx/verilog/common_defs.v" \
+"../ip/openofdm_rx/verilog/chan_est_orig.v" \
+"../ip/openofdm_rx/verilog/complex_mult.v" \
+"../ip/openofdm_rx/verilog/complex_to_mag.v" \
+"../ip/openofdm_rx/verilog/complex_to_mag_sq.v" \
+"../ip/openofdm_rx/verilog/crc32.v" \
+"../ip/openofdm_rx/verilog/deinterleave.v" \
+"../ip/openofdm_rx/verilog/delayT.v" \
+"../ip/openofdm_rx/verilog/demodulate.v" \
+"../ip/openofdm_rx/verilog/descramble.v" \
+"../ip/openofdm_rx/ip_repo/div_gen_new/src/div_gen.v" \
+"../ip/openofdm_rx/verilog/divider.v" \
+"../ip/openofdm_rx/verilog/dot11.v" \
+"../ip/openofdm_rx/verilog/dot11_setting_agent.v" \
+"../ip/openofdm_rx/verilog/dpram.v" \
+"../ip/openofdm_rx/verilog/equalizer.v" \
+"../ip/openofdm_rx/verilog/fifo_sample_delay.v" \
+"../ip/openofdm_rx/verilog/ht_sig_crc.v" \
+"../ip/openofdm_rx/verilog/mv_avg.v" \
+"../ip/openofdm_rx/verilog/mv_avg_dual_ch.v" \
+"../ip/openofdm_rx/verilog/ofdm_decoder.v" \
+"../ip/openofdm_rx/verilog/openofdm_rx_s_axi.v" \
+"../ip/openofdm_rx/verilog/phase.v" \
+"../ip/openofdm_rx/verilog/phy_len_calculation.v" \
+"../ip/openofdm_rx/verilog/rot_after_fft.v" \
+"../ip/openofdm_rx/verilog/rotate.v" \
+"../ip/openofdm_rx/verilog/running_sum_dual_ch.v" \
+"../ip/openofdm_rx/verilog/signal_watchdog.v" \
+"../ip/openofdm_rx/verilog/stage_mult.v" \
+"../ip/openofdm_rx/verilog/sync_long.v" \
+"../ip/openofdm_rx/verilog/sync_short.v" \
+
+sv xil_defaultlib  -i "../ip/openofdm_rx/verilog" --include "@VIVADO@/data/rsb/busdef" \
+"../ip/openofdm_rx/verilog/ce_core_dpi.sv" \
+
+verilog xil_defaultlib  -i "../ip/openofdm_rx/verilog" --include "@VIVADO@/data/rsb/busdef" \
+"../ip/openofdm_rx/verilog/openofdm_rx.v" \
+"@VITERBI_FUNCSIM@" \
+"../ip/openofdm_rx/verilog/dot11_tb.v" \
+
+# compile glbl module (stock Vivado file)
+verilog xil_defaultlib "@VIVADO@/data/verilog/src/glbl.v"
+
+# Do not sort compile order
+nosort

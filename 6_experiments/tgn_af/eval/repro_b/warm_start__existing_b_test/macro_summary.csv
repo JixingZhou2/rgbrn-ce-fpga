@@ -1,0 +1,3 @@
+method,macro_linear_nmse_db,macro_weighting,sample_count,unique_channels
+ls,-11.906135095170868,equal_SNR_linear_means_then_dB,13824,13824
+warm_start,-20.302067734487828,equal_SNR_linear_means_then_dB,13824,13824

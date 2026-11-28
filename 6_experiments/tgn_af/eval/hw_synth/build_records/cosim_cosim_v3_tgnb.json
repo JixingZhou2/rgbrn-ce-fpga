@@ -1,0 +1,228 @@
+﻿{
+    "label":  "cosim_v3_tgnb",
+    "analysis":  "rtl_cosimulation_parameter_set_comparison_arm",
+    "status":  "PASS",
+    "started_utc":  "2026-11-23T06:45:00Z",
+    "finished_utc":  "2026-11-23T06:47:39Z",
+    "elapsed_seconds":  158.7,
+    "exit_code":  0,
+    "failure":  null,
+    "checkpoint":  "<WS>/rgbrn_tcas2_github_20261119/2_training/checkpoints/paper_model/model.pt",
+    "checkpoint_sha256":  "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d",
+    "frames":  12,
+    "traffic":  "saturated",
+    "vivado":  "<VIVADO_ROOT>",
+    "python":  "<PYTHON>",
+    "command":  [
+                    "<PYTHON>",
+                    "-B",
+                    "6_experiments/tgn_af/eval/hw_synth/cosim_env/rtl_cosim/run_rtl_sim.py",
+                    "--checkpoint",
+                    "<WS>/rgbrn_tcas2_github_20261119/2_training/checkpoints/paper_model/model.pt",
+                    "--frames",
+                    "12",
+                    "--traffic",
+                    "saturated",
+                    "--out",
+                    "6_experiments/tgn_af/eval/hw_synth/cosim_env/rtl_cosim/verification/cosim_v3_tgnb",
+                    "--vivado",
+                    "<VIVADO_ROOT>"
+                ],
+    "output_directory":  "6_experiments/tgn_af/eval/hw_synth/cosim_env/rtl_cosim/verification/cosim_v3_tgnb",
+    "log":  "6_experiments/tgn_af/eval/hw_synth/logs/cosim_cosim_v3_tgnb.log",
+    "outer_summary":  {
+                          "status":  "PASS_SIMULATION",
+                          "started_at":  "2026-11-23T06:45:00.715952+00:00",
+                          "checkpoint":  "<WS>/rgbrn_tcas2_github_20261119/2_training/checkpoints/paper_model/model.pt",
+                          "checkpoint_sha256":  "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d",
+                          "banks":  [
+                                        64,
+                                        4,
+                                        64,
+                                        4,
+                                        64,
+                                        4,
+                                        64,
+                                        4,
+                                        64,
+                                        4,
+                                        64,
+                                        4,
+                                        64,
+                                        4,
+                                        64
+                                    ],
+                          "architecture":  "channel_first_spatial2_grouped",
+                          "spatial_lanes":  2,
+                          "banks_per_lane":  true,
+                          "engine_pe":  [
+                                            64,
+                                            64
+                                        ],
+                          "engine_owners":  [
+                                                [
+                                                    0,
+                                                    1,
+                                                    2,
+                                                    3
+                                                ],
+                                                [
+                                                    4,
+                                                    5,
+                                                    6
+                                                ]
+                                            ],
+                          "frames":  12,
+                          "traffic":  "saturated",
+                          "implement":  false,
+                          "period_ns":  5.0,
+                          "synthesis_threads":  1,
+                          "output":  "6_experiments/tgn_af/eval/hw_synth/cosim_env/rtl_cosim/verification/cosim_v3_tgnb",
+                          "simulation":  "6_experiments/tgn_af/eval/hw_synth/cosim_env/rtl_cosim/verification/cosim_v3_tgnb/simulation",
+                          "simulation_command":  [
+                                                     "<PYTHON>",
+                                                     "-B",
+                                                     "6_experiments/tgn_af/eval/hw_synth/cosim_env/rtl_cosim/openwifi-hw-cf2r2/channel_first/scripts/verify.py",
+                                                     "--checkpoint",
+                                                     "<WS>/rgbrn_tcas2_github_20261119/2_training/checkpoints/paper_model/model.pt",
+                                                     "--spatial-lanes",
+                                                     "2",
+                                                     "--engine-pe",
+                                                     "64,64",
+                                                     "--banks",
+                                                     "64,4,64,4,64,4,64,4,64,4,64,4,64,4,64",
+                                                     "--frames",
+                                                     "12",
+                                                     "--traffic",
+                                                     "saturated",
+                                                     "--out",
+                                                     "6_experiments/tgn_af/eval/hw_synth/cosim_env/rtl_cosim/verification/cosim_v3_tgnb/simulation",
+                                                     "--vivado",
+                                                     "<VIVADO_ROOT>"
+                                                 ],
+                          "simulation_exit_code":  0,
+                          "simulation_status":  "PASS",
+                          "exported_parameters":  "6_experiments/tgn_af/eval/hw_synth/cosim_env/rtl_cosim/verification/cosim_v3_tgnb/simulation/model/params",
+                          "parameter_sha256":  {
+                                                   "bnn_affine.mem":  "48275419a340db9e45f7b62a1092d7cc55b93a65b3f04ba702f5332b965199ad",
+                                                   "bnn_fp_layers.mem":  "b7bf1c79d9241db2b6e56196d2d763ba552f2a925c49bce13f61846f55593d08",
+                                                   "bnn_rprelu.mem":  "fbb59cff356d1b2583e846a7a7631ea0ba1496f81122133a8de5154da5c4872d",
+                                                   "bnn_rsign.mem":  "3ed4c0a909425bfcda10c12a0b858a884526d84fe46704b1704a9e2ebb5ea47c",
+                                                   "bnn_snr.mem":  "2d01f2e7bee6ef6c405b7b0c15ed495ebd8493b1211a5ddc17a6b73b4ba21975",
+                                                   "bnn_weights.mem":  "d16fe1a6e6fd3b8d8184f85c67eefb984a33e3c757d89229d6ca0641dc31a423"
+                                               },
+                          "exit_code":  0,
+                          "finished_at":  "2026-11-23T06:47:39.276667+00:00"
+                      },
+    "inner_summary_status":  "PASS",
+    "timing_cycles":  [
+                          {
+                              "frame":  0,
+                              "accepted":  1,
+                              "frontend_launch":  3,
+                              "output_valid":  2653,
+                              "output_handshake":  2653
+                          },
+                          {
+                              "frame":  1,
+                              "accepted":  415,
+                              "frontend_launch":  546,
+                              "output_valid":  3326,
+                              "output_handshake":  3326
+                          },
+                          {
+                              "frame":  2,
+                              "accepted":  958,
+                              "frontend_launch":  1219,
+                              "output_valid":  3999,
+                              "output_handshake":  12327
+                          },
+                          {
+                              "frame":  3,
+                              "accepted":  1631,
+                              "frontend_launch":  1892,
+                              "output_valid":  12416,
+                              "output_handshake":  12416
+                          },
+                          {
+                              "frame":  4,
+                              "accepted":  2304,
+                              "frontend_launch":  2565,
+                              "output_valid":  12636,
+                              "output_handshake":  12636
+                          },
+                          {
+                              "frame":  5,
+                              "accepted":  2977,
+                              "frontend_launch":  3238,
+                              "output_valid":  13028,
+                              "output_handshake":  13028
+                          },
+                          {
+                              "frame":  6,
+                              "accepted":  3650,
+                              "frontend_launch":  3911,
+                              "output_valid":  13420,
+                              "output_handshake":  13420
+                          },
+                          {
+                              "frame":  7,
+                              "accepted":  4323,
+                              "frontend_launch":  4584,
+                              "output_valid":  13942,
+                              "output_handshake":  13942
+                          },
+                          {
+                              "frame":  8,
+                              "accepted":  4996,
+                              "frontend_launch":  5257,
+                              "output_valid":  14615,
+                              "output_handshake":  14615
+                          },
+                          {
+                              "frame":  9,
+                              "accepted":  5669,
+                              "frontend_launch":  5930,
+                              "output_valid":  15137,
+                              "output_handshake":  15137
+                          },
+                          {
+                              "frame":  10,
+                              "accepted":  6342,
+                              "frontend_launch":  6473,
+                              "output_valid":  15529,
+                              "output_handshake":  15529
+                          },
+                          {
+                              "frame":  11,
+                              "accepted":  6885,
+                              "frontend_launch":  13854,
+                              "output_valid":  15791,
+                              "output_handshake":  15794
+                          }
+                      ],
+    "frontend_to_output_cycles":  [
+                                      2650,
+                                      2780,
+                                      2780,
+                                      10524,
+                                      10071,
+                                      9790,
+                                      9509,
+                                      9358,
+                                      9358,
+                                      9207,
+                                      9056,
+                                      1937
+                                  ],
+    "simulation_cycles":  null,
+    "parameter_sha256":  {
+                             "bnn_affine.mem":  "48275419a340db9e45f7b62a1092d7cc55b93a65b3f04ba702f5332b965199ad",
+                             "bnn_fp_layers.mem":  "b7bf1c79d9241db2b6e56196d2d763ba552f2a925c49bce13f61846f55593d08",
+                             "bnn_rprelu.mem":  "fbb59cff356d1b2583e846a7a7631ea0ba1496f81122133a8de5154da5c4872d",
+                             "bnn_rsign.mem":  "3ed4c0a909425bfcda10c12a0b858a884526d84fe46704b1704a9e2ebb5ea47c",
+                             "bnn_snr.mem":  "2d01f2e7bee6ef6c405b7b0c15ed495ebd8493b1211a5ddc17a6b73b4ba21975",
+                             "bnn_weights.mem":  "d16fe1a6e6fd3b8d8184f85c67eefb984a33e3c757d89229d6ca0641dc31a423"
+                         },
+    "environment_manifest":  "6_experiments/tgn_af/eval/hw_synth/cosim_env/env_manifest.json"
+}

@@ -1,0 +1,12 @@
+2026-11-26 01:05:43 (+0s) attempt att2_from_placed vivado 2025.2 args: -place_dir default -physopt_dir AggressiveExplore -post2_dir AggressiveFanoutOpt -name att2_from_placed -incr_dir {} -threads 4 -incr 0 -post_dir AggressiveExplore -from physopt -refdcp <WS>/openwifi-hw-cf2r2/channel_first/jtf3/zcu102_jtag.runs/impl_1/system_wrapper_routed.dcp -route_dir Explore -startdcp <WS>/verification/tcas1_new_mixed_rebuild_20261125/att1_incr/placed.dcp -seed {} -final 1
+2026-11-26 01:05:43 (+0s) open_checkpoint <WS>/verification/tcas1_new_mixed_rebuild_20261125/att1_incr/placed.dcp
+2026-11-26 01:07:59 (+136s) opened in 136 s
+2026-11-26 01:07:59 (+136s) phys_opt_design -directive AggressiveExplore
+2026-11-26 01:10:06 (+263s) phys_opt_design done in 127 s
+2026-11-26 01:10:55 (+312s) TIMING physopt: WNS=0.271 TNS=0.000 fail=0 WHS=-0.210 THS=-299.360 WPWS=0.500 met=0
+2026-11-26 01:10:55 (+312s) route_design -directive Explore
+2026-11-26 06:28:40 (+19377s) route_design done in 19065 s
+2026-11-26 06:31:37 (+19554s) TIMING routed: WNS=0.000 TNS=0.000 fail=0 WHS=0.006 THS=0.000 WPWS=0.500 met=1
+2026-11-26 06:31:37 (+19554s) CLOSED=1
+2026-11-26 06:43:36 (+20273s) bitstream <WS>/openwifi-hw-cf2r2/results/jtag_mixed_200_r2/zcu102_jtag_full.bit (26510915 B) ltx <WS>/openwifi-hw-cf2r2/results/jtag_mixed_200_r2/zcu102_jtag_full.ltx (1053 B)
+2026-11-26 06:43:36 (+20273s) RESULT attempt=att2_from_placed closed=1 WNS=0.000 TNS=0.000 WHS=0.006 runtime=20273s

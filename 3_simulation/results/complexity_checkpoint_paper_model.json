@@ -1,0 +1,1569 @@
+{
+  "model_config": {
+    "model": "binary",
+    "gate": "pc",
+    "channels": 64,
+    "blocks": 7,
+    "dilation": "mixed",
+    "uniform_dilation": 1,
+    "padding": "circular",
+    "fixed_gate": 0.5,
+    "mlp_width": 128,
+    "mlp_depth": 2
+  },
+  "parameters": {
+    "total": 179544,
+    "trainable": 179544,
+    "binary_weight_elements": 172032,
+    "W8_weight_elements": 0,
+    "other_parameter_elements": 7512,
+    "derived_alpha_elements": 896
+  },
+  "buffers": {
+    "total_elements": 1935,
+    "bn_running_statistics_elements": 1920,
+    "bn_training_counter_elements": 15,
+    "quantizer_range_elements": 0,
+    "persistent_bytes": 7800,
+    "nonpersistent_bytes": 0
+  },
+  "storage_bytes": {
+    "theoretical_unfused_inference_components": {
+      "binary_weight_signs": 21504,
+      "W8_weight_values": 0,
+      "other_parameters_fp32": 30048,
+      "bn_running_statistics_fp32": 7680,
+      "derived_binary_alpha_fp32": 3584,
+      "quantizer_ranges_or_equivalent_scales_fp32": 0,
+      "other_persistent_inference_buffers": 0
+    },
+    "theoretical_unfused_packed_inference": 62816,
+    "actual_parameter_tensors": 718176,
+    "actual_persistent_state_tensors": 725976,
+    "actual_nonpersistent_buffers": 0
+  },
+  "operations_per_estimate": {
+    "logical_binary_products": 11010048,
+    "packed_64bit_word_dot_products": 172032,
+    "logical_W8A8_MACs": 0,
+    "real_convolution_MACs": 124160,
+    "real_dense_MACs": 0,
+    "eager_float_convolution_MACs_including_discarded_padding_outputs": 14187776
+  },
+  "layers": [
+    {
+      "name": "stem",
+      "kind": "real_convolution",
+      "weight_shape": [
+        64,
+        4,
+        5
+      ],
+      "logical_products": 81920,
+      "eager_float_products": 81920,
+      "kept_output_length": 64,
+      "computed_output_length": 64
+    },
+    {
+      "name": "blocks.0.conv1.branches.0",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 144384,
+      "kept_output_length": 64,
+      "computed_output_length": 94
+    },
+    {
+      "name": "blocks.0.conv1.branches.1",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 141312,
+      "kept_output_length": 64,
+      "computed_output_length": 92
+    },
+    {
+      "name": "blocks.0.conv1.branches.2",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 138240,
+      "kept_output_length": 64,
+      "computed_output_length": 90
+    },
+    {
+      "name": "blocks.0.conv1.branches.3",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 135168,
+      "kept_output_length": 64,
+      "computed_output_length": 88
+    },
+    {
+      "name": "blocks.0.conv1.branches.4",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 129024,
+      "kept_output_length": 64,
+      "computed_output_length": 84
+    },
+    {
+      "name": "blocks.0.conv1.branches.5",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 122880,
+      "kept_output_length": 64,
+      "computed_output_length": 80
+    },
+    {
+      "name": "blocks.0.conv1.branches.6",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 113664,
+      "kept_output_length": 64,
+      "computed_output_length": 74
+    },
+    {
+      "name": "blocks.0.conv1.branches.7",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 98304,
+      "kept_output_length": 64,
+      "computed_output_length": 64
+    },
+    {
+      "name": "blocks.0.conv2.branches.0",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 141312,
+      "kept_output_length": 64,
+      "computed_output_length": 92
+    },
+    {
+      "name": "blocks.0.conv2.branches.1",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 138240,
+      "kept_output_length": 64,
+      "computed_output_length": 90
+    },
+    {
+      "name": "blocks.0.conv2.branches.2",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 135168,
+      "kept_output_length": 64,
+      "computed_output_length": 88
+    },
+    {
+      "name": "blocks.0.conv2.branches.3",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 129024,
+      "kept_output_length": 64,
+      "computed_output_length": 84
+    },
+    {
+      "name": "blocks.0.conv2.branches.4",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 122880,
+      "kept_output_length": 64,
+      "computed_output_length": 80
+    },
+    {
+      "name": "blocks.0.conv2.branches.5",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 116736,
+      "kept_output_length": 64,
+      "computed_output_length": 76
+    },
+    {
+      "name": "blocks.0.conv2.branches.6",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 104448,
+      "kept_output_length": 64,
+      "computed_output_length": 68
+    },
+    {
+      "name": "blocks.0.conv2.branches.7",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 98304,
+      "kept_output_length": 64,
+      "computed_output_length": 64
+    },
+    {
+      "name": "blocks.1.conv1.branches.0",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 144384,
+      "kept_output_length": 64,
+      "computed_output_length": 94
+    },
+    {
+      "name": "blocks.1.conv1.branches.1",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 141312,
+      "kept_output_length": 64,
+      "computed_output_length": 92
+    },
+    {
+      "name": "blocks.1.conv1.branches.2",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 138240,
+      "kept_output_length": 64,
+      "computed_output_length": 90
+    },
+    {
+      "name": "blocks.1.conv1.branches.3",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 135168,
+      "kept_output_length": 64,
+      "computed_output_length": 88
+    },
+    {
+      "name": "blocks.1.conv1.branches.4",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 129024,
+      "kept_output_length": 64,
+      "computed_output_length": 84
+    },
+    {
+      "name": "blocks.1.conv1.branches.5",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 122880,
+      "kept_output_length": 64,
+      "computed_output_length": 80
+    },
+    {
+      "name": "blocks.1.conv1.branches.6",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 113664,
+      "kept_output_length": 64,
+      "computed_output_length": 74
+    },
+    {
+      "name": "blocks.1.conv1.branches.7",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 98304,
+      "kept_output_length": 64,
+      "computed_output_length": 64
+    },
+    {
+      "name": "blocks.1.conv2.branches.0",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 141312,
+      "kept_output_length": 64,
+      "computed_output_length": 92
+    },
+    {
+      "name": "blocks.1.conv2.branches.1",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 138240,
+      "kept_output_length": 64,
+      "computed_output_length": 90
+    },
+    {
+      "name": "blocks.1.conv2.branches.2",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 135168,
+      "kept_output_length": 64,
+      "computed_output_length": 88
+    },
+    {
+      "name": "blocks.1.conv2.branches.3",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 129024,
+      "kept_output_length": 64,
+      "computed_output_length": 84
+    },
+    {
+      "name": "blocks.1.conv2.branches.4",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 122880,
+      "kept_output_length": 64,
+      "computed_output_length": 80
+    },
+    {
+      "name": "blocks.1.conv2.branches.5",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 116736,
+      "kept_output_length": 64,
+      "computed_output_length": 76
+    },
+    {
+      "name": "blocks.1.conv2.branches.6",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 104448,
+      "kept_output_length": 64,
+      "computed_output_length": 68
+    },
+    {
+      "name": "blocks.1.conv2.branches.7",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 98304,
+      "kept_output_length": 64,
+      "computed_output_length": 64
+    },
+    {
+      "name": "blocks.2.conv1.branches.0",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 144384,
+      "kept_output_length": 64,
+      "computed_output_length": 94
+    },
+    {
+      "name": "blocks.2.conv1.branches.1",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 141312,
+      "kept_output_length": 64,
+      "computed_output_length": 92
+    },
+    {
+      "name": "blocks.2.conv1.branches.2",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 138240,
+      "kept_output_length": 64,
+      "computed_output_length": 90
+    },
+    {
+      "name": "blocks.2.conv1.branches.3",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 135168,
+      "kept_output_length": 64,
+      "computed_output_length": 88
+    },
+    {
+      "name": "blocks.2.conv1.branches.4",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 129024,
+      "kept_output_length": 64,
+      "computed_output_length": 84
+    },
+    {
+      "name": "blocks.2.conv1.branches.5",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 122880,
+      "kept_output_length": 64,
+      "computed_output_length": 80
+    },
+    {
+      "name": "blocks.2.conv1.branches.6",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 113664,
+      "kept_output_length": 64,
+      "computed_output_length": 74
+    },
+    {
+      "name": "blocks.2.conv1.branches.7",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 98304,
+      "kept_output_length": 64,
+      "computed_output_length": 64
+    },
+    {
+      "name": "blocks.2.conv2.branches.0",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 141312,
+      "kept_output_length": 64,
+      "computed_output_length": 92
+    },
+    {
+      "name": "blocks.2.conv2.branches.1",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 138240,
+      "kept_output_length": 64,
+      "computed_output_length": 90
+    },
+    {
+      "name": "blocks.2.conv2.branches.2",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 135168,
+      "kept_output_length": 64,
+      "computed_output_length": 88
+    },
+    {
+      "name": "blocks.2.conv2.branches.3",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 129024,
+      "kept_output_length": 64,
+      "computed_output_length": 84
+    },
+    {
+      "name": "blocks.2.conv2.branches.4",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 122880,
+      "kept_output_length": 64,
+      "computed_output_length": 80
+    },
+    {
+      "name": "blocks.2.conv2.branches.5",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 116736,
+      "kept_output_length": 64,
+      "computed_output_length": 76
+    },
+    {
+      "name": "blocks.2.conv2.branches.6",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 104448,
+      "kept_output_length": 64,
+      "computed_output_length": 68
+    },
+    {
+      "name": "blocks.2.conv2.branches.7",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 98304,
+      "kept_output_length": 64,
+      "computed_output_length": 64
+    },
+    {
+      "name": "blocks.3.conv1.branches.0",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 144384,
+      "kept_output_length": 64,
+      "computed_output_length": 94
+    },
+    {
+      "name": "blocks.3.conv1.branches.1",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 141312,
+      "kept_output_length": 64,
+      "computed_output_length": 92
+    },
+    {
+      "name": "blocks.3.conv1.branches.2",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 138240,
+      "kept_output_length": 64,
+      "computed_output_length": 90
+    },
+    {
+      "name": "blocks.3.conv1.branches.3",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 135168,
+      "kept_output_length": 64,
+      "computed_output_length": 88
+    },
+    {
+      "name": "blocks.3.conv1.branches.4",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 129024,
+      "kept_output_length": 64,
+      "computed_output_length": 84
+    },
+    {
+      "name": "blocks.3.conv1.branches.5",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 122880,
+      "kept_output_length": 64,
+      "computed_output_length": 80
+    },
+    {
+      "name": "blocks.3.conv1.branches.6",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 113664,
+      "kept_output_length": 64,
+      "computed_output_length": 74
+    },
+    {
+      "name": "blocks.3.conv1.branches.7",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 98304,
+      "kept_output_length": 64,
+      "computed_output_length": 64
+    },
+    {
+      "name": "blocks.3.conv2.branches.0",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 141312,
+      "kept_output_length": 64,
+      "computed_output_length": 92
+    },
+    {
+      "name": "blocks.3.conv2.branches.1",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 138240,
+      "kept_output_length": 64,
+      "computed_output_length": 90
+    },
+    {
+      "name": "blocks.3.conv2.branches.2",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 135168,
+      "kept_output_length": 64,
+      "computed_output_length": 88
+    },
+    {
+      "name": "blocks.3.conv2.branches.3",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 129024,
+      "kept_output_length": 64,
+      "computed_output_length": 84
+    },
+    {
+      "name": "blocks.3.conv2.branches.4",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 122880,
+      "kept_output_length": 64,
+      "computed_output_length": 80
+    },
+    {
+      "name": "blocks.3.conv2.branches.5",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 116736,
+      "kept_output_length": 64,
+      "computed_output_length": 76
+    },
+    {
+      "name": "blocks.3.conv2.branches.6",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 104448,
+      "kept_output_length": 64,
+      "computed_output_length": 68
+    },
+    {
+      "name": "blocks.3.conv2.branches.7",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 98304,
+      "kept_output_length": 64,
+      "computed_output_length": 64
+    },
+    {
+      "name": "blocks.4.conv1.branches.0",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 144384,
+      "kept_output_length": 64,
+      "computed_output_length": 94
+    },
+    {
+      "name": "blocks.4.conv1.branches.1",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 141312,
+      "kept_output_length": 64,
+      "computed_output_length": 92
+    },
+    {
+      "name": "blocks.4.conv1.branches.2",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 138240,
+      "kept_output_length": 64,
+      "computed_output_length": 90
+    },
+    {
+      "name": "blocks.4.conv1.branches.3",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 135168,
+      "kept_output_length": 64,
+      "computed_output_length": 88
+    },
+    {
+      "name": "blocks.4.conv1.branches.4",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 129024,
+      "kept_output_length": 64,
+      "computed_output_length": 84
+    },
+    {
+      "name": "blocks.4.conv1.branches.5",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 122880,
+      "kept_output_length": 64,
+      "computed_output_length": 80
+    },
+    {
+      "name": "blocks.4.conv1.branches.6",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 113664,
+      "kept_output_length": 64,
+      "computed_output_length": 74
+    },
+    {
+      "name": "blocks.4.conv1.branches.7",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 98304,
+      "kept_output_length": 64,
+      "computed_output_length": 64
+    },
+    {
+      "name": "blocks.4.conv2.branches.0",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 141312,
+      "kept_output_length": 64,
+      "computed_output_length": 92
+    },
+    {
+      "name": "blocks.4.conv2.branches.1",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 138240,
+      "kept_output_length": 64,
+      "computed_output_length": 90
+    },
+    {
+      "name": "blocks.4.conv2.branches.2",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 135168,
+      "kept_output_length": 64,
+      "computed_output_length": 88
+    },
+    {
+      "name": "blocks.4.conv2.branches.3",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 129024,
+      "kept_output_length": 64,
+      "computed_output_length": 84
+    },
+    {
+      "name": "blocks.4.conv2.branches.4",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 122880,
+      "kept_output_length": 64,
+      "computed_output_length": 80
+    },
+    {
+      "name": "blocks.4.conv2.branches.5",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 116736,
+      "kept_output_length": 64,
+      "computed_output_length": 76
+    },
+    {
+      "name": "blocks.4.conv2.branches.6",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 104448,
+      "kept_output_length": 64,
+      "computed_output_length": 68
+    },
+    {
+      "name": "blocks.4.conv2.branches.7",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 98304,
+      "kept_output_length": 64,
+      "computed_output_length": 64
+    },
+    {
+      "name": "blocks.5.conv1.branches.0",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 144384,
+      "kept_output_length": 64,
+      "computed_output_length": 94
+    },
+    {
+      "name": "blocks.5.conv1.branches.1",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 141312,
+      "kept_output_length": 64,
+      "computed_output_length": 92
+    },
+    {
+      "name": "blocks.5.conv1.branches.2",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 138240,
+      "kept_output_length": 64,
+      "computed_output_length": 90
+    },
+    {
+      "name": "blocks.5.conv1.branches.3",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 135168,
+      "kept_output_length": 64,
+      "computed_output_length": 88
+    },
+    {
+      "name": "blocks.5.conv1.branches.4",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 129024,
+      "kept_output_length": 64,
+      "computed_output_length": 84
+    },
+    {
+      "name": "blocks.5.conv1.branches.5",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 122880,
+      "kept_output_length": 64,
+      "computed_output_length": 80
+    },
+    {
+      "name": "blocks.5.conv1.branches.6",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 113664,
+      "kept_output_length": 64,
+      "computed_output_length": 74
+    },
+    {
+      "name": "blocks.5.conv1.branches.7",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 98304,
+      "kept_output_length": 64,
+      "computed_output_length": 64
+    },
+    {
+      "name": "blocks.5.conv2.branches.0",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 141312,
+      "kept_output_length": 64,
+      "computed_output_length": 92
+    },
+    {
+      "name": "blocks.5.conv2.branches.1",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 138240,
+      "kept_output_length": 64,
+      "computed_output_length": 90
+    },
+    {
+      "name": "blocks.5.conv2.branches.2",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 135168,
+      "kept_output_length": 64,
+      "computed_output_length": 88
+    },
+    {
+      "name": "blocks.5.conv2.branches.3",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 129024,
+      "kept_output_length": 64,
+      "computed_output_length": 84
+    },
+    {
+      "name": "blocks.5.conv2.branches.4",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 122880,
+      "kept_output_length": 64,
+      "computed_output_length": 80
+    },
+    {
+      "name": "blocks.5.conv2.branches.5",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 116736,
+      "kept_output_length": 64,
+      "computed_output_length": 76
+    },
+    {
+      "name": "blocks.5.conv2.branches.6",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 104448,
+      "kept_output_length": 64,
+      "computed_output_length": 68
+    },
+    {
+      "name": "blocks.5.conv2.branches.7",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 98304,
+      "kept_output_length": 64,
+      "computed_output_length": 64
+    },
+    {
+      "name": "blocks.6.conv1.branches.0",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 144384,
+      "kept_output_length": 64,
+      "computed_output_length": 94
+    },
+    {
+      "name": "blocks.6.conv1.branches.1",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 141312,
+      "kept_output_length": 64,
+      "computed_output_length": 92
+    },
+    {
+      "name": "blocks.6.conv1.branches.2",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 138240,
+      "kept_output_length": 64,
+      "computed_output_length": 90
+    },
+    {
+      "name": "blocks.6.conv1.branches.3",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 135168,
+      "kept_output_length": 64,
+      "computed_output_length": 88
+    },
+    {
+      "name": "blocks.6.conv1.branches.4",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 129024,
+      "kept_output_length": 64,
+      "computed_output_length": 84
+    },
+    {
+      "name": "blocks.6.conv1.branches.5",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 122880,
+      "kept_output_length": 64,
+      "computed_output_length": 80
+    },
+    {
+      "name": "blocks.6.conv1.branches.6",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 113664,
+      "kept_output_length": 64,
+      "computed_output_length": 74
+    },
+    {
+      "name": "blocks.6.conv1.branches.7",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 98304,
+      "kept_output_length": 64,
+      "computed_output_length": 64
+    },
+    {
+      "name": "blocks.6.conv2.branches.0",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 141312,
+      "kept_output_length": 64,
+      "computed_output_length": 92
+    },
+    {
+      "name": "blocks.6.conv2.branches.1",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 138240,
+      "kept_output_length": 64,
+      "computed_output_length": 90
+    },
+    {
+      "name": "blocks.6.conv2.branches.2",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 135168,
+      "kept_output_length": 64,
+      "computed_output_length": 88
+    },
+    {
+      "name": "blocks.6.conv2.branches.3",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 129024,
+      "kept_output_length": 64,
+      "computed_output_length": 84
+    },
+    {
+      "name": "blocks.6.conv2.branches.4",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 122880,
+      "kept_output_length": 64,
+      "computed_output_length": 80
+    },
+    {
+      "name": "blocks.6.conv2.branches.5",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 116736,
+      "kept_output_length": 64,
+      "computed_output_length": 76
+    },
+    {
+      "name": "blocks.6.conv2.branches.6",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 104448,
+      "kept_output_length": 64,
+      "computed_output_length": 68
+    },
+    {
+      "name": "blocks.6.conv2.branches.7",
+      "kind": "binary",
+      "weight_shape": [
+        8,
+        64,
+        3
+      ],
+      "logical_products": 98304,
+      "eager_float_products": 98304,
+      "kept_output_length": 64,
+      "computed_output_length": 64
+    },
+    {
+      "name": "head",
+      "kind": "real_convolution",
+      "weight_shape": [
+        2,
+        66,
+        5
+      ],
+      "logical_products": 42240,
+      "eager_float_products": 42240,
+      "kept_output_length": 64,
+      "computed_output_length": 64
+    }
+  ],
+  "quantization": {
+    "is_fake_quantization": false,
+    "quantizers": 0,
+    "all_observers_initialized": null,
+    "native_integer_kernel": false
+  },
+  "operation_scope": "Dot products only; excludes binarization/packing, fake quantization, alpha scales, BN, bias, residuals, nonlinearities, gate, normalization and memory traffic. Logical kept outputs and actual eager floating convolution work are separate; shared circular padding computes some outputs that are discarded.",
+  "storage_scope": "Theoretical packed inference representation, with FP32 nonpacked parameters, BN statistics and needed scales. Excludes BN training counters and observer control flags. Actual state tensor bytes and checkpoint file bytes are separate; the QAT checkpoint is not a native INT8 model.",
+  "peak_memory": {
+    "measured": false,
+    "bytes": null,
+    "reason": "No allocator/RSS isolation is implemented; tensor storage is not peak runtime memory."
+  },
+  "hardware_metrics": {
+    "measured": false,
+    "reason": "Behavioral software experiments only."
+  },
+  "checkpoint": {
+    "path": "2_training/checkpoints/paper_model/model.pt",
+    "bytes": 788239,
+    "sha256": "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d"
+  },
+  "software": {
+    "torch_version": "2.14.0+cu130",
+    "numpy_version": "2.5.2",
+    "model_source_sha256": "0475eb4b3b4b52f38ca702e1998c81b89f858c6b2419effebe5012ec6d16e2fb",
+    "complexity_source_sha256": "4bae4d52a4b295bb00ac4bd2d137e9a65cb1acc7882d58d5e78676e648598f10"
+  },
+  "latency": {
+    "measured": false,
+    "reason": "CPU timing not requested."
+  }
+}

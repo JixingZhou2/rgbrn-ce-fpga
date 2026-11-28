@@ -1,0 +1,138 @@
+{
+ "schema": "rgbrn.ablation.status/1",
+ "derived_from": [
+  "recorded/ablation_summary.csv",
+  "recorded/ablation_training_curves.csv",
+  "queue.json"
+ ],
+ "source_files_written_utc": "2026-11-26T06:04:51Z",
+ "expected_runs": [
+  {
+   "run": "bin_pc_s1",
+   "variant": "binary_gated_pc",
+   "seed": 1
+  },
+  {
+   "run": "fp32_pc_s1",
+   "variant": "fp32_gated_pc",
+   "seed": 1
+  },
+  {
+   "run": "bin_nogate_s1",
+   "variant": "binary_nogate",
+   "seed": 1
+  },
+  {
+   "run": "bin_pc_s2",
+   "variant": "binary_gated_pc",
+   "seed": 2
+  },
+  {
+   "run": "bin_pc_s3",
+   "variant": "binary_gated_pc",
+   "seed": 3
+  },
+  {
+   "run": "bin_l2gate_s1",
+   "variant": "binary_l2gate",
+   "seed": 1
+  },
+  {
+   "run": "fp32_pc_s2",
+   "variant": "fp32_gated_pc",
+   "seed": 2
+  },
+  {
+   "run": "bin_nogate_s2",
+   "variant": "binary_nogate",
+   "seed": 2
+  }
+ ],
+ "complete_runs": [
+  {
+   "run": "bin_pc_s1",
+   "variant": "binary_gated_pc",
+   "seed": 1,
+   "epochs": 80,
+   "train_finished_utc": "2026-11-26T00:53:12.535301+00:00",
+   "macro_nmse_db": -22.8934
+  },
+  {
+   "run": "fp32_pc_s1",
+   "variant": "fp32_gated_pc",
+   "seed": 1,
+   "epochs": 80,
+   "train_finished_utc": "2026-11-25T23:54:37.888967+00:00",
+   "macro_nmse_db": -23.3525
+  },
+  {
+   "run": "bin_nogate_s1",
+   "variant": "binary_nogate",
+   "seed": 1,
+   "epochs": 80,
+   "train_finished_utc": "2026-11-26T02:08:24.248139+00:00",
+   "macro_nmse_db": -22.7791
+  },
+  {
+   "run": "bin_pc_s2",
+   "variant": "binary_gated_pc",
+   "seed": 2,
+   "epochs": 80,
+   "train_finished_utc": "2026-11-26T02:56:28.131411+00:00",
+   "macro_nmse_db": -22.8258
+  },
+  {
+   "run": "bin_pc_s3",
+   "variant": "binary_gated_pc",
+   "seed": 3,
+   "epochs": 80,
+   "train_finished_utc": "2026-11-26T03:42:40.915209+00:00",
+   "macro_nmse_db": -22.8568
+  },
+  {
+   "run": "bin_l2gate_s1",
+   "variant": "binary_l2gate",
+   "seed": 1,
+   "epochs": 80,
+   "train_finished_utc": "2026-11-26T04:09:39.624035+00:00",
+   "macro_nmse_db": -22.8447
+  },
+  {
+   "run": "fp32_pc_s2",
+   "variant": "fp32_gated_pc",
+   "seed": 2,
+   "epochs": 80,
+   "train_finished_utc": "2026-11-26T04:58:20.385909+00:00",
+   "macro_nmse_db": -23.3822
+  },
+  {
+   "run": "bin_nogate_s2",
+   "variant": "binary_nogate",
+   "seed": 2,
+   "epochs": 80,
+   "train_finished_utc": "2026-11-26T06:03:19.497564+00:00",
+   "macro_nmse_db": -22.7751
+  }
+ ],
+ "incomplete_runs_training_when_recorded": [],
+ "not_started_runs": [],
+ "seeds_complete_by_variant": {
+  "binary_gated_pc": [
+   1,
+   2,
+   3
+  ],
+  "fp32_gated_pc": [
+   1,
+   2
+  ],
+  "binary_nogate": [
+   1,
+   2
+  ],
+  "binary_l2gate": [
+   1
+  ]
+ },
+ "all_expected_runs_complete": true
+}

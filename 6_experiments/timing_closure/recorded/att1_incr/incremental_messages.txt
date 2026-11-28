@@ -1,0 +1,3 @@
+WARNING: [Vivado 12-12053] Cell Matching (60.40 %) is less than the threshold (80.00 %) needed to run Incremental flow.
+INFO: [Vivado 12-23581] Flow is switching to default flow due to incremental criteria not met.
+INFO: [Vivado_Tcl 4-1062] Incremental flow is disabled. No incremental reuse Info to report.

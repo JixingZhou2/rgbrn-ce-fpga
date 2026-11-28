@@ -1,0 +1,5 @@
+{"name":"main2","combos":[
+ {"profile":"F","mcs":3,"snrs":[12],"start":15,"stop":25,"priority":0,"methods":["ls","v3","mixed","original"]},
+ {"profile":"F","mcs":3,"snrs":[15],"start":15,"stop":25,"priority":1,"methods":["ls","v3","mixed"]},
+ {"profile":"D","mcs":3,"snrs":[12],"start":15,"stop":25,"priority":2,"methods":["ls","v3","mixed"]}
+]}

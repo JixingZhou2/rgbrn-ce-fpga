@@ -1,0 +1,14 @@
+﻿{
+    "label":  "synth_v3_tgnb",
+    "relocated_utc":  "2026-11-23T07:24:14Z",
+    "staging_out_directory":  "<ABS>/synth_v3_tgnb_staging___________",
+    "final_out_directory":  "6_experiments/tgn_af/eval/hw_synth/synth_v3_tgnb",
+    "reason":  "build.tcl output-path policy (Tcl file normalize resolves junctions; external -out rejected)",
+    "evidence_sha256":  {
+                            "map_bram_inventory_synth.json":  "24d70b46c298c372b259b309b246e4dfaf4540edc8333b0fdd45feb5ee3ed234",
+                            "synthesized.dcp":  "b6957f35e758b063afcc099d1aa31001b47971afb54c95010d0992f83eda0cd4",
+                            "build_config.json":  "9a16edb06950852c81127d0bc844e26d178dfb3955609e3f5984699848e9f96e",
+                            "source_manifest.json":  "f82ad9fe6d34c6755a14c2422594e039057c4292ffed0cba4ff6c0e54e17b45c",
+                            "build_result.json":  "87d87f64d31c1da8514eafc867ca7e7168f8204908cf640e47fa493c437f2c8f"
+                        }
+}

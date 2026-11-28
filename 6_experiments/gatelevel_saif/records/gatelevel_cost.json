@@ -1,0 +1,89 @@
+{
+  "extraction": {
+    "design_cells": 542087,
+    "design_nets": 3602897,
+    "rx_ce_subtree_cells": 523976,
+    "rx_ce_cell": "system_i/openofdm_rx_0/inst/dot11_i",
+    "timings_s": {
+      "open_checkpoint": 152,
+      "write_funcsim_netlist": 23,
+      "write_sdf": 249,
+      "write_timesim_netlist": 31,
+      "total_extraction": 455
+    },
+    "vivado_peak_memory_MB": 9855.75,
+    "netlists": {
+      "funcsim": {
+        "path": "<WS>/verification/p0_2b_gatelevel_saif_20261121/artifacts/netlist_g3/dot11_cell_funcsim.v",
+        "bytes": 203667201,
+        "sha256": "ec800b74ead9d3da514697af2030047963f81b2cc60448df2dd6bd35fd44cce2"
+      },
+      "timesim": {
+        "path": "<WS>/verification/p0_2b_gatelevel_saif_20261121/artifacts/netlist_g3/dot11_cell_timesim.v",
+        "bytes": 354218242,
+        "sha256": "fda9aaceab2a881e10dc54ed55016662ef68a0c3f1e271ea54a246565c06016e"
+      },
+      "sdf": {
+        "path": "<WS>/verification/p0_2b_gatelevel_saif_20261121/artifacts/netlist_g3/dot11_cell_timesim.sdf",
+        "bytes": 1440275618,
+        "sha256": "2d0a9b87231f5cd3558a8fafcf9bb0a56ec48384cce7b9df94b802604e0e771b"
+      }
+    },
+    "dcp": {
+      "path": "<WS>/openwifi-hw-cf2r2/channel_first/g3/zcu102_channel_first.runs/impl_1/system_wrapper_routed.dcp",
+      "bytes": 208929488,
+      "sha256": "76ff03f47b3579d9afd5a3e611754517ef30a9bf1f635c495511cd0e55c4bd43"
+    }
+  },
+  "compile_elaboration": {
+    "xvlog": {
+      "exit": "",
+      "wall_s": 40.62,
+      "peak_memory_MB": 1321.6,
+      "killed_over_limit": null
+    },
+    "xelab_attempt1": {
+      "exit": "",
+      "wall_s": 46.69,
+      "peak_memory_MB": 2426.7,
+      "killed_over_limit": "False"
+    },
+    "xelab_attempt2": {
+      "command": "xelab --relax --mt 2 -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot gls_funcsim_idle tb_gls_idle glbl",
+      "glbl_error_attempt1": "ERROR: [VRFC 10-2989] 'glbl' is not declared ... Static elaboration ... failed",
+      "static_elaboration": "completed",
+      "data_flow_analysis": "started",
+      "outcome": "aborted by operator under system memory pressure (6.57 GB working set, 3.8 GB free RAM while the power-analysis Vivado held 10.9 GB); no wall-time/memory figure for a completed elaboration"
+    },
+    "static_memory_guard_note": "<WS>/verification/p0_2b_gatelevel_saif_20261121/logs/xelab_attempt1_memory_pressure.txt"
+  },
+  "projection": {
+    "behavioural_reference": "1 packet = 120.095 us sim time (MCS3 SNR13 stimulus); measured 98.4 s gate-runtime in this run; 126-225 s/packet in the retained campaign logs",
+    "plan_scale": "8 SNR points x 20 packets = 160 packets (P0-2B as written)",
+    "behavioural_full_scale_h": [
+      5.6,
+      10.0
+    ],
+    "gate_level_multiplier_assumption": "post-route+SDF 4-state simulation of the 523,976-cell RX+CE subtree is >=1x the RTL cost per event; typical SDF gate sims run 3-30x slower than RTL",
+    "gate_level_full_scale_h_1x": 5.6,
+    "gate_level_full_scale_h_3x": 16.8,
+    "gate_level_full_scale_h_10x": 56.1,
+    "setup_cost_per_session": {
+      "netlist_extraction_s": 455,
+      "xvlog_compile_s": 40.62,
+      "sdf_size": "1440275618 B",
+      "sdf_parse_at_sim_start": "not measured (elaboration did not complete); 1.44 GB SDF must be parsed by the simulator before the first time step"
+    },
+    "verdict": "NO-GO for the plan's 8x20 post-route+SDF gate-level PER on this workstation/time budget",
+    "verdict_reasons": [
+      "the extracted post-route RX+CE subtree is 523,976 cells (96.6% of the 542,087-cell routed design) and a 1.44 GB slow-corner SDF",
+      "xelab elaboration of that netlist did not complete under concurrent-load memory (reached data-flow analysis at 6.57 GB working set with 3.8 GB free RAM and was aborted); a dedicated >=10-16 GB free-memory window is required before any throughput number exists",
+      "even a 1x-RTL-speed gate-level run would already need ~6 h for 160 packets (behavioural reference), so the 3-30x SDF penalty makes the original 6-8 h estimate infeasible by 1-2 orders of magnitude"
+    ],
+    "recommended_reduced_scope": [
+      "keep the behavioural RTL PER (rtl_per_tgnb_20261119_0157) as the paper's PER evidence",
+      "if a gate-level datapoint is required, extract a smaller RTL-boundary subtree (CE core only) from the OOC synthesis checkpoint rather than the flattened implemented cell, and run 1-2 packets at 2 SNR points after a dedicated memory window",
+      "report activity-based power with a stated annotation coverage (see power_g3.saif_* entries) instead of a full-scale gate-level power simulation"
+    ]
+  }
+}

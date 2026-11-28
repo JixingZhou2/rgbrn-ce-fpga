@@ -1,0 +1,10 @@
+{
+  "model": "lsdnn2",
+  "hidden_layers": 2,
+  "hidden_width": 104,
+  "inputs": 104,
+  "outputs": 104,
+  "hidden_activation": "relu",
+  "output_activation": "linear",
+  "gate": "none"
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "scope": "B-only control arm reproduces the published TGn-B training run",
+  "published": {
+    "path": "<WS>/rgbrn_tcas2_github_20261119/2_training/checkpoints/paper_model/model.pt",
+    "sha256": "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d"
+  },
+  "control": {
+    "path": "6_experiments/tgn_af/runs/b_only_control/best.pt",
+    "sha256": "fe9398ab66b7e8da51b8eeb75298133807574962b23b285e58295e0c430692e1",
+    "summary": "6_experiments/tgn_af/runs/b_only_control/summary.json",
+    "best_epoch": 40,
+    "best_linear_nmse": 0.005615778587287543,
+    "elapsed_seconds": 1229.927322998643
+  },
+  "architecture": {
+    "model_config_published": {
+      "model": "binary",
+      "gate": "pc",
+      "channels": 64,
+      "blocks": 7,
+      "dilation": "mixed",
+      "uniform_dilation": 1,
+      "padding": "circular",
+      "fixed_gate": 0.5,
+      "mlp_width": 128,
+      "mlp_depth": 2
+    },
+    "model_config_control": {
+      "model": "binary",
+      "gate": "pc",
+      "channels": 64,
+      "blocks": 7,
+      "dilation": "mixed",
+      "uniform_dilation": 1,
+      "padding": "circular",
+      "fixed_gate": 0.5,
+      "mlp_width": 128,
+      "mlp_depth": 2
+    },
+    "identical": true
+  },
+  "state_dict": {
+    "tensor_count": 249,
+    "keys_identical": true,
+    "shapes_identical": true,
+    "dtypes_identical": true,
+    "tensors_identical": 249,
+    "tensors_differing": 0,
+    "max_abs_difference": 0.0,
+    "differing": []
+  },
+  "validation": {
+    "published_recorded_best_linear_nmse": 0.005615778587287543,
+    "control_best_linear_nmse": 0.005615778587287543,
+    "difference": 0.0,
+    "published_recorded_best_db": -22.505900234236268,
+    "control_best_db": -22.505900234236268,
+    "epoch_count_identical": true,
+    "full_validation_trajectory_identical": true
+  },
+  "conclusion": "The frozen recipe reproduces the published TGn-B checkpoint tensor-for-tensor on this host (0 differing tensors). The B-only arm is therefore the published model, and the campaign comparison isolates the effect of the training distribution.",
+  "passed": true
+}

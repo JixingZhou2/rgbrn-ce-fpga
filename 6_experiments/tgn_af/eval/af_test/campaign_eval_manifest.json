@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "campaign": "tgn_multi_profile_generalization",
+  "data": "6_experiments/tgn_af/data/mixed/test/dataset.npz",
+  "data_sha256": "642b973a7949c915f4cfb8352851920fea9ab73cc811e69d9e91686fb5ed943e",
+  "data_samples": 13824,
+  "data_profiles": [
+    "tgn_a",
+    "tgn_b",
+    "tgn_c",
+    "tgn_d",
+    "tgn_e",
+    "tgn_f"
+  ],
+  "data_profile_counts": {
+    "tgn_a": 2304,
+    "tgn_b": 2304,
+    "tgn_c": 2304,
+    "tgn_d": 2304,
+    "tgn_e": 2304,
+    "tgn_f": 2304
+  },
+  "data_snr_grid": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    40.0
+  ],
+  "checkpoints": {
+    "RG-BRN-TGnB": {
+      "path": "<WS>/rgbrn_tcas2_github_20261119/2_training/checkpoints/paper_model/model.pt",
+      "sha256": "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d"
+    },
+    "RG-BRN-Bonly": {
+      "path": "6_experiments/tgn_af/runs/b_only_control/best.pt",
+      "sha256": "fe9398ab66b7e8da51b8eeb75298133807574962b23b285e58295e0c430692e1"
+    },
+    "RG-BRN-MixedAF": {
+      "path": "6_experiments/tgn_af/runs/mixed_af/best.pt",
+      "sha256": "127248e1db405153bf32ee5fbc33af6286f8822d70d6a8423181cdf758463480"
+    }
+  },
+  "evaluation": {
+    "output": "6_experiments/tgn_af/eval/af_test",
+    "samples": 13824,
+    "methods": [
+      "ls",
+      "RG-BRN-TGnB",
+      "RG-BRN-Bonly",
+      "RG-BRN-MixedAF"
+    ],
+    "summary": [
+      {
+        "method": "ls",
+        "macro_linear_nmse_db": -11.921065225322922,
+        "macro_weighting": "equal_SNR_linear_means_then_dB",
+        "sample_count": 13824,
+        "unique_channels": 13824
+      },
+      {
+        "method": "RG-BRN-TGnB",
+        "macro_linear_nmse_db": -17.58089554669143,
+        "macro_weighting": "equal_SNR_linear_means_then_dB",
+        "sample_count": 13824,
+        "unique_channels": 13824
+      },
+      {
+        "method": "RG-BRN-Bonly",
+        "macro_linear_nmse_db": -17.58089554669143,
+        "macro_weighting": "equal_SNR_linear_means_then_dB",
+        "sample_count": 13824,
+        "unique_channels": 13824
+      },
+      {
+        "method": "RG-BRN-MixedAF",
+        "macro_linear_nmse_db": -19.970232839295214,
+        "macro_weighting": "equal_SNR_linear_means_then_dB",
+        "sample_count": 13824,
+        "unique_channels": 13824
+      }
+    ]
+  },
+  "note": "Each profile is outside the training support of the TGn-B-trained checkpoints; identity and reference-plane audits are recorded by the frozen evaluator manifest. Test data is never used for checkpoint selection."
+}

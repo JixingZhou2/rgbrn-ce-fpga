@@ -1,0 +1,40 @@
+scope,method,published_method,snr_db,repro_value,published_value,delta,matches,tolerance,note
+macro,RG-BRN,tgnb_adapted,,-22.56585615986338,-22.56585615986338,0.0,True,1e-09,equal-SNR macro NMSE (dB); published label tgnb_adapted
+macro,warm_start,retained_receiver_v2,,-20.302067734487828,-20.302067734487828,0.0,True,1e-09,equal-SNR macro NMSE (dB); published label retained_receiver_v2
+macro,ls,ls,,-11.906135095170868,-11.906135095170868,0.0,True,1e-09,LS baseline macro NMSE (dB)
+per_snr,RG-BRN,tgnb_adapted,0.0,-15.268584896055437,-15.268584896055437,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,RG-BRN,tgnb_adapted,5.0,-19.536627490816382,-19.536627490816382,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,RG-BRN,tgnb_adapted,10.0,-23.454791612297228,-23.454791612297228,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,RG-BRN,tgnb_adapted,15.0,-26.716601527922702,-26.716601527922702,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,RG-BRN,tgnb_adapted,20.0,-29.341794503340687,-29.341794503340687,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,RG-BRN,tgnb_adapted,25.0,-32.048713933096764,-32.048713933096764,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,RG-BRN,tgnb_adapted,30.0,-34.93666536724892,-34.93666536724892,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,RG-BRN,tgnb_adapted,35.0,-38.041773459860785,-38.041773459860785,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,RG-BRN,tgnb_adapted,40.0,-40.55712801854013,-40.55712801854013,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,warm_start,retained_receiver_v2,0.0,-13.07823072231999,-13.07823072231999,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,warm_start,retained_receiver_v2,5.0,-17.112074425392244,-17.112074425392244,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,warm_start,retained_receiver_v2,10.0,-20.94467082882609,-20.94467082882609,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,warm_start,retained_receiver_v2,15.0,-24.307138078314697,-24.307138078314697,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,warm_start,retained_receiver_v2,20.0,-27.340456495456632,-27.340456495456632,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,warm_start,retained_receiver_v2,25.0,-30.366018028182605,-30.366018028182605,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,warm_start,retained_receiver_v2,30.0,-33.49977833719655,-33.49977833719655,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,warm_start,retained_receiver_v2,35.0,-36.801803191423964,-36.801803191423964,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,warm_start,retained_receiver_v2,40.0,-39.55974585202168,-39.55974585202168,0.0,True,1e-09,per-SNR linear-mean NMSE (dB)
+per_snr,ls,ls,0.0,-4.012586815008671,-4.012586815008671,0.0,True,1e-09,per-SNR linear-mean NMSE (dB) for LS
+per_snr,ls,ls,5.0,-9.009668005604754,-9.009668005604754,0.0,True,1e-09,per-SNR linear-mean NMSE (dB) for LS
+per_snr,ls,ls,10.0,-14.048800004506873,-14.048800004506873,0.0,True,1e-09,per-SNR linear-mean NMSE (dB) for LS
+per_snr,ls,ls,15.0,-19.036929255216393,-19.036929255216393,0.0,True,1e-09,per-SNR linear-mean NMSE (dB) for LS
+per_snr,ls,ls,20.0,-24.056708736608584,-24.056708736608584,0.0,True,1e-09,per-SNR linear-mean NMSE (dB) for LS
+per_snr,ls,ls,25.0,-28.95210464803884,-28.95210464803884,0.0,True,1e-09,per-SNR linear-mean NMSE (dB) for LS
+per_snr,ls,ls,30.0,-33.70849092308243,-33.70849092308243,0.0,True,1e-09,per-SNR linear-mean NMSE (dB) for LS
+per_snr,ls,ls,35.0,-38.08046584847614,-38.08046584847614,0.0,True,1e-09,per-SNR linear-mean NMSE (dB) for LS
+per_snr,ls,ls,40.0,-41.63108498125232,-41.63108498125232,0.0,True,1e-09,per-SNR linear-mean NMSE (dB) for LS
+high_snr,RG-BRN,tgnb_adapted,,-35.26613276350855,-35.26613276350855,0.0,True,1e-06,macro NMSE (dB) over SNR >= 25 dB (6144 samples)
+high_snr,warm_start,retained_receiver_v2,,-33.75358775769561,-33.75358775769561,0.0,True,1e-06,macro NMSE (dB) over SNR >= 25 dB (6144 samples)
+high_snr,ls,ls,,-33.18102850497612,-33.18102850497612,0.0,True,1e-06,macro NMSE (dB) over SNR >= 25 dB (6144 samples) for LS
+per_sample,RG-BRN,tgnb_adapted,,13824 samples,13824 samples,max|diff|=0.0,True,0.0,"per-sample linear NMSE, aligned by sample_id (exact equality)"
+per_sample,warm_start,retained_receiver_v2,,13824 samples,13824 samples,max|diff|=0.0,True,0.0,"per-sample linear NMSE, aligned by sample_id (exact equality)"
+per_sample,ls,ls,,13824 samples,13824 samples,max|diff|=0.0,True,0.0,"per-sample linear NMSE for LS, aligned by sample_id (exact equality)"
+identity,dataset,dataset,,ff2680797d7157ee9603b30d48908e32428888e4a0a92c7ef4feae800e173e5d,ff2680797d7157ee9603b30d48908e32428888e4a0a92c7ef4feae800e173e5d,,True,exact,TGn-B test dataset SHA-256
+identity,RG-BRN,tgnb_adapted,,3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d,b329c62f521a059c60065477a66b6192636bebc4d69c220471132438f74876ca,,True,not compared numerically,repro uses the portable exact-tensor copy; the published run used the source serialization. Equivalence is established by the per-sample equality above and the provenance.json tensor-identity records.
+identity,warm_start,retained_receiver_v2,,6c91310c5af6acf434a83524fdea26310331134b43e45275a1b16c15bb6ed763,2d4eedd8d70181b103690041112d6ca6326a540cd9f7958c9ff2b51f9f062076,,True,not compared numerically,repro uses the portable exact-tensor copy; the published run used the source serialization. Equivalence is established by the per-sample equality above and the provenance.json tensor-identity records.

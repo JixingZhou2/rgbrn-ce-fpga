@@ -1,0 +1,127 @@
+{
+  "tool": "AMD Vivado 2025.2, SW build 6299465",
+  "device": "xczu9eg-ffvb1156-2-e",
+  "design": "ZCU102 PS8, DDR-to-PL AXI DMA, full receiver with channel-first estimator",
+  "replay_clock_mhz": 100,
+  "core_clock_mhz": 200,
+  "builds": {
+    "v3": {
+      "bitstream_sha256": "2a391aa714f60d0362e14f2b771c4e3747e0f8e1808ce1ba338fefc0c66095e2",
+      "psu_init_sha256": "b8e6cbb05f14b360700b5fcb295d9288fb37c45007063d14350c236018944edb",
+      "weights_sha256": {
+        "bnn_weights.mem": "7d33cfdf768f80b541020d4eccb3bb4d5460a887b10d22e0e438ecde033c94ff",
+        "bnn_rsign.mem": "de4b2fd14d7e297f2e5063dd8eb47c56939c09c7af06750510c6eb937e58f229",
+        "bnn_rprelu.mem": "c5166117f01fcb4c8d83e7df8c5c149dfabf49613f7b7e0abd211fb68013af21",
+        "bnn_affine.mem": "627ab98644b41e70d40b1b21f878a2c6599f0038d372a611b9456ea5e980b0c5",
+        "bnn_fp_layers.mem": "20615523e43656bbd78e14cce5d48c5269ba1861b8c7f75f385d7c4b6d0041d0",
+        "bnn_snr.mem": "dc93e46b4809c32f96a8231d3b8b8d850846f2f211f062d08d2424dc0f198e9f"
+      },
+      "packaged_weights_sha256": {
+        "bnn_weights.mem": "43ad08b6db7221598f3183f84b93b2d2d3facb5b132f44c9f397ff0275f5334f",
+        "bnn_rsign.mem": "2f9114aac7699dda081415e37a02c5c75ab123e876beb2217a46dd4f6baaafff",
+        "bnn_rprelu.mem": "d8b466ab189c854caed9ec4060491549574fd5816f2bdc2e76cf84e4b3d5decf",
+        "bnn_affine.mem": "b3254a8fdcd123943da306b823aab9bad00b9a8289e1fa8e3a37a1ba0c754d38",
+        "bnn_fp_layers.mem": "fa4648d3e7ab1b1de3d4c1d6956b93555e141ca0807f608e2cebeae65eaaafe9",
+        "bnn_snr.mem": "6dd57ee9beb582d7889c5afa6c2ab073941660b9916031ff54e91bf861583cdc"
+      },
+      "weight_words_sha256": {
+        "bnn_weights.mem": "e1f6c5a1289d718d8f3ff6dc1b4adf39c54f08b659e0ffb95cb2fba1d91d713a",
+        "bnn_rsign.mem": "a7e2ab64a45584748828c14c984db78d1d048989a5f6fb59145da7248ee72a93",
+        "bnn_rprelu.mem": "38410bc99d99aa01cccb44591628d14655ae6e8002dceb3a1fe9a06d71467aa4",
+        "bnn_affine.mem": "86f548d0057f24eddaecacfbeec23da95745480f41050b5ea2aebddb91710ed4",
+        "bnn_fp_layers.mem": "24a32f2bec192a6f63954ce2b305ddc493ab9fbc14421757b529f7be8a44544f",
+        "bnn_snr.mem": "789511ce25131382b3fc61e60969e7dbd4d9b28f1667d82e340d1216de43babb"
+      },
+      "directives": {
+        "opt": "Explore",
+        "place": "Auto_1",
+        "phys_opt": "AggressiveExplore",
+        "route": "NoTimingRelaxation"
+      },
+      "timing": {
+        "wns_ns": 0.029,
+        "whs_ns": 0.006,
+        "wpws_ns": 0.5,
+        "setup_failures": 0,
+        "hold_failures": 0,
+        "pulse_width_failures": 0
+      },
+      "resources": {
+        "lut": 208403,
+        "ff": 210068,
+        "bram_tiles": 555.5,
+        "dsp": 1731
+      },
+      "route": {
+        "logical_nets": 1963726,
+        "nets_not_needing_routing": 1483704,
+        "internally_routed_nets": 1270966,
+        "nets_with_no_loads": 212738,
+        "routable_nets": 480022,
+        "fully_routed_nets": 480022,
+        "nets_with_routing_errors": 0
+      },
+      "bus_skew_min_slack_ns": 3.983,
+      "drc_errors": 0
+    },
+    "mixed": {
+      "bitstream_sha256": "3ad2dcba7f13fe68d7a542e8da888411e478060dc615d4983d7fc7568848f6e6",
+      "psu_init_sha256": "b8e6cbb05f14b360700b5fcb295d9288fb37c45007063d14350c236018944edb",
+      "weights_sha256": {
+        "bnn_weights.mem": "65f06dc330e795e07aa25444fbb68a2642a2b7fb37571f92af4dc823a71422ce",
+        "bnn_rsign.mem": "5a73afce94038a0a1dc1f164f4c8110f3241ad2a14c4398b6018b2036b0e8316",
+        "bnn_rprelu.mem": "6f81d47cd8512b55a82333b9e769fb38a316a80aa816da2e91fc54459b34ce83",
+        "bnn_affine.mem": "5029fbcff8f12dac7f4aa190ef4b143418754ef63d65e5431d8303ce35789b10",
+        "bnn_fp_layers.mem": "abad9b82236c514f27ebcf55dc9f292eaca30523e25654dc0595f7284dbda304",
+        "bnn_snr.mem": "342a50cfbea254c3b43e78d682fd9d06e55387e842c510aad4dc4fc4ff986336"
+      },
+      "packaged_weights_sha256": {
+        "bnn_weights.mem": "65f06dc330e795e07aa25444fbb68a2642a2b7fb37571f92af4dc823a71422ce",
+        "bnn_rsign.mem": "5a73afce94038a0a1dc1f164f4c8110f3241ad2a14c4398b6018b2036b0e8316",
+        "bnn_rprelu.mem": "6f81d47cd8512b55a82333b9e769fb38a316a80aa816da2e91fc54459b34ce83",
+        "bnn_affine.mem": "5029fbcff8f12dac7f4aa190ef4b143418754ef63d65e5431d8303ce35789b10",
+        "bnn_fp_layers.mem": "abad9b82236c514f27ebcf55dc9f292eaca30523e25654dc0595f7284dbda304",
+        "bnn_snr.mem": "342a50cfbea254c3b43e78d682fd9d06e55387e842c510aad4dc4fc4ff986336"
+      },
+      "weight_words_sha256": {
+        "bnn_weights.mem": "6799bf2ac96c4432cac1ddbcabf290dd4b46daa7960fa613ac98ce2dfc48c6d3",
+        "bnn_rsign.mem": "e9cd4ab81bab26512be39a588d98cb1fe6de12683c0e968ac2a3dc0c9dfc7e8a",
+        "bnn_rprelu.mem": "4569d99060842309274cb9551f80c67b53c7d5ceacb092e6168aef4700af63ac",
+        "bnn_affine.mem": "ffacbf0d5e0e149e7ff3b9b8e959661fe240a8fb3dbf7bd67a290378a5cdeed7",
+        "bnn_fp_layers.mem": "2a8041caa8e352b51fda737ac2c5dc2c5597378f84c91630f328b3811af76915",
+        "bnn_snr.mem": "a28ef8a9a31bbb15ec5e2e345c70e9e952b46626cb273acb5a933bbe85b1e03a"
+      },
+      "directives": {
+        "opt": "Explore",
+        "place": "AltSpreadLogic_high",
+        "phys_opt": "AggressiveExplore",
+        "route": "AlternateCLBRouting"
+      },
+      "timing": {
+        "wns_ns": 0.022,
+        "whs_ns": 0.01,
+        "wpws_ns": 0.5,
+        "setup_failures": 0,
+        "hold_failures": 0,
+        "pulse_width_failures": 0
+      },
+      "resources": {
+        "lut": 208275,
+        "ff": 209633,
+        "bram_tiles": 555.5,
+        "dsp": 1748
+      },
+      "route": {
+        "logical_nets": 1975561,
+        "nets_not_needing_routing": 1495050,
+        "internally_routed_nets": 1280712,
+        "nets_with_no_loads": 214338,
+        "routable_nets": 480511,
+        "fully_routed_nets": 480511,
+        "nets_with_routing_errors": 0
+      },
+      "bus_skew_min_slack_ns": 3.794,
+      "drc_errors": 0
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"name":"14_power_retry","code":0,"result":"status PASS acceptable 1 done 160 total 160 pass 160 fail 0 packets 1600 fcs_ok 981 outdir <WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/phase7_retry/per wall_ms 54989","error_info":"","ms":216504,"aborted":0,"abort_reason":"","gate":"open","finished":"2026-11-27T00:15:05.410"}

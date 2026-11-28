@@ -1,0 +1,10 @@
+NOTICE - ip/openofdm_rx/board_zcu102
+====================================
+
+The board harness in this directory is the authors' original work: ofdm_rx_dma_bridge.v,
+div_gen_xlslice_0_0.v (RTL stand-in for an AMD xlslice instance), zcu102_bnn.xdc, jtag_axi/*, sim/*
+and the Tcl/Python scripts.  The Verilog / SystemVerilog / constraint files carry
+`SPDX-License-Identifier: Apache-2.0` (see ../NOTICE and the repository-level NOTICE.md).
+The designs built from these scripts instantiate the
+openwifi-derived receiver (AGPL-3.0); a bitstream of the combined design is conveyed under AGPL-3.0
+(see ../NOTICE, "Combined work").

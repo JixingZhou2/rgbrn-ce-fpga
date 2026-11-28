@@ -1,0 +1,8 @@
+create_clock -name clk -period 5.000000 [get_ports clk]
+set_property HD.CLK_SRC BUFGCE_X0Y48 [get_ports clk]
+set_propagated_clock [get_clocks clk]
+set_clock_uncertainty -setup 0.100000 [get_clocks clk]
+set_input_delay -clock clk -max 0.500000 [get_ports -filter {DIRECTION == IN && NAME != clk}]
+set_input_delay -clock clk -min 0.000000 [get_ports -filter {DIRECTION == IN && NAME != clk}]
+set_output_delay -clock clk -max 0.500000 [all_outputs]
+set_output_delay -clock clk -min 0.000000 [all_outputs]

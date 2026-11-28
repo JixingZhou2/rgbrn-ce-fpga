@@ -1,0 +1,212 @@
+{
+  "saif_generation": {
+    "scopes_enumerated": 156309,
+    "scope_enumeration_ms": 8,
+    "objects_logged": 285244,
+    "log_saif_calls": 525,
+    "log_errors": 0,
+    "log_setup_ms": 44323,
+    "sim_time_ns": 120.095,
+    "run_ms": 98361,
+    "close_saif_ms": 2264,
+    "received_fcs": 1,
+    "sim_peak_memory_MB": 481.2,
+    "sim_cpu_ms": 100108,
+    "xsim_wall_s": 149.15,
+    "xsim_peak_ws_MB": 576.6,
+    "raw_saif": {
+      "path": "<WS>/verification/p0_2b_gatelevel_saif_20261121/saif_activity/behav_run/dot11_rx_1pkt_flat.saif",
+      "bytes": 112452093,
+      "sha256": "3f31d7a2d307e3a53da9cb85ca814baf6a1737c9f9db4232f8315514fdd97493"
+    },
+    "routed_path_saif": {
+      "path": "<WS>/verification/p0_2b_gatelevel_saif_20261121/saif_activity/dot11_rx_1pkt_routed_paths.saif",
+      "bytes": 118152896,
+      "sha256": "64135636f2cf23490161e57108b983b3a8af6fb8d46996a1b9ec49d9bbd53783"
+    },
+    "stimulus": {
+      "path": "<WS>/verification/p0_2b_gatelevel_saif_20261121/saif_activity/behav_run/board_stim.txt",
+      "bytes": 209123,
+      "sha256": "52379412d21bb6579b5c95023b030d6cd896505ce5d58ade4a43e8faedd3aab5"
+    },
+    "snapshot": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/fullchain/run/xsim.dir",
+      "copied_to": "<WS>/verification/p0_2b_gatelevel_saif_20261121/saif_activity/behav_run/xsim.dir",
+      "files": 810
+    },
+    "method": "native Vivado Simulator SAIF: xsim Tcl 'open_saif <file>' + 'log_saif [get_objects <scope>/*]' per scope + 'run all' + 'close_saif'; hierarchy rewritten offline (scripts/rewrite_saif_hierarchy.py) from dot11_tb/dot11_inst to system_i/openofdm_rx_0/inst/dot11_i; consumed by 'read_saif -no_strip'"
+  },
+  "matching": {
+    "default_strip": {
+      "matched": "8 of 653406 (from Vivado log INFO [Power 33-26])",
+      "unmatched_report": "<WS>/verification/p0_2b_gatelevel_saif_20261121/power/g3/g3_saif_read_saif_default_unmatched.log",
+      "unmatched_report_bytes": 221388585,
+      "reason": "read_saif strips the first two SAIF hierarchy levels by default; SAIF from dot11_tb/dot11_inst then yields paths relative to dot11_inst, which do not exist at the routed design root"
+    },
+    "nostrip_rewritten": {
+      "unmatched_report": "<WS>/verification/p0_2b_gatelevel_saif_20261121/power/g3/g3_nostrip_read_saif_nostrip_unmatched.log",
+      "unmatched_report_bytes": 242801212,
+      "note": "matched count is in the g3_nostrip power report header (Design Nets Matched)",
+      "matched": "3%   (18655/653406)"
+    }
+  },
+  "power": {
+    "vectorless_recomputed": {
+      "report": "<WS>/verification/p0_2b_gatelevel_saif_20261121/power/g3/g3_saif_power_vectorless.rpt",
+      "bytes": 12810,
+      "sha256": "57fee4e1218d09e37e9519f0a3507e4e2cd06ef8562956bdb8d092e3aa513c85",
+      "total_on_chip_W": "8.035",
+      "dynamic_W": "7.250",
+      "device_static_W": "0.785",
+      "junction_C": "32.8",
+      "confidence": "Medium",
+      "simulation_activity_file": "---",
+      "design_nets_matched": "NA",
+      "components_W": {
+        "Clocks": "0.774",
+        "CLB Logic": "1.264",
+        "LUT as Logic": "1.057",
+        "Register": "0.083",
+        "Signals": "1.331",
+        "Block RAM": "0.337",
+        "DSPs": "0.704",
+        "PS8": "2.736",
+        "Static Power": "0.785",
+        "MMCM": "0.099",
+        "I/O": "0.005"
+      },
+      "hierarchy_W": {
+        "system_i": "7.248",
+        "openofdm_rx_0": "4.348"
+      }
+    },
+    "vectorless_original_impl_rpt": {
+      "report": "<WS>/openwifi-hw-cf2r2/channel_first/g3/zcu102_channel_first.runs/impl_1/system_wrapper_power_routed.rpt",
+      "bytes": 12795,
+      "sha256": "026aba706fe3dbecd364866f563290f48fcf9106850cca18751280d4777ea6ef",
+      "total_on_chip_W": "8.035",
+      "dynamic_W": "7.250",
+      "device_static_W": "0.785",
+      "junction_C": "32.8",
+      "confidence": "Medium",
+      "simulation_activity_file": "---",
+      "design_nets_matched": "NA",
+      "components_W": {
+        "Clocks": "0.774",
+        "CLB Logic": "1.264",
+        "LUT as Logic": "1.057",
+        "Register": "0.083",
+        "Signals": "1.331",
+        "Block RAM": "0.337",
+        "DSPs": "0.704",
+        "PS8": "2.736",
+        "Static Power": "0.785",
+        "MMCM": "0.099",
+        "I/O": "0.005"
+      },
+      "hierarchy_W": {
+        "system_i": "7.248",
+        "openofdm_rx_0": "4.348"
+      }
+    },
+    "saif_default_strip": {
+      "report": "<WS>/verification/p0_2b_gatelevel_saif_20261121/power/g3/g3_saif_power_saif_default.rpt",
+      "bytes": 14356,
+      "sha256": "8e2d6a8894b24fd8f8d365a2b000332bdf0ee0fa1c758e2052331fe3241f17e7",
+      "total_on_chip_W": "8.035",
+      "dynamic_W": "7.250",
+      "device_static_W": "0.785",
+      "junction_C": "32.8",
+      "confidence": "Medium",
+      "simulation_activity_file": "<WS>/verification/p0_2b_gatelevel_saif_20261121/saif_activity/dot11_rx_1pkt_routed_paths.saif",
+      "design_nets_matched": "0%   (8/653406)",
+      "components_W": {
+        "Clocks": "0.774",
+        "CLB Logic": "1.264",
+        "LUT as Logic": "1.057",
+        "Register": "0.083",
+        "Signals": "1.331",
+        "Block RAM": "0.337",
+        "DSPs": "0.704",
+        "PS8": "2.736",
+        "Static Power": "0.785",
+        "MMCM": "0.099",
+        "I/O": "0.005"
+      },
+      "hierarchy_W": {
+        "system_i": "7.248",
+        "openofdm_rx_0": "4.348"
+      }
+    },
+    "saif_nostrip": {
+      "report": "<WS>/verification/p0_2b_gatelevel_saif_20261121/power/g3/g3_nostrip_power_saif_nostrip.rpt",
+      "bytes": 14365,
+      "sha256": "a3e4553652d2f2df06b3cbfacd9e5b80b1e59547321aa78b127fc606cfa06f8e",
+      "total_on_chip_W": "10.678",
+      "dynamic_W": "9.870",
+      "device_static_W": "0.809",
+      "junction_C": "35.4",
+      "confidence": "Medium",
+      "simulation_activity_file": "<WS>/verification/p0_2b_gatelevel_saif_20261121/saif_activity/dot11_rx_1pkt_routed_paths.saif",
+      "design_nets_matched": "3%   (18655/653406)",
+      "components_W": {
+        "Clocks": "0.789",
+        "CLB Logic": "2.164",
+        "LUT as Logic": "1.853",
+        "Register": "0.111",
+        "Signals": "2.470",
+        "Block RAM": "0.435",
+        "DSPs": "1.172",
+        "PS8": "2.736",
+        "Static Power": "0.809",
+        "MMCM": "0.099",
+        "I/O": "0.005"
+      },
+      "hierarchy_W": {
+        "system_i": "9.867",
+        "openofdm_rx_0": "6.968"
+      }
+    },
+    "psfree_vectorless_original_impl_rpt": {
+      "report": "<WS>/openwifi-hw-cf2r2/channel_first/jtf3/zcu102_jtag.runs/impl_1/system_wrapper_power_routed.rpt",
+      "bytes": 13641,
+      "sha256": "33890c72e09a7791ff1e1b30d54f7cf032f5d54fa60e7f6e49a1de311770ee2c",
+      "total_on_chip_W": "4.894",
+      "dynamic_W": "4.219",
+      "device_static_W": "0.675",
+      "junction_C": "29.8",
+      "confidence": "Medium",
+      "simulation_activity_file": "---",
+      "design_nets_matched": "NA",
+      "components_W": {
+        "Clocks": "0.779",
+        "CLB Logic": "1.186",
+        "LUT as Logic": "0.975",
+        "Register": "0.077",
+        "Signals": "1.102",
+        "Block RAM": "0.378",
+        "DSPs": "0.672",
+        "Static Power": "0.675",
+        "MMCM": "0.099",
+        "I/O": "0.004"
+      },
+      "hierarchy_W": {
+        "system_i": "4.216",
+        "openofdm_rx_0": "3.936"
+      }
+    }
+  },
+  "behavioural_reference": {
+    "case_logs": "<WS>/verification/p0_2b_gatelevel_saif_20261121/behavioural_case_cost.json",
+    "cases": 16,
+    "packets_per_case": 10,
+    "cpu_s_per_case_min": 1261.7,
+    "cpu_s_per_case_median": 1771.7,
+    "cpu_s_per_case_max": 2250.7,
+    "cpu_s_per_packet_median": 177.2,
+    "cpu_s_per_packet_range": [
+      126.2,
+      225.1
+    ]
+  }
+}

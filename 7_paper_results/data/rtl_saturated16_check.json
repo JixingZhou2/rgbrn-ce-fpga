@@ -1,0 +1,68 @@
+{
+ "schema": "rgbrn.rtl_saturated_check/1",
+ "description": "Bit-exactness record of the saturated 16-frame RTL run (Vivado XSim) with the deployed weights, run on 2026-11-26 with 3_simulation/rtl_cosim/run_rtl_sim.py --traffic saturated --frames 16 on a copy of the repository (checkpoint 2_training/checkpoints/paper_model/model.pt; the words of the six exported parameter files equal those of hardware/openwifi-hw-cf2r2/channel_first/model/params_v3). Its latency.csv and pipeline_overlap.csv are byte-identical to fig04_sat_latency.csv and fig04_sat_pipeline_overlap.csv. Fields extracted from the output files of that run; local paths are replaced by file names.",
+ "status": "PASS",
+ "architecture": "channel_first_spatial2_grouped",
+ "engine_pe": [
+  64,
+  64
+ ],
+ "frames": 16,
+ "traffic": "saturated",
+ "checkpoint_sha256": "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d",
+ "parameter_words_sha256": {
+  "bnn_affine.mem": "d0c3e810d85c186d07a733558a5a61289542a7a18e5bd8ffdd9bb8128c17e797",
+  "bnn_fp_layers.mem": "989894425b718974f7c3fe91e4be063bba8c323f6956cfb49170e5413bbeebfc",
+  "bnn_rprelu.mem": "7fd528a33d2aee5d0092f55d4e496f969c2b542fbc4b07957400e5013a8162a0",
+  "bnn_rsign.mem": "18378111997302a0433d523a4070b6052be7544c5716d023af0180e5bcd99bb5",
+  "bnn_snr.mem": "789511ce25131382b3fc61e60969e7dbd4d9b28f1667d82e340d1216de43babb",
+  "bnn_weights.mem": "ac54b811e884245ff29647b602ee5ce5a23c5674c140e0b799fde9e53713a1ee"
+ },
+ "cpp_bit_exact": true,
+ "python_full_integer": {
+  "status": "PASS",
+  "reference": "independent_python_integer_complete_ce",
+  "scope": "Raw signed LTF -> fixed SNR/noise/gate, RMS/normalization, stem, seven blocks, BN/head and H reconstruction. No observed intermediate feeds the reference.",
+  "frames": 16,
+  "h_components": 2048,
+  "scalar_values": 48,
+  "scalar_record_checks": 3072,
+  "map_values": 524288,
+  "mismatches": 0
+ },
+ "python_integer_residual_body": {
+  "status": "PASS",
+  "reference": "independent_python_integer_residual_body",
+  "scope": "Observed RTL map0 is the input; all 7 blocks are recomputed sequentially. Frontend, SNR, final bn_out/head, scheduling and timing are outside this check.",
+  "frames": 16,
+  "blocks_per_frame": 7,
+  "compared_values": 458752,
+  "mismatches": 0
+ },
+ "pytorch_fp64_check": {
+  "reference": "retained PyTorch model, fp64 inference; RTL fixed-point rounding remains intentional",
+  "passed": true,
+  "worst_nmse_db": -36.3557319920342,
+  "max_snr_difference_db": 0.028631171638291875,
+  "max_g_difference": 1.4778962251882355e-05
+ },
+ "source_sha256": {
+  "summary.json": "2d08bc57939ecb1810de8bd833e2f5a4e8910cd48ebf3a350f7fe1b76bf503d2",
+  "python_full_integer_comparison.json": "92b8c38bf54f0312b52dbd91f3dc8b62a89c26b059a1c0340eb9753d93448fbc",
+  "python_integer_comparison.json": "d10d83ac48f39f76bd92eebd4447d611e3acb7afdc7969fc76197cc109fd56fe",
+  "python_comparison.json": "9d71fc98d16f7dee94b5bd454a8d46bf963b763a1254288ae62a8689e0bacbb6",
+  "latency.csv": "3782bdf8ac6638b1423d31798cb053d79cc3fb2ef3fc34b76adf7cab2cbfde85",
+  "pipeline_overlap.csv": "750e4742b87b004055a9df8a5f603cdbafbdbbafcb9c9525352638f77eb10340",
+  "inputs.npy": "175aed2bf4cdb918d3fd6d7f6bda984a7b66a8cdbfb4f016c5222b0cc22abd1d",
+  "maps.txt": "e3efd2815c4dcc673bc7e58dd428d25ff5ab0a80a17cecdb2948dcca05a6484c",
+  "outputs.csv": "5d1f6b900a51e02123778e21bbdc3f265f645318d903e7001133ee095e2c68ad",
+  "check_integer_maps.py": "6b28a5f0c662fbb01f1be9a42dff5bbd23f6c96721245c551e8aa775991a5f49",
+  "check_integer_model.py": "e5c61c46aa0334426d0c6a6a974ec847784dab6a5984e44480a1c767aca2fef4",
+  "source/params/bnn_affine.mem": "2807d6deb43de94d9ac48ade64e6cf0e13e77b7abf127edfa5302fcf575d281d",
+  "source/params/bnn_fp_layers.mem": "c1b381a9da39020bed1623fe3f2d24e10e896444e80c58a3066ef740d727906c",
+  "source/params/bnn_rprelu.mem": "420db76ec051b95e36cf4ea8e19f486458a9f1584c42f29d0c90f895c8edc701",
+  "source/params/bnn_rsign.mem": "7646a13e3fe994ab03ae528b596a958828c2344055cdab26dafd59515f622925",
+  "source/params/bnn_snr.mem": "578225cdd0a30ec0e790e5c57e313c92db2fcb6fc207f362c8e032c80eca11b8",
+  "source/params/bnn_weights.mem": "65133fdce1361f807f0e581182a63341c6e156577f68763643a488d9440628c7"
+ }
+}

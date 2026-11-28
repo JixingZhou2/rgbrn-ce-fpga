@@ -1,0 +1,472 @@
+// bnn_fp_layers.mem -- checkpoint_127248e1db40 stem / head (real-valued conv, k=5, circular) and gate, generated 2026-11-23 02:13 from ce_core_weights_s16mr_pc.h
+// two's complement words: weights Q4.12 (16 bit, value = int / 2^12), biases / mu / gate_s Q6.10 (16 bit)
+// address map:
+//   0000-04ff  stem_w[o][c][t]  addr = (o*4 + c)*5 + t   o = 0..63 out, c = 0..3 in (H1re, H1im, H2re, H2im), t = 0..4 tap -> input tone (n + t - 2) mod 64
+//   0500-053f  stem_b[o]
+//   0540-07d3  head_w[o][c][t]  addr = 0x540 + (o*66 + c)*5 + t   o = 0..1 out (delta re, im), c = 0..63 = bn_out output, c = 64,65 = g*base (re, im)
+//   07d4-07d5  head_b[o]
+//   07d6       mu        gate: g = sigmoid((snr_feat_dB - mu) / gate_s), gate_s = softplus(s_raw) + 0.1
+//   07d7       gate_s
+// model: x = [H1re H1im H2re H2im]/rms (rms = sqrt(mean_52 |(H1+H2)/2|^2)); r = stem(x); 7 blocks; f = bn_out(r);
+//        delta = head(cat[f, g*base]); out = base + (1-g)*delta; h = out * rms  (base = (H1+H2)/2 / rms)
+@0000 // stem_w
+0704 0197 ff19 f940 faaf // o00 c0
+0021 fbc5 fbe0 fe80 0393 // o00 c1
+07b0 0139 fec9 f9be f972 // o00 c2
+ff45 fc18 fe29 ff97 043b // o00 c3
+06fc fbd8 0324 f8b5 f8b5 // o01 c0
+fe9c 0c04 0aa1 fac4 059e // o01 c1
+06c3 fcb1 04a8 f8d3 f677 // o01 c2
+fdb5 0cbe 08f7 fb40 0256 // o01 c3
+00e5 02c5 0dcb f516 fa43 // o02 c0
+fcfb f7f8 0cd3 07eb fbc1 // o02 c1
+ffc3 0297 0df7 f4c6 fbb8 // o02 c2
+fd83 f756 0ba4 0749 fbb7 // o02 c3
+08ff 01e7 f589 022d fdab // o03 c0
+0221 fe9f 0fe0 f46a f949 // o03 c1
+0a54 0133 f47d 013e fe39 // o03 c2
+0358 fd85 0fce f543 fcea // o03 c3
+0025 fc0e 1620 e983 0582 // o04 c0
+fcc9 0053 ff66 0b73 f9e3 // o04 c1
+002e f8a4 147f ebc4 0521 // o04 c2
+fc49 ffc8 fdd2 0a0c f815 // o04 c3
+061b 07d6 fa2f fac4 ff3e // o05 c0
+edff 1863 fa93 0039 0041 // o05 c1
+04fd 0714 f9ed fa6f 01a3 // o05 c2
+ef81 19d0 fb19 fe9f fee2 // o05 c3
+f013 0aed 0a04 ffb0 0107 // o06 c0
+feac ef7e 049d 0393 0525 // o06 c1
+efd1 0ad5 07f4 0056 0064 // o06 c2
+fe32 f1cc 0638 02b2 03a2 // o06 c3
+f63d 0ed4 fa5c 072f fa5e // o07 c0
+f630 0830 fa05 08e3 0385 // o07 c1
+f60b 10e7 fc78 068a f9ad // o07 c2
+f1e5 053a fa48 094f 04c5 // o07 c3
+fde0 045f 04bd 04d5 039b // o08 c0
+0841 04ea 00b6 fd76 f9de // o08 c1
+fcdc 054b 045c 0410 0391 // o08 c2
+0828 051e 011f fd5d f982 // o08 c3
+fcb5 fb7b f9de f954 04ea // o09 c0
+0670 f839 fbc5 00c5 f454 // o09 c1
+fd10 fbf5 f9ae f758 060f // o09 c2
+0623 f9e7 fd47 028a f45f // o09 c3
+fd31 f6b5 017a 01b3 0c3b // o10 c0
+fffb 0aa6 e9db ff17 0506 // o10 c1
+fcb9 f771 ff0a 02f6 0a8a // o10 c2
+0165 0a44 ea2b fc38 0782 // o10 c3
+fe06 06f1 00e9 fd61 03b2 // o11 c0
+0460 f85f ff12 0394 0220 // o11 c1
+0008 0591 01eb fe0b 01df // o11 c2
+053c f801 ff04 03a2 fe61 // o11 c3
+0173 fb36 edad 0b22 0441 // o12 c0
+0816 061e f4e1 f401 0694 // o12 c1
+0579 fbad eb49 0d03 04f9 // o12 c2
+05a8 097f f9c9 f3be 00a8 // o12 c3
+099d 00a3 fa2e 0e6f fe62 // o13 c0
+f6b2 fb2f 055d 0926 f86a // o13 c1
+071d fefc f9ec 0d25 fd8e // o13 c2
+f76e fa29 06c0 079f f9d0 // o13 c3
+fe7f fb50 0a41 05d3 002f // o14 c0
+fe18 f319 05d7 0048 0100 // o14 c1
+fddf fa3f 0afe 036e 016b // o14 c2
+fd0c f38e 0600 ff31 0298 // o14 c3
+fb68 f922 fac6 ffc1 0509 // o15 c0
+f9c8 fdbf 0436 065e 06b5 // o15 c1
+fb02 fa63 fc14 0026 061b // o15 c2
+f9e5 fcdf 03de 064b 0643 // o15 c3
+f8be ff81 0be1 fb04 0294 // o16 c0
+fa34 0531 f679 00ec 070b // o16 c1
+f948 000d 0d57 fbcd 0297 // o16 c2
+fa4a 04d2 f5ad 00eb 06f2 // o16 c3
+fc03 fd9c f916 009d 0651 // o17 c0
+05a2 02ae fdec fbb7 fb0e // o17 c1
+fc92 ffdf f91c ff33 05bf // o17 c2
+0652 029e fe0d fcbe f9a5 // o17 c3
+fc8c f095 191a fc94 fb9f // o18 c0
+035b f243 febf 05d5 0302 // o18 c1
+fe9e f4f8 1661 fc32 fbb8 // o18 c2
+0357 f39c 01ad 0678 0597 // o18 c3
+024b 005a 02de feb9 00a8 // o19 c0
+0457 0317 0372 034b 029c // o19 c1
+0205 0123 022c fd89 00c5 // o19 c2
+03f6 026c 0349 0454 0351 // o19 c3
+0653 07c2 00e1 f341 f954 // o20 c0
+fa10 f6b9 fd4c 00b5 088b // o20 c1
+071f 0732 fff6 f4cf fa13 // o20 c2
+fab2 f75d feca 001f 0a0b // o20 c3
+f2bb 0c0c f76a 07fb 03b2 // o21 c0
+014e 0034 f232 05b9 fe42 // o21 c1
+f31b 091a f75d 07ad 0415 // o21 c2
+0044 0130 f3aa 06a5 ffe8 // o21 c3
+f5ac 02b3 ff32 fea8 0794 // o22 c0
+0a43 03ac 0453 fc6d f2d5 // o22 c1
+f77c 0228 0205 fe32 07bb // o22 c2
+083f 0327 01b2 fc64 f356 // o22 c3
+0143 ec8e 0983 03e2 0199 // o23 c0
+1374 eba9 02ae fcea ffa2 // o23 c1
+016f ef72 09a8 0407 00aa // o23 c2
+11cb e901 0234 fe25 ffff // o23 c3
+0620 0464 0372 fc65 0287 // o24 c0
+011a 0003 018d 02ba 07e5 // o24 c1
+062a 03c3 04da fab8 01f7 // o24 c2
+0089 0194 002e 022f 0879 // o24 c3
+fd25 fbb3 f9d1 fd20 009f // o25 c0
+f8b1 fbaf ff1c 0440 062b // o25 c1
+fd5c fb79 f9d2 fd69 ffec // o25 c2
+f8be fbe6 fe35 0361 05d6 // o25 c3
+f78a 0071 09ca 05d0 f7a4 // o26 c0
+0179 07ef 0123 f818 f9c3 // o26 c1
+f7e5 0009 0af2 05c5 f7e6 // o26 c2
+00bd 07f0 0097 f887 fade // o26 c3
+fe85 fc41 fe1a fd14 fc89 // o27 c0
+0155 00fd 00c5 fad7 ff18 // o27 c1
+fcec fc4b ff1e fcb6 fb2e // o27 c2
+0169 0160 0001 fb89 fe80 // o27 c3
+02a0 001a fc53 faf5 ff45 // o28 c0
+05a8 ff96 fefe 03a8 fab5 // o28 c1
+0261 0105 fa8b f9b4 fe85 // o28 c2
+059a 0014 fefe 0498 f937 // o28 c3
+04be 048e 03df 0710 039b // o29 c0
+fb10 fbb6 0002 029c 05ff // o29 c1
+03d5 05c6 03f4 061d 03cc // o29 c2
+fb2c fd2c 0027 02c6 0644 // o29 c3
+055f 010d 0301 fe32 f52e // o30 c0
+0130 0735 07ed 00ab 0492 // o30 c1
+04b1 ff97 0129 fe06 f6fb // o30 c2
+028b 06a4 0772 0294 0385 // o30 c3
+029c f6cf fe02 02c6 fee1 // o31 c0
+00db ff19 0793 fb25 fa6a // o31 c1
+03b2 f69f fc6c 033c fc7a // o31 c2
+ffb8 fe63 06a0 fa3a f9c0 // o31 c3
+fab9 fa7c fd6d fd7e fb54 // o32 c0
+fe28 010f 025f fddc ffb5 // o32 c1
+fa49 fb22 fcd2 fc9b fb8d // o32 c2
+ff3b 01b5 0295 fe48 0017 // o32 c3
+043b 062b 020c fd74 fb7d // o33 c0
+02aa fef8 f94b fa02 fc25 // o33 c1
+04e6 056d 0247 feb3 fb2a // o33 c2
+0299 ff8a f927 f9d7 fb68 // o33 c3
+00c2 0046 fdbd fea4 ff71 // o34 c0
+f988 01cb ff01 0250 0527 // o34 c1
+0258 fea6 ff21 ff42 ff10 // o34 c2
+f7ed 016f fd96 0400 05c2 // o34 c3
+fdbc f76f 008d 07fa 02f8 // o35 c0
+f6a9 00e9 08dd 02b0 f959 // o35 c1
+fefc f76c 00dc 0689 02f5 // o35 c2
+f6d5 00c3 0946 0312 f86c // o35 c3
+02bc 02d9 fe59 fb4e ff27 // o36 c0
+0536 0249 00d7 036f 011f // o36 c1
+027d 029a fdaa fb2c 002b // o36 c2
+04f3 02d2 017a 0462 0136 // o36 c3
+feea fe56 02d7 fde5 fa4c // o37 c0
+02c8 0264 035c 0037 fe6a // o37 c1
+01c9 0048 027f fb2e fc91 // o37 c2
+03a3 0316 03af fff0 feed // o37 c3
+f580 feed 01c8 fb1f 041d // o38 c0
+007d fe31 fad0 f7e4 fd96 // o38 c1
+f48f ff56 fe67 fd2e 06ac // o38 c2
+ff7c fffc f9ba f8bb ff33 // o38 c3
+fb7f 03de fdb7 0118 0109 // o39 c0
+0351 00a0 feb8 0228 ff47 // o39 c1
+fa41 0205 fed7 fe88 01c7 // o39 c2
+04f1 0328 ff21 036d 0018 // o39 c3
+f98e feb8 0423 0665 02f4 // o40 c0
+0319 060d 07aa 00f0 fd30 // o40 c1
+f9ca feb6 0422 0657 0317 // o40 c2
+039a 06ce 07bd 01fc fd96 // o40 c3
+0719 020f f607 fc95 070d // o41 c0
+027c f9a7 fdfc 05b5 04e2 // o41 c1
+06bc 01d8 f729 fbb4 074a // o41 c2
+010d f97d fd9b 0503 03d7 // o41 c3
+0184 ff5e ff16 fefa fdfc // o42 c0
+fb42 fb2a fc8a fc6b fcdf // o42 c1
+00c0 ffe9 fee2 ff9a fd8c // o42 c2
+fc01 fb53 fc0a fbf8 fd3a // o42 c3
+fbcd fd38 0446 0300 01fb // o43 c0
+fc7e fc11 fdda fdaf 06d1 // o43 c1
+fc19 0048 0555 027f 02a9 // o43 c2
+fcc0 fc0d fbd8 fdd3 0764 // o43 c3
+02db ff15 0722 0371 f897 // o44 c0
+f998 fee9 083b fcaf 0842 // o44 c1
+0314 ff51 0725 03b5 f8b9 // o44 c2
+f899 febb 0742 fd13 0802 // o44 c3
+fc70 fdd7 fabf fdae 03b6 // o45 c0
+ffcf 016e 01fa 0277 03d2 // o45 c1
+fceb fd71 fae4 fe69 02ef // o45 c2
+00ba 01e1 015a 01dd 028d // o45 c3
+0588 0109 ff4e 048e 015a // o46 c0
+fd5a feee 056a 0305 004c // o46 c1
+05a3 00cb ffcf 0500 0197 // o46 c2
+fdad ff49 0455 03ce 0019 // o46 c3
+038f ffc5 0311 05fd fff9 // o47 c0
+fc02 fe59 03d3 0100 0132 // o47 c1
+04a7 fe24 0473 07bd ff82 // o47 c2
+fb4d fde5 0403 01ef 00cd // o47 c3
+000e fe46 fe91 fb07 090c // o48 c0
+02a5 032d fc51 02d9 fcd1 // o48 c1
+00a7 fee1 ff19 fd04 0515 // o48 c2
+ffbc 035d fb9f 026f fe6e // o48 c3
+051a 07b3 05f1 00b6 fb32 // o49 c0
+04d9 ff1b fc66 f8de fc94 // o49 c1
+04a1 0747 0570 ff2d fafe // o49 c2
+05be 0058 fad5 f851 fc53 // o49 c3
+0437 03d3 0347 007f fde0 // o50 c0
+052e 028c fd10 fcbd fa1f // o50 c1
+04ba 04ea 03b3 0108 fcda // o50 c2
+05da 02a0 fc13 fbff f937 // o50 c3
+fa3b ffa4 ff1e ff61 0667 // o51 c0
+00ab fe84 fd10 feb5 00cb // o51 c1
+fad6 ff90 00a5 ffff 0825 // o51 c2
+ffe0 fdb3 fd6a fed6 0288 // o51 c3
+fc10 fe7e fdaf 0083 0110 // o52 c0
+0021 013a fdd2 ffba 031c // o52 c1
+fbe7 fe41 fede 0031 0008 // o52 c2
+ff16 006f fd2c fe1b 01ee // o52 c3
+09a1 02f3 fd76 fb9d f673 // o53 c0
+fd61 fc26 fceb fb77 0144 // o53 c1
+085e 04c4 fe08 fbb9 f625 // o53 c2
+fd3c fc3f fd2a fbf3 01af // o53 c3
+01ce 00e8 027b 0165 03dc // o54 c0
+fdeb fbfd fc81 fde7 01bc // o54 c1
+0284 01de 0215 0127 04ff // o54 c2
+fdfa fc15 fdc4 ff49 00d9 // o54 c3
+00fc 092c feb4 f7cd fc21 // o55 c0
+08db ff34 f84c fdd3 0827 // o55 c1
+0017 090a feae f7e6 fc20 // o55 c2
+0a49 ffa5 f840 fdf2 070b // o55 c3
+0692 fee8 007b 012d f771 // o56 c0
+f994 ff33 0023 fd00 012d // o56 c1
+075a ffc8 0229 00cb f7c0 // o56 c2
+fa59 023f ff00 fcb8 0153 // o56 c3
+f9e7 ff1c 00fe fe8e 01ba // o57 c0
+003e 01b2 fee5 ff98 fe1f // o57 c1
+fa67 ff04 ffe8 fdb7 010b // o57 c2
+0038 02bc ff9b ff8f fdce // o57 c3
+fb8a fbc2 ff6b fdb5 fc92 // o58 c0
+fe81 fd45 0244 fe08 fafd // o58 c1
+fc12 fbe1 ffe9 fdce fcee // o58 c2
+fd7b fd08 020a fe9a fb67 // o58 c3
+fd45 feef ff3b ff72 002a // o59 c0
+034c 0305 021a 032b 0423 // o59 c1
+fd4e fec7 fecd ff3f 0042 // o59 c2
+0363 0361 01b8 032d 0405 // o59 c3
+0251 fff2 fdd9 ffee 02d2 // o60 c0
+fe2a feb8 0029 015a fbde // o60 c1
+014e ff0a fd5b 007b 0395 // o60 c2
+febb 001e ff5c 01f1 fb48 // o60 c3
+01bb 0222 0286 033f 045a // o61 c0
+fbb9 fc9a ff1a 00c1 00f8 // o61 c1
+0141 023d 030d 02fe 0428 // o61 c2
+fbf7 fcb6 fec1 001c ffd6 // o61 c3
+0366 fe4c 0447 fc2a fa3d // o62 c0
+ff86 0400 04fb 026d ffbe // o62 c1
+03d4 fe32 0492 fc2e fb2b // o62 c2
+005c 043c 047e 03a3 0006 // o62 c3
+ff32 fc28 0257 0751 02a3 // o63 c0
+f832 03f7 065c 013e fadf // o63 c1
+fd99 fcb6 02d9 07ff 0147 // o63 c2
+f863 0377 04f7 00db fa81 // o63 c3
+@0500 // stem_b
+ff43 // o00 -0.184265
+00b7 // o01 +0.178979
+016f // o02 +0.358370
+0102 // o03 +0.251628
+020c // o04 +0.511717
+0148 // o05 +0.320782
+00a1 // o06 +0.157407
+01c3 // o07 +0.440277
+00f4 // o08 +0.238131
+0028 // o09 +0.038623
+00f2 // o10 +0.236006
+00ac // o11 +0.167971
+01c2 // o12 +0.439204
+0144 // o13 +0.316787
+00af // o14 +0.170619
+0194 // o15 +0.394271
+ff39 // o16 -0.194113
+0065 // o17 +0.098829
+01fd // o18 +0.497428
+fef7 // o19 -0.259061
+010a // o20 +0.260070
+010c // o21 +0.262040
+018a // o22 +0.384732
+011d // o23 +0.277915
+00b0 // o24 +0.171820
+0017 // o25 +0.022870
+01d7 // o26 +0.459501
+00fa // o27 +0.244010
+003e // o28 +0.060611
+01f4 // o29 +0.487952
+0149 // o30 +0.321143
+fe7e // o31 -0.377361
+0022 // o32 +0.032819
+0151 // o33 +0.328996
+fec8 // o34 -0.304639
+ff7a // o35 -0.130776
+002c // o36 +0.042527
+ff8c // o37 -0.113160
+0132 // o38 +0.298687
+feeb // o39 -0.270091
+ffbb // o40 -0.067165
+ff6f // o41 -0.141643
+ff5c // o42 -0.160521
+0184 // o43 +0.378838
+0039 // o44 +0.055931
+ffe8 // o45 -0.023657
+0014 // o46 +0.019837
+fe1d // o47 -0.472158
+fecf // o48 -0.297943
+fee8 // o49 -0.273253
+ffa3 // o50 -0.091062
+ff74 // o51 -0.136532
+ff03 // o52 -0.247260
+0136 // o53 +0.302636
+fee7 // o54 -0.273947
+0120 // o55 +0.281558
+ff70 // o56 -0.140627
+ff2e // o57 -0.204643
+ff97 // o58 -0.102493
+0011 // o59 +0.016848
+ff10 // o60 -0.234057
+0257 // o61 +0.585368
+ff2b // o62 -0.207669
+fead // o63 -0.331513
+@0540 // head_w
+005d 007f 004a ffc1 ff89 // o0 c00
+00c5 0066 ff8f 002b ffc1 // o0 c01
+006e 00a8 ff18 ffb0 ffd1 // o0 c02
+003f fff9 009f ffa7 ff67 // o0 c03
+ffb1 014e feb4 004a fff8 // o0 c04
+0010 005d 007f ff84 ff9c // o0 c05
+ffe3 0002 ff89 ff98 00c0 // o0 c06
+0047 ffbc 0011 ff69 0071 // o0 c07
+fff9 ffbe ffa3 ffc5 0006 // o0 c08
+ff7a 007a 007c 0046 001e // o0 c09
+ff4e fff9 fff6 0048 0064 // o0 c10
+ffde ffcf 0015 0040 0019 // o0 c11
+ffae ff44 0131 0023 fff2 // o0 c12
+ffe7 ff79 005d 0020 ffa8 // o0 c13
+fff7 ffc0 ff31 004c 0035 // o0 c14
+ffcc 000b 004d 0057 0023 // o0 c15
+ffcd 004f fef7 fffe 0096 // o0 c16
+fff7 ffdb ffc5 ff94 ff7d // o0 c17
+002f 005d feef 00b7 000d // o0 c18
+fff0 ffe4 ffee 0004 0019 // o0 c19
+0035 00a6 002f ffa4 ffa2 // o0 c20
+ff80 fff0 00bf ff90 00a6 // o0 c21
+fff1 ffdb ffdb 0004 0053 // o0 c22
+ffe8 ffce ff89 00a1 000f // o0 c23
+fff6 000d 0004 ffbc ffb5 // o0 c24
+000b 0052 007a 0064 0018 // o0 c25
+0034 ffbc ff9a fff4 004f // o0 c26
+0037 002e 0024 0011 fff9 // o0 c27
+002f 0057 0070 0070 0035 // o0 c28
+ffa3 ffb3 ffbb ffcd ffdd // o0 c29
+004f 002a 0003 fff7 ffe9 // o0 c30
+0002 ff98 0013 00ae 001a // o0 c31
+001c 0023 002b 0031 0024 // o0 c32
+001c 0005 ffe3 ffd2 ffd2 // o0 c33
+ffe1 ffe0 ffde ffdb ffdb // o0 c34
+ffa1 ff7f 0009 0099 0061 // o0 c35
+fff9 fff2 ffef fff4 fffe // o0 c36
+ffa2 ffbd ffd0 0000 0033 // o0 c37
+fff3 fffb 0008 002a 003f // o0 c38
+ffda 0004 0022 ffe2 ffe2 // o0 c39
+ffe9 ffcf ffe0 000c 0028 // o0 c40
+002f ffdc ffaa 000a 003b // o0 c41
+001e 0015 0008 fffc ffef // o0 c42
+ffdb ffbd ffb0 ffac ffbc // o0 c43
+00e0 0018 ff66 0008 ffd4 // o0 c44
+0015 0024 0024 001f 0018 // o0 c45
+fff6 fffa 0013 0010 ffef // o0 c46
+005f 005e 005a 0049 0026 // o0 c47
+ffca ffd6 fffa 0016 000c // o0 c48
+fff5 ffe8 ffd7 ffce ffd3 // o0 c49
+ffb9 0002 0029 0029 fffe // o0 c50
+003f 004e 001c fff3 ffdf // o0 c51
+ffed ffe6 ffe2 ffe7 ffef // o0 c52
+0013 0019 0007 fff0 ffe3 // o0 c53
+001c ffea 0008 0027 ffe4 // o0 c54
+0025 0035 fffd ffcc ffe1 // o0 c55
+ffc1 ffad ffdb 0024 002b // o0 c56
+fffb fffe 0000 0000 0004 // o0 c57
+002b 0029 0029 0029 001f // o0 c58
+fff0 fff9 0016 0021 0028 // o0 c59
+ffee ffea ffe7 ffe3 ffe0 // o0 c60
+ffe9 ffec ffed ffec ffed // o0 c61
+0002 ffff fffe 0005 0008 // o0 c62
+0019 0039 0000 ffca ffe2 // o0 c63
+0070 079e f0ea 07b9 0081 // o0 c64
+0025 050a 0005 fa7d 002d // o0 c65
+ffb1 0019 008b 0077 000a // o1 c00
+ffdf 0044 ff58 ff0f 0009 // o1 c01
+003d ffa3 ff4f 006d 0035 // o1 c02
+0075 009b ff50 fffa ff97 // o1 c03
+0061 ff4e ffe8 0038 002f // o1 c04
+fff3 000e 0059 feb9 00fb // o1 c05
+ffd8 ffde ffa8 00a8 fffe // o1 c06
+ffcf ff91 0042 ffba 0081 // o1 c07
+0044 002d fff9 ffc4 ffb8 // o1 c08
+0098 fff6 0044 004f ff70 // o1 c09
+ffb9 0016 00f5 ff86 0013 // o1 c10
+0022 ffe7 ffcc 001c 001a // o1 c11
+fffd 009f 002f ff94 ff80 // o1 c12
+0032 ff7b ff95 0053 008f // o1 c13
+ffdf 0006 ff94 009c 0056 // o1 c14
+ffbc ffaa ffd2 0014 004a // o1 c15
+ff6d fff5 00b4 ff9e 0072 // o1 c16
+ffa1 ff98 ffa7 ffc3 0001 // o1 c17
+ff88 ff75 ffed 00a3 002a // o1 c18
+0026 0040 0046 0038 002c // o1 c19
+ff91 0002 0056 0061 002c // o1 c20
+fff3 ffcc 010a 005a ff8f // o1 c21
+0071 0053 ffb8 ff8c ffca // o1 c22
+001a 0029 ffce 00ad ff3f // o1 c23
+ffab ffc9 fffa 0004 ffed // o1 c24
+ffc7 ffc7 0009 0038 005b // o1 c25
+0071 0060 ffe1 ffa0 ffb7 // o1 c26
+0008 fff3 ffdc ffc5 ffb4 // o1 c27
+ffaf ffb7 fff8 003b 003c // o1 c28
+ffd2 ffdb 0011 002e 0047 // o1 c29
+ffef ffed ffc1 ffb1 ffc5 // o1 c30
+0083 0046 ff9a 0026 0054 // o1 c31
+fff1 fff4 fff6 0001 000d // o1 c32
+0022 0032 0030 001b 0005 // o1 c33
+ffc8 ffda ffea ffef 000a // o1 c34
+0056 ffc4 ff63 ffd6 0073 // o1 c35
+ffe5 ffed ffea fffa 0005 // o1 c36
+001c 0038 004e 0054 0055 // o1 c37
+003f 003b 0022 0012 0010 // o1 c38
+0001 ffd1 000b 0024 ffee // o1 c39
+000a ffe5 ffc5 ffc0 ffd9 // o1 c40
+001e 0049 ffe9 ffb3 fffc // o1 c41
+0027 0030 0035 0039 002a // o1 c42
+0030 0032 0010 fff6 ffec // o1 c43
+ff4c 0001 ff6e 001f 009c // o1 c44
+ffe5 ffe7 fff1 fffb fffc // o1 c45
+0010 fff6 fffb 001e 0019 // o1 c46
+0057 001a ffe2 ffc1 ffad // o1 c47
+ffff ffd3 ffcc ffe2 0001 // o1 c48
+0015 001b 0017 0004 fff5 // o1 c49
+ffb8 ff9a ffc8 0004 0046 // o1 c50
+0022 003c 0053 0055 0040 // o1 c51
+0014 0007 fffc ffed ffea // o1 c52
+0000 0016 0029 0021 000c // o1 c53
+0016 0014 ffd3 fff8 002b // o1 c54
+ffd9 000f 0036 000b ffda // o1 c55
+ffd8 ffa7 ff7c ff93 ffb9 // o1 c56
+fff6 fff9 fffb fffa fff9 // o1 c57
+000f 0015 0017 001c 001c // o1 c58
+ffb9 ffb1 ffb1 ffbd ffc7 // o1 c59
+ffeb fff2 fff8 ffff ffff // o1 c60
+0009 0008 0005 0008 000e // o1 c61
+000d 000c 000b 0007 000a // o1 c62
+ffcf 0002 003a 0010 ffd9 // o1 c63
+0013 fa9d 0012 050b 000f // o1 c64
+0090 07ac f097 07eb 0065 // o1 c65
+@07d4 // head_b
+fff4 // o0 -0.011503
+0009 // o1 +0.008594
+@07d6 // mu, gate_s
+2dea // mu = 11.478455
+29e0 // gate_s = 10.468640

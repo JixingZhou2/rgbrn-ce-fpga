@@ -1,0 +1,126 @@
+{
+  "defaults": {
+    "packet_limit": 0,
+    "packet_stride_samples": 0,
+    "max_samples": 0,
+    "timeout_ms": 0,
+    "flush_samples": 300,
+    "drain_cycles": 20000,
+    "record_bytes": 1048576,
+    "verbose_dumps": 0
+  },
+  "cases": [
+    {
+      "name": "m7_snr18_b000",
+      "packet_manifest": "../../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr18_b000/packet_manifest.json",
+      "stimulus": "../../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr18_b000/stimulus.txt",
+      "snr_db": 18.0,
+      "stimulus_sha256": "c0d3da6a9a940090db1cf04b5a3560b4f435aeedfb459208662f3b2521f51cfb"
+    },
+    {
+      "name": "m7_snr20_b000",
+      "packet_manifest": "../../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr20_b000/packet_manifest.json",
+      "stimulus": "../../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr20_b000/stimulus.txt",
+      "snr_db": 20.0,
+      "stimulus_sha256": "d09555b32a3be28e388a00b39fa132a05708f92b8e3803df462c22480434cc21"
+    },
+    {
+      "name": "m7_snr22_b000",
+      "packet_manifest": "../../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr22_b000/packet_manifest.json",
+      "stimulus": "../../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr22_b000/stimulus.txt",
+      "snr_db": 22.0,
+      "stimulus_sha256": "62dae1f5f6b5490b2cbdfd7376c6b392920ac23ea8b97da669309dbe28f5279b"
+    },
+    {
+      "name": "m7_snr25_b000",
+      "packet_manifest": "../../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr25_b000/packet_manifest.json",
+      "stimulus": "../../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr25_b000/stimulus.txt",
+      "snr_db": 25.0,
+      "stimulus_sha256": "7bfa491d63123d6ecf9566178db5b4b4b283c0d502cbffcd1c664c31d1d56f13"
+    },
+    {
+      "name": "m3_snr9_b000",
+      "packet_manifest": "../../../5_board/per_campaign/iq_cohort/mcs3_dense/stimuli/stage01_tgn_b_mcs3_dense_snr9_b000/packet_manifest.json",
+      "stimulus": "../../../5_board/per_campaign/iq_cohort/mcs3_dense/stimuli/stage01_tgn_b_mcs3_dense_snr9_b000/stimulus.txt",
+      "snr_db": 9.0,
+      "stimulus_sha256": "fcd987afb05bb22fca592dec829f0a1d0ba328f7ecde2794ce23e2a7ed86efae"
+    },
+    {
+      "name": "m3_snr10_b000",
+      "packet_manifest": "../../../5_board/per_campaign/iq_cohort/mcs3_200/stimuli/stage01_tgn_b_mcs3_snr10_b000/packet_manifest.json",
+      "stimulus": "../../../5_board/per_campaign/iq_cohort/mcs3_200/stimuli/stage01_tgn_b_mcs3_snr10_b000/stimulus.txt",
+      "snr_db": 10.0,
+      "stimulus_sha256": "595ff345c791772ad54120c2399590aac327c68a1b3e0edc0b82ce5389266213"
+    },
+    {
+      "name": "m3_snr11_b000",
+      "packet_manifest": "../../../5_board/per_campaign/iq_cohort/mcs3_dense/stimuli/stage01_tgn_b_mcs3_dense_snr11_b000/packet_manifest.json",
+      "stimulus": "../../../5_board/per_campaign/iq_cohort/mcs3_dense/stimuli/stage01_tgn_b_mcs3_dense_snr11_b000/stimulus.txt",
+      "snr_db": 11.0,
+      "stimulus_sha256": "d8b328f5b344333389367b02ad4d2bc33b4afd48731d3dd7577e699aefe96a82"
+    },
+    {
+      "name": "m3_snr13_b000",
+      "packet_manifest": "../../../5_board/per_campaign/iq_cohort/mcs3_dense/stimuli/stage01_tgn_b_mcs3_dense_snr13_b000/packet_manifest.json",
+      "stimulus": "../../../5_board/per_campaign/iq_cohort/mcs3_dense/stimuli/stage01_tgn_b_mcs3_dense_snr13_b000/stimulus.txt",
+      "snr_db": 13.0,
+      "stimulus_sha256": "52379412d21bb6579b5c95023b030d6cd896505ce5d58ade4a43e8faedd3aab5"
+    },
+    {
+      "name": "m7_snr18_b001",
+      "packet_manifest": "../../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr18_b001/packet_manifest.json",
+      "stimulus": "../../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr18_b001/stimulus.txt",
+      "snr_db": 18.0,
+      "stimulus_sha256": "dae56109ad651bce1d79943f7a3de2ce736cc4cecd4fb3a0ef08ecee79117642"
+    },
+    {
+      "name": "m7_snr20_b001",
+      "packet_manifest": "../../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr20_b001/packet_manifest.json",
+      "stimulus": "../../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr20_b001/stimulus.txt",
+      "snr_db": 20.0,
+      "stimulus_sha256": "5bcb76ce53922dfbdf76f4384a1f4cc597c56a7167a0cf578f7b195aa857d415"
+    },
+    {
+      "name": "m7_snr22_b001",
+      "packet_manifest": "../../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr22_b001/packet_manifest.json",
+      "stimulus": "../../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr22_b001/stimulus.txt",
+      "snr_db": 22.0,
+      "stimulus_sha256": "50bc18615ba71c550b87fe6dc317bf473ca5b79c3b114713d56578ede216735f"
+    },
+    {
+      "name": "m7_snr25_b001",
+      "packet_manifest": "../../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr25_b001/packet_manifest.json",
+      "stimulus": "../../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr25_b001/stimulus.txt",
+      "snr_db": 25.0,
+      "stimulus_sha256": "da7d895c642dcd6c03e6f1c241f6f4e06dd76c0663f75548365cb0c04e9297d4"
+    },
+    {
+      "name": "m3_snr9_b001",
+      "packet_manifest": "../../../5_board/per_campaign/iq_cohort/mcs3_dense/stimuli/stage01_tgn_b_mcs3_dense_snr9_b001/packet_manifest.json",
+      "stimulus": "../../../5_board/per_campaign/iq_cohort/mcs3_dense/stimuli/stage01_tgn_b_mcs3_dense_snr9_b001/stimulus.txt",
+      "snr_db": 9.0,
+      "stimulus_sha256": "4fb8d39ea043742ca944cffca4254e1a3154fdb9d25bee4779e13fe952e30c67"
+    },
+    {
+      "name": "m3_snr10_b001",
+      "packet_manifest": "../../../5_board/per_campaign/iq_cohort/mcs3_200/stimuli/stage01_tgn_b_mcs3_snr10_b001/packet_manifest.json",
+      "stimulus": "../../../5_board/per_campaign/iq_cohort/mcs3_200/stimuli/stage01_tgn_b_mcs3_snr10_b001/stimulus.txt",
+      "snr_db": 10.0,
+      "stimulus_sha256": "7cfe4730dd5e640f5455a71c13dbc9304b4c5224497a4edf6477aac9ca1e1ae4"
+    },
+    {
+      "name": "m3_snr11_b001",
+      "packet_manifest": "../../../5_board/per_campaign/iq_cohort/mcs3_dense/stimuli/stage01_tgn_b_mcs3_dense_snr11_b001/packet_manifest.json",
+      "stimulus": "../../../5_board/per_campaign/iq_cohort/mcs3_dense/stimuli/stage01_tgn_b_mcs3_dense_snr11_b001/stimulus.txt",
+      "snr_db": 11.0,
+      "stimulus_sha256": "26d14e4a7c09dc23a49c20942413a45b9d66f91daaa04eb79b6569089bdb0b1a"
+    },
+    {
+      "name": "m3_snr13_b001",
+      "packet_manifest": "../../../5_board/per_campaign/iq_cohort/mcs3_dense/stimuli/stage01_tgn_b_mcs3_dense_snr13_b001/packet_manifest.json",
+      "stimulus": "../../../5_board/per_campaign/iq_cohort/mcs3_dense/stimuli/stage01_tgn_b_mcs3_dense_snr13_b001/stimulus.txt",
+      "snr_db": 13.0,
+      "stimulus_sha256": "170b01e38eaaac1b8e664e4d2dc405ba935018b08dbfdf140b9a4e590d570879"
+    }
+  ]
+}

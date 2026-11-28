@@ -1,0 +1,5 @@
+method,macro_linear_nmse_db,macro_weighting,sample_count,unique_channels
+ls,-11.921065225322922,equal_SNR_linear_means_then_dB,13824,13824
+RG-BRN-TGnB,-17.58089554669143,equal_SNR_linear_means_then_dB,13824,13824
+RG-BRN-Bonly,-17.58089554669143,equal_SNR_linear_means_then_dB,13824,13824
+RG-BRN-MixedAF,-19.970232839295214,equal_SNR_linear_means_then_dB,13824,13824

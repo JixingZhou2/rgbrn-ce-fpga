@@ -1,0 +1,23 @@
+{
+  "ls": {
+    "mode": 0,
+    "label": "LS",
+    "checkpoint": "results/receiver_tgnb_v3_20261008/model/best.pt",
+    "weights": "results/receiver_tgnb_v3_20261008/evaluation/cpp_export/receiver_checkpoint_weights.h",
+    "cpp_report": "results/receiver_tgnb_v3_20261008/evaluation/cpp_check/reference_check__zlg165z/report.json"
+  },
+  "original_openwifi": {
+    "mode": -1,
+    "label": "Original openwifi CE",
+    "checkpoint": "results/receiver_tgnb_v3_20261008/model/best.pt",
+    "weights": "results/receiver_tgnb_v3_20261008/evaluation/cpp_export/receiver_checkpoint_weights.h",
+    "cpp_report": "results/receiver_tgnb_v3_20261008/evaluation/cpp_check/reference_check__zlg165z/report.json"
+  },
+  "binary_cpp": {
+    "mode": 1,
+    "label": "TGn-B V3",
+    "checkpoint": "results/receiver_tgnb_v3_20261008/model/best.pt",
+    "weights": "results/receiver_tgnb_v3_20261008/evaluation/cpp_export/receiver_checkpoint_weights.h",
+    "cpp_report": "results/receiver_tgnb_v3_20261008/evaluation/cpp_check/reference_check__zlg165z/report.json"
+  }
+}

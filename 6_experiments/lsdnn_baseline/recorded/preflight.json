@@ -1,0 +1,45 @@
+{
+  "started_utc": "2026-11-26T07:36:14.279002+00:00",
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.14.0+cu130",
+    "numpy": "2.5.2",
+    "cuda_runtime": "13.0",
+    "gpu": "Quadro RTX 8000"
+  },
+  "own_source_sha256": {
+    "train_mlp.py": "44880cec213acd92337c9a8204bb238b820bebfe7332e130b65146f8c71c8c4b",
+    "mlp_model.py": "269ed3643d592516a9fd143eae2bf659286dfc11fc9ed52d924c6c72bce31e55"
+  },
+  "note": "file bytes hashed only; no dataset content is loaded in this mode",
+  "sha256": {
+    "results/receiver_tgnb_v3_20261008/data/train/dataset.npz": "e5f87c1e143fdae25dcc45b976aecd875643b0864ef65af227dd0fe31ccfff17",
+    "results/receiver_tgnb_v3_20261008/data/val/dataset.npz": "a71ce914841036c4d5a7df6974fb43e99604b135407cb8f3cb7bc6cfde6f5657",
+    "paper_experiments/data.py": "322cb3fb8756a55f87f3075591d9d435eac628ecfb1cfde43d6fad86ac479fa0",
+    "paper_experiments/models.py": "0475eb4b3b4b52f38ca702e1998c81b89f858c6b2419effebe5012ec6d16e2fb",
+    "paper_experiments/training.py": "8c86038a0ec325a810a01e70e762c5ed259d14bd1e71871749ca1fe46416789d",
+    "paper_experiments/metrics.py": "4baee067f63db39d4cbb6db2862c7b241e1ff9951d0a679bec6a084772653a68",
+    "results/receiver_tgnb_v3_20261008/data/test/dataset.npz": "ff2680797d7157ee9603b30d48908e32428888e4a0a92c7ef4feae800e173e5d",
+    "results/tgn_generalization_20261123/data/mixed/test/dataset.npz": "642b973a7949c915f4cfb8352851920fea9ab73cc811e69d9e91686fb5ed943e",
+    "results/tgn_generalization_20261123/eval/af_test/per_sample_errors.csv": "88e35436c797b2caf43dc7244e4196e66c64ecf225e41bfffe3f65f10db585a9",
+    "results/receiver_tgnb_v3_20261008/model/best.pt": "b329c62f521a059c60065477a66b6192636bebc4d69c220471132438f74876ca",
+    "scripts/evaluate_tgnb_receiver_model.py": "54212922ada4151511ce4da55d370d32cb82eb2cb2d9dff7759e48be25a9d300",
+    "verification/tcas1_new_ablation_20261125/scripts/run_job.py": "309c81d664d4a8b635526273448dfe4741d827b9bf9976c9a343b3c522312f3a",
+    "verification/tcas1_new_ablation_20261125/scripts/evaluate_ckpt.py": "87622f5d270a187f16a070f4cd92627340f0fbdf7f5de0ce30ad725d484db8f1",
+    "verification/tcas1_new_ablation_20261125/scripts/stress_phase.py": "cd8f9c4e839daa02454d6911dd9d9c884eb23b66c62b43c730a3fad82c96f3c2",
+    "verification/tcas1_new_ablation_af_20261126/eval_af_zero_shot.py": "42162a8dba80af85020f14359c180cc0087562312ef81027ff33ae1fbc04cf16"
+  },
+  "variants": {
+    "lsdnn1": {
+      "params": 10972,
+      "macs": 10816,
+      "fp32_bytes": 43888
+    },
+    "lsdnn2": {
+      "params": 32760,
+      "macs": 32448,
+      "fp32_bytes": 131040
+    }
+  },
+  "finished_utc": "2026-11-26T07:36:14.609632+00:00"
+}

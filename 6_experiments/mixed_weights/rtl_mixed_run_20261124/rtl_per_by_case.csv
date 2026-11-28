@@ -1,0 +1,4 @@
+case,scenario,mcs,snr_db,transmitted_packets,packet_errors,packet_successes,per,detected_packets,header_ok_packets,psdu_complete_packets,payload_bit_errors,payload_observed_bits,payload_transmitted_bits,payload_ber,payload_coverage,ce_runs,sim_seconds
+m3_snr11_b000,tgn_b,3,11.0,10,0,10,0.0,10,10,10,0,9920,9920,0.0,1.0,10,1080.91
+m3_snr13_b000,tgn_b,3,13.0,10,0,10,0.0,10,10,10,0,9920,9920,0.0,1.0,10,1082.48
+m7_snr22_b000,tgn_b,7,22.0,10,2,8,0.2,10,10,10,110,9920,9920,0.011088709677419355,1.0,10,906.75

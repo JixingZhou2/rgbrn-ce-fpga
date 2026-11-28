@@ -1,0 +1,12 @@
+{
+  "model": "binary",
+  "gate": "pc",
+  "channels": 64,
+  "blocks": 7,
+  "dilation": "mixed",
+  "uniform_dilation": 1,
+  "padding": "circular",
+  "fixed_gate": 0.5,
+  "mlp_width": 128,
+  "mlp_depth": 2
+}

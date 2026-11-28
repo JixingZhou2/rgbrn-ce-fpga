@@ -1,0 +1,60 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sat Nov 21 22:12:16 2026
+| Host         : <HOST> running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 4 -file <WS>/openwifi-hw-cf2r2/results/jtag_full_200/utilization_hier_impl.rpt
+| Design       : system_wrapper
+| Device       : xczu9eg-ffvb1156-2-e
+| Speed File   : -2
+| Design State : Routed
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------------------------------------+----------------------------------------------------------+------------+------------+---------+------+--------+--------+--------+------+------------+
+|                        Instance                        |                          Module                          | Total LUTs | Logic LUTs | LUTRAMs | SRLs |   FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++--------------------------------------------------------+----------------------------------------------------------+------------+------------+---------+------+--------+--------+--------+------+------------+
+| system_wrapper                                         |                                                    (top) |     217928 |     203330 |    9555 | 5043 | 218881 |    146 |   1087 |    0 |       1731 |
+|   (system_wrapper)                                     |                                                    (top) |          0 |          0 |       0 |    0 |      0 |      0 |      0 |    0 |          0 |
+|   dbg_hub                                              |                                                  dbg_hub |        436 |        416 |      20 |    0 |    741 |      0 |      0 |    0 |          0 |
+|     inst                                               |                               dbg_hub_xsdbm_v3_0_5_xsdbm |        436 |        416 |      20 |    0 |    741 |      0 |      0 |    0 |          0 |
+|       BSCANID.u_xsdbm_id                               |                            dbg_hub_xsdbm_v3_0_5_xsdbm_id |        436 |        416 |      20 |    0 |    741 |      0 |      0 |    0 |          0 |
+|         SWITCH_N_EXT_BSCAN.bscan_switch                |                        dbg_hub_xsdbm_v3_0_5_bscan_switch |        122 |        122 |       0 |    0 |    125 |      0 |      0 |    0 |          0 |
+|         CORE_XSDB.UUT_MASTER                           |                           dbg_hub_xsdbm_v3_0_5_icon2xsdb |        265 |        245 |      20 |    0 |    554 |      0 |      0 |    0 |          0 |
+|   system_i                                             |                                                   system |     217493 |     202915 |    9535 | 5043 | 218140 |    146 |   1087 |    0 |       1731 |
+|     axi_dma_0                                          |                                       system_axi_dma_0_0 |       1561 |       1435 |       8 |  118 |   2321 |      2 |      1 |    0 |          0 |
+|       U0                                               |                               system_axi_dma_0_0_axi_dma |       1561 |       1435 |       8 |  118 |   2321 |      2 |      1 |    0 |          0 |
+|         INCLUDE_MM2S_SOF_EOF_GENERATOR.I_MM2S_DMA_MNGR |                     system_axi_dma_0_0_axi_dma_mm2s_mngr |         17 |         17 |       0 |    0 |     76 |      0 |      0 |    0 |          0 |
+|         INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR |                     system_axi_dma_0_0_axi_dma_s2mm_mngr |         32 |         32 |       0 |    0 |    104 |      0 |      0 |    0 |          0 |
+|         I_AXI_DMA_REG_MODULE                           |                    system_axi_dma_0_0_axi_dma_reg_module |        137 |        137 |       0 |    0 |    265 |      0 |      0 |    0 |          0 |
+|         I_PRMRY_DATAMOVER                              |                         system_axi_dma_0_0_axi_datamover |       1357 |       1231 |       8 |  118 |   1838 |      2 |      1 |    0 |          0 |
+|     iq_ctrl                                            |                                         system_iq_ctrl_0 |        183 |        183 |       0 |    0 |    185 |      0 |      0 |    0 |          0 |
+|       U0                                               |                           system_iq_ctrl_0_axi_bram_ctrl |        183 |        183 |       0 |    0 |    185 |      0 |      0 |    0 |          0 |
+|         gext_inst.abcv4_0_ext_inst                     |                       system_iq_ctrl_0_axi_bram_ctrl_top |        183 |        183 |       0 |    0 |    185 |      0 |      0 |    0 |          0 |
+|     jtag_axi_0                                         |                                      system_jtag_axi_0_0 |       3671 |       1103 |    2560 |    8 |   1935 |      6 |      0 |    0 |          0 |
+|       inst                                             |            system_jtag_axi_0_0_jtag_axi_v1_2_23_jtag_axi |       3671 |       1103 |    2560 |    8 |   1935 |      6 |      0 |    0 |          0 |
+|         jtag_axi_engine_u                              |     system_jtag_axi_0_0_jtag_axi_v1_2_23_jtag_axi_engine |       3614 |       1046 |    2560 |    8 |   1764 |      6 |      0 |    0 |          0 |
+|         axi_bridge_u                                   |          system_jtag_axi_0_0_jtag_axi_v1_2_23_axi_bridge |         58 |         58 |       0 |    0 |    171 |      0 |      0 |    0 |          0 |
+|     ofdm_rx_dma_bridge_0                               |                            system_ofdm_rx_dma_bridge_0_0 |       1776 |       1168 |     608 |    0 |    712 |      0 |      0 |    0 |          0 |
+|       inst                                             |         system_ofdm_rx_dma_bridge_0_0_ofdm_rx_dma_bridge |       1776 |       1168 |     608 |    0 |    712 |      0 |      0 |    0 |          0 |
+|         (inst)                                         |         system_ofdm_rx_dma_bridge_0_0_ofdm_rx_dma_bridge |        430 |        430 |       0 |    0 |    591 |      0 |      0 |    0 |          0 |
+|         g_src[3].u_fifo                                |                 system_ofdm_rx_dma_bridge_0_0_brg_fifo_2 |        488 |        456 |      32 |    0 |     10 |      0 |      0 |    0 |          0 |
+|         g_src[4].u_fifo                                |   system_ofdm_rx_dma_bridge_0_0_brg_fifo__parameterized0 |         83 |         19 |      64 |    0 |     14 |      0 |      0 |    0 |          0 |
+|         g_src[5].u_fifo                                | system_ofdm_rx_dma_bridge_0_0_brg_fifo__parameterized0_3 |         79 |         15 |      64 |    0 |     14 |      0 |      0 |    0 |          0 |
+|         u_in_fifo                                      |   system_ofdm_rx_dma_bridge_0_0_brg_fifo__parameterized1 |         85 |         45 |      40 |    0 |     14 |      0 |      0 |    0 |          0 |
+|         u_out_fifo                                     |   system_ofdm_rx_dma_bridge_0_0_brg_fifo__parameterized2 |        447 |        159 |     288 |    0 |     29 |      0 |      0 |    0 |          0 |
+|     openofdm_rx_0                                      |                                   system_openofdm_rx_0_0 |     202266 |     192414 |    5021 | 4831 | 202726 |     10 |   1086 |    0 |       1731 |
+|       inst                                             |                       system_openofdm_rx_0_0_openofdm_rx |     202266 |     192414 |    5021 | 4831 | 202726 |     10 |   1086 |    0 |       1731 |
+|         (inst)                                         |                       system_openofdm_rx_0_0_openofdm_rx |          0 |          0 |       0 |    0 |      0 |      0 |      0 |    0 |          0 |
+|         dot11_i                                        |                             system_openofdm_rx_0_0_dot11 |     201774 |     191930 |    5013 | 4831 | 202060 |     10 |   1086 |    0 |       1731 |
+|         openofdm_rx_s_axi_i                            |                 system_openofdm_rx_0_0_openofdm_rx_s_axi |        299 |        299 |       0 |    0 |    423 |      0 |      0 |    0 |          0 |
+|         signal_watchdog_inst                           |                   system_openofdm_rx_0_0_signal_watchdog |        205 |        197 |       8 |    0 |    233 |      0 |      0 |    0 |          0 |
+|     psfree_status_0                                    |                                 system_psfree_status_0_0 |         67 |         67 |       0 |    0 |    192 |      0 |      0 |    0 |          0 |

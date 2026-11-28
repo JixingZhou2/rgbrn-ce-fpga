@@ -1,0 +1,85 @@
+# s4_smoke.xsdb -- stage 4: smoke case m7_snr22_b000 on the g3 design (plan phase 6).
+#
+#   xsdb.bat s4_smoke.xsdb [-live] [-check-only] [-prior g3] [-iq <file>]
+#   (or run_stage.ps1 -Stage s4 [-Live], which also runs compare_ce_h.py on the records).
+#   Without -live this is a DRY RUN. Needs s3 PASS (state/g3_loaded.txt).
+#
+# Order: PS checks, configuration status, PL-TAP heartbeat; bridge ID and idle/ready reads; load the IQ file
+# (16,200 samples, SHA-256 checked) to 0x60000000 and read all of it back; poison 64 KiB of the record
+# buffer; DMA reset; tb_system.sv register order with REC_MASK 0xBE, DRAIN 20,000; wait for END and S2MM;
+# read counters and records. PASS: SAMPLES 16200, PKTS 10, FCS_OK 8, DROPS 0, UNDERFLOW 0, RECORDS 2701,
+# S2MM_LENGTH 21608, record file SHA-256 equal to the RTL model_records.txt (61fc5ef8...), 1,280 CSI records.
+
+set bu_here [file dirname [file normalize [info script]]]
+foreach bu_f {bu_regs bu_common bu_hw bu_checks bu_bscan bu_run} { source [file join $bu_here lib $bu_f.tcl] }
+set bu_args [expr {[info exists argv] ? $argv : ""}]
+if {[llength $bu_args] && [file normalize [lindex $bu_args 0]] eq [file normalize [info script]]} {
+    set bu_args [lrange $bu_args 1 end]
+}
+
+::bu::main s4 $bu_here $bu_args {
+    ::bu::begin_session
+    ::bu::require [expr {[::bu::state_read g3_loaded] ne "" && [::bu::state_read last_programmed] eq "g3"}] "s3 loaded g3 and passed (state/g3_loaded.txt)"
+    set prior [::bu::resolve_prior {g3}]
+    set iq [expr {$::bu::o(iq) ne "" ? [file normalize $::bu::o(iq)] : [file join $::bu::here $::bu::art::iq_rel]}]
+    ::bu::verify_sha $iq $::bu::art::iq_sha "smoke IQ load file"
+
+    ::bu::log "---- checks (no PL access) ----"
+    ::bu::gate_reset
+    ::bu::ps_checks_after_program g3
+    ::bu::check_config "g3 loaded"
+    set hb [::bu::bscan_heartbeat 4000 {1} s4]
+    ::bu::require [dict get $hb ok] "heartbeat healthy and bridge not playing"
+    ::bu::gate_pass hb
+
+    if {$::bu::o(check_only)} {
+        ::bu::log "check-only: no PL or DDR access"
+    } else {
+        ::bu::atb_arm
+        ::bu::pl_open g3
+        set id [::bu::pl_rd [expr {$::bu::reg::BRG + 0x3C}] "bridge ID"]
+        ::bu::atb_check "bridge ID read"
+        ::bu::require [expr {$id == $::bu::reg::BRG_ID}] "bridge ID [::bu::hex $::bu::reg::BRG_ID]"
+        ::bu::require [expr {[::bu::pl_rd [expr {$::bu::reg::RX + 0x7C}] "openofdm_rx revision"] == $::bu::reg::RX_REV}] "receiver revision"
+        ::bu::g3_ready_reads
+
+        set exp $::bu::art::smoke
+        set ns [dict get $exp samples]
+        ::bu::log "---- load stimulus ----"
+        ::bu::ddr_wr_file $::bu::reg::iq_base $iq $ns "$ns IQ words of m7_snr22_b000"
+        set rb [file join $::bu::rundir iq_readback.bin]
+        ::bu::ddr_rd_file $::bu::reg::iq_base $rb $ns "full read-back"
+        set f [open $iq rb] ; set a [read $f] ; close $f
+        set f [open $rb rb] ; set b [read $f] ; close $f
+        ::bu::require [expr {$a eq $b}] "IQ buffer read-back identical ([string length $b] bytes)"
+        set pf [file join $::bu::rundir poison_64k.bin]
+        set f [open $pf wb] ; puts -nonewline $f [string repeat [binary format i 0xDEADBEEF] 16384] ; close $f
+        ::bu::ddr_wr_file $::bu::reg::rec_base $pf 16384 "poison 64 KiB of the record buffer"
+
+        ::bu::log "---- run (REC_MASK 0xBE, DRAIN 20000) ----"
+        set res [::bu::playback $ns 0xBE 20000 0 5000 $::bu::reg::rec_bytes]
+        set bad {}
+        foreach {k key} {samples samples pkts pkts fcs_ok fcs_ok drops drops underflow underflow records records s2mm_bytes s2mm_bytes} {
+            set got [dict get $res $k]
+            ::bu::log "  $k = $got (expected [dict get $exp $key])"
+            if {$got != [dict get $exp $key]} { lappend bad "$k $got" }
+        }
+        set nb [dict get $res s2mm_bytes]
+        ::bu::require [expr {$nb > 0 && $nb % 8 == 0 && $nb <= 65536}] "S2MM length usable for the record dump ($nb bytes)"
+        set rbin [file join $::bu::rundir m7_snr22_b000_records.bin]
+        ::bu::ddr_rd_file $::bu::reg::rec_base $rbin [expr {$nb / 4}] "records written by the DMA"
+        set rtxt [file join $::bu::rundir m7_snr22_b000_records.txt]
+        set hist [::bu::decode_records $rbin $rtxt]
+        ::bu::log "  record types (type count): $hist"
+        set sha [::bu::sha256 $rtxt]
+        ::bu::log "  record file SHA-256 $sha"
+        set csi [expr {[dict exists $hist 5] ? [dict get $hist 5] : 0}]
+        if {$csi != [dict get $exp csi_words]} { lappend bad "CSI records $csi" }
+        if {$sha ne $::bu::art::rec_sha} { lappend bad "record SHA-256" }
+        if {[llength $bad] && [dict get $res fcs_ok] != [dict get $exp fcs_ok]} {
+            ::bu::log "  hint: an expired Viterbi evaluation window changes FCS results; rerun s3 (reprograms) and repeat"
+        }
+        ::bu::require [expr {[llength $bad] == 0}] "smoke case matches the RTL model (mismatches: $bad)"
+        ::bu::state_write s4_pass "[::bu::ts] m7_snr22_b000 matches model_records.txt"
+    }
+}

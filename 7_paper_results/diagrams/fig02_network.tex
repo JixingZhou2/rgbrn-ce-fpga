@@ -1,0 +1,249 @@
+﻿\documentclass[tikz,border=1pt]{standalone}
+\input{figcommon}
+% keep math sub/superscripts >= 6 pt at print size (figure-local; figcommon untouched)
+\DeclareMathSizes{7}{7}{6.1}{6.1}\DeclareMathSizes{6.2}{6.2}{6.1}{6.1}\DeclareMathSizes{8}{8}{6.3}{6.3}\DeclareMathSizes{9}{9}{6.5}{6.5}
+% ---------------------------------------------------------------------------
+% fig02_network (v3) : RG-BRN network diagram (double column, 7.16 in).
+%   (a) data path: input -> stem -> 7 residual blocks -> BN -> concat -> head -> blend/rescale,
+%       with the reliability path (heavy purple) entering only the head concat
+%       and the (1-g) multiplier.  The gate box carries the g-vs-SNR curve as its glyph
+%       (area under the curve = g; area above = 1-g = correction).
+%       Notation of Sec. III: u_i = H_i/rho, b~ = (u1+u2)/2, F, Delta~ = Head([F, g b~]).
+%   (b) one residual block expanded (8 parallel dilated binary branches per conv) and one branch
+%       drawn on the channels x bins grid (all 64 channels read at taps n-d, n, n+d).
+% No text-only panels: counts are labels on the element they quantify.
+% Colours (same encoding as fig01): blue = 1-bit datapath, ink = main stream and bypasses,
+% purple = real-valued blocks, operators and shortcut; heavy purple line = reliability path.
+% ---------------------------------------------------------------------------
+\tikzset{
+  flowP/.style={->,draw=cInk,line width=0.7pt},                  % real-valued main stream
+  flowK/.style={->,draw=cBlue,line width=1.1pt},
+  flowA/.style={->,draw=cPurple,line width=1.4pt,>={Stealth[length=3.8pt,width=3.6pt]}},  % reliability path (heavy: grayscale cue)
+  flowAs/.style={->,draw=cPurple,line width=1.0pt,>={Stealth[length=3.4pt,width=3.0pt]}},
+  lnP/.style={draw=cInk,line width=0.7pt},
+  lnK/.style={draw=cBlue,line width=1.1pt},
+  shp/.style={font=\fA,text=cGrey,inner sep=0.3pt},
+  rbox/.style={ref,minimum height=0.90cm},
+  bbox/.style={blk,fill=mBlue,minimum height=0.90cm},
+  kb/.style={blk,fill=mBlue},   % 1-bit node (darker tint also separates it from real-valued nodes in grayscale)
+  gbox/.style={ref,line width=1.2pt,minimum height=1.05cm},
+  op/.style={circle,draw=cPurple,fill=white,text=cPurple,line width=0.7pt,minimum size=0.34cm,inner sep=0pt,font=\fL},
+  lab/.style={font=\fA,inner sep=0.6pt,fill=white},
+  cnt/.style={font=\fA,inner sep=0.5pt,anchor=north},     % count label under the element it quantifies
+}
+% macro: 8 parallel dilated binary branches; #1 id, #2 x of boxes, #3 dilation list
+\newcommand{\dilstack}[3]{%
+  \pgfmathsetmacro{\dxb}{#2-0.25}%
+  \pgfmathsetmacro{\dxo}{#2+0.90+0.25}%
+  \foreach \d [count=\i from 0] in {#3}{%
+    \pgfmathsetmacro{\yy}{\ym+(3.5-\i)*\bp}%
+    \node[kb,minimum width=0.90cm,minimum height=0.27cm,inner sep=0.4pt,font=\fA,anchor=west,rounded corners=1pt] (c#1b\i) at (#2,\yy) {$d{=}\d$};%
+    \draw[flowK,line width=0.6pt,>={Stealth[length=2.2pt,width=1.8pt]}] (\dxb,\yy) -- (c#1b\i.west);%
+    \draw[lnP,line width=0.6pt] (c#1b\i.east) -- (\dxo,\yy);%
+  }%
+  \draw[lnK] (\dxb,{\ym+3.5*\bp}) -- (\dxb,{\ym-3.5*\bp});%
+  \draw[lnP] (\dxo,{\ym+3.5*\bp}) -- (\dxo,{\ym-3.5*\bp});%
+  \node[align=center,anchor=south,inner sep=0.5pt] at ({(\dxb+\dxo)/2},{\ym+3.5*\bp+0.20}) {\fL\textbf{binary dilated conv #1}\\[-1pt]{\fA 8 branches $\cdot$ 12,288 1-bit weights}};%
+}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+%% ======================================================================
+%% (a) data path
+%% ======================================================================
+\begin{scope}[yshift=-0.60cm]
+\node[ttl] at (0,8.52) {(a)};
+
+\def\yb{5.92}     % backbone centre line
+\def\yG{7.82}     % gate lane centre line
+\def\yGB{6.89}    % g*base lane
+\def\yBY{5.03}    % base bypass lane
+\def\yRM{4.77}    % rho (rms) lane
+\def\gl{0.85cm}   % gap that carries a tensor-shape label
+\def\gs{0.28cm}   % gap without label
+
+% --- backbone boxes (one row, positioning) -------------------------------------
+\node[rbox,minimum width=1.30cm,anchor=west] (i0) at (0,\yb) {L-LTF FFT\\[-1pt]{\fA $y_1,y_2$, INT16}};
+\node[rbox,minimum width=1.45cm,right=\gs of i0] (i1) {LS: $\times$training sign\\[-1pt]{\fA $H_1,H_2$}};
+\node[rbox,minimum width=1.70cm,right=\gs of i1] (i2) {RMS normalize\\[-1pt]{\fA $u_i=H_i/\rho$}};
+\node[rbox,minimum width=1.15cm,right=\gl of i2] (st) {stem\\[-1pt]{\fA conv $k{=}5$}\\[-1pt]{\fA $4\!\to\!64$}};
+\node[bbox,minimum width=2.05cm,line width=1.1pt,right=\gl of st] (bl) {$7\times$ residual block\\[-1pt]{\fA 14 binary convs}\\[-1pt]{\fA real shortcut, see (b)}};
+\node[rbox,minimum width=0.65cm,right=\gl of bl] (bn) {BN};
+\node[ref,minimum width=0.26cm,minimum height=0.90cm,inner sep=0pt,right=0.36cm of bn] (cat) {};
+\node[font=\fA,rotate=90,inner sep=0pt] at (cat) {concat};
+\node[rbox,minimum width=1.10cm,right=\gl of cat] (hd) {head\\[-1pt]{\fA conv $k{=}5$}\\[-1pt]{\fA $66\!\to\!2$}};
+\node[op,right=\gl of hd] (mg) {$\times$};
+\node[op,right=0.32cm of mg] (pl) {$+$};
+\node[op,right=0.32cm of pl] (mr) {$\times$};
+\node[neu,minimum width=1.10cm,minimum height=0.90cm,right=0.29cm of mr] (ho) {$\widehat{H}$\\[-1pt]{\fA 64 cplx,}\\[-1pt]{\fA 52 active}};
+\node[font=\fA,inner sep=0.6pt,anchor=west,text=cPurple] at ([xshift=0.06cm,yshift=0.26cm]mg.north) {$1\!-\!g$};  % on the gate wire
+
+% --- element counts attached to the elements they quantify ----------------------
+\node[cnt] at ([yshift=-0.06cm]st.south) {1,280 weights};
+\node[cnt] at ([yshift=-0.06cm]bl.south) {172,032 weights};
+\node[cnt] at ([yshift=-0.06cm]hd.south) {660 weights};
+
+% --- backbone arrows (real-valued stream = ink, as in fig01) -------------------
+\draw[flowP] (i0.east) -- (i1.west);
+\draw[flowP] (i1.east) -- (i2.west);
+\draw[flowP] (i2.east) -- node[shp,above] {4$\times$64} (st.west);
+\draw[flowP] (st.east) -- node[shp,above] {64$\times$64} (bl.west);
+\draw[flowP] (bl.east) -- node[shp,above] {64$\times$64} (bn.west);
+\draw[flowP] (bn.east) -- node[shp,above=0.9pt,text=cInk] {$F$} (cat.west);
+\draw[flowP] (cat.east) -- node[shp,above] {66$\times$64} (hd.west);
+\draw[flowP] (hd.east) -- node[shp,above] {2$\times$64} node[shp,below=1pt,text=cInk] {$\tilde\Delta$} (mg.west);
+\draw[flowP] (mg.east) -- (pl.west);
+\draw[flowP] (pl.east) -- (mr.west);
+\draw[flowP] (mr.east) -- (ho.west);
+
+% --- reliability path (heavy purple): proxy -> g -------------------------------
+\node[gbox,minimum width=3.70cm,anchor=west] (px) at (3.75,\yG)
+  {\textbf{reliability proxy} (blind)\\[1pt]{\fA $q=10\log_{10}\!\bigl(2|C|/(P\!-\!2|C|)\bigr)$ dB}};
+\node[gbox,minimum width=5.20cm,anchor=west] (gb) at (8.30,\yG) {};
+\node[anchor=west,inner sep=0.5pt,align=left] at ([xshift=0.10cm]gb.west) {\textbf{gate}\\[-1pt]$g=\sigma\bigl((q-\mu)/s\bigr)$};
+\draw[flowA] (px.east) -- node[shp,above,text=cInk] {$q$} (gb.west);
+% feed from the LS pair H_1,H_2
+\draw[flowA] (i1.north) -- (i1.north |- px.west) -- (px.west);
+% g -> multiplier on base, and g -> (1-g) multiplier
+\coordinate (gx) at (cat.center |- gb.south);
+\node[op] (mgb) at (cat.center |- 0,\yGB) {$\times$};
+\draw[flowA] (gx) -- (mgb.north);
+\draw[flowA] (gb.east) -- (gb.east -| mg.center) -- (mg.north);
+
+% --- glyph inside the gate box: g versus SNR (nine V3 test points, F1 sec. 10.1) --
+%     area under the curve = g (shaded); area above = 1-g (correction)
+\begin{scope}[shift={(10.80,7.62)}]
+  \def\W{2.30}\def\Hh{0.62}
+  \fill[cPurple!22] (0,0) \foreach \s/\gv in {0/0.273,5/0.375,10/0.488,15/0.602,20/0.706,25/0.792,30/0.857,35/0.902,40/0.931}{ -- ({\s/40*\W},{\gv*\Hh}) } -- (\W,0) -- cycle;
+  \draw[thin,cGrey] (0,0) -- (\W,0);
+  \draw[thin,cGrey] (0,0) -- (0,\Hh);
+  \node[font=\fA,inner sep=0.4pt,anchor=east] at (-0.03,\Hh) {1};
+  \node[font=\fA,inner sep=0.4pt,anchor=east] at (-0.03,0) {0};
+  \node[font=\fA\itshape,inner sep=0.3pt] at (-0.20,{\Hh/2}) {$g$};
+  \node[font=\fA,inner sep=0.4pt,anchor=north west] at (0.0,-0.03) {0 dB};
+  \node[font=\fA,inner sep=0.4pt,anchor=north east] at (\W+0.08,-0.03) {40 dB};
+  \node[font=\fA,inner sep=0.4pt,anchor=north] at ({\W/2},-0.03) {SNR};
+  \draw[cPurple,line width=0.9pt] plot coordinates {
+    (0,{0.273*\Hh}) ({5/40*\W},{0.375*\Hh}) ({10/40*\W},{0.488*\Hh}) ({15/40*\W},{0.602*\Hh})
+    ({20/40*\W},{0.706*\Hh}) ({25/40*\W},{0.792*\Hh}) ({30/40*\W},{0.857*\Hh}) ({35/40*\W},{0.902*\Hh})
+    ({40/40*\W},{0.931*\Hh})};
+  \foreach \s/\gv in {0/0.273,5/0.375,10/0.488,15/0.602,20/0.706,25/0.792,30/0.857,35/0.902,40/0.931}{
+    \fill[cPurple] ({\s/40*\W},{\gv*\Hh}) circle (0.03);
+  }
+  \node[font=\fA,inner sep=0.3pt,anchor=north west,text=cInk,align=left] at (0.06,{\Hh-0.01}) {correction};
+  % area under the curve (g) is left unlabeled
+\end{scope}
+
+% --- base lane (dashed ink): normalized LS average ------------------------------
+\draw[flowP,dsh] ([xshift=0.55cm]i2.north) -- ([xshift=0.55cm]i2.north |- 0,\yGB) -- (mgb.west);
+\draw[flowP] (mgb.south) -- node[shp,right=1pt,pos=0.5,text=cInk] {$g\,\tilde b$} (cat.north);
+\node[font=\fA,text=cInk,inner sep=0.6pt,anchor=south west] at ([xshift=0.62cm,yshift=0.02cm]i2.north |- 0,\yGB) {base $\tilde b=(u_1{+}u_2)/2$, 2$\times$64};
+\draw[flowP,dsh] ([xshift=0.55cm]i2.south) -- ([xshift=0.55cm]i2.south |- 0,\yBY) -- (pl.south |- 0,\yBY) -- (pl.south);
+\node[lab] at (10.60,\yBY) {$\tilde b$ bypass};
+% --- rho (rms) lane ---------------------------------------------------------------
+\draw[flowP] ([xshift=-0.55cm]i2.south) -- ([xshift=-0.55cm]i2.south |- 0,\yRM) -- (mr.south |- 0,\yRM) -- (mr.south);
+\node[lab] at (12.40,\yRM) {$\rho$ (rms, scalar)};
+
+% --- side outputs (leave the reliability path) ------------------------------------
+\foreach \xx/\tt in {4.60/{$q$}, 6.65/{noise $\rho^2(P\!-\!2|C|)$}, 9.20/{$g$}}{
+  \draw[flowAs] (\xx,{\yG+0.525}) -- ++(0,0.30);
+  \node[font=\fA,anchor=west,inner sep=0.6pt] at (\xx+0.05,{\yG+0.525+0.16}) {\tt};
+}
+
+% --- red emphasis -----------------------------------------------------------------
+\draw[cRed,line width=0.5pt] (st.west |- 0,6.45) -- ++(0,0.07) -- (bn.east |- 0,6.52) -- ++(0,-0.07);
+\node[font=\fA\itshape,text=cRed,inner sep=0.5pt,anchor=south] at ($(st.west |- 0,6.52)!0.5!(bn.east |- 0,6.52)$) {no SNR input};
+% the two injection points of g: rings (no arrows, so they cannot be read as signals)
+\foreach \m in {mgb,mg}{
+  \node[circle,draw=cRed,line width=0.6pt,dash pattern=on 1.5pt off 1pt,minimum size=0.52cm,inner sep=0pt] at (\m) {};
+}
+\node[font=\fA\itshape,text=cRed,inner sep=0.5pt] at ($(mgb)!0.5!(mg.center |- mgb)$) {$g$ enters only here};
+
+% --- key (graphic swatches + two words each) ---------------------------------------
+\begin{scope}[shift={(16.10,8.27)}]
+  \foreach \c/\cc/\t/\y in {mBlue/cBlue/1-bit/0, tPurple/cPurple/real-valued/-0.30}{
+    \node[draw=\cc,fill=\c,minimum size=0.20cm,inner sep=0,line width=0.5pt] at (0,\y) {};
+    \node[font=\fA,anchor=west,text=cInk,inner sep=0.5pt] at (0.16,\y) {\t};
+  }
+  \draw[cPurple,line width=1.4pt] (-0.12,-0.60) -- (0.12,-0.60);
+  \node[font=\fA,anchor=west,text=cInk,inner sep=0.5pt] at (0.16,-0.60) {reliability path};
+\end{scope}
+
+\end{scope}
+%% ======================================================================
+%% (b) residual blocks, one expanded
+%% ======================================================================
+\node[ttl] at (0,3.50) {(b)};
+\node[font=\fL,anchor=west,inner sep=0pt] at (0.52,3.50) {one of the identical blocks $B_0$--$B_6$};
+
+\def\ym{1.19}   % main path height
+\def\bp{0.285}  % branch pitch
+\def\ysc{3.02}  % shortcut height
+% input, split, RSign1
+\node[kb,minimum width=0.85cm,minimum height=0.55cm,anchor=west] (r1) at (1.25,\ym) {RSign};
+\draw[flowP] (0,\ym) -- node[shp,below=0.9pt,pos=0.36] {64$\times$64} (r1.west);
+\fill[cPurple] (0.82,\ym) circle (0.04);
+\draw[flowP,draw=cPurple] (0.82,\ym) -- (0.82,\ysc) -- (11.90,\ysc) -- (11.90,{\ym+0.17});
+\node[lab,text=cPurple] at (6.20,\ysc) {identity shortcut (spans both convs)};
+
+% 8 parallel dilated binary branches per convolution
+\dilstack{1}{2.95}{1,2,3,4,6,8,11,16}
+\dilstack{2}{8.87}{2,3,4,6,8,10,14,16}
+
+% main path
+\node[ref,minimum width=0.60cm,minimum height=0.50cm,anchor=west] (bn1) at (4.95,\ym) {BN};
+\node[ref,minimum width=0.90cm,minimum height=0.50cm,anchor=west] (rp1) at (5.91,\ym) {RPReLU};
+\node[kb,minimum width=0.85cm,minimum height=0.55cm,anchor=west] (r2) at (7.17,\ym) {RSign};
+\node[ref,minimum width=0.60cm,minimum height=0.50cm,anchor=west] (bn2) at (10.80,\ym) {BN};
+\node[op] (ad) at (11.90,\ym) {$+$};
+\node[ref,minimum width=0.90cm,minimum height=0.50cm,anchor=west] (rp2) at (12.42,\ym) {RPReLU};
+
+\draw[lnK] (r1.east) -- (2.70,\ym);
+\node[font=\fA,text=cBlue,inner sep=0.3pt] at (2.40,{\ym+0.19}) {1-bit};
+\draw[flowP] (4.10,\ym) -- node[shp,above] {64$\times$64} (bn1.west);
+\node[shp,anchor=north west,inner sep=0.3pt] at (4.18,{\ym-0.04}) {concat};
+\draw[flowP] (bn1.east) -- (rp1.west);
+\draw[flowP] (rp1.east) -- (r2.west);
+\draw[lnK] (r2.east) -- (8.62,\ym);
+\node[font=\fA,text=cBlue,inner sep=0.3pt] at (8.32,{\ym+0.19}) {1-bit};
+\draw[flowP] (10.02,\ym) -- node[shp,above] {64$\times$64} (bn2.west);
+\node[shp,anchor=north west,inner sep=0.3pt] at (10.10,{\ym-0.04}) {concat};
+\draw[flowP] (bn2.east) -- (ad.west);
+\draw[flowP] (ad.east) -- (rp2.west);
+\draw[flowP] (rp2.east) -- node[shp,above] {64$\times$64} ++(0.85,0);
+
+%% ---- leader: the branch d=16 of conv 2 is the one drawn on the grid --------------
+\draw[cGrey,line width=0.4pt,dash pattern=on 2pt off 1.5pt] (10.02,{\ym-3.5*\bp}) -- (14.30,{\ym-3.5*\bp}) -- (14.95,1.00);
+
+%% ---- one branch drawn on the channels x bins grid -------------------------------
+\begin{scope}[shift={(14.55,0.40)}]
+  \def\cs{0.250}   % cell size
+  \def\gx{0.40}    % grid left edge
+  \def\gy{0.60}    % grid bottom edge
+  % grid: 8 rows (= 64 channels, 8 per row) x 9 bin columns
+  \foreach \r in {0,...,7}{
+    \foreach \c in {0,...,8}{
+      \draw[cGrey!55,fill=white,line width=0.4pt] ({\gx+\c*\cs},{\gy+\r*\cs}) rectangle ++(\cs,\cs);
+    }
+  }
+  % taps n-d, n, n+d read ALL channels (full-height columns)
+  \foreach \c in {1,4,7}{
+    \foreach \r in {0,...,7}{
+      \draw[cBlue,fill=mBlue,line width=0.4pt] ({\gx+\c*\cs},{\gy+\r*\cs}) rectangle ++(\cs,\cs);
+    }
+    \draw[cBlue,line width=0.7pt] ({\gx+\c*\cs},\gy) rectangle ++(\cs,{8*\cs});
+  }
+  \node[font=\fA,rotate=90,inner sep=0.5pt,anchor=south] at (\gx-0.05,{\gy+4*\cs}) {64 channels, 8 per row};
+  \node[font=\fA,inner sep=0.5pt,anchor=south] at ({\gx+1.5*\cs},{\gy+8*\cs+0.03}) {$n\!-\!d$};
+  \node[font=\fA,inner sep=0.5pt,anchor=south] at ({\gx+4.5*\cs},{\gy+8*\cs+0.05}) {$n$};
+  \node[font=\fA,inner sep=0.5pt,anchor=south] at ({\gx+7.5*\cs},{\gy+8*\cs+0.03}) {$n\!+\!d$};
+  \node[font=\fA,inner sep=0.5pt,anchor=north] at ({\gx+4.5*\cs},{\gy-0.05}) {64 bins, circular};
+  % one branch output: 8 channels at bin n
+  \draw[->,line width=0.7pt,draw=cBlue] ({\gx+9*\cs+0.04},{\gy+4*\cs}) -- ++(0.32,0);
+  \draw[cPurple,fill=tPurple,line width=0.6pt] ({\gx+9*\cs+0.40},{\gy+4*\cs-0.15}) rectangle ++(0.30,0.30);
+  \node[font=\fA,inner sep=0.5pt,anchor=south] at ({\gx+9*\cs+0.55},{\gy+4*\cs+0.17}) {8 ch};
+  \node[font=\fA,inner sep=0.5pt,anchor=north] at ({\gx+9*\cs+0.55},{\gy+4*\cs-0.17}) {$n$};
+  \node[font=\fA,inner sep=0.3pt,anchor=south west] at (0.0,{\gy+8*\cs+0.27}) {one of 8 branches: 3 taps, dilation $d$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

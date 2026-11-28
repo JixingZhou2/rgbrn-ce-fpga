@@ -1,0 +1,15 @@
+# MANIFEST.sha256 is computed over the exact bytes shipped, so Git must not
+# rewrite line endings or encodings on checkout.  Treat every path as binary for
+# EOL purposes ("-text" does not affect diffs of text files).
+* -text
+
+# True binaries: never diff or merge as text.
+*.pt   binary
+*.npz  binary
+*.npy  binary
+*.bit  binary
+*.dcp  binary
+*.zip  binary
+*.mat  binary
+*.pdf  binary
+*.png  binary

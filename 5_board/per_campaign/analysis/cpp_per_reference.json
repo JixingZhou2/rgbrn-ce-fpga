@@ -1,0 +1,1379 @@
+{
+ "schema": "p0_2.cpp_per_reference/1",
+ "generator": "verification/p0_2_board_per_20261121/analysis/extract_cpp_per.py",
+ "purpose": "C++ behavioural PER reference for the 8 PS-free board PER points (200 packets each)",
+ "method": "binary_cpp",
+ "method_label": "TGn-B V3",
+ "wilson": {
+  "z": 1.959964,
+  "formula": "p ~ Wilson score interval: (p + z^2/(2n) +- z*sqrt(p(1-p)/n + z^2/(4n^2))) / (1 + z^2/n), p = errors/n",
+  "source_columns": [
+   "per_wilson95_lower",
+   "per_wilson95_upper"
+  ],
+  "note": "the campaign columns are used directly for the C++ reference; this script recomputes them with the formula above and records the cross-check"
+ },
+ "packets_per_stage": 10,
+ "stages_per_point": 20,
+ "points": {
+  "m3_snr9": {
+   "mcs": 3,
+   "snr_db": 9.0,
+   "asset_tree": "<WS>/results/iscas2027_system_tgnb_mcs3_dense200_20261010/reports/cumulative200",
+   "transmitted_packets": 200,
+   "packet_errors": 140,
+   "packet_successes": 60,
+   "fcs_pass_packets": 60,
+   "detected_packets": 200,
+   "per": 0.7,
+   "per_wilson95_lower": 0.6332093162728074,
+   "per_wilson95_upper": 0.7592525531762859,
+   "per_wilson_recomputed": [
+    0.6332093157249852,
+    0.7592525536074295
+   ],
+   "wilson_cross_check_match": true,
+   "per_recomputed": 0.7,
+   "stage_success_counts": [
+    4,
+    3,
+    2,
+    3,
+    3,
+    5,
+    2,
+    3,
+    3,
+    5,
+    6,
+    1,
+    4,
+    0,
+    4,
+    3,
+    5,
+    2,
+    1,
+    1
+   ],
+   "paired_batches": {
+    "b000": {
+     "packet_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "packet_success": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     "fcs_pass": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     "waveform_ids": [
+      "tgn_b_mcs3_system200_0000",
+      "tgn_b_mcs3_system200_0001",
+      "tgn_b_mcs3_system200_0002",
+      "tgn_b_mcs3_system200_0003",
+      "tgn_b_mcs3_system200_0004",
+      "tgn_b_mcs3_system200_0005",
+      "tgn_b_mcs3_system200_0006",
+      "tgn_b_mcs3_system200_0007",
+      "tgn_b_mcs3_system200_0008",
+      "tgn_b_mcs3_system200_0009"
+     ]
+    },
+    "b001": {
+     "packet_ids": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "packet_success": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "fcs_pass": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "waveform_ids": [
+      "tgn_b_mcs3_system200_0010",
+      "tgn_b_mcs3_system200_0011",
+      "tgn_b_mcs3_system200_0012",
+      "tgn_b_mcs3_system200_0013",
+      "tgn_b_mcs3_system200_0014",
+      "tgn_b_mcs3_system200_0015",
+      "tgn_b_mcs3_system200_0016",
+      "tgn_b_mcs3_system200_0017",
+      "tgn_b_mcs3_system200_0018",
+      "tgn_b_mcs3_system200_0019"
+     ]
+    }
+   },
+   "source": {
+    "summary_csv": {
+     "path": "<WS>/results/iscas2027_system_tgnb_mcs3_dense200_20261010/reports/cumulative200/summary.csv",
+     "sha256": "8becba5e69fbcc163f6da471ddc44005750c4630d8d35c5414d41e197ddab7f2",
+     "selector": "method=binary_cpp, mcs=3, snr_db=9",
+     "row": {
+      "method": "binary_cpp",
+      "method_label": "TGn-B V3",
+      "transmitted_packets": "200",
+      "packet_errors": "140",
+      "packet_successes": "60",
+      "fcs_pass_packets": "60",
+      "detected_packets": "200",
+      "per": "0.7",
+      "per_wilson95_lower": "0.6332093162728074",
+      "per_wilson95_upper": "0.7592525531762859"
+     },
+     "row_sha256": "fabca20a3eaebc5c040773a2b5dd7afa176ff9c36c570876d4efbbc7978fb0d2"
+    },
+    "per_packet_csv": {
+     "path": "<WS>/results/iscas2027_system_tgnb_mcs3_dense200_20261010/reports/cumulative200/per_packet.csv",
+     "sha256": "7e344adead34be1e7783cd1b43c4667c3beebd25d4ce5933b3f0686b4734adfc",
+     "selector": "method=binary_cpp, mcs=3, snr_db=9, packet_id 0..199 (batch bNNN = packet ids 10*NNN..10*NNN+9)"
+    }
+   }
+  },
+  "m3_snr10": {
+   "mcs": 3,
+   "snr_db": 10.0,
+   "asset_tree": "<WS>/results/iscas2027_system_tgnb_mcs3_200_20261009/reports/cumulative200",
+   "transmitted_packets": 200,
+   "packet_errors": 78,
+   "packet_successes": 122,
+   "fcs_pass_packets": 122,
+   "detected_packets": 200,
+   "per": 0.39,
+   "per_wilson95_lower": 0.3250834313746962,
+   "per_wilson95_upper": 0.4590625404283025,
+   "per_wilson_recomputed": [
+    0.3250834308878392,
+    0.45906254097933263
+   ],
+   "wilson_cross_check_match": true,
+   "per_recomputed": 0.39,
+   "stage_success_counts": [
+    6,
+    7,
+    8,
+    5,
+    6,
+    5,
+    7,
+    6,
+    7,
+    5,
+    8,
+    5,
+    8,
+    7,
+    6,
+    4,
+    6,
+    6,
+    5,
+    5
+   ],
+   "paired_batches": {
+    "b000": {
+     "packet_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "packet_success": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "fcs_pass": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "waveform_ids": [
+      "tgn_b_mcs3_system200_0000",
+      "tgn_b_mcs3_system200_0001",
+      "tgn_b_mcs3_system200_0002",
+      "tgn_b_mcs3_system200_0003",
+      "tgn_b_mcs3_system200_0004",
+      "tgn_b_mcs3_system200_0005",
+      "tgn_b_mcs3_system200_0006",
+      "tgn_b_mcs3_system200_0007",
+      "tgn_b_mcs3_system200_0008",
+      "tgn_b_mcs3_system200_0009"
+     ]
+    },
+    "b001": {
+     "packet_ids": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "packet_success": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1
+     ],
+     "fcs_pass": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1
+     ],
+     "waveform_ids": [
+      "tgn_b_mcs3_system200_0010",
+      "tgn_b_mcs3_system200_0011",
+      "tgn_b_mcs3_system200_0012",
+      "tgn_b_mcs3_system200_0013",
+      "tgn_b_mcs3_system200_0014",
+      "tgn_b_mcs3_system200_0015",
+      "tgn_b_mcs3_system200_0016",
+      "tgn_b_mcs3_system200_0017",
+      "tgn_b_mcs3_system200_0018",
+      "tgn_b_mcs3_system200_0019"
+     ]
+    }
+   },
+   "source": {
+    "summary_csv": {
+     "path": "<WS>/results/iscas2027_system_tgnb_mcs3_200_20261009/reports/cumulative200/summary.csv",
+     "sha256": "867ae5fbd1a564a1e982ebb236348de7f67056c42ee8acfc7a02c768c5ddc5bb",
+     "selector": "method=binary_cpp, mcs=3, snr_db=10",
+     "row": {
+      "method": "binary_cpp",
+      "method_label": "TGn-B V3",
+      "transmitted_packets": "200",
+      "packet_errors": "78",
+      "packet_successes": "122",
+      "fcs_pass_packets": "122",
+      "detected_packets": "200",
+      "per": "0.39",
+      "per_wilson95_lower": "0.3250834313746962",
+      "per_wilson95_upper": "0.4590625404283025"
+     },
+     "row_sha256": "73147e6d86b4e665a4627bd03bd0abcd369bf0f82ffe1010b124ed04655b5337"
+    },
+    "per_packet_csv": {
+     "path": "<WS>/results/iscas2027_system_tgnb_mcs3_200_20261009/reports/cumulative200/per_packet.csv",
+     "sha256": "0af5c5dfa1c9982e149a6fd524e22c8c1fe48c7e4369d4275dbe23638306e8cc",
+     "selector": "method=binary_cpp, mcs=3, snr_db=10, packet_id 0..199 (batch bNNN = packet ids 10*NNN..10*NNN+9)"
+    }
+   }
+  },
+  "m3_snr11": {
+   "mcs": 3,
+   "snr_db": 11.0,
+   "asset_tree": "<WS>/results/iscas2027_system_tgnb_mcs3_dense200_20261010/reports/cumulative200",
+   "transmitted_packets": 200,
+   "packet_errors": 31,
+   "packet_successes": 169,
+   "fcs_pass_packets": 169,
+   "detected_packets": 200,
+   "per": 0.155,
+   "per_wilson95_lower": 0.11139636927689314,
+   "per_wilson95_upper": 0.21160690592342077,
+   "per_wilson_recomputed": [
+    0.11139636898322336,
+    0.21160690641836105
+   ],
+   "wilson_cross_check_match": true,
+   "per_recomputed": 0.155,
+   "stage_success_counts": [
+    10,
+    10,
+    9,
+    6,
+    9,
+    8,
+    8,
+    9,
+    8,
+    6,
+    9,
+    8,
+    9,
+    9,
+    7,
+    8,
+    9,
+    8,
+    9,
+    10
+   ],
+   "paired_batches": {
+    "b000": {
+     "packet_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "packet_success": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "fcs_pass": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "waveform_ids": [
+      "tgn_b_mcs3_system200_0000",
+      "tgn_b_mcs3_system200_0001",
+      "tgn_b_mcs3_system200_0002",
+      "tgn_b_mcs3_system200_0003",
+      "tgn_b_mcs3_system200_0004",
+      "tgn_b_mcs3_system200_0005",
+      "tgn_b_mcs3_system200_0006",
+      "tgn_b_mcs3_system200_0007",
+      "tgn_b_mcs3_system200_0008",
+      "tgn_b_mcs3_system200_0009"
+     ]
+    },
+    "b001": {
+     "packet_ids": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "packet_success": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "fcs_pass": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "waveform_ids": [
+      "tgn_b_mcs3_system200_0010",
+      "tgn_b_mcs3_system200_0011",
+      "tgn_b_mcs3_system200_0012",
+      "tgn_b_mcs3_system200_0013",
+      "tgn_b_mcs3_system200_0014",
+      "tgn_b_mcs3_system200_0015",
+      "tgn_b_mcs3_system200_0016",
+      "tgn_b_mcs3_system200_0017",
+      "tgn_b_mcs3_system200_0018",
+      "tgn_b_mcs3_system200_0019"
+     ]
+    }
+   },
+   "source": {
+    "summary_csv": {
+     "path": "<WS>/results/iscas2027_system_tgnb_mcs3_dense200_20261010/reports/cumulative200/summary.csv",
+     "sha256": "8becba5e69fbcc163f6da471ddc44005750c4630d8d35c5414d41e197ddab7f2",
+     "selector": "method=binary_cpp, mcs=3, snr_db=11",
+     "row": {
+      "method": "binary_cpp",
+      "method_label": "TGn-B V3",
+      "transmitted_packets": "200",
+      "packet_errors": "31",
+      "packet_successes": "169",
+      "fcs_pass_packets": "169",
+      "detected_packets": "200",
+      "per": "0.155",
+      "per_wilson95_lower": "0.11139636927689314",
+      "per_wilson95_upper": "0.21160690592342077"
+     },
+     "row_sha256": "827dd567097d09c54d483f868f3a5cc26328c0257060bed16ae7a8268999f203"
+    },
+    "per_packet_csv": {
+     "path": "<WS>/results/iscas2027_system_tgnb_mcs3_dense200_20261010/reports/cumulative200/per_packet.csv",
+     "sha256": "7e344adead34be1e7783cd1b43c4667c3beebd25d4ce5933b3f0686b4734adfc",
+     "selector": "method=binary_cpp, mcs=3, snr_db=11, packet_id 0..199 (batch bNNN = packet ids 10*NNN..10*NNN+9)"
+    }
+   }
+  },
+  "m3_snr13": {
+   "mcs": 3,
+   "snr_db": 13.0,
+   "asset_tree": "<WS>/results/iscas2027_system_tgnb_mcs3_dense200_20261010/reports/cumulative200",
+   "transmitted_packets": 200,
+   "packet_errors": 10,
+   "packet_successes": 190,
+   "fcs_pass_packets": 190,
+   "detected_packets": 200,
+   "per": 0.05,
+   "per_wilson95_lower": 0.02738264560076393,
+   "per_wilson95_upper": 0.08957814813877599,
+   "per_wilson_recomputed": [
+    0.027382645473457017,
+    0.08957814852860962
+   ],
+   "wilson_cross_check_match": true,
+   "per_recomputed": 0.05,
+   "stage_success_counts": [
+    10,
+    10,
+    8,
+    9,
+    10,
+    9,
+    9,
+    10,
+    10,
+    10,
+    9,
+    10,
+    10,
+    8,
+    9,
+    9,
+    10,
+    10,
+    10,
+    10
+   ],
+   "paired_batches": {
+    "b000": {
+     "packet_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "packet_success": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "fcs_pass": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "waveform_ids": [
+      "tgn_b_mcs3_system200_0000",
+      "tgn_b_mcs3_system200_0001",
+      "tgn_b_mcs3_system200_0002",
+      "tgn_b_mcs3_system200_0003",
+      "tgn_b_mcs3_system200_0004",
+      "tgn_b_mcs3_system200_0005",
+      "tgn_b_mcs3_system200_0006",
+      "tgn_b_mcs3_system200_0007",
+      "tgn_b_mcs3_system200_0008",
+      "tgn_b_mcs3_system200_0009"
+     ]
+    },
+    "b001": {
+     "packet_ids": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "packet_success": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "fcs_pass": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "waveform_ids": [
+      "tgn_b_mcs3_system200_0010",
+      "tgn_b_mcs3_system200_0011",
+      "tgn_b_mcs3_system200_0012",
+      "tgn_b_mcs3_system200_0013",
+      "tgn_b_mcs3_system200_0014",
+      "tgn_b_mcs3_system200_0015",
+      "tgn_b_mcs3_system200_0016",
+      "tgn_b_mcs3_system200_0017",
+      "tgn_b_mcs3_system200_0018",
+      "tgn_b_mcs3_system200_0019"
+     ]
+    }
+   },
+   "source": {
+    "summary_csv": {
+     "path": "<WS>/results/iscas2027_system_tgnb_mcs3_dense200_20261010/reports/cumulative200/summary.csv",
+     "sha256": "8becba5e69fbcc163f6da471ddc44005750c4630d8d35c5414d41e197ddab7f2",
+     "selector": "method=binary_cpp, mcs=3, snr_db=13",
+     "row": {
+      "method": "binary_cpp",
+      "method_label": "TGn-B V3",
+      "transmitted_packets": "200",
+      "packet_errors": "10",
+      "packet_successes": "190",
+      "fcs_pass_packets": "190",
+      "detected_packets": "200",
+      "per": "0.05",
+      "per_wilson95_lower": "0.02738264560076393",
+      "per_wilson95_upper": "0.08957814813877599"
+     },
+     "row_sha256": "8f5d3bc0e867bf20d9edc33dc158224a4560dd3516f69576c55ec5ba3fc405f3"
+    },
+    "per_packet_csv": {
+     "path": "<WS>/results/iscas2027_system_tgnb_mcs3_dense200_20261010/reports/cumulative200/per_packet.csv",
+     "sha256": "7e344adead34be1e7783cd1b43c4667c3beebd25d4ce5933b3f0686b4734adfc",
+     "selector": "method=binary_cpp, mcs=3, snr_db=13, packet_id 0..199 (batch bNNN = packet ids 10*NNN..10*NNN+9)"
+    }
+   }
+  },
+  "m7_snr18": {
+   "mcs": 7,
+   "snr_db": 18.0,
+   "asset_tree": "<WS>/results/iscas2027_system_tgnb300_20261008/reports/cumulative200",
+   "transmitted_packets": 200,
+   "packet_errors": 195,
+   "packet_successes": 5,
+   "fcs_pass_packets": 5,
+   "detected_packets": 200,
+   "per": 0.975,
+   "per_wilson95_lower": 0.942821659593358,
+   "per_wilson95_upper": 0.9892752803482386,
+   "per_wilson_recomputed": [
+    0.9428216592483453,
+    0.9892752804161399
+   ],
+   "wilson_cross_check_match": true,
+   "per_recomputed": 0.975,
+   "stage_success_counts": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "paired_batches": {
+    "b000": {
+     "packet_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "packet_success": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "fcs_pass": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "waveform_ids": [
+      "tgn_b_mcs7_system300_0000",
+      "tgn_b_mcs7_system300_0001",
+      "tgn_b_mcs7_system300_0002",
+      "tgn_b_mcs7_system300_0003",
+      "tgn_b_mcs7_system300_0004",
+      "tgn_b_mcs7_system300_0005",
+      "tgn_b_mcs7_system300_0006",
+      "tgn_b_mcs7_system300_0007",
+      "tgn_b_mcs7_system300_0008",
+      "tgn_b_mcs7_system300_0009"
+     ]
+    },
+    "b001": {
+     "packet_ids": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "packet_success": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "fcs_pass": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "waveform_ids": [
+      "tgn_b_mcs7_system300_0010",
+      "tgn_b_mcs7_system300_0011",
+      "tgn_b_mcs7_system300_0012",
+      "tgn_b_mcs7_system300_0013",
+      "tgn_b_mcs7_system300_0014",
+      "tgn_b_mcs7_system300_0015",
+      "tgn_b_mcs7_system300_0016",
+      "tgn_b_mcs7_system300_0017",
+      "tgn_b_mcs7_system300_0018",
+      "tgn_b_mcs7_system300_0019"
+     ]
+    }
+   },
+   "source": {
+    "summary_csv": {
+     "path": "<WS>/results/iscas2027_system_tgnb300_20261008/reports/cumulative200/summary.csv",
+     "sha256": "9006181201ad862b9f8a6311a6a59920bfd3b02c34b474dd6d129b436c1e7e60",
+     "selector": "method=binary_cpp, mcs=7, snr_db=18",
+     "row": {
+      "method": "binary_cpp",
+      "method_label": "TGn-B V3",
+      "transmitted_packets": "200",
+      "packet_errors": "195",
+      "packet_successes": "5",
+      "fcs_pass_packets": "5",
+      "detected_packets": "200",
+      "per": "0.975",
+      "per_wilson95_lower": "0.942821659593358",
+      "per_wilson95_upper": "0.9892752803482386"
+     },
+     "row_sha256": "54e9e6bc2321c048677c369d6fbe7a7d31461f8ec5b74a7039d58162d5fda905"
+    },
+    "per_packet_csv": {
+     "path": "<WS>/results/iscas2027_system_tgnb300_20261008/reports/cumulative200/per_packet.csv",
+     "sha256": "ea765ad715f15e6cd0d075f3fea569ead2877caccf7c23359f22d77520783b05",
+     "selector": "method=binary_cpp, mcs=7, snr_db=18, packet_id 0..199 (batch bNNN = packet ids 10*NNN..10*NNN+9)"
+    }
+   }
+  },
+  "m7_snr20": {
+   "mcs": 7,
+   "snr_db": 20.0,
+   "asset_tree": "<WS>/results/iscas2027_system_tgnb300_20261008/reports/cumulative200",
+   "transmitted_packets": 200,
+   "packet_errors": 98,
+   "packet_successes": 102,
+   "fcs_pass_packets": 102,
+   "detected_packets": 200,
+   "per": 0.49,
+   "per_wilson95_lower": 0.4215627833121318,
+   "per_wilson95_upper": 0.5588141232154135,
+   "per_wilson_recomputed": [
+    0.4215627827839354,
+    0.5588141237494438
+   ],
+   "wilson_cross_check_match": true,
+   "per_recomputed": 0.49,
+   "stage_success_counts": [
+    8,
+    5,
+    8,
+    3,
+    8,
+    5,
+    5,
+    7,
+    1,
+    5,
+    8,
+    2,
+    7,
+    6,
+    3,
+    6,
+    5,
+    4,
+    3,
+    3
+   ],
+   "paired_batches": {
+    "b000": {
+     "packet_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "packet_success": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "fcs_pass": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "waveform_ids": [
+      "tgn_b_mcs7_system300_0000",
+      "tgn_b_mcs7_system300_0001",
+      "tgn_b_mcs7_system300_0002",
+      "tgn_b_mcs7_system300_0003",
+      "tgn_b_mcs7_system300_0004",
+      "tgn_b_mcs7_system300_0005",
+      "tgn_b_mcs7_system300_0006",
+      "tgn_b_mcs7_system300_0007",
+      "tgn_b_mcs7_system300_0008",
+      "tgn_b_mcs7_system300_0009"
+     ]
+    },
+    "b001": {
+     "packet_ids": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "packet_success": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1
+     ],
+     "fcs_pass": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1
+     ],
+     "waveform_ids": [
+      "tgn_b_mcs7_system300_0010",
+      "tgn_b_mcs7_system300_0011",
+      "tgn_b_mcs7_system300_0012",
+      "tgn_b_mcs7_system300_0013",
+      "tgn_b_mcs7_system300_0014",
+      "tgn_b_mcs7_system300_0015",
+      "tgn_b_mcs7_system300_0016",
+      "tgn_b_mcs7_system300_0017",
+      "tgn_b_mcs7_system300_0018",
+      "tgn_b_mcs7_system300_0019"
+     ]
+    }
+   },
+   "source": {
+    "summary_csv": {
+     "path": "<WS>/results/iscas2027_system_tgnb300_20261008/reports/cumulative200/summary.csv",
+     "sha256": "9006181201ad862b9f8a6311a6a59920bfd3b02c34b474dd6d129b436c1e7e60",
+     "selector": "method=binary_cpp, mcs=7, snr_db=20",
+     "row": {
+      "method": "binary_cpp",
+      "method_label": "TGn-B V3",
+      "transmitted_packets": "200",
+      "packet_errors": "98",
+      "packet_successes": "102",
+      "fcs_pass_packets": "102",
+      "detected_packets": "200",
+      "per": "0.49",
+      "per_wilson95_lower": "0.4215627833121318",
+      "per_wilson95_upper": "0.5588141232154135"
+     },
+     "row_sha256": "15e366388e7786c1b34739316e4efb9662dc17a5f6ffb985dc62152b0f00353c"
+    },
+    "per_packet_csv": {
+     "path": "<WS>/results/iscas2027_system_tgnb300_20261008/reports/cumulative200/per_packet.csv",
+     "sha256": "ea765ad715f15e6cd0d075f3fea569ead2877caccf7c23359f22d77520783b05",
+     "selector": "method=binary_cpp, mcs=7, snr_db=20, packet_id 0..199 (batch bNNN = packet ids 10*NNN..10*NNN+9)"
+    }
+   }
+  },
+  "m7_snr22": {
+   "mcs": 7,
+   "snr_db": 22.0,
+   "asset_tree": "<WS>/results/iscas2027_system_tgnb300_20261008/reports/cumulative200",
+   "transmitted_packets": 200,
+   "packet_errors": 40,
+   "packet_successes": 160,
+   "fcs_pass_packets": 160,
+   "detected_packets": 200,
+   "per": 0.2,
+   "per_wilson95_lower": 0.15045200926098115,
+   "per_wilson95_upper": 0.26085518656537876,
+   "per_wilson_recomputed": [
+    0.15045200891679145,
+    0.2608551870845863
+   ],
+   "wilson_cross_check_match": true,
+   "per_recomputed": 0.2,
+   "stage_success_counts": [
+    8,
+    9,
+    8,
+    5,
+    10,
+    8,
+    8,
+    9,
+    8,
+    8,
+    9,
+    5,
+    8,
+    8,
+    6,
+    9,
+    8,
+    9,
+    9,
+    8
+   ],
+   "paired_batches": {
+    "b000": {
+     "packet_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "packet_success": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "fcs_pass": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "waveform_ids": [
+      "tgn_b_mcs7_system300_0000",
+      "tgn_b_mcs7_system300_0001",
+      "tgn_b_mcs7_system300_0002",
+      "tgn_b_mcs7_system300_0003",
+      "tgn_b_mcs7_system300_0004",
+      "tgn_b_mcs7_system300_0005",
+      "tgn_b_mcs7_system300_0006",
+      "tgn_b_mcs7_system300_0007",
+      "tgn_b_mcs7_system300_0008",
+      "tgn_b_mcs7_system300_0009"
+     ]
+    },
+    "b001": {
+     "packet_ids": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "packet_success": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "fcs_pass": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "waveform_ids": [
+      "tgn_b_mcs7_system300_0010",
+      "tgn_b_mcs7_system300_0011",
+      "tgn_b_mcs7_system300_0012",
+      "tgn_b_mcs7_system300_0013",
+      "tgn_b_mcs7_system300_0014",
+      "tgn_b_mcs7_system300_0015",
+      "tgn_b_mcs7_system300_0016",
+      "tgn_b_mcs7_system300_0017",
+      "tgn_b_mcs7_system300_0018",
+      "tgn_b_mcs7_system300_0019"
+     ]
+    }
+   },
+   "source": {
+    "summary_csv": {
+     "path": "<WS>/results/iscas2027_system_tgnb300_20261008/reports/cumulative200/summary.csv",
+     "sha256": "9006181201ad862b9f8a6311a6a59920bfd3b02c34b474dd6d129b436c1e7e60",
+     "selector": "method=binary_cpp, mcs=7, snr_db=22",
+     "row": {
+      "method": "binary_cpp",
+      "method_label": "TGn-B V3",
+      "transmitted_packets": "200",
+      "packet_errors": "40",
+      "packet_successes": "160",
+      "fcs_pass_packets": "160",
+      "detected_packets": "200",
+      "per": "0.2",
+      "per_wilson95_lower": "0.15045200926098115",
+      "per_wilson95_upper": "0.26085518656537876"
+     },
+     "row_sha256": "852f678399e7853e90e206fd330bae41776318e1edaf4fdfe4813e0fd63c03a0"
+    },
+    "per_packet_csv": {
+     "path": "<WS>/results/iscas2027_system_tgnb300_20261008/reports/cumulative200/per_packet.csv",
+     "sha256": "ea765ad715f15e6cd0d075f3fea569ead2877caccf7c23359f22d77520783b05",
+     "selector": "method=binary_cpp, mcs=7, snr_db=22, packet_id 0..199 (batch bNNN = packet ids 10*NNN..10*NNN+9)"
+    }
+   }
+  },
+  "m7_snr25": {
+   "mcs": 7,
+   "snr_db": 25.0,
+   "asset_tree": "<WS>/results/iscas2027_system_tgnb300_20261008/reports/cumulative200",
+   "transmitted_packets": 200,
+   "packet_errors": 17,
+   "packet_successes": 183,
+   "fcs_pass_packets": 183,
+   "detected_packets": 200,
+   "per": 0.085,
+   "per_wilson95_lower": 0.053745750177475606,
+   "per_wilson95_upper": 0.13189587071565564,
+   "per_wilson_recomputed": [
+    0.05374574998400461,
+    0.13189587115123463
+   ],
+   "wilson_cross_check_match": true,
+   "per_recomputed": 0.085,
+   "stage_success_counts": [
+    9,
+    10,
+    9,
+    7,
+    10,
+    10,
+    9,
+    9,
+    10,
+    9,
+    9,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    10,
+    10
+   ],
+   "paired_batches": {
+    "b000": {
+     "packet_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "packet_success": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "fcs_pass": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "waveform_ids": [
+      "tgn_b_mcs7_system300_0000",
+      "tgn_b_mcs7_system300_0001",
+      "tgn_b_mcs7_system300_0002",
+      "tgn_b_mcs7_system300_0003",
+      "tgn_b_mcs7_system300_0004",
+      "tgn_b_mcs7_system300_0005",
+      "tgn_b_mcs7_system300_0006",
+      "tgn_b_mcs7_system300_0007",
+      "tgn_b_mcs7_system300_0008",
+      "tgn_b_mcs7_system300_0009"
+     ]
+    },
+    "b001": {
+     "packet_ids": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "packet_success": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "fcs_pass": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "waveform_ids": [
+      "tgn_b_mcs7_system300_0010",
+      "tgn_b_mcs7_system300_0011",
+      "tgn_b_mcs7_system300_0012",
+      "tgn_b_mcs7_system300_0013",
+      "tgn_b_mcs7_system300_0014",
+      "tgn_b_mcs7_system300_0015",
+      "tgn_b_mcs7_system300_0016",
+      "tgn_b_mcs7_system300_0017",
+      "tgn_b_mcs7_system300_0018",
+      "tgn_b_mcs7_system300_0019"
+     ]
+    }
+   },
+   "source": {
+    "summary_csv": {
+     "path": "<WS>/results/iscas2027_system_tgnb300_20261008/reports/cumulative200/summary.csv",
+     "sha256": "9006181201ad862b9f8a6311a6a59920bfd3b02c34b474dd6d129b436c1e7e60",
+     "selector": "method=binary_cpp, mcs=7, snr_db=25",
+     "row": {
+      "method": "binary_cpp",
+      "method_label": "TGn-B V3",
+      "transmitted_packets": "200",
+      "packet_errors": "17",
+      "packet_successes": "183",
+      "fcs_pass_packets": "183",
+      "detected_packets": "200",
+      "per": "0.085",
+      "per_wilson95_lower": "0.053745750177475606",
+      "per_wilson95_upper": "0.13189587071565564"
+     },
+     "row_sha256": "21795d816860e6922f0aa4d7694047a166a7096c88c91c598fa5b6264ff1eab0"
+    },
+    "per_packet_csv": {
+     "path": "<WS>/results/iscas2027_system_tgnb300_20261008/reports/cumulative200/per_packet.csv",
+     "sha256": "ea765ad715f15e6cd0d075f3fea569ead2877caccf7c23359f22d77520783b05",
+     "selector": "method=binary_cpp, mcs=7, snr_db=25, packet_id 0..199 (batch bNNN = packet ids 10*NNN..10*NNN+9)"
+    }
+   }
+  }
+ },
+ "sources": {
+  "<WS>/results/iscas2027_system_tgnb_mcs3_dense200_20261010/reports/cumulative200/summary.csv": "8becba5e69fbcc163f6da471ddc44005750c4630d8d35c5414d41e197ddab7f2",
+  "<WS>/results/iscas2027_system_tgnb_mcs3_dense200_20261010/reports/cumulative200/per_packet.csv": "7e344adead34be1e7783cd1b43c4667c3beebd25d4ce5933b3f0686b4734adfc",
+  "<WS>/results/iscas2027_system_tgnb_mcs3_200_20261009/reports/cumulative200/summary.csv": "867ae5fbd1a564a1e982ebb236348de7f67056c42ee8acfc7a02c768c5ddc5bb",
+  "<WS>/results/iscas2027_system_tgnb_mcs3_200_20261009/reports/cumulative200/per_packet.csv": "0af5c5dfa1c9982e149a6fd524e22c8c1fe48c7e4369d4275dbe23638306e8cc",
+  "<WS>/results/iscas2027_system_tgnb300_20261008/reports/cumulative200/summary.csv": "9006181201ad862b9f8a6311a6a59920bfd3b02c34b474dd6d129b436c1e7e60",
+  "<WS>/results/iscas2027_system_tgnb300_20261008/reports/cumulative200/per_packet.csv": "ea765ad715f15e6cd0d075f3fea569ead2877caccf7c23359f22d77520783b05"
+ },
+ "provenance": {
+  "script": "5_board/per_campaign/analysis/extract_cpp_per.py",
+  "script_sha256": "06ccce375719a7d41df0df0084a43cf321de397ef5e118aee8ecf6b15309086b",
+  "command": "python -B verification/p0_2_board_per_20261121/analysis/extract_cpp_per.py"
+ },
+ "status": "PASS",
+ "all_wilson_cross_checks_match": true
+}

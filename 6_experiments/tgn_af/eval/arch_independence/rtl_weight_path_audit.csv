@@ -1,0 +1,39 @@
+section,artifact,item,kind,count,equal,detail
+parameter_memory,bnn_weights.mem,CE_ROM_W,layout,2688,True,width=64 bits declared=2688 words
+parameter_memory,bnn_rsign.mem,CE_ROM_RS,layout,896,True,width=16 bits declared=896 words
+parameter_memory,bnn_rprelu.mem,CE_ROM_ACT,layout,896,True,width=48 bits declared=896 words
+parameter_memory,bnn_affine.mem,CE_ROM_AFF,layout,960,True,width=36 bits declared=960 words
+parameter_memory,bnn_fp_layers.mem,CE_ROM_FP,layout,2008,True,width=16 bits declared=2008 words
+parameter_memory,bnn_snr.mem,CE_ROM_SNR,layout,128,True,width=60 bits declared=128 words
+readmemh,bnn_snr.mem,rtl/arithmetic/ce_snr_pc.sv:55,elaboration_time_load,1,True,target=rom initial=True
+readmemh,bnn_fp_layers.mem,rtl/cf_backend.sv:31,elaboration_time_load,1,True,target=fp_rom initial=True
+readmemh,bnn_affine.mem,rtl/cf_backend.sv:32,elaboration_time_load,1,True,target=affine_rom initial=True
+readmemh,bnn_weights.mem,rtl/cf_block.sv:58,elaboration_time_load,1,True,target=w_rom initial=True
+readmemh,bnn_rsign.mem,rtl/cf_block.sv:59,elaboration_time_load,1,True,target=rs_rom initial=True
+readmemh,bnn_rprelu.mem,rtl/cf_block.sv:60,elaboration_time_load,1,True,target=act_rom initial=True
+readmemh,bnn_affine.mem,rtl/cf_block.sv:61,elaboration_time_load,1,True,target=aff_rom initial=True
+readmemh,bnn_weights.mem,rtl/cf_block_shared.sv:83,elaboration_time_load,1,True,target=w_rom initial=True
+readmemh,bnn_rsign.mem,rtl/cf_block_shared.sv:84,elaboration_time_load,1,True,target=rs_rom initial=True
+readmemh,bnn_rprelu.mem,rtl/cf_block_shared.sv:85,elaboration_time_load,1,True,target=act_rom initial=True
+readmemh,bnn_affine.mem,rtl/cf_block_shared.sv:86,elaboration_time_load,1,True,target=aff_rom initial=True
+readmemh,bnn_fp_layers.mem,rtl/cf_frontend.sv:61,elaboration_time_load,1,True,target=fp_rom initial=True
+citation,rtl/cf_binary_pe.sv,line 2,fixed pipeline latency: 8 register stages,1,True,"// Eight-stage binary PE. Numeric widths, rounding and saturation"
+citation,rtl/cf_binary_pe.sv,line 72,valid pipeline is the only token timing; no data-dependent stall,1,True,"valid_pipe <= {valid_pipe[6:0],v_i};"
+citation,rtl/cf_binary_pe.sv,line 37,binary weights enter as sign bits through XOR,1,True,wire [6:0] mism_m = pop64(weight_i[63:0] ^ a_m);
+citation,rtl/cf_binary_pe.sv,line 84,"conv result is a fixed-width popcount difference, not a multiply",1,True,"p1 <= 10'sd192-$signed({1'b0,mism,1'b0});"
+citation,rtl/cf_binary_pe.sv,line 51,fixed right shift; the only weight-derived scale is per-output-channel in aff_rom,1,True,wire signed [44:0] affine_shift = affine_sum >>> (16-FA);
+citation,rtl/cf_block_shared.sv,line 83,weights load at elaboration into a constant-address ROM,1,True,"$readmemh({`CE_PARAM_DIR,""bnn_weights.mem""},w_rom);"
+citation,rtl/cf_block_shared.sv,line 362,fixed iteration counts per convolution,1,True,wire complete=busy && requests==48 && responses==48 && accepted_writes==32 && acknowledgements==32 &&
+citation,rtl/cf_block_shared.sv,line 203,tap shifts are elaboration-time constants from the dilation lists,1,True,localparam integer TD1=(tap_group==0)?1:(tap_group==1)?2:(tap_group==2)?3:
+citation,rtl/cf_frontend.sv,line 187,fixed normalization scan count,1,True,if (input_bin == 63) normalizing <= 0;
+citation,rtl/cf_frontend.sv,line 248,fixed stem column count,1,True,STEM_DRAIN: if (ack_count == 64 && !normalizing && (&x_ready)) state <= FINISH;
+citation,rtl/cf_backend.sv,line 34,fixed backend read count,1,True,assign rd_req = busy && (request_count < 68);
+citation,rtl/cf_backend.sv,line 169,fixed backend output count,1,True,if (output_count == 63) finish_pending <= 1;
+citation,rtl/cf_backend.sv,line 5,fixed head reduction pipeline,1,True,"// Every 64-input sum is a six-stage balanced tree, with 44-bit exact partial"
+citation,rtl/cf_bram.sv,line 2,activation maps use BMG IP; weight ROMs do not,1,True,// Real Vivado Block Memory Generator instances. No inferred-RAM implementation.
+citation,rtl/arithmetic/ce_core_rtl_defs.vh,line 40,ROM depth is a compile-time constant,1,True,"`define CE_ROM_W      (14*64*3)     // bnn_weights.mem   64 bit, addr (L*64 + o)*3 + t, bit c = input channel c (1 = +1)"
+citation,rtl/arithmetic/ce_core_rtl_defs.vh,line 55,fixed-point formats are compile-time constants,1,True,"`define CE_FX_ACT     10            // fraction bits of the activations (stem, affine, RPReLU, residual stream)"
+runtime_weight_path,rtl,runtime_weight_load_path,interface,0,True,no AXI/register/DMA path to the parameter ROMs
+control_independence,rtl,data_dependent_control_conditions,count,0,True,195 conditions scanned
+existing_build,ooc_synthesis,resource/timing,<WS>/openwifi-hw-cf2r2/channel_first/project/c1/build_result.json,1,True,"{""setup_slack_ns"": 1.417, ""hold_slack_ns"": -0.047, ""RAMB18E2"": 1080, ""DSP48E2"": 1831, ""LUT_primitives"": 228377, ""FF_primitives"": 169286, ""status"": ""COMPLETED""}"
+existing_build,routed_board,resource/timing,<WS>/openwifi-hw-cf2r2/channel_first/project/r1/board_result.json,1,True,"{""setup_slack_ns"": 0.015, ""hold_slack_ns"": 0.01, ""RAMB18E2"": 1087, ""DSP48E2"": 1940, ""LUT_primitives"": null, ""FF_primitives"": null, ""status"": ""COMPLETED_NEEDS_REVIEW""}"

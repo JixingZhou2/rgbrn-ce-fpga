@@ -1,0 +1,171 @@
+section,item,value_a,value_b,delta,identical,close,classification,note
+build_result_structural,architecture,channel_first_spatial2_grouped,channel_first_spatial2_grouped,,True,True,identical,must be identical
+build_result_structural,spatial_lanes,2,2,0,True,True,identical,must be identical
+build_result_structural,banks_per_lane,True,True,,True,True,identical,must be identical
+build_result_structural,engine_pe,"[64, 64]","[64, 64]",,True,True,identical,must be identical
+build_result_structural,engine_owners,"[[0, 1, 2, 3], [4, 5, 6]]","[[0, 1, 2, 3], [4, 5, 6]]",,True,True,identical,must be identical
+build_result_structural,status,COMPLETED,COMPLETED,,True,True,identical,must be identical
+build_result_structural,stage,synth,synth,,True,True,identical,must be identical
+build_result_structural,period_ns,5.0,5.0,0.0,True,True,identical,must be identical
+build_result_structural,synthesis_threads,1,1,0,True,True,identical,must be identical
+build_result_timing,setup_slack_ns,1.417,1.417,0.0,True,True,identical,post-synthesis OOC slack (ns)
+build_result_timing,hold_slack_ns,-0.047,-0.047,0.0,True,True,identical,post-synthesis OOC slack (ns)
+build_result_resource,RAMB18E2,1080,1080,0,True,True,identical,
+build_result_resource,RAMB36E2,0,0,0,True,True,identical,
+build_result_resource,map_RAM18_equivalents,1080,1080,0,True,True,identical,
+build_result_resource,DSP48E2,1622,1639,17,False,False,differs,
+build_result_resource,blackbox_count,0,0,0,True,True,identical,
+build_result_resource,LUT_primitives,235767,235657,-110,False,True,close,
+build_result_resource,FF_primitives,176072,176195,123,False,True,close,
+build_config,architecture,channel_first_spatial2_grouped,channel_first_spatial2_grouped,,True,True,identical,frozen build binding; must be identical
+build_config,spatial_lanes,2,2,0,True,True,identical,frozen build binding; must be identical
+build_config,banks_per_lane,True,True,,True,True,identical,frozen build binding; must be identical
+build_config,engine_pe,"[64, 64]","[64, 64]",,True,True,identical,frozen build binding; must be identical
+build_config,engine_owners,"[[0, 1, 2, 3], [4, 5, 6]]","[[0, 1, 2, 3], [4, 5, 6]]",,True,True,identical,frozen build binding; must be identical
+build_config,default_map_RAM18_equivalents,1080,1080,0,True,True,identical,frozen build binding; must be identical
+build_config,top,ce_cf_stream,ce_cf_stream,,True,True,identical,frozen build binding; must be identical
+build_config,interface,stream,stream,,True,True,identical,frozen build binding; must be identical
+build_config,synthesis_top,cf_profile_top,cf_profile_top,,True,True,identical,frozen build binding; must be identical
+build_config,period_ns,5.0,5.0,0.0,True,True,identical,frozen build binding; must be identical
+build_config,banks,"[64, 4, 64, 4, 64, 4, 64, 4, 64, 4, 64, 4, 64, 4, 64]","[64, 4, 64, 4, 64, 4, 64, 4, 64, 4, 64, 4, 64, 4, 64]",,True,True,identical,frozen build binding; must be identical
+build_config,stage,synth,synth,,True,True,identical,frozen build binding; must be identical
+build_config,mode,out_of_context,out_of_context,,True,True,identical,frozen build binding; must be identical
+build_config,clock_site,BUFGCE_X0Y48,BUFGCE_X0Y48,,True,True,identical,frozen build binding; must be identical
+build_config,io_delay_fraction,0.1,0.1,0.0,True,True,identical,frozen build binding; must be identical
+build_config,clock_uncertainty_fraction,0.02,0.02,0.0,True,True,identical,frozen build binding; must be identical
+build_config,clock_uncertainty_scope,setup_only,setup_only,,True,True,identical,frozen build binding; must be identical
+build_config,hold_uncertainty_model,vivado_default,vivado_default,,True,True,identical,frozen build binding; must be identical
+build_config,false_paths,False,False,,True,True,identical,frozen build binding; must be identical
+build_config,multicycle_paths,False,False,,True,True,identical,frozen build binding; must be identical
+build_config,synthesis_threads,1,1,0,True,True,identical,frozen build binding; must be identical
+source_manifest,input_file_count,41,41,0,True,True,identical,
+source_manifest,rtl_input_count,14,14,0,True,True,identical,
+source_manifest,xci_input_count,18,18,0,True,True,identical,
+source_manifest,mem_input_count,6,6,0,True,True,identical,
+source_manifest,workflow_script_count,3,3,0,True,True,identical,
+source_manifest,file_sets_equal,True,True,,True,True,identical,source path sets compared
+source_manifest,differing_source_sha256_count,6,6,0,True,True,identical,"source hashes that differ: bnn_affine.mem, bnn_fp_layers.mem, bnn_rprelu.mem, bnn_rsign.mem, bnn_snr.mem, bnn_weights.mem; snapshot hashes that differ: bnn_affine.mem, bnn_fp_layers.mem, bnn_rprelu.mem, bnn_rsign.mem, bnn_snr.mem, bnn_weights.mem, ce_core_rtl_defs.vh"
+source_manifest_mem,bnn_weights.mem,035346666dac6370093f6c8fb9fdeff7671d9a10bfb72c0f0e2fb7733082a689,65f06dc330e795e07aa25444fbb68a2642a2b7fb37571f92af4dc823a71422ce,,False,False,expected_value_difference,bytes 47477/47477
+source_manifest_mem,bnn_rsign.mem,c78049c0cdb0b4a5a9533b2d71abf3698f5ad32b9c1fc606fe83017e08f5a562,5a73afce94038a0a1dc1f164f4c8110f3241ad2a14c4398b6018b2036b0e8316,,False,False,expected_value_difference,bytes 24986/24986
+source_manifest_mem,bnn_rprelu.mem,d66cf9a1f41a77f7e98e5feb8781ea2052baae768ee3dd9c2e56d1fccf6357e9,6f81d47cd8512b55a82333b9e769fb38a316a80aa816da2e91fc54459b34ce83,,False,False,expected_value_difference,bytes 60980/60980
+source_manifest_mem,bnn_affine.mem,2767613482a26a8b772f6f63885fa7799e3f9e7e1a21125f964188e08af84cd9,5029fbcff8f12dac7f4aa190ef4b143418754ef63d65e5431d8303ce35789b10,,False,False,expected_value_difference,bytes 48190/48190
+source_manifest_mem,bnn_fp_layers.mem,32eb65ca75e7ae0df1b1b2aa8fb5e10ff8b5fef9e21a3d5af3aeca5e637e7b4c,abad9b82236c514f27ebcf55dc9f292eaca30523e25654dc0595f7284dbda304,,False,False,expected_value_difference,bytes 16159/16159
+source_manifest_mem,bnn_snr.mem,d6d7e2198548eb45797c19fa6e7c10618ca09a4b502adb7d754aa8b5dcd3f795,342a50cfbea254c3b43e78d682fd9d06e55387e842c510aad4dc4fc4ff986336,,False,False,expected_value_difference,bytes 5761/5759
+params,file_list_equal,True,True,,True,True,identical,bnn_affine.mem;bnn_fp_layers.mem;bnn_params.json;bnn_rprelu.mem;bnn_rsign.mem;bnn_snr.mem;bnn_weights.mem;ce_core_params_fx.h
+params_mem,bnn_weights.mem,47477,47477,0,True,True,identical,bytes; lines 2707/2707; tokens 2688/2688; max_addr 2687/2687
+params_mem_words,bnn_weights.mem.differing_words,0,2671,2671,False,False,differs,word values differing 2671/2688 (99.3676%); layout bytes/lines/tokens/max-address identical: True
+params_mem,bnn_rsign.mem,24986,24986,0,True,True,identical,bytes; lines 913/913; tokens 896/896; max_addr 895/895
+params_mem_words,bnn_rsign.mem.differing_words,0,876,876,False,False,differs,word values differing 876/896 (97.7679%); layout bytes/lines/tokens/max-address identical: True
+params_mem,bnn_rprelu.mem,60980,60980,0,True,True,identical,bytes; lines 914/914; tokens 896/896; max_addr 895/895
+params_mem_words,bnn_rprelu.mem.differing_words,0,895,895,False,False,differs,word values differing 895/896 (99.8884%); layout bytes/lines/tokens/max-address identical: True
+params_mem,bnn_affine.mem,48190,48190,0,True,True,identical,bytes; lines 980/980; tokens 960/960; max_addr 959/959
+params_mem_words,bnn_affine.mem.differing_words,0,960,960,False,False,differs,word values differing 960/960 (100.0000%); layout bytes/lines/tokens/max-address identical: True
+params_mem,bnn_fp_layers.mem,16159,16159,0,True,True,identical,bytes; lines 472/472; tokens 2008/2008; max_addr 2007/2007
+params_mem_words,bnn_fp_layers.mem.differing_words,0,1973,1973,False,False,differs,word values differing 1973/2008 (98.2570%); layout bytes/lines/tokens/max-address identical: True
+params_mem,bnn_snr.mem,5761,5759,-2,False,True,close,bytes; lines 133/133; tokens 128/128; max_addr 127/127
+params_mem_words,bnn_snr.mem.differing_words,0,45,45,False,False,differs,word values differing 45/128 (35.1562%); layout bytes/lines/tokens/max-address identical: True
+bnn_params,top_level_key_sets_equal,True,True,,True,True,identical,
+bnn_params_arch,NB,True,True,,True,True,identical,architecture/shape field must be identical
+bnn_params_arch,NL,True,True,,True,True,identical,architecture/shape field must be identical
+bnn_params_arch,CH,True,True,,True,True,identical,architecture/shape field must be identical
+bnn_params_arch,NFFT,True,True,,True,True,identical,architecture/shape field must be identical
+bnn_params_arch,K,True,True,,True,True,identical,architecture/shape field must be identical
+bnn_params_arch,KIO,True,True,,True,True,identical,architecture/shape field must be identical
+bnn_params_arch,formats,True,True,,True,True,identical,architecture/shape field must be identical
+bnn_params_arch,dilations,True,True,,True,True,identical,architecture/shape field must be identical
+bnn_params_arch,tone_mask,True,True,,True,True,identical,architecture/shape field must be identical
+bnn_params_arch,lts_sign,True,True,,True,True,identical,architecture/shape field must be identical
+bnn_params_shape,bn_out,True,True,,True,True,identical,container keys/lengths only; numeric values expected to differ
+bnn_params_shape,stem,True,True,,True,True,identical,container keys/lengths only; numeric values expected to differ
+bnn_params_shape,head,True,True,,True,True,identical,container keys/lengths only; numeric values expected to differ
+bnn_params_shape,gate,True,True,,True,True,identical,container keys/lengths only; numeric values expected to differ
+bnn_params_shape,layers,True,True,,True,True,identical,container keys/lengths only; numeric values expected to differ
+bnn_params,layer_count,14,14,0,True,True,identical,
+bnn_params,layer_key_sets_equal,True,True,,True,True,identical,
+bnn_params,layer_geometry_equal,True,True,,True,True,identical,
+bnn_params,saturated,{},{},,True,True,identical,
+utilization_flat,BITSLICE_CONTROL,0,0,0,True,True,identical,
+utilization_flat,BITSLICE_RX_TX,0,0,0,True,True,identical,
+utilization_flat,BITSLICE_TX,0,0,0,True,True,identical,
+utilization_flat,BSCANE2,0,0,0,True,True,identical,
+utilization_flat,BUFGCE,0,0,0,True,True,identical,
+utilization_flat,BUFGCE_DIV,0,0,0,True,True,identical,
+utilization_flat,BUFGCTRL*,0,0,0,True,True,identical,
+utilization_flat,BUFG_GT,0,0,0,True,True,identical,
+utilization_flat,BUFG_PS,0,0,0,True,True,identical,
+utilization_flat,Block RAM Tile,540,540,0,True,True,identical,
+utilization_flat,Bonded IOB,0,0,0,True,True,identical,
+utilization_flat,CARRY8,9282,9087,-195,False,False,differs,
+utilization_flat,CLB LUTs*,185093,184912,-181,False,True,close,
+utilization_flat,CLB Registers,176072,176195,123,False,True,close,
+utilization_flat,DNA_PORTE2,0,0,0,True,True,identical,
+utilization_flat,DSP48E2,1622,1639,17,False,False,differs,
+utilization_flat,DSP48E2 only,1622,1639,17,False,False,differs,
+utilization_flat,DSPs,1622,1639,17,False,False,differs,
+utilization_flat,EFUSE_USR,0,0,0,True,True,identical,
+utilization_flat,F7 Muxes,1714,1749,35,False,False,differs,
+utilization_flat,F8 Muxes,560,688,128,False,False,differs,
+utilization_flat,F9 Muxes,0,0,0,True,True,identical,
+utilization_flat,FDRE,160624,160912,288,False,True,close,
+utilization_flat,FDSE,15448,15283,-165,False,False,differs,
+utilization_flat,FRAME_ECCE4,0,0,0,True,True,identical,
+utilization_flat,GTHE4_CHANNEL,0,0,0,True,True,identical,
+utilization_flat,GTHE4_COMMON,0,0,0,True,True,identical,
+utilization_flat,HDIOBDIFFINBUF,0,0,0,True,True,identical,
+utilization_flat,HDIOB_M,0,0,0,True,True,identical,
+utilization_flat,HDIOB_S,0,0,0,True,True,identical,
+utilization_flat,HPIOBDIFFINBUF,0,0,0,True,True,identical,
+utilization_flat,HPIOBDIFFOUTBUF,0,0,0,True,True,identical,
+utilization_flat,HPIOB_M,0,0,0,True,True,identical,
+utilization_flat,HPIOB_S,0,0,0,True,True,identical,
+utilization_flat,HPIOB_SNGL,0,0,0,True,True,identical,
+utilization_flat,ICAPE3,0,0,0,True,True,identical,
+utilization_flat,LUT as Distributed RAM,4404,4404,0,True,True,identical,
+utilization_flat,LUT as Logic,174179,174001,-178,False,True,close,
+utilization_flat,LUT as Memory,10914,10911,-3,False,True,close,
+utilization_flat,LUT as Shift Register,6510,6507,-3,False,True,close,
+utilization_flat,LUT1,5538,5427,-111,False,False,differs,
+utilization_flat,LUT2,60946,59855,-1091,False,False,differs,
+utilization_flat,LUT3,69387,66898,-2489,False,False,differs,
+utilization_flat,LUT4,15782,20889,5107,False,False,differs,
+utilization_flat,LUT5,24703,22486,-2217,False,False,differs,
+utilization_flat,LUT6,59411,60102,691,False,False,differs,
+utilization_flat,MASTER_JTAG,0,0,0,True,True,identical,
+utilization_flat,MMCM,0,0,0,True,True,identical,
+utilization_flat,MUXF7,1714,1749,35,False,False,differs,
+utilization_flat,MUXF8,560,688,128,False,False,differs,
+utilization_flat,OBUFDS_GTE4,0,0,0,True,True,identical,
+utilization_flat,OBUFDS_GTE4_ADV,0,0,0,True,True,identical,
+utilization_flat,PLL,0,0,0,True,True,identical,
+utilization_flat,PS8,0,0,0,True,True,identical,
+utilization_flat,RAMB18,1080,1080,0,True,True,identical,
+utilization_flat,RAMB18E2,1080,1080,0,True,True,identical,
+utilization_flat,RAMB18E2 only,1080,1080,0,True,True,identical,
+utilization_flat,RAMB36/FIFO*,0,0,0,True,True,identical,
+utilization_flat,RAMD32,7702,7704,2,False,True,close,
+utilization_flat,RAMS32,1106,1104,-2,False,True,close,
+utilization_flat,RIU_OR,0,0,0,True,True,identical,
+utilization_flat,Register as Flip Flop,176072,176195,123,False,True,close,
+utilization_flat,Register as Latch,0,0,0,True,True,identical,
+utilization_flat,SRL16E,6510,6507,-3,False,True,close,
+utilization_flat,STARTUPE3,0,0,0,True,True,identical,
+utilization_flat,SYSMONE4,0,0,0,True,True,identical,
+utilization_flat,Unique Control Sets,1387,1373,-14,False,False,differs,
+timing_metrics,THS_failing_endpoints,4132.0,4131.0,-1.0,False,False,differs,
+timing_metrics,THS_ns,-67.065,-67.057,0.007999999999995566,False,False,differs,
+timing_metrics,THS_total_endpoints,693857.0,699009.0,5152.0,False,False,differs,
+timing_metrics,TNS_failing_endpoints,0.0,0.0,0.0,True,True,identical,
+timing_metrics,TNS_ns,0.0,0.0,0.0,True,True,identical,
+timing_metrics,TNS_total_endpoints,693857.0,699009.0,5152.0,False,False,differs,
+timing_metrics,TPWS_failing_endpoints,0.0,0.0,0.0,True,True,identical,
+timing_metrics,TPWS_ns,0.0,0.0,0.0,True,True,identical,
+timing_metrics,TPWS_total_endpoints,194719.0,194857.0,138.0,False,False,differs,
+timing_metrics,WHS_ns,-0.047,-0.047,0.0,True,True,identical,
+timing_metrics,WNS_ns,1.417,1.417,0.0,True,True,identical,
+timing_metrics,WPWS_ns,1.958,1.958,0.0,True,True,identical,
+worst_path_max,source,u_core/u_accelerator/u_front/u_snr/xs_reg[2]/C,u_core/u_accelerator/u_front/u_snr/xs_reg[2]/C,,True,True,identical,
+worst_path_max,destination,u_core/u_accelerator/u_front/u_snr/noise_est_reg[10]/R,u_core/u_accelerator/u_front/u_snr/noise_est_reg[10]/R,,True,True,identical,
+worst_path_max,slack_ns,1.417,1.417,0.0,True,True,identical,
+worst_path_min,source,in_tag[0],in_tag[0],,True,True,identical,
+worst_path_min,destination,u_core/input_tag_reg[0]/D,u_core/input_tag_reg[0]/D,,True,True,identical,
+worst_path_min,slack_ns,-0.047,-0.047,0.0,True,True,identical,

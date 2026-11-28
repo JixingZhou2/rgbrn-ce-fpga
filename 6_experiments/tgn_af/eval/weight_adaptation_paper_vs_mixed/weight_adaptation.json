@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "reference": {
+    "name": "TGn-B trained (published)",
+    "path": "<WS>/rgbrn_tcas2_github_20261119/2_training/checkpoints/paper_model/model.pt",
+    "sha256": "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d"
+  },
+  "adapted": {
+    "name": "Mixed A-F trained",
+    "path": "6_experiments/tgn_af/runs/mixed_af/best.pt",
+    "sha256": "127248e1db405153bf32ee5fbc33af6286f8822d70d6a8423181cdf758463480"
+  },
+  "architecture": {
+    "model_config": {
+      "model": "binary",
+      "gate": "pc",
+      "channels": 64,
+      "blocks": 7,
+      "dilation": "mixed",
+      "uniform_dilation": 1,
+      "padding": "circular",
+      "fixed_gate": 0.5,
+      "mlp_width": 128,
+      "mlp_depth": 2
+    },
+    "identical_model_config": true,
+    "state_dict_keys_identical": true,
+    "tensor_count": 249,
+    "tensor_shapes_identical": true,
+    "tensor_dtypes_identical": true,
+    "total_parameters": 181479
+  },
+  "conv_branch": {
+    "total_binary_weights": 172032,
+    "total_flips": 15227,
+    "flip_fraction": 0.08851260230654762,
+    "flip_fraction_by_dilation": {
+      "conv1:d=1": 0.09049479166666666,
+      "conv1:d=2": 0.08891369047619048,
+      "conv1:d=3": 0.0900297619047619,
+      "conv1:d=4": 0.09393601190476189,
+      "conv1:d=6": 0.08723958333333334,
+      "conv1:d=8": 0.09030877976190477,
+      "conv1:d=11": 0.09040178571428571,
+      "conv1:d=16": 0.09207589285714286,
+      "conv2:d=2": 0.07728794642857142,
+      "conv2:d=3": 0.07896205357142858,
+      "conv2:d=4": 0.08770461309523811,
+      "conv2:d=6": 0.07607886904761905,
+      "conv2:d=8": 0.07840401785714286,
+      "conv2:d=10": 0.0955171130952381,
+      "conv2:d=14": 0.09812127976190477,
+      "conv2:d=16": 0.10072544642857142
+    },
+    "flip_fraction_by_conv": {
+      "conv1": 0.09042503720238096,
+      "conv2": 0.08660016741071429
+    }
+  },
+  "non_binary": {
+    "mean_relative_l2_change_by_role": {
+      "batchnorm": 0.1758732819302867,
+      "conv_branch": 0.07243708760187885,
+      "prelu_affine": 0.09032996670799957,
+      "rsign_beta": 0.09093533952100501,
+      "stem_head_gate": 0.07273617749371714
+    },
+    "max_tensor_relative_change": {
+      "key": "blocks.4.bn2.running_mean",
+      "role": "batchnorm",
+      "numel": 64,
+      "ref_l2": 8.291186421332325,
+      "delta_l2": 5.483070603381777,
+      "relative_l2_change": 0.6613131492586429,
+      "max_abs_delta": 1.9661378832533956,
+      "binary_flip_fraction": null,
+      "binary_flips": null
+    }
+  },
+  "interpretation": "Both checkpoints expose the same RG-BRN model_config, the same state-dict key order and the same tensor shapes; adaptation to the mixed TGn A-F environment is a change of learned values only."
+}

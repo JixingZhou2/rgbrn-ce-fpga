@@ -1,0 +1,7 @@
+NOTICE - ip/openofdm_rx/verilog
+===============================
+
+Licence classification of every file in this directory: see ../NOTICE (class A = authors' original
+file with an SPDX line, class U = upstream-derived openwifi-hw / OpenOFDM file covered by ../NOTICE and
+../LICENSE.txt, class T = third-party snippet with its own notice in the file).
+Licence texts: repository-level LICENSES/.

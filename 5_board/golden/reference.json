@@ -1,0 +1,1758 @@
+{
+ "schema": "jtag_axi_golden_reference_v1",
+ "generated_at": "2026-11-22T00:16:56.606570+00:00",
+ "generator": "verification/jtag_axi_20261121/golden/make_reference.py",
+ "task": "task-2: RTL golden reference and record comparator for the PS-free JTAG-to-AXI ZCU102 board cases",
+ "status": "FULL_STREAM_AVAILABLE",
+ "golden_stream_status": "both target cases have a complete 64-bit event-record stream derived from the 2026-11-19 RTL campaign",
+ "board_cases": {
+  "m7_snr22_b000": {
+   "case": "m7_snr22_b000",
+   "stimulus": {
+    "campaign_input": {
+     "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr22_b000/stimulus.txt",
+     "sha256": "62dae1f5f6b5490b2cbdfd7376c6b392920ac23ea8b97da669309dbe28f5279b"
+    },
+    "board_asset": {
+     "path": "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr22_b000/stimulus.txt",
+     "sha256": "62dae1f5f6b5490b2cbdfd7376c6b392920ac23ea8b97da669309dbe28f5279b"
+    },
+    "byte_identical": true,
+    "samples": 16200,
+    "lines_in_file": 16201,
+    "first_line": "0 0 0 0 0 0 0 5220 1",
+    "note": "samples = lines with exactly 2 integers; the first line is 9-field metadata"
+   },
+   "campaign_case_input": {
+    "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr22_b000/case_input.json",
+    "sha256": "4676cb9a317f52f9bbe8dce5bba565531003f1e516faeb0595161f0b9ed182b4",
+    "tb": {
+     "max_samples": 0,
+     "packet_limit": 0,
+     "packet_stride_samples": 1620,
+     "timeout_ms": 0,
+     "flush_samples": 300,
+     "drain_cycles": 20000,
+     "record_bytes": 1048576,
+     "verbose_dumps": 0
+    },
+    "receiver_mode": "continuous_no_forced_packet_reset"
+   },
+   "expected_counters": {
+    "PKTS": 10,
+    "FCS_OK": 8,
+    "DERIVED_PKTS_FROM_RECORDS": 10,
+    "DERIVED_FCS_OK_FROM_RECORDS": 8,
+    "sources": [
+     {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/rtl_per_by_case.csv",
+      "sha256": "867599355f34b0268d0340a115a18eb9c0479e32a2544431ea8ad25f094be170",
+      "derivation": "row with case == 'm7_snr22_b000': transmitted_packets -> PKTS, packet_successes -> FCS_OK",
+      "row": {
+       "transmitted_packets": "10",
+       "packet_errors": "2",
+       "packet_successes": "8",
+       "detected_packets": "10",
+       "header_ok_packets": "10",
+       "psdu_complete_packets": "10"
+      }
+     },
+     {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr22_b000/fcs_out.txt",
+      "sha256": "a1fca377a72003a2c1536e1a0d0e5cad43dd1130334bfea460e576c539518dc9",
+      "derivation": "count of fcs_out.txt lines -> PKTS; count with flag 1 -> FCS_OK"
+     },
+     {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr22_b000/model_records.txt",
+      "sha256": "61fc5ef8eddab748cda4f5180cbf794fb9b08ad93340dfeaf868f3b2902028d1",
+      "derivation": "FCS records (type 2) in the record stream: count -> PKTS, sum of payload bit0 -> FCS_OK"
+     }
+    ],
+    "caveats": [
+     "Expected counters are behavioural-RTL XSim results of the 2026-11-19 campaign, not a board measurement.",
+     "PER is defined over all transmitted packet slots; all 10 slots were detected in this case, so PKTS = 10 and FCS_OK = packet_successes."
+    ]
+   },
+   "expected_fcs": [
+    {
+     "ts": 1381,
+     "rate": 135,
+     "len": 128,
+     "ok": 1
+    },
+    {
+     "ts": 3001,
+     "rate": 135,
+     "len": 128,
+     "ok": 1
+    },
+    {
+     "ts": 4621,
+     "rate": 135,
+     "len": 128,
+     "ok": 1
+    },
+    {
+     "ts": 6241,
+     "rate": 135,
+     "len": 128,
+     "ok": 0
+    },
+    {
+     "ts": 7861,
+     "rate": 135,
+     "len": 128,
+     "ok": 1
+    },
+    {
+     "ts": 9481,
+     "rate": 135,
+     "len": 128,
+     "ok": 1
+    },
+    {
+     "ts": 11101,
+     "rate": 135,
+     "len": 128,
+     "ok": 1
+    },
+    {
+     "ts": 12721,
+     "rate": 135,
+     "len": 128,
+     "ok": 1
+    },
+    {
+     "ts": 14341,
+     "rate": 135,
+     "len": 128,
+     "ok": 1
+    },
+    {
+     "ts": 15961,
+     "rate": 135,
+     "len": 128,
+     "ok": 0
+    }
+   ],
+   "expected_fcs_flags": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   "expected_fcs_ok_packet_indices": [
+    3,
+    9
+   ],
+   "expected_hdr": [
+    {
+     "ts": 905,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 2525,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 4145,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 5765,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 7385,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 9005,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 10625,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 12245,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 13865,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 15485,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    }
+   ],
+   "expected_phylen": [
+    {
+     "ts": 1381,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 3001,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 4621,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 6241,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 7861,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 9481,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 11101,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 12721,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 14341,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 15961,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    }
+   ],
+   "expected_sync": [
+    {
+     "ts": 233,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 387,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 1853,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 2007,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 3474,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 3627,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 5094,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 5247,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 6714,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 6867,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 8333,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 8487,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 9952,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 10107,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 11573,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 11727,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 13194,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 13347,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 14814,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 14967,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    }
+   ],
+   "expected_end": {
+    "count": 1,
+    "timestamp": 16200,
+    "payload": 16200,
+    "is_last": true
+   },
+   "expected_record_counts_by_type": {
+    "BYTE": 1370,
+    "FCS": 10,
+    "HDR": 10,
+    "PHYLEN": 10,
+    "CSI": 1280,
+    "SYNC": 20,
+    "END": 1
+   },
+   "expected_csi_first5": [
+    {
+     "ts": 574,
+     "payload": "0x00000000"
+    },
+    {
+     "ts": 574,
+     "payload": "0x00a40128"
+    },
+    {
+     "ts": 575,
+     "payload": "0x00a60118"
+    },
+    {
+     "ts": 575,
+     "payload": "0x00b40112"
+    },
+    {
+     "ts": 575,
+     "payload": "0x00b200f5"
+    }
+   ],
+   "golden_records": {
+    "file": "golden_m7_snr22_b000_records.txt",
+    "path": "5_board/golden/golden_m7_snr22_b000_records.txt",
+    "sha256": "61fc5ef8eddab748cda4f5180cbf794fb9b08ad93340dfeaf868f3b2902028d1",
+    "n_records": 2701,
+    "counts_by_type": {
+     "BYTE": 1370,
+     "FCS": 10,
+     "HDR": 10,
+     "PHYLEN": 10,
+     "CSI": 1280,
+     "SYNC": 20,
+     "END": 1
+    },
+    "source": {
+     "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr22_b000/model_records.txt",
+     "sha256": "61fc5ef8eddab748cda4f5180cbf794fb9b08ad93340dfeaf868f3b2902028d1",
+     "derivation": "verbatim copy of the campaign RTL record probe (dot11_tb MODEL_RECORD_PROBE_V1, REC_MASK 0xBE); it is the same 64-bit encoding the ofdm_rx_dma_bridge emits"
+    },
+    "record_stream_consistency": {
+     "byte_out.txt": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr22_b000/byte_out.txt",
+      "present": true,
+      "sha256": "483273e13117e57e27a46364a0641e661333280f82c148abefe455f8ad0a58b9",
+      "identical_to_record_stream": true
+     },
+     "fcs_out.txt": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr22_b000/fcs_out.txt",
+      "present": true,
+      "sha256": "a1fca377a72003a2c1536e1a0d0e5cad43dd1130334bfea460e576c539518dc9",
+      "identical_to_record_stream": true
+     },
+     "phy_len.txt": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr22_b000/phy_len.txt",
+      "present": true,
+      "sha256": "ff8323b8e2a47f6653b6fd9996e6cc5b708fcbea531909abe7c80a62f5bd4a1f",
+      "identical_to_record_stream": true
+     },
+     "sync_long_frame_detected.txt": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr22_b000/sync_long_frame_detected.txt",
+      "present": true,
+      "sha256": "fbd9735d0b77a01b674caef3165876ccdd1ef28902a0b9e8b7b5a836d7e49097",
+      "identical_to_record_stream": true
+     },
+     "short_preamble_detected.txt": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr22_b000/short_preamble_detected.txt",
+      "present": true,
+      "sha256": "ac1ac89da3d1929bb035bcba9c9c4f8a85d5af13e594e4a1e2e5692a4cbfe3b1",
+      "identical_to_record_stream": true
+     },
+     "all_identical": true
+    },
+    "per_packet_outcome_consistency": {
+     "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/rtl_packet_outcomes.csv",
+     "sha256": "c4fd302aac14618ba90f2e2f33438dc3a4f34b9ade0c02ad104dff6671e2100f",
+     "packets": 10,
+     "fcs_pass_flags": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "packet_success_flags": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "fcs_flags_equal_per_packet_fcs_pass": true,
+     "packet_success_equal_fcs_pass": true,
+     "packet_error_indices": [
+      3,
+      9
+     ]
+    },
+    "full_stream_order_note": "the stream is in dot11_tb fixed priority order per clock; the board bridge merges seven per-type FIFOs round-robin, so only per-type sequences are compared"
+   }
+  },
+  "m7_snr20_b000": {
+   "case": "m7_snr20_b000",
+   "stimulus": {
+    "campaign_input": {
+     "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr20_b000/stimulus.txt",
+     "sha256": "d09555b32a3be28e388a00b39fa132a05708f92b8e3803df462c22480434cc21"
+    },
+    "board_asset": {
+     "path": "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr20_b000/stimulus.txt",
+     "sha256": "d09555b32a3be28e388a00b39fa132a05708f92b8e3803df462c22480434cc21"
+    },
+    "byte_identical": true,
+    "samples": 16200,
+    "lines_in_file": 16201,
+    "first_line": "0 0 0 0 0 0 0 5220 1",
+    "note": "samples = lines with exactly 2 integers; the first line is 9-field metadata"
+   },
+   "campaign_case_input": {
+    "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr20_b000/case_input.json",
+    "sha256": "846bdb183a21ccbfbdb0b9e2eb18cf9cc33270d8acc820c6dd170e9633f0a8d8",
+    "tb": {
+     "max_samples": 0,
+     "packet_limit": 0,
+     "packet_stride_samples": 1620,
+     "timeout_ms": 0,
+     "flush_samples": 300,
+     "drain_cycles": 20000,
+     "record_bytes": 1048576,
+     "verbose_dumps": 0
+    },
+    "receiver_mode": "continuous_no_forced_packet_reset"
+   },
+   "expected_counters": {
+    "PKTS": 10,
+    "FCS_OK": 7,
+    "DERIVED_PKTS_FROM_RECORDS": 10,
+    "DERIVED_FCS_OK_FROM_RECORDS": 7,
+    "sources": [
+     {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/rtl_per_by_case.csv",
+      "sha256": "867599355f34b0268d0340a115a18eb9c0479e32a2544431ea8ad25f094be170",
+      "derivation": "row with case == 'm7_snr20_b000': transmitted_packets -> PKTS, packet_successes -> FCS_OK",
+      "row": {
+       "transmitted_packets": "10",
+       "packet_errors": "3",
+       "packet_successes": "7",
+       "detected_packets": "10",
+       "header_ok_packets": "10",
+       "psdu_complete_packets": "10"
+      }
+     },
+     {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr20_b000/fcs_out.txt",
+      "sha256": "794f5ed7fb7ddac702f115a69376c8d1e94b12bf2626f1cff3f5f33ea8117998",
+      "derivation": "count of fcs_out.txt lines -> PKTS; count with flag 1 -> FCS_OK"
+     },
+     {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr20_b000/model_records.txt",
+      "sha256": "eb44feca0bde2bd50719657caa3eff2171e2bf0eca1036057dc91f5c9adacd34",
+      "derivation": "FCS records (type 2) in the record stream: count -> PKTS, sum of payload bit0 -> FCS_OK"
+     }
+    ],
+    "caveats": [
+     "Expected counters are behavioural-RTL XSim results of the 2026-11-19 campaign, not a board measurement.",
+     "PER is defined over all transmitted packet slots; all 10 slots were detected in this case, so PKTS = 10 and FCS_OK = packet_successes."
+    ]
+   },
+   "expected_fcs": [
+    {
+     "ts": 1381,
+     "rate": 135,
+     "len": 128,
+     "ok": 1
+    },
+    {
+     "ts": 3001,
+     "rate": 135,
+     "len": 128,
+     "ok": 1
+    },
+    {
+     "ts": 4621,
+     "rate": 135,
+     "len": 128,
+     "ok": 1
+    },
+    {
+     "ts": 6241,
+     "rate": 135,
+     "len": 128,
+     "ok": 0
+    },
+    {
+     "ts": 7861,
+     "rate": 135,
+     "len": 128,
+     "ok": 1
+    },
+    {
+     "ts": 9481,
+     "rate": 135,
+     "len": 128,
+     "ok": 1
+    },
+    {
+     "ts": 11101,
+     "rate": 135,
+     "len": 128,
+     "ok": 1
+    },
+    {
+     "ts": 12721,
+     "rate": 135,
+     "len": 128,
+     "ok": 1
+    },
+    {
+     "ts": 14341,
+     "rate": 135,
+     "len": 128,
+     "ok": 0
+    },
+    {
+     "ts": 15961,
+     "rate": 135,
+     "len": 128,
+     "ok": 0
+    }
+   ],
+   "expected_fcs_flags": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "expected_fcs_ok_packet_indices": [
+    3,
+    8,
+    9
+   ],
+   "expected_hdr": [
+    {
+     "ts": 905,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 2525,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 4145,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 5765,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 7385,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 9005,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 10625,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 12245,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 13865,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    },
+    {
+     "ts": 15485,
+     "rate": 135,
+     "len": 128,
+     "flags": 1
+    }
+   ],
+   "expected_phylen": [
+    {
+     "ts": 1381,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 3001,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 4621,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 6241,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 7861,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 9481,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 11101,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 12721,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 14341,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    },
+    {
+     "ts": 15961,
+     "phy_len_valid": 1,
+     "n_ofdm_sym": 5,
+     "n_bit_in_last_sym": 6
+    }
+   ],
+   "expected_sync": [
+    {
+     "ts": 233,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 387,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 1853,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 2007,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 3473,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 3627,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 5094,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 5247,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 6713,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 6867,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 8333,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 8487,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 9953,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 10107,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 11572,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 11727,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 13194,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 13347,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    },
+    {
+     "ts": 14814,
+     "long": 0,
+     "short": 1,
+     "phase": 0
+    },
+    {
+     "ts": 14967,
+     "long": 2,
+     "short": 0,
+     "phase": 0
+    }
+   ],
+   "expected_end": {
+    "count": 1,
+    "timestamp": 16200,
+    "payload": 16200,
+    "is_last": true
+   },
+   "expected_record_counts_by_type": {
+    "BYTE": 1370,
+    "FCS": 10,
+    "HDR": 10,
+    "PHYLEN": 10,
+    "CSI": 1280,
+    "SYNC": 20,
+    "END": 1
+   },
+   "expected_csi_first5": [
+    {
+     "ts": 574,
+     "payload": "0x00000000"
+    },
+    {
+     "ts": 574,
+     "payload": "0x00aa011d"
+    },
+    {
+     "ts": 575,
+     "payload": "0x00a70117"
+    },
+    {
+     "ts": 575,
+     "payload": "0x00b00106"
+    },
+    {
+     "ts": 575,
+     "payload": "0x00b40110"
+    }
+   ],
+   "golden_records": {
+    "file": "golden_m7_snr20_b000_records.txt",
+    "path": "5_board/golden/golden_m7_snr20_b000_records.txt",
+    "sha256": "eb44feca0bde2bd50719657caa3eff2171e2bf0eca1036057dc91f5c9adacd34",
+    "n_records": 2701,
+    "counts_by_type": {
+     "BYTE": 1370,
+     "FCS": 10,
+     "HDR": 10,
+     "PHYLEN": 10,
+     "CSI": 1280,
+     "SYNC": 20,
+     "END": 1
+    },
+    "source": {
+     "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr20_b000/model_records.txt",
+     "sha256": "eb44feca0bde2bd50719657caa3eff2171e2bf0eca1036057dc91f5c9adacd34",
+     "derivation": "verbatim copy of the campaign RTL record probe (dot11_tb MODEL_RECORD_PROBE_V1, REC_MASK 0xBE); it is the same 64-bit encoding the ofdm_rx_dma_bridge emits"
+    },
+    "record_stream_consistency": {
+     "byte_out.txt": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr20_b000/byte_out.txt",
+      "present": true,
+      "sha256": "76f632320b62172d83a520facf58732c191584ecee84b8a4b50bee89849d8e5e",
+      "identical_to_record_stream": true
+     },
+     "fcs_out.txt": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr20_b000/fcs_out.txt",
+      "present": true,
+      "sha256": "794f5ed7fb7ddac702f115a69376c8d1e94b12bf2626f1cff3f5f33ea8117998",
+      "identical_to_record_stream": true
+     },
+     "phy_len.txt": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr20_b000/phy_len.txt",
+      "present": true,
+      "sha256": "ff8323b8e2a47f6653b6fd9996e6cc5b708fcbea531909abe7c80a62f5bd4a1f",
+      "identical_to_record_stream": true
+     },
+     "sync_long_frame_detected.txt": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr20_b000/sync_long_frame_detected.txt",
+      "present": true,
+      "sha256": "a5bad50ac6ebf130b1b43759677ec0e0d4d6ed52957b02722ce035c0c580391a",
+      "identical_to_record_stream": true
+     },
+     "short_preamble_detected.txt": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr20_b000/short_preamble_detected.txt",
+      "present": true,
+      "sha256": "17b3a445436b3a41746e9b6062adea1b3a31a47ff606dcb6cf7b003313493895",
+      "identical_to_record_stream": true
+     },
+     "all_identical": true
+    },
+    "per_packet_outcome_consistency": {
+     "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/rtl_packet_outcomes.csv",
+     "sha256": "c4fd302aac14618ba90f2e2f33438dc3a4f34b9ade0c02ad104dff6671e2100f",
+     "packets": 10,
+     "fcs_pass_flags": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "packet_success_flags": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "fcs_flags_equal_per_packet_fcs_pass": true,
+     "packet_success_equal_fcs_pass": true,
+     "packet_error_indices": [
+      3,
+      8,
+      9
+     ]
+    },
+    "full_stream_order_note": "the stream is in dot11_tb fixed priority order per clock; the board bridge merges seven per-type FIFOs round-robin, so only per-type sequences are compared"
+   }
+  }
+ },
+ "record_format": {
+  "text": "one 16-hex-digit value per line; value = {type[3:0], 4'h0, sample_index[23:0], payload[31:0]}",
+  "types": {
+   "1": "BYTE",
+   "2": "FCS",
+   "3": "HDR",
+   "4": "PHYLEN",
+   "5": "CSI",
+   "6": "EQ",
+   "7": "SYNC",
+   "15": "END"
+  },
+  "bridge_rtl": {
+   "path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/board_zcu102/ofdm_rx_dma_bridge.v",
+   "sha256": "8e7667cf23bc00ec3f071162e2024d75e51ea6daba79db3f2a73522b2dd2eea5",
+   "encoding_reference": "header comment lines 10-26 and the event-record section"
+  },
+  "bridge_config": {
+   "REC_MASK": "0xBE (types 1,2,3,4,5,7; EQ off; END always written)",
+   "DRAIN": 20000,
+   "TAIL_ZEROS": 0,
+   "STROBE_DIV": 5
+  }
+ },
+ "board_design_reference": {
+  "dut": "current channel-first receiver (openwifi-hw-cf2r2/ip/openofdm_rx/verilog) + channel-first CE core (openwifi-hw-cf2r2/channel_first/rtl) with V3 TGn-B fixed-point parameters (verification/v3_rtl_cf2r2_20261118/simulation/model/params)",
+  "v3_parameter_sha256": {
+   "bnn_weights.mem": "7d33cfdf768f80b541020d4eccb3bb4d5460a887b10d22e0e438ecde033c94ff",
+   "bnn_rsign.mem": "de4b2fd14d7e297f2e5063dd8eb47c56939c09c7af06750510c6eb937e58f229",
+   "bnn_rprelu.mem": "c5166117f01fcb4c8d83e7df8c5c149dfabf49613f7b7e0abd211fb68013af21",
+   "bnn_affine.mem": "627ab98644b41e70d40b1b21f878a2c6599f0038d372a611b9456ea5e980b0c5",
+   "bnn_fp_layers.mem": "20615523e43656bbd78e14cce5d48c5269ba1861b8c7f75f385d7c4b6d0041d0",
+   "bnn_snr.mem": "dc93e46b4809c32f96a8231d3b8b8d850846f2f211f062d08d2424dc0f198e9f"
+  },
+  "v3_parameter_note": "the board build must inject exactly these images; the in-tree IP directory openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params currently holds V6 weights and would NOT match this reference",
+  "clock_profile": {
+   "path": "<WS>/openwifi-hw-cf2r2/channel_first/validation/s1/board_snapshot/cf_config/board_clock_profile.json",
+   "sha256": "129821bd009f4757a82ae8eb2f8fb0b95d2fa42ee9ce37d607b1455b207f7e6c",
+   "requested": {
+    "input_mhz": 300,
+    "rx_mhz": 100,
+    "ce_mhz": 200
+   },
+   "mmcm": {
+    "primitive": "MMCME4_ADV",
+    "DIVCLK_DIVIDE": 1,
+    "CLKFBOUT_MULT_F": 4.0,
+    "CLKOUT0_DIVIDE_F": 12.0,
+    "CLKOUT1_DIVIDE": 6,
+    "CLKIN1_PERIOD": 3.333,
+    "CLKOUT0_PHASE": 0.0,
+    "CLKOUT1_PHASE": 0.0,
+    "CLKFBOUT_PHASE": 0.0
+   },
+   "calculated": {
+    "rx_mhz": 100.0,
+    "ce_mhz": 200.0,
+    "rx_period_ns_from_mmcm": 9.999,
+    "ce_period_ns_from_mmcm": 4.9995
+   },
+   "note": "previous (V6-era) ZCU102 board design clock profile: 100 MHz receiver / 200 MHz CE, both MMCM output phases 0.0 deg; the PS-free build is expected to keep the same profile, but that is not proven for the new build here"
+  }
+ },
+ "provenance": {
+  "evidence_file": "5_board/golden/provenance.json",
+  "overall_verdict": "PROVEN",
+  "verdicts": {
+   "campaign_cf_core_rtl_equals_current_channel_first_rtl": true,
+   "campaign_cf_core_rtl_equals_v3_snapshot": true,
+   "campaign_receiver_rtl_equals_current_openofdm_rx_verilog": true,
+   "campaign_board_harness_byte_identical_to_current": true,
+   "campaign_param_words_equal_v3_export": true,
+   "campaign_param_byte_difference_is_only_header_timestamp": true,
+   "current_ip_repo_params_are_v3": false,
+   "stimuli_byte_identical": true
+  },
+  "campaign_cf_rtl": {
+   "count": {
+    "total": 14,
+    "identical": 13,
+    "different": 1,
+    "functional_differences": 0
+   },
+   "functional_differences": [],
+   "left_only": [],
+   "right_only": [
+    "cf_block.sv"
+   ]
+  },
+  "campaign_cf_rtl_vs_v3": {
+   "count": {
+    "total": 14,
+    "identical": 13,
+    "different": 1,
+    "functional_differences": 0
+   },
+   "functional_differences": []
+  },
+  "campaign_receiver_rtl": {
+   "count": {
+    "total": 56,
+    "identical": 52,
+    "different": 4,
+    "functional_differences": 0
+   },
+   "functional_differences": [],
+   "different": {
+    "ce_core_rtl_defs.vh": {
+     "kind": "parameter_path_define_only",
+     "functional_identical": true,
+     "first_diff": {
+      "line": 20,
+      "left": "    `define CE_PARAM_DIR \"<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/\"",
+      "right": "    `define CE_PARAM_DIR \"../../../verilog/bnn_params/\""
+     },
+     "left_path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_rtl_defs.vh",
+     "right_path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_rtl_defs.vh",
+     "left_sha256": "e35b24092618ded55d72db1700eaec49b567813f52f381543edabff99b09ec6b",
+     "right_sha256": "86908b686d3c8dbb18b32cc40d98ca0a50bc7fc6922967df53ca21c415e3d7b5"
+    },
+    "cosim_defs.v": {
+     "kind": "comment_only",
+     "functional_identical": true,
+     "first_diff": {
+      "line": 1,
+      "left": "`ifndef COSIM_DEFS_V",
+      "right": "// cosim_defs.v variant i2m2 (claude_work\\rtlbnn\\cfg): IMPL 2, MODE 2, LAT 130"
+     },
+     "left_path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/cosim_defs.v",
+     "right_path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/cosim_defs.v",
+     "left_sha256": "bc7dcfa82836fb6b05617d6a73d76f3ea4a27037b93ff3b205bd22d3d57b0f56",
+     "right_sha256": "6db74eb85a853cc10d4fe4f90ad057393a04b6c7451639c0b9063ff09fa3e281"
+    },
+    "dot11_tb.v": {
+     "kind": "testbench_only",
+     "functional_identical": true,
+     "first_diff": {
+      "line": 363,
+      "left": "    // TB_NORMAL_FINISH_HOOK: private event END at the actual input boundary.",
+      "right": "    // TB_NORMAL_FINISH_HOOK"
+     },
+     "note": "campaign copy adds the MODEL_RECORD_PROBE_V1 record probe; testbench file, not part of the synthesized DUT",
+     "left_path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dot11_tb.v",
+     "right_path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dot11_tb.v",
+     "left_sha256": "af543481218836ef27c54ba40bdace513d6bfb293d041ecdfd1e0ca6a7ba0a13",
+     "right_sha256": "1103b23ae2474a4a46930d029c0511874d89130d80e3d348fba202eddf24adfe"
+    },
+    "openofdm_rx_pre_def.v": {
+     "kind": "testbench_input_path_define_only",
+     "functional_identical": true,
+     "first_diff": {
+      "line": 4,
+      "left": "`define SAMPLE_FILE \"board_stim.txt\"",
+      "right": "`define SAMPLE_FILE \"../../../../../testing_inputs/simulated/ber_stimulus.txt\""
+     },
+     "left_path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/openofdm_rx_pre_def.v",
+     "right_path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/openofdm_rx_pre_def.v",
+     "left_sha256": "0facfa82acbd5c601ff17e4b3597eda11436087050b5c0e9a1acfaf606b6c397",
+     "right_sha256": "f26fe9ad22e4ba1e253415bed96751d693fbeee84e5a42cabe55b10372e8b0b3"
+    }
+   }
+  },
+  "board_harness": {
+   "sim_tb_system.sv": {
+    "left": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/board_zcu102/sim/tb_system.sv",
+    "right": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/board_zcu102/sim/tb_system.sv",
+    "left_sha256": "71cb24779b73ab59849309748f2676a71899c106a0dcb8458d05f46a279f938d",
+    "right_sha256": "71cb24779b73ab59849309748f2676a71899c106a0dcb8458d05f46a279f938d",
+    "byte_identical": true
+   },
+   "ofdm_rx_dma_bridge.v": {
+    "left": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/board_zcu102/ofdm_rx_dma_bridge.v",
+    "right": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/board_zcu102/ofdm_rx_dma_bridge.v",
+    "left_sha256": "8e7667cf23bc00ec3f071162e2024d75e51ea6daba79db3f2a73522b2dd2eea5",
+    "right_sha256": "8e7667cf23bc00ec3f071162e2024d75e51ea6daba79db3f2a73522b2dd2eea5",
+    "byte_identical": true
+   }
+  },
+  "parameters": {
+   "verdict": {
+    "campaign_param_words_equal_v3_export": true,
+    "campaign_param_files_byte_identical_to_v3_export": false,
+    "campaign_param_byte_difference_is_only_header_timestamp": true,
+    "current_ip_repo_params_equal_v3": false
+   },
+   "comparisons": [
+    {
+     "left": "campaign_model",
+     "right": "v3_export_model",
+     "numeric_identical_all_mems": true
+    },
+    {
+     "left": "campaign_cf_snapshot",
+     "right": "v3_export_model",
+     "numeric_identical_all_mems": true
+    },
+    {
+     "left": "campaign_source_bnn_params",
+     "right": "v3_export_model",
+     "numeric_identical_all_mems": true
+    },
+    {
+     "left": "v3_export_source",
+     "right": "v3_export_model",
+     "numeric_identical_all_mems": true
+    },
+    {
+     "left": "current_ip_repo",
+     "right": "v3_export_model",
+     "numeric_identical_all_mems": false
+    }
+   ]
+  },
+  "stimuli": {
+   "m7_snr22_b000": {
+    "campaign_input": {
+     "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr22_b000/stimulus.txt",
+     "sha256": "62dae1f5f6b5490b2cbdfd7376c6b392920ac23ea8b97da669309dbe28f5279b"
+    },
+    "board_asset": {
+     "path": "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr22_b000/stimulus.txt",
+     "sha256": "62dae1f5f6b5490b2cbdfd7376c6b392920ac23ea8b97da669309dbe28f5279b"
+    },
+    "byte_identical": true,
+    "lines": 16201,
+    "samples": 16200,
+    "first_line": "0 0 0 0 0 0 0 5220 1",
+    "note": "the first line is a 9-field metadata line; a sample line has exactly 2 integers",
+    "packet_manifest": {
+     "campaign_sha256": "00e975afbc27e76d2f176be678c95a0d9a9324503358ecc8c09bae8bf7819771",
+     "asset_sha256": "e7392056a5259a6419f9b27fa4e1cf22fea5e8838a1aef199c30f306fd8953ab",
+     "byte_identical": false,
+     "note": "metadata differs (campaign path / receiver-mode fields); the stimulus_sha256 recorded inside both files is identical"
+    }
+   },
+   "m7_snr20_b000": {
+    "campaign_input": {
+     "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr20_b000/stimulus.txt",
+     "sha256": "d09555b32a3be28e388a00b39fa132a05708f92b8e3803df462c22480434cc21"
+    },
+    "board_asset": {
+     "path": "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr20_b000/stimulus.txt",
+     "sha256": "d09555b32a3be28e388a00b39fa132a05708f92b8e3803df462c22480434cc21"
+    },
+    "byte_identical": true,
+    "lines": 16201,
+    "samples": 16200,
+    "first_line": "0 0 0 0 0 0 0 5220 1",
+    "note": "the first line is a 9-field metadata line; a sample line has exactly 2 integers",
+    "packet_manifest": {
+     "campaign_sha256": "1d65810196fa0843a739aa545b07e43abcdf0a4eb2506183a0ec574a4acea5af",
+     "asset_sha256": "e32ffa981412cfbe9a106c7fd5644fbb5a48b819b574e9b396033b4cfd506c93",
+     "byte_identical": false,
+     "note": "metadata differs (campaign path / receiver-mode fields); the stimulus_sha256 recorded inside both files is identical"
+    }
+   }
+  },
+  "hashes": {
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/arithmetic/ce_bnn_layers.sv": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+   "<WS>/openwifi-hw-cf2r2/channel_first/rtl/arithmetic/ce_bnn_layers.sv": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/arithmetic/ce_bnn_prepost.sv": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+   "<WS>/openwifi-hw-cf2r2/channel_first/rtl/arithmetic/ce_bnn_prepost.sv": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/arithmetic/ce_core_rtl_defs.vh": "0edf78aaf57a8bf6103c8c155725a0e5e32b2ca52e17788923b55046c9cba279",
+   "<WS>/openwifi-hw-cf2r2/channel_first/rtl/arithmetic/ce_core_rtl_defs.vh": "86908b686d3c8dbb18b32cc40d98ca0a50bc7fc6922967df53ca21c415e3d7b5",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/arithmetic/ce_snr_pc.sv": "98c571d66f238d3c7e190c8713b3979a8929dc7edea7e1fd760cced2c851e8f1",
+   "<WS>/openwifi-hw-cf2r2/channel_first/rtl/arithmetic/ce_snr_pc.sv": "98c571d66f238d3c7e190c8713b3979a8929dc7edea7e1fd760cced2c851e8f1",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/ce_cf_accelerator.sv": "d03bac477b495a3f055f7ffdf1377291d86531dce2d6966f709cbfc9709a1612",
+   "<WS>/openwifi-hw-cf2r2/channel_first/rtl/ce_cf_accelerator.sv": "d03bac477b495a3f055f7ffdf1377291d86531dce2d6966f709cbfc9709a1612",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/ce_cf_stream.sv": "33b833e47d8fadf784d8d89d6b9917c6ff79b154940c15c6bd386d2e04dbdd04",
+   "<WS>/openwifi-hw-cf2r2/channel_first/rtl/ce_cf_stream.sv": "33b833e47d8fadf784d8d89d6b9917c6ff79b154940c15c6bd386d2e04dbdd04",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_backend.sv": "e6da2ce10ac48761312c32836fd085a92452df69bd48f595af5a0e376d2b0770",
+   "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_backend.sv": "e6da2ce10ac48761312c32836fd085a92452df69bd48f595af5a0e376d2b0770",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_binary_pe.sv": "169fc8312cc8921b1396395ff25f4933cce395cb5b476cb67af8acacc82dac3d",
+   "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_binary_pe.sv": "169fc8312cc8921b1396395ff25f4933cce395cb5b476cb67af8acacc82dac3d",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_block_shared.sv": "a94fa0ede764d3caf0114ee97b81c38ab2a2ea76cf5875fc427ed2bd678e1da9",
+   "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_block_shared.sv": "a94fa0ede764d3caf0114ee97b81c38ab2a2ea76cf5875fc427ed2bd678e1da9",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_bram.sv": "52a0021bbca66b3d2cda3894b575b5e26d488377ee27e331799b036265025bc1",
+   "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_bram.sv": "52a0021bbca66b3d2cda3894b575b5e26d488377ee27e331799b036265025bc1",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_frontend.sv": "d1cb1cb5cfadfc27eedcbdc200fff1926df737896750df3756a5ee4771b5700a",
+   "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_frontend.sv": "d1cb1cb5cfadfc27eedcbdc200fff1926df737896750df3756a5ee4771b5700a",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_map.sv": "517ca061bd7d3dcb319f5c2d19953123c5cc9512ee3dbeaa2b8dd69ef341b628",
+   "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_map.sv": "517ca061bd7d3dcb319f5c2d19953123c5cc9512ee3dbeaa2b8dd69ef341b628",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_map_spatial.sv": "23773e7101dec2d171d2e04fee6865aad5dde038e6dd61d8f504e7a98fe91b9b",
+   "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_map_spatial.sv": "23773e7101dec2d171d2e04fee6865aad5dde038e6dd61d8f504e7a98fe91b9b",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_pkg.sv": "c275b6a6cb8bf434dca05a96a1be14b596ba0919e3f3454d96ae4ecb211ecdc7",
+   "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_pkg.sv": "c275b6a6cb8bf434dca05a96a1be14b596ba0919e3f3454d96ae4ecb211ecdc7",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/arithmetic/ce_bnn_layers.sv": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/arithmetic/ce_bnn_prepost.sv": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/arithmetic/ce_core_rtl_defs.vh": "032c21e4c57af6655604c642e4051da70f6daa416bd10bddea4e52d4b26a3038",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/arithmetic/ce_snr_pc.sv": "98c571d66f238d3c7e190c8713b3979a8929dc7edea7e1fd760cced2c851e8f1",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/ce_cf_accelerator.sv": "d03bac477b495a3f055f7ffdf1377291d86531dce2d6966f709cbfc9709a1612",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/ce_cf_stream.sv": "33b833e47d8fadf784d8d89d6b9917c6ff79b154940c15c6bd386d2e04dbdd04",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_backend.sv": "e6da2ce10ac48761312c32836fd085a92452df69bd48f595af5a0e376d2b0770",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_binary_pe.sv": "169fc8312cc8921b1396395ff25f4933cce395cb5b476cb67af8acacc82dac3d",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_block_shared.sv": "a94fa0ede764d3caf0114ee97b81c38ab2a2ea76cf5875fc427ed2bd678e1da9",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_bram.sv": "52a0021bbca66b3d2cda3894b575b5e26d488377ee27e331799b036265025bc1",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_frontend.sv": "d1cb1cb5cfadfc27eedcbdc200fff1926df737896750df3756a5ee4771b5700a",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_map.sv": "517ca061bd7d3dcb319f5c2d19953123c5cc9512ee3dbeaa2b8dd69ef341b628",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_map_spatial.sv": "23773e7101dec2d171d2e04fee6865aad5dde038e6dd61d8f504e7a98fe91b9b",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_pkg.sv": "c275b6a6cb8bf434dca05a96a1be14b596ba0919e3f3454d96ae4ecb211ecdc7",
+   "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_block.sv": "7c4d6bcaafaf31e2dd577b9c2c68957a434689f5ae7731fe8b70dd2c8653ce97",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bits_to_bytes.v": "496f483c65613bbc398b82bd68aadaab7a72477c28a4d3f5dd32d233085d3dfe",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bits_to_bytes.v": "496f483c65613bbc398b82bd68aadaab7a72477c28a4d3f5dd32d233085d3dfe",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/calc_mean.v": "e67b5027d8f2a2b0b7ced4b6084c7fda5016b30a1c48e40f3d04aa9ee6eca49b",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/calc_mean.v": "e67b5027d8f2a2b0b7ced4b6084c7fda5016b30a1c48e40f3d04aa9ee6eca49b",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_bnn_layers.v": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_bnn_layers.v": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_bnn_pe.v": "9c2e02a7022d9b90296c5d01fcc68be51e7cd30dc671c10d749a76ddd2c5eb50",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_bnn_pe.v": "9c2e02a7022d9b90296c5d01fcc68be51e7cd30dc671c10d749a76ddd2c5eb50",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_bnn_prepost.v": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_bnn_prepost.v": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_bhv.sv": "9a06d01ea05360d4dfeeea162812ca07858e31e6f047bdd86504be1c989a8172",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_bhv.sv": "9a06d01ea05360d4dfeeea162812ca07858e31e6f047bdd86504be1c989a8172",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_cf_adapter.sv": "b0ed1cee8618896599d0e391dfc890b5d2ca8b25038de533acd9d717aff44001",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_cf_adapter.sv": "b0ed1cee8618896599d0e391dfc890b5d2ca8b25038de533acd9d717aff44001",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_dpi.sv": "db90706db1008085bdc25a15bc055acc897ab1c3b4cdca60df005b6b6ff4537b",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_dpi.sv": "db90706db1008085bdc25a15bc055acc897ab1c3b4cdca60df005b6b6ff4537b",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_rtl.v": "271276f9d14ce2608c6f97758198f4e9bf9f1bc1e5cd0f822cd1ff8bd5e62494",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_rtl.v": "271276f9d14ce2608c6f97758198f4e9bf9f1bc1e5cd0f822cd1ff8bd5e62494",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_rtl_defs.vh": "e35b24092618ded55d72db1700eaec49b567813f52f381543edabff99b09ec6b",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_rtl_defs.vh": "86908b686d3c8dbb18b32cc40d98ca0a50bc7fc6922967df53ca21c415e3d7b5",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_trace.vh": "7ab7d41c7951f5f6f0629fb33ba25865a00a8246765a406a278b12acc7eff7ac",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_trace.vh": "7ab7d41c7951f5f6f0629fb33ba25865a00a8246765a406a278b12acc7eff7ac",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_snr_pc.v": "c3379d08a38261a70918f85e129dd3b380145c3d7423e9a86061a9ab56f68a9f",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_snr_pc.v": "c3379d08a38261a70918f85e129dd3b380145c3d7423e9a86061a9ab56f68a9f",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/chan_est.v": "017f008c6591ad3794df45a4d824e6097fff598c0737486135c6075f8a5f3916",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/chan_est.v": "017f008c6591ad3794df45a4d824e6097fff598c0737486135c6075f8a5f3916",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/common_defs.v": "4b295c36d99ca395583feaea6b40f81f56a2ca645f3c7778881e0370aba4abde",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/common_defs.v": "4b295c36d99ca395583feaea6b40f81f56a2ca645f3c7778881e0370aba4abde",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/common_params.v": "7c4d7f17bf76802888f94ce7d70898729766ec6c2f7342f7e21e1e6205fd8712",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/common_params.v": "7c4d7f17bf76802888f94ce7d70898729766ec6c2f7342f7e21e1e6205fd8712",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/complex_mult.v": "fe41dbdca2a6b56f60594362c77623bc417463dc6838b447ba6464ec51586d33",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/complex_mult.v": "fe41dbdca2a6b56f60594362c77623bc417463dc6838b447ba6464ec51586d33",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/complex_to_mag.v": "65e2120c7cc6f20487d5ee58af83d8817b5819f14ed3f6c01e97811bdf607c36",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/complex_to_mag.v": "65e2120c7cc6f20487d5ee58af83d8817b5819f14ed3f6c01e97811bdf607c36",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/complex_to_mag_sq.v": "042985a28bba69001a318b7cf9cc51719ded4dd6856aa7f266aa788c3d84abe5",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/complex_to_mag_sq.v": "042985a28bba69001a318b7cf9cc51719ded4dd6856aa7f266aa788c3d84abe5",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/cosim_defs.v": "bc7dcfa82836fb6b05617d6a73d76f3ea4a27037b93ff3b205bd22d3d57b0f56",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/cosim_defs.v": "6db74eb85a853cc10d4fe4f90ad057393a04b6c7451639c0b9063ff09fa3e281",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/crc32.v": "2901e4c8f40077cdaf20bbe6e96e63cccb6129ec54154f5038f15f7c65d573fe",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/crc32.v": "2901e4c8f40077cdaf20bbe6e96e63cccb6129ec54154f5038f15f7c65d573fe",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/deinterleave.v": "c2ff313a0f57ea7d2738f7bdb2cb2b6a0d89e6544b9a9e73f078eccdf7e52e27",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/deinterleave.v": "c2ff313a0f57ea7d2738f7bdb2cb2b6a0d89e6544b9a9e73f078eccdf7e52e27",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/delayT.v": "d15ae5131af2d04db612e7b6df0a450d255785a2eb281ac3a01d23f3614ffb8b",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/delayT.v": "d15ae5131af2d04db612e7b6df0a450d255785a2eb281ac3a01d23f3614ffb8b",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/demodulate.v": "aa2d1aa9cedb3e8cb5df2a262eb3643fd0602b7715e63fae4a090104c96de642",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/demodulate.v": "aa2d1aa9cedb3e8cb5df2a262eb3643fd0602b7715e63fae4a090104c96de642",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/descramble.v": "d10b830a3d903a7e866ccb62161644e9b4da5f0fbd92dd83a537a79c43812baf",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/descramble.v": "d10b830a3d903a7e866ccb62161644e9b4da5f0fbd92dd83a537a79c43812baf",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/divider.v": "ee3e7ba3119288615498e14c0cd86e06b5d22e72b61d83b2b0799056133464ff",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/divider.v": "ee3e7ba3119288615498e14c0cd86e06b5d22e72b61d83b2b0799056133464ff",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dot11.v": "8dd7bf26db03fe41f9bcf3dbf3fc10267aaf3618f941741a67f712c287ee22ba",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dot11.v": "8dd7bf26db03fe41f9bcf3dbf3fc10267aaf3618f941741a67f712c287ee22ba",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dot11_setting_agent.v": "1fc186aab1a6bc37594194ee80f6eee13a07fb2e12551a9e655ef0c3d50c3a36",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dot11_setting_agent.v": "1fc186aab1a6bc37594194ee80f6eee13a07fb2e12551a9e655ef0c3d50c3a36",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dot11_side_ch_tb.v": "ebf29f00ce93110a84e521613fd5eba225fc6c5a9d1e3f3e8e5cfb295b7e7504",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dot11_side_ch_tb.v": "ebf29f00ce93110a84e521613fd5eba225fc6c5a9d1e3f3e8e5cfb295b7e7504",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dot11_tb.v": "af543481218836ef27c54ba40bdace513d6bfb293d041ecdfd1e0ca6a7ba0a13",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dot11_tb.v": "1103b23ae2474a4a46930d029c0511874d89130d80e3d348fba202eddf24adfe",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dpram.v": "cc7b06a9827e61c85bee720683c340c8c531b9ea90c394d16a040b505159ffce",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dpram.v": "cc7b06a9827e61c85bee720683c340c8c531b9ea90c394d16a040b505159ffce",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/equalizer.v": "0dc6cbee2898f7482a37cdea482bf44eebf019da156050c14634610d9a4cd749",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/equalizer.v": "0dc6cbee2898f7482a37cdea482bf44eebf019da156050c14634610d9a4cd749",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/fifo_sample_delay.v": "a8d084a073c2d127d20fffb0a228779c3af7c10052d47bf689beaac02eba0725",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/fifo_sample_delay.v": "a8d084a073c2d127d20fffb0a228779c3af7c10052d47bf689beaac02eba0725",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ht_sig_crc.v": "62db3b7fb1b4b12bf18f076941beddf06bb167540c70acced2d78a01a4de3984",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ht_sig_crc.v": "62db3b7fb1b4b12bf18f076941beddf06bb167540c70acced2d78a01a4de3984",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/intf_64bit.v": "e22c352a842d8fc632265c1fe30d49248f0021bc16f6e56d2db32e06f0c0bf20",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/intf_64bit.v": "e22c352a842d8fc632265c1fe30d49248f0021bc16f6e56d2db32e06f0c0bf20",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/mv_avg.v": "432e89529898b21cb4a45f6eba27ee674a82cda4b82c28cb4cbaed7bfe36f5c8",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/mv_avg.v": "432e89529898b21cb4a45f6eba27ee674a82cda4b82c28cb4cbaed7bfe36f5c8",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/mv_avg_dual_ch.v": "60b39ff7b170c8eb4e5928017bc56ac088bb2369613c4d770f2dc7b9ea2fa6da",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/mv_avg_dual_ch.v": "60b39ff7b170c8eb4e5928017bc56ac088bb2369613c4d770f2dc7b9ea2fa6da",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ofdm_decoder.v": "e06cd653bf47e775bcc752c14d8c153b2eccca8e9c4557131a6680bd5405ea9a",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ofdm_decoder.v": "e06cd653bf47e775bcc752c14d8c153b2eccca8e9c4557131a6680bd5405ea9a",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/openofdm_rx.v": "051a5f9fd3f1fbd3cc2e419ce39b3239cc101be71d6b19bbad087c616fea1f9a",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/openofdm_rx.v": "051a5f9fd3f1fbd3cc2e419ce39b3239cc101be71d6b19bbad087c616fea1f9a",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/openofdm_rx_git_rev.v": "8d41d75c928c28ffe07c2f2b3d57b2f9bc3c3b81856581649967cd5d0b5cb7eb",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/openofdm_rx_git_rev.v": "8d41d75c928c28ffe07c2f2b3d57b2f9bc3c3b81856581649967cd5d0b5cb7eb",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/openofdm_rx_pre_def.v": "0facfa82acbd5c601ff17e4b3597eda11436087050b5c0e9a1acfaf606b6c397",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/openofdm_rx_pre_def.v": "f26fe9ad22e4ba1e253415bed96751d693fbeee84e5a42cabe55b10372e8b0b3",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/openofdm_rx_s_axi.v": "ed0a696125a708702978a8dd0579cf1ae6e79f1dd0413f5e4503bd9b086f11b5",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/openofdm_rx_s_axi.v": "ed0a696125a708702978a8dd0579cf1ae6e79f1dd0413f5e4503bd9b086f11b5",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/phase.v": "13d275cb6aae10cce1a12512b28eb22a3e054f87debd9983b57ba1366a8848c4",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/phase.v": "13d275cb6aae10cce1a12512b28eb22a3e054f87debd9983b57ba1366a8848c4",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/phy_len_calculation.v": "b36593be7ebbfa6431dc472d7c17434a711af5152aa670e143ea2b74a347045f",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/phy_len_calculation.v": "b36593be7ebbfa6431dc472d7c17434a711af5152aa670e143ea2b74a347045f",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/power_trigger.v": "245161393152959729bdeca7afcb48974405fd0172362cf49ef0223bfdc104eb",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/power_trigger.v": "245161393152959729bdeca7afcb48974405fd0172362cf49ef0223bfdc104eb",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/rand_gen.v": "ecc2b8d803c8475cc701581e2bec7b72115a73471baac4adf6aaa63230345a61",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/rand_gen.v": "ecc2b8d803c8475cc701581e2bec7b72115a73471baac4adf6aaa63230345a61",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/rand_gen_tb.v": "a4809e6c28c0b6f9d38b98b41f92e8f8fce9330baae0657dc80de80974b37ce4",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/rand_gen_tb.v": "a4809e6c28c0b6f9d38b98b41f92e8f8fce9330baae0657dc80de80974b37ce4",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/rate_to_idx.v": "70efa14b0f8e3b3253f5d46411b1dcd47dc214ce2ef56dcff361e9d280488659",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/rate_to_idx.v": "70efa14b0f8e3b3253f5d46411b1dcd47dc214ce2ef56dcff361e9d280488659",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/rot_after_fft.v": "d82b91477335c91c000fcc7cd2eee2eefd5bac51385591c55d90fd7230089608",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/rot_after_fft.v": "d82b91477335c91c000fcc7cd2eee2eefd5bac51385591c55d90fd7230089608",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/rotate.v": "88c5696b8410079c8a2816df7118eddaa09bab27939b9e0d7adcc6bd2c77cc1d",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/rotate.v": "88c5696b8410079c8a2816df7118eddaa09bab27939b9e0d7adcc6bd2c77cc1d",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/running_sum.v": "2ea9f92401abc090a4e3daf16e564c1a83dbda75701e5c1bf70db1452e2e907e",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/running_sum.v": "2ea9f92401abc090a4e3daf16e564c1a83dbda75701e5c1bf70db1452e2e907e",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/running_sum_dual_ch.v": "29fc872faa8fd3ca4052d1232f5301186c6931a13f235186fda61d0d1b95ffa4",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/running_sum_dual_ch.v": "29fc872faa8fd3ca4052d1232f5301186c6931a13f235186fda61d0d1b95ffa4",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/signal_watchdog.v": "61faac638bbeb8484a5355474d592813c48ef3e497ac6c3d42e2a33a1d49cd24",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/signal_watchdog.v": "61faac638bbeb8484a5355474d592813c48ef3e497ac6c3d42e2a33a1d49cd24",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/stage_mult.v": "e66842d3466848832681002850608795df454ed42678fbe4692a7a7f16134697",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/stage_mult.v": "e66842d3466848832681002850608795df454ed42678fbe4692a7a7f16134697",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/sync_long.v": "4ed48ee4d58ab4051bcb8de039790f300debc6ec371921caf884df39fdea17f9",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/sync_long.v": "4ed48ee4d58ab4051bcb8de039790f300debc6ec371921caf884df39fdea17f9",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/sync_short.v": "8cebfecfdb1048e58cab4175398377c03bb84c27cc55f1277b83838bb7b42f73",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/sync_short.v": "8cebfecfdb1048e58cab4175398377c03bb84c27cc55f1277b83838bb7b42f73",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/viterbi.v": "c342a8cba3b5beea692d09f0541fee781856b81b1a6a7c0c85821970400da479",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/viterbi.v": "c342a8cba3b5beea692d09f0541fee781856b81b1a6a7c0c85821970400da479",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/board_zcu102/sim/tb_system.sv": "71cb24779b73ab59849309748f2676a71899c106a0dcb8458d05f46a279f938d",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/board_zcu102/sim/tb_system.sv": "71cb24779b73ab59849309748f2676a71899c106a0dcb8458d05f46a279f938d",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/board_zcu102/ofdm_rx_dma_bridge.v": "8e7667cf23bc00ec3f071162e2024d75e51ea6daba79db3f2a73522b2dd2eea5",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/board_zcu102/ofdm_rx_dma_bridge.v": "8e7667cf23bc00ec3f071162e2024d75e51ea6daba79db3f2a73522b2dd2eea5",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_weights.mem": "b6cd1fcc7a512e21235ba6a537d785a9fdb6eb15283be141287451a886b2dcfb",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_rsign.mem": "294e12a65e9cedbc82f129f888379c89c9facf7c63fa07457f231a39de365b34",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_rprelu.mem": "25ca8db482f80b570610515611237774997d9ebd71cf364712c6d5e775d8aedc",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_affine.mem": "1f2d27391994c00b90ad52d3154717b7fe4fae9a9da9d9b586003423bc964612",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_fp_layers.mem": "c4e2769df69a0a28efc1add1b0e073906563df9db01f42203d493cb7cf30807e",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_snr.mem": "02fce4e5154c80ba04bc5fd5dfd6c5990f45284afcc7cc3b3988b8aaf01a2ea5",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_weights.mem": "b6cd1fcc7a512e21235ba6a537d785a9fdb6eb15283be141287451a886b2dcfb",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_rsign.mem": "294e12a65e9cedbc82f129f888379c89c9facf7c63fa07457f231a39de365b34",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_rprelu.mem": "25ca8db482f80b570610515611237774997d9ebd71cf364712c6d5e775d8aedc",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_affine.mem": "1f2d27391994c00b90ad52d3154717b7fe4fae9a9da9d9b586003423bc964612",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_fp_layers.mem": "c4e2769df69a0a28efc1add1b0e073906563df9db01f42203d493cb7cf30807e",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_snr.mem": "02fce4e5154c80ba04bc5fd5dfd6c5990f45284afcc7cc3b3988b8aaf01a2ea5",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_weights.mem": "b6cd1fcc7a512e21235ba6a537d785a9fdb6eb15283be141287451a886b2dcfb",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_rsign.mem": "294e12a65e9cedbc82f129f888379c89c9facf7c63fa07457f231a39de365b34",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_rprelu.mem": "25ca8db482f80b570610515611237774997d9ebd71cf364712c6d5e775d8aedc",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_affine.mem": "1f2d27391994c00b90ad52d3154717b7fe4fae9a9da9d9b586003423bc964612",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_fp_layers.mem": "c4e2769df69a0a28efc1add1b0e073906563df9db01f42203d493cb7cf30807e",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_snr.mem": "02fce4e5154c80ba04bc5fd5dfd6c5990f45284afcc7cc3b3988b8aaf01a2ea5",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_weights.mem": "7d33cfdf768f80b541020d4eccb3bb4d5460a887b10d22e0e438ecde033c94ff",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_rsign.mem": "de4b2fd14d7e297f2e5063dd8eb47c56939c09c7af06750510c6eb937e58f229",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_rprelu.mem": "c5166117f01fcb4c8d83e7df8c5c149dfabf49613f7b7e0abd211fb68013af21",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_affine.mem": "627ab98644b41e70d40b1b21f878a2c6599f0038d372a611b9456ea5e980b0c5",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_fp_layers.mem": "20615523e43656bbd78e14cce5d48c5269ba1861b8c7f75f385d7c4b6d0041d0",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_snr.mem": "dc93e46b4809c32f96a8231d3b8b8d850846f2f211f062d08d2424dc0f198e9f",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_weights.mem": "7d33cfdf768f80b541020d4eccb3bb4d5460a887b10d22e0e438ecde033c94ff",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_rsign.mem": "de4b2fd14d7e297f2e5063dd8eb47c56939c09c7af06750510c6eb937e58f229",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_rprelu.mem": "c5166117f01fcb4c8d83e7df8c5c149dfabf49613f7b7e0abd211fb68013af21",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_affine.mem": "627ab98644b41e70d40b1b21f878a2c6599f0038d372a611b9456ea5e980b0c5",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_fp_layers.mem": "20615523e43656bbd78e14cce5d48c5269ba1861b8c7f75f385d7c4b6d0041d0",
+   "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_snr.mem": "dc93e46b4809c32f96a8231d3b8b8d850846f2f211f062d08d2424dc0f198e9f",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_weights.mem": "d7b55bb9585f61aa09bef8ab0c933dd9e242ccad146376ad6d0ea9ba12ad91e8",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_rsign.mem": "aaa4f6e3e687ff76eb9c78fe71cb3bc8da884cb7f88a5ad853f9cfb32d939c50",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_rprelu.mem": "bc555620d91d553b946282b658598dfea19f219c197006b581728b40393410bd",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_affine.mem": "52014b1076e3e893fb4ac05186a9d35deb84a3f63d01b9fcec8962a1bc0162fc",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_fp_layers.mem": "376e1d018e70b17435d3c4dc6e84b988072736f3b0569b8ef884125eacd0b5cc",
+   "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_snr.mem": "8464466926b7630c2952683a2c3ec680c5ea0a5b3250e2b2d91e216cfbb20235",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr22_b000/stimulus.txt": "62dae1f5f6b5490b2cbdfd7376c6b392920ac23ea8b97da669309dbe28f5279b",
+   "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr22_b000/stimulus.txt": "62dae1f5f6b5490b2cbdfd7376c6b392920ac23ea8b97da669309dbe28f5279b",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr22_b000/packet_manifest.json": "00e975afbc27e76d2f176be678c95a0d9a9324503358ecc8c09bae8bf7819771",
+   "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr22_b000/packet_manifest.json": "e7392056a5259a6419f9b27fa4e1cf22fea5e8838a1aef199c30f306fd8953ab",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr20_b000/stimulus.txt": "d09555b32a3be28e388a00b39fa132a05708f92b8e3803df462c22480434cc21",
+   "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr20_b000/stimulus.txt": "d09555b32a3be28e388a00b39fa132a05708f92b8e3803df462c22480434cc21",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr20_b000/packet_manifest.json": "1d65810196fa0843a739aa545b07e43abcdf0a4eb2506183a0ec574a4acea5af",
+   "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr20_b000/packet_manifest.json": "e32ffa981412cfbe9a106c7fd5644fbb5a48b819b574e9b396033b4cfd506c93",
+   "<WS>/openwifi-hw-cf2r2/channel_first/validation/s1/board_snapshot/cf_config/board_clock_profile.json": "129821bd009f4757a82ae8eb2f8fb0b95d2fa42ee9ce37d607b1455b207f7e6c",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr22_b000/model_records.txt": "61fc5ef8eddab748cda4f5180cbf794fb9b08ad93340dfeaf868f3b2902028d1",
+   "5_board/golden/golden_m7_snr22_b000_records.txt": "61fc5ef8eddab748cda4f5180cbf794fb9b08ad93340dfeaf868f3b2902028d1",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/rtl_per_by_case.csv": "867599355f34b0268d0340a115a18eb9c0479e32a2544431ea8ad25f094be170",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr22_b000/case_input.json": "4676cb9a317f52f9bbe8dce5bba565531003f1e516faeb0595161f0b9ed182b4",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr20_b000/model_records.txt": "eb44feca0bde2bd50719657caa3eff2171e2bf0eca1036057dc91f5c9adacd34",
+   "5_board/golden/golden_m7_snr20_b000_records.txt": "eb44feca0bde2bd50719657caa3eff2171e2bf0eca1036057dc91f5c9adacd34",
+   "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr20_b000/case_input.json": "846bdb183a21ccbfbdb0b9e2eb18cf9cc33270d8acc820c6dd170e9633f0a8d8"
+  }
+ },
+ "comparator": {
+  "script": "5_board/golden/compare_records.py",
+  "usage": [
+   "python compare_records.py --case m7_snr22_b000 --board board_records.txt --json compare_m7_snr22_b000.json",
+   "python compare_records.py --case m7_snr20_b000 --board board_records.txt --drops 0 --underflow 0",
+   "python compare_records.py --self-test"
+  ],
+  "pass_rule": "identical per-type sequences (timestamp+payload, in order), identical counts by type, one END record last with payload == samples written, PKTS/FCS_OK == expected counters (and DROPS/UNDERFLOW == 0 when given)",
+  "not_compared": "cross-type record order (bridge round-robin merge)",
+  "self_test": {
+   "verdict": "PASS",
+   "command": "python compare_records.py --self-test"
+  }
+ },
+ "caveats": [
+  "The golden stream is a behavioural-RTL XSim result of the exact V3 DUT sources and fixed-point parameters, for the byte-identical stimulus; it is not a board measurement.",
+  "Cross-type record order is bridge/implementation dependent and is not part of the pass/fail rule; per-type content and the END record are.",
+  "The campaign ran dot11_tb (no bridge/DMA).  The bridge is a passive event capture path; the earlier V6-era board validation reported records identical to the dot11_tb dumps (openwifi-hw-cf2r2/ip/openofdm_rx/board_zcu102/README.md), and DROPS=0/UNDERFLOW=0 must be checked on the board run (--drops/--underflow).",
+  "The campaign presented 300 flush zero samples after the 16200 input samples; the last record of both cases is at sample 15961, so the flush does not change the record stream. The bridge DRAIN phase presents no samples and only delays the END record.",
+  "Silicon timing/CDC behaviour and the actual bitstream contents are not covered by these file-level checks; verify the build's injected parameter words with provenance_check.py --candidate-params-dir <build cf_config/params>."
+ ],
+ "not_proven": [
+  "that the programmed bitstream contains V3 parameters and the current RTL (build-side check required; the in-tree IP params dir is V6)",
+  "that the board's MMCM phases match the simulated 100/200 MHz phase-0 configuration (design baseline evidence is the previous board clock profile, not the new build)",
+  "any behaviour on real hardware outside the recorded event streams"
+ ],
+ "hashes": {
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/arithmetic/ce_bnn_layers.sv": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/arithmetic/ce_bnn_layers.sv": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/arithmetic/ce_bnn_prepost.sv": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/arithmetic/ce_bnn_prepost.sv": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/arithmetic/ce_core_rtl_defs.vh": "0edf78aaf57a8bf6103c8c155725a0e5e32b2ca52e17788923b55046c9cba279",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/arithmetic/ce_core_rtl_defs.vh": "86908b686d3c8dbb18b32cc40d98ca0a50bc7fc6922967df53ca21c415e3d7b5",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/arithmetic/ce_snr_pc.sv": "98c571d66f238d3c7e190c8713b3979a8929dc7edea7e1fd760cced2c851e8f1",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/arithmetic/ce_snr_pc.sv": "98c571d66f238d3c7e190c8713b3979a8929dc7edea7e1fd760cced2c851e8f1",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/ce_cf_accelerator.sv": "d03bac477b495a3f055f7ffdf1377291d86531dce2d6966f709cbfc9709a1612",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/ce_cf_accelerator.sv": "d03bac477b495a3f055f7ffdf1377291d86531dce2d6966f709cbfc9709a1612",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/ce_cf_stream.sv": "33b833e47d8fadf784d8d89d6b9917c6ff79b154940c15c6bd386d2e04dbdd04",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/ce_cf_stream.sv": "33b833e47d8fadf784d8d89d6b9917c6ff79b154940c15c6bd386d2e04dbdd04",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_backend.sv": "e6da2ce10ac48761312c32836fd085a92452df69bd48f595af5a0e376d2b0770",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_backend.sv": "e6da2ce10ac48761312c32836fd085a92452df69bd48f595af5a0e376d2b0770",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_binary_pe.sv": "169fc8312cc8921b1396395ff25f4933cce395cb5b476cb67af8acacc82dac3d",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_binary_pe.sv": "169fc8312cc8921b1396395ff25f4933cce395cb5b476cb67af8acacc82dac3d",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_block_shared.sv": "a94fa0ede764d3caf0114ee97b81c38ab2a2ea76cf5875fc427ed2bd678e1da9",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_block_shared.sv": "a94fa0ede764d3caf0114ee97b81c38ab2a2ea76cf5875fc427ed2bd678e1da9",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_bram.sv": "52a0021bbca66b3d2cda3894b575b5e26d488377ee27e331799b036265025bc1",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_bram.sv": "52a0021bbca66b3d2cda3894b575b5e26d488377ee27e331799b036265025bc1",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_frontend.sv": "d1cb1cb5cfadfc27eedcbdc200fff1926df737896750df3756a5ee4771b5700a",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_frontend.sv": "d1cb1cb5cfadfc27eedcbdc200fff1926df737896750df3756a5ee4771b5700a",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_map.sv": "517ca061bd7d3dcb319f5c2d19953123c5cc9512ee3dbeaa2b8dd69ef341b628",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_map.sv": "517ca061bd7d3dcb319f5c2d19953123c5cc9512ee3dbeaa2b8dd69ef341b628",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_map_spatial.sv": "23773e7101dec2d171d2e04fee6865aad5dde038e6dd61d8f504e7a98fe91b9b",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_map_spatial.sv": "23773e7101dec2d171d2e04fee6865aad5dde038e6dd61d8f504e7a98fe91b9b",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_pkg.sv": "c275b6a6cb8bf434dca05a96a1be14b596ba0919e3f3454d96ae4ecb211ecdc7",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_pkg.sv": "c275b6a6cb8bf434dca05a96a1be14b596ba0919e3f3454d96ae4ecb211ecdc7",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/arithmetic/ce_bnn_layers.sv": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/arithmetic/ce_bnn_prepost.sv": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/arithmetic/ce_core_rtl_defs.vh": "032c21e4c57af6655604c642e4051da70f6daa416bd10bddea4e52d4b26a3038",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/arithmetic/ce_snr_pc.sv": "98c571d66f238d3c7e190c8713b3979a8929dc7edea7e1fd760cced2c851e8f1",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/ce_cf_accelerator.sv": "d03bac477b495a3f055f7ffdf1377291d86531dce2d6966f709cbfc9709a1612",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/ce_cf_stream.sv": "33b833e47d8fadf784d8d89d6b9917c6ff79b154940c15c6bd386d2e04dbdd04",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_backend.sv": "e6da2ce10ac48761312c32836fd085a92452df69bd48f595af5a0e376d2b0770",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_binary_pe.sv": "169fc8312cc8921b1396395ff25f4933cce395cb5b476cb67af8acacc82dac3d",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_block_shared.sv": "a94fa0ede764d3caf0114ee97b81c38ab2a2ea76cf5875fc427ed2bd678e1da9",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_bram.sv": "52a0021bbca66b3d2cda3894b575b5e26d488377ee27e331799b036265025bc1",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_frontend.sv": "d1cb1cb5cfadfc27eedcbdc200fff1926df737896750df3756a5ee4771b5700a",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_map.sv": "517ca061bd7d3dcb319f5c2d19953123c5cc9512ee3dbeaa2b8dd69ef341b628",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_map_spatial.sv": "23773e7101dec2d171d2e04fee6865aad5dde038e6dd61d8f504e7a98fe91b9b",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_pkg.sv": "c275b6a6cb8bf434dca05a96a1be14b596ba0919e3f3454d96ae4ecb211ecdc7",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_block.sv": "7c4d6bcaafaf31e2dd577b9c2c68957a434689f5ae7731fe8b70dd2c8653ce97",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bits_to_bytes.v": "496f483c65613bbc398b82bd68aadaab7a72477c28a4d3f5dd32d233085d3dfe",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bits_to_bytes.v": "496f483c65613bbc398b82bd68aadaab7a72477c28a4d3f5dd32d233085d3dfe",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/calc_mean.v": "e67b5027d8f2a2b0b7ced4b6084c7fda5016b30a1c48e40f3d04aa9ee6eca49b",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/calc_mean.v": "e67b5027d8f2a2b0b7ced4b6084c7fda5016b30a1c48e40f3d04aa9ee6eca49b",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_bnn_layers.v": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_bnn_layers.v": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_bnn_pe.v": "9c2e02a7022d9b90296c5d01fcc68be51e7cd30dc671c10d749a76ddd2c5eb50",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_bnn_pe.v": "9c2e02a7022d9b90296c5d01fcc68be51e7cd30dc671c10d749a76ddd2c5eb50",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_bnn_prepost.v": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_bnn_prepost.v": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_bhv.sv": "9a06d01ea05360d4dfeeea162812ca07858e31e6f047bdd86504be1c989a8172",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_bhv.sv": "9a06d01ea05360d4dfeeea162812ca07858e31e6f047bdd86504be1c989a8172",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_cf_adapter.sv": "b0ed1cee8618896599d0e391dfc890b5d2ca8b25038de533acd9d717aff44001",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_cf_adapter.sv": "b0ed1cee8618896599d0e391dfc890b5d2ca8b25038de533acd9d717aff44001",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_dpi.sv": "db90706db1008085bdc25a15bc055acc897ab1c3b4cdca60df005b6b6ff4537b",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_dpi.sv": "db90706db1008085bdc25a15bc055acc897ab1c3b4cdca60df005b6b6ff4537b",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_rtl.v": "271276f9d14ce2608c6f97758198f4e9bf9f1bc1e5cd0f822cd1ff8bd5e62494",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_rtl.v": "271276f9d14ce2608c6f97758198f4e9bf9f1bc1e5cd0f822cd1ff8bd5e62494",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_rtl_defs.vh": "e35b24092618ded55d72db1700eaec49b567813f52f381543edabff99b09ec6b",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_rtl_defs.vh": "86908b686d3c8dbb18b32cc40d98ca0a50bc7fc6922967df53ca21c415e3d7b5",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_trace.vh": "7ab7d41c7951f5f6f0629fb33ba25865a00a8246765a406a278b12acc7eff7ac",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_trace.vh": "7ab7d41c7951f5f6f0629fb33ba25865a00a8246765a406a278b12acc7eff7ac",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_snr_pc.v": "c3379d08a38261a70918f85e129dd3b380145c3d7423e9a86061a9ab56f68a9f",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_snr_pc.v": "c3379d08a38261a70918f85e129dd3b380145c3d7423e9a86061a9ab56f68a9f",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/chan_est.v": "017f008c6591ad3794df45a4d824e6097fff598c0737486135c6075f8a5f3916",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/chan_est.v": "017f008c6591ad3794df45a4d824e6097fff598c0737486135c6075f8a5f3916",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/common_defs.v": "4b295c36d99ca395583feaea6b40f81f56a2ca645f3c7778881e0370aba4abde",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/common_defs.v": "4b295c36d99ca395583feaea6b40f81f56a2ca645f3c7778881e0370aba4abde",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/common_params.v": "7c4d7f17bf76802888f94ce7d70898729766ec6c2f7342f7e21e1e6205fd8712",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/common_params.v": "7c4d7f17bf76802888f94ce7d70898729766ec6c2f7342f7e21e1e6205fd8712",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/complex_mult.v": "fe41dbdca2a6b56f60594362c77623bc417463dc6838b447ba6464ec51586d33",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/complex_mult.v": "fe41dbdca2a6b56f60594362c77623bc417463dc6838b447ba6464ec51586d33",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/complex_to_mag.v": "65e2120c7cc6f20487d5ee58af83d8817b5819f14ed3f6c01e97811bdf607c36",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/complex_to_mag.v": "65e2120c7cc6f20487d5ee58af83d8817b5819f14ed3f6c01e97811bdf607c36",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/complex_to_mag_sq.v": "042985a28bba69001a318b7cf9cc51719ded4dd6856aa7f266aa788c3d84abe5",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/complex_to_mag_sq.v": "042985a28bba69001a318b7cf9cc51719ded4dd6856aa7f266aa788c3d84abe5",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/cosim_defs.v": "bc7dcfa82836fb6b05617d6a73d76f3ea4a27037b93ff3b205bd22d3d57b0f56",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/cosim_defs.v": "6db74eb85a853cc10d4fe4f90ad057393a04b6c7451639c0b9063ff09fa3e281",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/crc32.v": "2901e4c8f40077cdaf20bbe6e96e63cccb6129ec54154f5038f15f7c65d573fe",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/crc32.v": "2901e4c8f40077cdaf20bbe6e96e63cccb6129ec54154f5038f15f7c65d573fe",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/deinterleave.v": "c2ff313a0f57ea7d2738f7bdb2cb2b6a0d89e6544b9a9e73f078eccdf7e52e27",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/deinterleave.v": "c2ff313a0f57ea7d2738f7bdb2cb2b6a0d89e6544b9a9e73f078eccdf7e52e27",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/delayT.v": "d15ae5131af2d04db612e7b6df0a450d255785a2eb281ac3a01d23f3614ffb8b",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/delayT.v": "d15ae5131af2d04db612e7b6df0a450d255785a2eb281ac3a01d23f3614ffb8b",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/demodulate.v": "aa2d1aa9cedb3e8cb5df2a262eb3643fd0602b7715e63fae4a090104c96de642",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/demodulate.v": "aa2d1aa9cedb3e8cb5df2a262eb3643fd0602b7715e63fae4a090104c96de642",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/descramble.v": "d10b830a3d903a7e866ccb62161644e9b4da5f0fbd92dd83a537a79c43812baf",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/descramble.v": "d10b830a3d903a7e866ccb62161644e9b4da5f0fbd92dd83a537a79c43812baf",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/divider.v": "ee3e7ba3119288615498e14c0cd86e06b5d22e72b61d83b2b0799056133464ff",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/divider.v": "ee3e7ba3119288615498e14c0cd86e06b5d22e72b61d83b2b0799056133464ff",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dot11.v": "8dd7bf26db03fe41f9bcf3dbf3fc10267aaf3618f941741a67f712c287ee22ba",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dot11.v": "8dd7bf26db03fe41f9bcf3dbf3fc10267aaf3618f941741a67f712c287ee22ba",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dot11_setting_agent.v": "1fc186aab1a6bc37594194ee80f6eee13a07fb2e12551a9e655ef0c3d50c3a36",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dot11_setting_agent.v": "1fc186aab1a6bc37594194ee80f6eee13a07fb2e12551a9e655ef0c3d50c3a36",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dot11_side_ch_tb.v": "ebf29f00ce93110a84e521613fd5eba225fc6c5a9d1e3f3e8e5cfb295b7e7504",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dot11_side_ch_tb.v": "ebf29f00ce93110a84e521613fd5eba225fc6c5a9d1e3f3e8e5cfb295b7e7504",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dot11_tb.v": "af543481218836ef27c54ba40bdace513d6bfb293d041ecdfd1e0ca6a7ba0a13",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dot11_tb.v": "1103b23ae2474a4a46930d029c0511874d89130d80e3d348fba202eddf24adfe",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dpram.v": "cc7b06a9827e61c85bee720683c340c8c531b9ea90c394d16a040b505159ffce",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dpram.v": "cc7b06a9827e61c85bee720683c340c8c531b9ea90c394d16a040b505159ffce",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/equalizer.v": "0dc6cbee2898f7482a37cdea482bf44eebf019da156050c14634610d9a4cd749",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/equalizer.v": "0dc6cbee2898f7482a37cdea482bf44eebf019da156050c14634610d9a4cd749",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/fifo_sample_delay.v": "a8d084a073c2d127d20fffb0a228779c3af7c10052d47bf689beaac02eba0725",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/fifo_sample_delay.v": "a8d084a073c2d127d20fffb0a228779c3af7c10052d47bf689beaac02eba0725",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ht_sig_crc.v": "62db3b7fb1b4b12bf18f076941beddf06bb167540c70acced2d78a01a4de3984",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ht_sig_crc.v": "62db3b7fb1b4b12bf18f076941beddf06bb167540c70acced2d78a01a4de3984",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/intf_64bit.v": "e22c352a842d8fc632265c1fe30d49248f0021bc16f6e56d2db32e06f0c0bf20",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/intf_64bit.v": "e22c352a842d8fc632265c1fe30d49248f0021bc16f6e56d2db32e06f0c0bf20",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/mv_avg.v": "432e89529898b21cb4a45f6eba27ee674a82cda4b82c28cb4cbaed7bfe36f5c8",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/mv_avg.v": "432e89529898b21cb4a45f6eba27ee674a82cda4b82c28cb4cbaed7bfe36f5c8",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/mv_avg_dual_ch.v": "60b39ff7b170c8eb4e5928017bc56ac088bb2369613c4d770f2dc7b9ea2fa6da",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/mv_avg_dual_ch.v": "60b39ff7b170c8eb4e5928017bc56ac088bb2369613c4d770f2dc7b9ea2fa6da",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ofdm_decoder.v": "e06cd653bf47e775bcc752c14d8c153b2eccca8e9c4557131a6680bd5405ea9a",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ofdm_decoder.v": "e06cd653bf47e775bcc752c14d8c153b2eccca8e9c4557131a6680bd5405ea9a",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/openofdm_rx.v": "051a5f9fd3f1fbd3cc2e419ce39b3239cc101be71d6b19bbad087c616fea1f9a",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/openofdm_rx.v": "051a5f9fd3f1fbd3cc2e419ce39b3239cc101be71d6b19bbad087c616fea1f9a",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/openofdm_rx_git_rev.v": "8d41d75c928c28ffe07c2f2b3d57b2f9bc3c3b81856581649967cd5d0b5cb7eb",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/openofdm_rx_git_rev.v": "8d41d75c928c28ffe07c2f2b3d57b2f9bc3c3b81856581649967cd5d0b5cb7eb",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/openofdm_rx_pre_def.v": "0facfa82acbd5c601ff17e4b3597eda11436087050b5c0e9a1acfaf606b6c397",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/openofdm_rx_pre_def.v": "f26fe9ad22e4ba1e253415bed96751d693fbeee84e5a42cabe55b10372e8b0b3",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/openofdm_rx_s_axi.v": "ed0a696125a708702978a8dd0579cf1ae6e79f1dd0413f5e4503bd9b086f11b5",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/openofdm_rx_s_axi.v": "ed0a696125a708702978a8dd0579cf1ae6e79f1dd0413f5e4503bd9b086f11b5",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/phase.v": "13d275cb6aae10cce1a12512b28eb22a3e054f87debd9983b57ba1366a8848c4",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/phase.v": "13d275cb6aae10cce1a12512b28eb22a3e054f87debd9983b57ba1366a8848c4",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/phy_len_calculation.v": "b36593be7ebbfa6431dc472d7c17434a711af5152aa670e143ea2b74a347045f",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/phy_len_calculation.v": "b36593be7ebbfa6431dc472d7c17434a711af5152aa670e143ea2b74a347045f",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/power_trigger.v": "245161393152959729bdeca7afcb48974405fd0172362cf49ef0223bfdc104eb",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/power_trigger.v": "245161393152959729bdeca7afcb48974405fd0172362cf49ef0223bfdc104eb",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/rand_gen.v": "ecc2b8d803c8475cc701581e2bec7b72115a73471baac4adf6aaa63230345a61",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/rand_gen.v": "ecc2b8d803c8475cc701581e2bec7b72115a73471baac4adf6aaa63230345a61",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/rand_gen_tb.v": "a4809e6c28c0b6f9d38b98b41f92e8f8fce9330baae0657dc80de80974b37ce4",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/rand_gen_tb.v": "a4809e6c28c0b6f9d38b98b41f92e8f8fce9330baae0657dc80de80974b37ce4",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/rate_to_idx.v": "70efa14b0f8e3b3253f5d46411b1dcd47dc214ce2ef56dcff361e9d280488659",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/rate_to_idx.v": "70efa14b0f8e3b3253f5d46411b1dcd47dc214ce2ef56dcff361e9d280488659",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/rot_after_fft.v": "d82b91477335c91c000fcc7cd2eee2eefd5bac51385591c55d90fd7230089608",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/rot_after_fft.v": "d82b91477335c91c000fcc7cd2eee2eefd5bac51385591c55d90fd7230089608",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/rotate.v": "88c5696b8410079c8a2816df7118eddaa09bab27939b9e0d7adcc6bd2c77cc1d",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/rotate.v": "88c5696b8410079c8a2816df7118eddaa09bab27939b9e0d7adcc6bd2c77cc1d",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/running_sum.v": "2ea9f92401abc090a4e3daf16e564c1a83dbda75701e5c1bf70db1452e2e907e",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/running_sum.v": "2ea9f92401abc090a4e3daf16e564c1a83dbda75701e5c1bf70db1452e2e907e",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/running_sum_dual_ch.v": "29fc872faa8fd3ca4052d1232f5301186c6931a13f235186fda61d0d1b95ffa4",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/running_sum_dual_ch.v": "29fc872faa8fd3ca4052d1232f5301186c6931a13f235186fda61d0d1b95ffa4",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/signal_watchdog.v": "61faac638bbeb8484a5355474d592813c48ef3e497ac6c3d42e2a33a1d49cd24",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/signal_watchdog.v": "61faac638bbeb8484a5355474d592813c48ef3e497ac6c3d42e2a33a1d49cd24",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/stage_mult.v": "e66842d3466848832681002850608795df454ed42678fbe4692a7a7f16134697",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/stage_mult.v": "e66842d3466848832681002850608795df454ed42678fbe4692a7a7f16134697",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/sync_long.v": "4ed48ee4d58ab4051bcb8de039790f300debc6ec371921caf884df39fdea17f9",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/sync_long.v": "4ed48ee4d58ab4051bcb8de039790f300debc6ec371921caf884df39fdea17f9",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/sync_short.v": "8cebfecfdb1048e58cab4175398377c03bb84c27cc55f1277b83838bb7b42f73",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/sync_short.v": "8cebfecfdb1048e58cab4175398377c03bb84c27cc55f1277b83838bb7b42f73",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/viterbi.v": "c342a8cba3b5beea692d09f0541fee781856b81b1a6a7c0c85821970400da479",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/viterbi.v": "c342a8cba3b5beea692d09f0541fee781856b81b1a6a7c0c85821970400da479",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/board_zcu102/sim/tb_system.sv": "71cb24779b73ab59849309748f2676a71899c106a0dcb8458d05f46a279f938d",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/board_zcu102/sim/tb_system.sv": "71cb24779b73ab59849309748f2676a71899c106a0dcb8458d05f46a279f938d",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/board_zcu102/ofdm_rx_dma_bridge.v": "8e7667cf23bc00ec3f071162e2024d75e51ea6daba79db3f2a73522b2dd2eea5",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/board_zcu102/ofdm_rx_dma_bridge.v": "8e7667cf23bc00ec3f071162e2024d75e51ea6daba79db3f2a73522b2dd2eea5",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_weights.mem": "b6cd1fcc7a512e21235ba6a537d785a9fdb6eb15283be141287451a886b2dcfb",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_rsign.mem": "294e12a65e9cedbc82f129f888379c89c9facf7c63fa07457f231a39de365b34",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_rprelu.mem": "25ca8db482f80b570610515611237774997d9ebd71cf364712c6d5e775d8aedc",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_affine.mem": "1f2d27391994c00b90ad52d3154717b7fe4fae9a9da9d9b586003423bc964612",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_fp_layers.mem": "c4e2769df69a0a28efc1add1b0e073906563df9db01f42203d493cb7cf30807e",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_snr.mem": "02fce4e5154c80ba04bc5fd5dfd6c5990f45284afcc7cc3b3988b8aaf01a2ea5",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_weights.mem": "b6cd1fcc7a512e21235ba6a537d785a9fdb6eb15283be141287451a886b2dcfb",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_rsign.mem": "294e12a65e9cedbc82f129f888379c89c9facf7c63fa07457f231a39de365b34",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_rprelu.mem": "25ca8db482f80b570610515611237774997d9ebd71cf364712c6d5e775d8aedc",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_affine.mem": "1f2d27391994c00b90ad52d3154717b7fe4fae9a9da9d9b586003423bc964612",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_fp_layers.mem": "c4e2769df69a0a28efc1add1b0e073906563df9db01f42203d493cb7cf30807e",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_snr.mem": "02fce4e5154c80ba04bc5fd5dfd6c5990f45284afcc7cc3b3988b8aaf01a2ea5",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_weights.mem": "b6cd1fcc7a512e21235ba6a537d785a9fdb6eb15283be141287451a886b2dcfb",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_rsign.mem": "294e12a65e9cedbc82f129f888379c89c9facf7c63fa07457f231a39de365b34",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_rprelu.mem": "25ca8db482f80b570610515611237774997d9ebd71cf364712c6d5e775d8aedc",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_affine.mem": "1f2d27391994c00b90ad52d3154717b7fe4fae9a9da9d9b586003423bc964612",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_fp_layers.mem": "c4e2769df69a0a28efc1add1b0e073906563df9db01f42203d493cb7cf30807e",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_snr.mem": "02fce4e5154c80ba04bc5fd5dfd6c5990f45284afcc7cc3b3988b8aaf01a2ea5",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_weights.mem": "7d33cfdf768f80b541020d4eccb3bb4d5460a887b10d22e0e438ecde033c94ff",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_rsign.mem": "de4b2fd14d7e297f2e5063dd8eb47c56939c09c7af06750510c6eb937e58f229",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_rprelu.mem": "c5166117f01fcb4c8d83e7df8c5c149dfabf49613f7b7e0abd211fb68013af21",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_affine.mem": "627ab98644b41e70d40b1b21f878a2c6599f0038d372a611b9456ea5e980b0c5",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_fp_layers.mem": "20615523e43656bbd78e14cce5d48c5269ba1861b8c7f75f385d7c4b6d0041d0",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_snr.mem": "dc93e46b4809c32f96a8231d3b8b8d850846f2f211f062d08d2424dc0f198e9f",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_weights.mem": "7d33cfdf768f80b541020d4eccb3bb4d5460a887b10d22e0e438ecde033c94ff",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_rsign.mem": "de4b2fd14d7e297f2e5063dd8eb47c56939c09c7af06750510c6eb937e58f229",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_rprelu.mem": "c5166117f01fcb4c8d83e7df8c5c149dfabf49613f7b7e0abd211fb68013af21",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_affine.mem": "627ab98644b41e70d40b1b21f878a2c6599f0038d372a611b9456ea5e980b0c5",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_fp_layers.mem": "20615523e43656bbd78e14cce5d48c5269ba1861b8c7f75f385d7c4b6d0041d0",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_snr.mem": "dc93e46b4809c32f96a8231d3b8b8d850846f2f211f062d08d2424dc0f198e9f",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_weights.mem": "d7b55bb9585f61aa09bef8ab0c933dd9e242ccad146376ad6d0ea9ba12ad91e8",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_rsign.mem": "aaa4f6e3e687ff76eb9c78fe71cb3bc8da884cb7f88a5ad853f9cfb32d939c50",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_rprelu.mem": "bc555620d91d553b946282b658598dfea19f219c197006b581728b40393410bd",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_affine.mem": "52014b1076e3e893fb4ac05186a9d35deb84a3f63d01b9fcec8962a1bc0162fc",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_fp_layers.mem": "376e1d018e70b17435d3c4dc6e84b988072736f3b0569b8ef884125eacd0b5cc",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_snr.mem": "8464466926b7630c2952683a2c3ec680c5ea0a5b3250e2b2d91e216cfbb20235",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr22_b000/stimulus.txt": "62dae1f5f6b5490b2cbdfd7376c6b392920ac23ea8b97da669309dbe28f5279b",
+  "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr22_b000/stimulus.txt": "62dae1f5f6b5490b2cbdfd7376c6b392920ac23ea8b97da669309dbe28f5279b",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr22_b000/packet_manifest.json": "00e975afbc27e76d2f176be678c95a0d9a9324503358ecc8c09bae8bf7819771",
+  "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr22_b000/packet_manifest.json": "e7392056a5259a6419f9b27fa4e1cf22fea5e8838a1aef199c30f306fd8953ab",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr20_b000/stimulus.txt": "d09555b32a3be28e388a00b39fa132a05708f92b8e3803df462c22480434cc21",
+  "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr20_b000/stimulus.txt": "d09555b32a3be28e388a00b39fa132a05708f92b8e3803df462c22480434cc21",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr20_b000/packet_manifest.json": "1d65810196fa0843a739aa545b07e43abcdf0a4eb2506183a0ec574a4acea5af",
+  "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr20_b000/packet_manifest.json": "e32ffa981412cfbe9a106c7fd5644fbb5a48b819b574e9b396033b4cfd506c93",
+  "<WS>/openwifi-hw-cf2r2/channel_first/validation/s1/board_snapshot/cf_config/board_clock_profile.json": "129821bd009f4757a82ae8eb2f8fb0b95d2fa42ee9ce37d607b1455b207f7e6c",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr22_b000/model_records.txt": "61fc5ef8eddab748cda4f5180cbf794fb9b08ad93340dfeaf868f3b2902028d1",
+  "5_board/golden/golden_m7_snr22_b000_records.txt": "61fc5ef8eddab748cda4f5180cbf794fb9b08ad93340dfeaf868f3b2902028d1",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/rtl_per_by_case.csv": "867599355f34b0268d0340a115a18eb9c0479e32a2544431ea8ad25f094be170",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr22_b000/case_input.json": "4676cb9a317f52f9bbe8dce5bba565531003f1e516faeb0595161f0b9ed182b4",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cases/m7_snr20_b000/model_records.txt": "eb44feca0bde2bd50719657caa3eff2171e2bf0eca1036057dc91f5c9adacd34",
+  "5_board/golden/golden_m7_snr20_b000_records.txt": "eb44feca0bde2bd50719657caa3eff2171e2bf0eca1036057dc91f5c9adacd34",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr20_b000/case_input.json": "846bdb183a21ccbfbdb0b9e2eb18cf9cc33270d8acc820c6dd170e9633f0a8d8"
+ }
+}

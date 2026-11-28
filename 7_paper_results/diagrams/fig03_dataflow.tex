@@ -1,0 +1,275 @@
+\documentclass[tikz,border=1pt]{standalone}
+\input{figcommon}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+%% ---- figure-local styles ------------------------------------------------
+\tikzset{
+  lab/.style={font=\fA,inner sep=0.6pt},
+  labB/.style={font=\fA,inner sep=0.6pt,text=cBlue},
+  labR/.style={font=\fA,inner sep=0.6pt,text=cRed},
+  labRb/.style={font=\fA\bfseries,inner sep=0.6pt,text=cRed},
+  slot/.style={mem,minimum height=0.50cm,font=\fA,inner sep=0.5pt,anchor=south west,align=center},
+}
+% marker squares: filled = conv1, hollow = conv2 (same convention as the tap matrix)
+\newcommand{\mkF}{\tikz[baseline=-0.1ex]\fill[cBlue] (0,0) rectangle (0.105,0.105);}
+\newcommand{\mkH}{\tikz[baseline=-0.1ex]\draw[cBlue,line width=0.5pt] (0,0) rectangle (0.105,0.105);}
+\newcommand{\bankcell}[4]{% x y w h : one BRAM bank (depth drawn as 4 slices)
+  \fill[tTeal] (#1,#2) rectangle ++(#3,#4);
+  \foreach \kk in {1,2,3}{\draw[cTeal!55,line width=0.25pt] (#1,{#2+#4*\kk/4}) -- ++(#3,0);}
+  \draw[cTeal,line width=0.55pt] (#1,#2) rectangle ++(#3,#4);
+}
+
+%% ===================================================================
+%% (a) channel-first column memory
+%% ===================================================================
+\node[ttl] at (0,8.85) {(a) Channel-first column memory};
+
+\def\xz{2.22}\def\hb{0.60}\def\sA{7.30}\def\sB{6.00}\def\yb{6.95}\def\xt{5.92}
+\foreach \s in {\sA,\sB}{
+  \foreach \dx in {0,0.47,0.94,1.41,2.35}{ \bankcell{\xz+\dx}{\s}{0.42}{\hb} }
+  % one address = one word row across all 64 banks = a whole column
+  \fill[cRed!28] (\xz,{\s+0.5*\hb-0.07}) rectangle ++(2.77,0.14);
+  \draw[cRed,line width=0.8pt] (\xz,{\s+0.5*\hb-0.07}) rectangle ++(2.77,0.14);
+  \node[lab,inner sep=0pt] at ({\xz+2.09},{\s+0.5*\hb}) {$\cdots$};
+  \draw[cRed,line width=0.9pt] ({\xz+2.77},{\s+0.5*\hb}) -- (\xt,{\s+0.5*\hb});
+  \node[labRb,anchor=south] at ({(\xz+2.77+\xt)/2},{\s+0.5*\hb+0.03}) {1,536 b};
+}
+\draw[cRed,line width=0.9pt] (\xt,{\sA+0.5*\hb}) -- (\xt,{\sB+0.5*\hb});
+\draw[flowR,line width=1.5pt] (\xt,\yb) -- (6.90,\yb);
+\node[labRb,anchor=south] at (6.39,{\yb+0.04}) {3,072 b};
+% address line (trunk splits to the two stripes)
+\draw[cRed,line width=0.8pt] (0,\yb) -- (2.04,\yb);
+\draw[flowR,line width=0.8pt] (2.04,\yb) -- (2.04,{\sA+0.5*\hb}) -- (\xz,{\sA+0.5*\hb});
+\draw[flowR,line width=0.8pt] (2.04,\yb) -- (2.04,{\sB+0.5*\hb}) -- (\xz,{\sB+0.5*\hb});
+\node[labR,anchor=south west,align=left] at (0,{\yb+0.04}) {address $=$\\bin$\cdot$GROUPS$+$grp};
+\node[labR,anchor=north west,align=left] at (0,{\yb-0.04}) {pair: bins\\$2j,\,2j{+}1$};
+\node[lab,anchor=south west] at (\xz,{\sA+\hb+0.03}) {stripe 0: even bins};
+\node[lab,anchor=south west] at (\xz,{\sB+\hb+0.03}) {stripe 1: odd bins};
+% bank index, brace = one address spans all 64 banks
+\node[lab,anchor=east] at ({\xz-0.04},5.78) {bank};
+\foreach \dx/\t in {0/0,0.47/1,0.94/2,1.41/3,2.09/{$\cdots$},2.35/63}{
+  \node[lab] at ({\xz+\dx+0.21},5.78) {\t};
+}
+\draw[cRed,line width=0.6pt,decorate,decoration={brace,mirror,amplitude=2.2pt,raise=0pt}] (\xz,5.62) -- ({\xz+2.77},5.62);
+\node[labRb,anchor=north] at ({\xz+1.385},5.50) {one address: 64 ch $\times$ 24 b};
+\node[lab,anchor=west] at (0,5.10) {channel $=$ (grp$\cdot$BANKS $+$ bank)$\cdot$CPW $+$ sub};
+
+% bank profiles (boundary / 1-bit banks): a column is served in G slices; block cycles against map memory
+\node[lab,anchor=base west] at (0,4.76) {banks};
+\node[lab,anchor=base west] at (1.15,4.76) {$G{=}$GROUPS};
+\node[lab,anchor=base west] at (2.75,4.76) {block cycles};
+\node[lab,anchor=base east] at (6.60,4.76) {RAMB18};
+\def\bx{2.75}\def\bs{0.0060}
+\foreach \y/\lbl/\G/\cyc/\col/\fillc/\ram in {4.25/{64/4}/1/129/cRed/tRed/{1,080},
+                                              3.60/{32/2}/2/227/cTeal/tTeal/{540},
+                                              2.95/{16/1}/4/423/cTeal/tTeal/{270}}{
+  \node[lab,anchor=west,font=\fL\bfseries] at (0,\y) {\lbl};
+  % column-slice glyph: G equal slices of the 64 channels
+  \pgfmathsetmacro{\gw}{1.20/\G}
+  \foreach \i in {1,...,\G}{
+    \draw[\col,fill=\fillc,line width=0.5pt] ({1.15+(\i-1)*\gw},{\y-0.17}) rectangle ++(\gw,0.34);
+  }
+  % bar with G and cycles
+  \pgfmathsetmacro{\bw}{\cyc*\bs}
+  \node[draw=\col,fill=\fillc,line width=0.6pt,anchor=west,inner sep=0pt,
+        minimum height=0.46cm,minimum width={\bw cm},font=\fA,align=center] (bar\G) at (\bx,\y) {$G{=}\G$};
+  \node[lab,anchor=west,font=\fL\bfseries] at ({\bx+\bw+0.05},\y) {\cyc};
+  \node[lab,anchor=east,font=\fL\bfseries] at (6.60,\y) {\ram};
+}
+\node[labR,anchor=west] at (4.05,4.25) {as built};
+
+%% ===================================================================
+%% (b) read order, window, taps
+%% ===================================================================
+\node[ttl] at (6.95,8.85) {(b) Read order and window};
+
+% read-order strip: segments, then warm-up / output split, then the feed arrow into the window
+\def\sx{9.90}\def\sw{6.12}
+\pgfmathsetmacro{\cw}{\sw/96}
+\pgfmathsetmacro{\xb}{\sx+32*\cw}
+\node[draw=cGrey,fill=tGrey,line width=0.5pt,minimum height=0.30cm,inner sep=0pt,font=\fA,anchor=west,
+      minimum width={16*\cw*1cm}] at (\sx,8.45) {48--63};
+\node[draw=cTeal,fill=tTeal,line width=0.5pt,minimum height=0.30cm,inner sep=0pt,font=\fA,anchor=west,
+      minimum width={64*\cw*1cm}] at ({\sx+16*\cw},8.45) {0--63};
+\node[draw=cGrey,fill=tGrey,line width=0.5pt,minimum height=0.30cm,inner sep=0pt,font=\fA,anchor=west,
+      minimum width={16*\cw*1cm}] at ({\sx+80*\cw},8.45) {0--15};
+\draw[dsh,cInk,line width=0.45pt] (\xb,8.24) -- (\xb,8.66);
+\draw[thin] (\sx,8.65) -- (\sx,8.70) -- (\sx+\sw,8.70) -- (\sx+\sw,8.65);
+\node[lab] at ({\sx+\sw/2},8.82) {96 columns = 48 pair requests};
+\node[draw=cGrey,dash pattern=on 2pt off 1.4pt,fill=white,line width=0.5pt,minimum height=0.23cm,inner sep=0pt,font=\fA,anchor=west,
+      minimum width={32*\cw*1cm}] at (\sx,8.07) {16 warm-up pairs};
+\node[draw=cTeal,fill=tTeal,line width=0.5pt,minimum height=0.23cm,inner sep=0pt,font=\fA,anchor=west,
+      minimum width={64*\cw*1cm}] (outb) at (\xb,8.07) {32 output pairs};
+\draw[flowT,line width=0.8pt] (15.62,7.955) -- (15.62,7.14);
+\node[lab,anchor=east,align=right] at (15.52,7.56) {2 columns per response\\shift $\leftarrow$};
+
+% memory -> RSign (conv1) / 1-bit map (conv2) -> window
+\node[blk,minimum width=1.45cm,minimum height=0.62cm,font=\fA,inner sep=1pt] (rs) at (7.65,\yb) {RSign, conv1 $\beta$\\24 b $\to$ 1 b};
+\draw[flowB,line width=1.1pt] (rs.east) -- (9.88,\yb);
+\node[lab,anchor=north] at (8.72,{\yb-0.03}) {conv1};
+\node[labB,anchor=south] at (9.60,{\yb+0.03}) {128 b};
+% 1-bit map bank glyph (4 banks, 2 stripes) -> joins the 128 b line
+\node[lab,anchor=south west] at (6.95,8.12) {1-bit map};
+\foreach \r in {0,1}{
+  \foreach \k in {0,1,2,3}{ \bankcell{6.95+0.33*\k}{7.60+0.24*\r}{0.30}{0.22} }
+}
+\draw[flowT,line width=0.9pt] (8.30,7.84) -- (9.18,7.84) -- (9.18,\yb);
+\fill[cBlue] (9.18,\yb) circle (0.9pt);
+\node[lab,anchor=west] at (9.24,7.50) {conv2};
+
+% window: 34 columns x 64 b
+\def\wx{9.90}\def\wp{0.18}\def\wy{6.78}
+\foreach \j in {0,...,33}{
+  \draw[cTeal,fill=tTeal,line width=0.3pt] ({\wx+\wp*\j},\wy) rectangle ++(\wp,0.34);
+}
+\foreach \j in {16,17}{
+  \draw[cTeal,fill=mTeal,line width=0.3pt] ({\wx+\wp*\j},\wy) rectangle ++(\wp,0.34);
+}
+\draw[cTeal,line width=0.6pt] (\wx,\wy) rectangle ({\wx+34*\wp},{\wy+0.34});
+\node[lab,anchor=south west] at (\wx,{\wy+0.36}) {34 $\times$ 64 b};
+\draw[thin] ({\wx+16*\wp},{\wy+0.38}) -- ++(0,0.05) -- ({\wx+18*\wp},{\wy+0.43}) -- ++(0,-0.05);
+\node[lab] at ({\wx+17*\wp},{\wy+0.56}) {center 16 $|$ 17};
+
+% dilation taps: one row per channel group, filled = conv1 taps, hollow = conv2 taps (lane 0);
+% a ring around a filled square marks a tap position used by both convolutions
+\def\my{6.70}\def\mp{0.20}\def\mh{0.16}
+\foreach \g/\dA/\dB in {0/1/2, 1/2/3, 2/3/4, 3/4/6, 4/6/8, 5/8/10, 6/11/14, 7/16/16}{
+  \pgfmathsetmacro{\yy}{\my-\mp*\g-\mh}
+  \draw[cGrey!45,line width=0.25pt,fill=white] (\wx,\yy) rectangle ({\wx+34*\wp},{\yy+\mh});
+  \foreach \t in {-\dB,0,\dB}{
+    \pgfmathsetmacro{\xx}{\wx+\wp*(16+\t)}
+    \draw[cBlue,line width=0.5pt,fill=white] (\xx,\yy) rectangle ++(\wp,\mh);
+  }
+  \ifnum\dA=\dB
+    % equal dilation: ring around the filled tap keeps both visible
+    \foreach \t in {-\dA,\dA}{
+      \pgfmathsetmacro{\xx}{\wx+\wp*(16+\t)}
+      \draw[cBlue,line width=0.4pt,fill=white] ({\xx-0.025},{\yy-0.012}) rectangle ({\xx+\wp+0.025},{\yy+\mh+0.012});
+      \draw[cBlue,line width=0.4pt,fill=cBlue] ({\xx+0.03},{\yy+0.028}) rectangle ({\xx+\wp-0.03},{\yy+\mh-0.028});
+    }
+  \else
+    \foreach \t in {-\dA,\dA}{
+      \pgfmathsetmacro{\xx}{\wx+\wp*(16+\t)}
+      \draw[cBlue,line width=0.4pt,fill=cBlue] (\xx,\yy) rectangle ++(\wp,\mh);
+    }
+  \fi
+  % centre tap: used by conv1 and conv2 in every channel group
+  \pgfmathsetmacro{\xx}{\wx+\wp*16}
+  \draw[cBlue,line width=0.4pt,fill=white] ({\xx-0.025},{\yy-0.012}) rectangle ({\xx+\wp+0.025},{\yy+\mh+0.012});
+  \draw[cBlue,line width=0.4pt,fill=cBlue] ({\xx+0.03},{\yy+0.028}) rectangle ({\xx+\wp-0.03},{\yy+\mh-0.028});
+  \node[lab,anchor=west,font=\fA] at ({\wx+34*\wp+0.10},{\yy+0.5*\mh}) {\dA\,/\,\dB};
+}
+% key / column header for the tap rows
+\node[lab,anchor=south west,align=left] at ({\wx+34*\wp+0.08},{\wy-0.03}) {lane 0, dilation $d$\\\mkF\,conv1 / \mkH\,conv2};
+
+% tap mirror registers (3 taps x 64 b), 8 groups x 2 lanes
+\foreach \i/\t in {0/{$n{-}d$},1/{$n$},2/{$n{+}d$}}{
+  \node[mem,minimum width=0.80cm,minimum height=0.25cm,inner sep=0pt,font=\fA] (tm\i) at (9.10,{6.22-0.28*\i}) {\t};
+}
+\draw[flowB,line width=0.9pt] (\wx,5.94) -- (9.52,5.94);
+\node[lab,anchor=east,align=right] at (8.62,5.94) {$\times$ 8 groups\\$\times$ 2 lanes};
+
+%% ===================================================================
+%% (c) binary PE
+%% ===================================================================
+\node[ttl] at (6.95,5.12) {(c) Binary PE};
+\node[tag,anchor=west,text=cInk] at (6.95,4.80) {64 ch $\times$ 2 lanes};
+
+\def\py{3.60}\def\ph{0.78}\def\sw{0.96}\def\spt{1.05}\def\sxx{9.28}
+\node[blk,minimum width=2.17cm,minimum height=\ph cm,font=\fA,anchor=south west] (xn) at (6.95,\py)
+  {XNOR with weights\\3 taps $\times$ 64 ch\\= 192 products};
+\draw[flowB,line width=0.9pt] (9.10,5.51) -- (9.10,{\py+\ph});
+\node[labB,anchor=west] at (9.18,4.95) {3 $\times$ 64 b};
+\foreach \i/\t in {
+  1/{popcount\\$p$, 3 taps},
+  2/{$2p{-}192$\\(10 b)},
+  3/{$\times$ scale\\DSP48E2},
+  4/{+ bias\\$\gg$6, 24 b},
+  5/{+ skip\\(conv2)},
+  6/{$-\gamma$\\},
+  7/{$\times$ slope\\DSP48E2},
+  8/{sel., $+\zeta$\\sat. 24 b}}{
+  \node[blk,minimum width=\sw cm,minimum height=\ph cm,font=\fA,inner sep=0.3pt,anchor=south west] (s\i)
+    at ({\sxx+\spt*(\i-1)},\py) {\t};
+}
+\foreach \i in {3,7}{ \fill[cBlue!22,rounded corners=1.6pt] (s\i.south west) rectangle (s\i.north east);
+  \draw[cBlue,line width=0.65pt,rounded corners=1.6pt] (s\i.south west) rectangle (s\i.north east);
+  \node[font=\fA,inner sep=0.3pt,align=center] at (s\i.center) {\ifnum\i=3 $\times$ scale\\DSP48E2\else $\times$ slope\\DSP48E2\fi}; }
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/7,7/8} \draw[flow,>={Stealth[length=2.4pt,width=2.2pt]}] (s\i.east) -- (s\j.west);
+\draw[flow] (xn.east) -- (s1.west);
+% stage numbers: XNOR and popcount share register stage 1
+\foreach \n/\at in {1/xn,1/s1,2/s2,3/s3,4/s4,5/s5,6/s6,7/s7,8/s8}{
+  \node[circle,fill=cBlue,text=white,font=\fA\bfseries,inner sep=0pt,minimum size=0.22cm]
+    at (\at.north west) {\n};
+}
+% group brackets
+\draw[thin] (s3.north west |- 0,4.46) -- ++(0,0.05) -- (s4.north east |- 0,4.51) -- ++(0,-0.05);
+\node[lab] at ($(s3.north west |- 0,4.67)!0.5!(s4.north east |- 0,4.67)$) {folded affine ($\alpha$$\cdot$BN)};
+\draw[thin] (s6.north west |- 0,4.46) -- ++(0,0.05) -- (s8.north east |- 0,4.51) -- ++(0,-0.05);
+\node[lab] at ($(s6.north west |- 0,4.67)!0.5!(s8.north east |- 0,4.67)$) {RPReLU};
+% skip input: the 24-bit boundary map k is re-read for conv2
+\node[lab,anchor=south] at ($(s5.north)+(0,0.47)$) {map $k$, 24 b};
+\foreach \k in {0,1,2}{ \bankcell{\sxx+\spt*4+0.02+0.30*\k}{4.56}{0.27}{0.28} }
+\draw[flowT,line width=0.7pt] ($(s5.north)+(0,0.18)$) -- (s5.north);
+% coefficient slots: ROM words, teal = storage
+\def\zl{6.95}\def\zr{17.77}
+\fill[cTeal!5,zonefill] (\zl,2.70) rectangle (\zr,3.48);
+\draw[zone,draw=cTeal] (\zl,2.70) rectangle (\zr,3.48);
+\node[slot,minimum width=1.10cm] (cw) at (7.13,2.85) {weights\\192 b};
+\draw[flowT,line width=0.7pt] (cw.north) -- (xn.south -| cw.north);
+\foreach \i/\t in {3/{scale\\20 b},4/{bias\\16 b},6/{\vphantom{$\gamma$}$\gamma$\\16 b},7/{slope\\16 b},8/{$\zeta$\\16 b}}{
+  \node[slot,minimum width=\sw cm] (cf\i) at ({\sxx+\spt*(\i-1)},2.85) {\t};
+  \draw[flowT,line width=0.7pt] (cf\i.north) -- (s\i.south);
+}
+\node[lab,text=cTeal!60!black] at (10.05,3.10) {coefficient ROM slots};
+% PE out leaves the pipeline at the right
+\draw[line] (s8.east) -- (17.92,{\py+0.5*\ph}) -- (17.92,0.48);
+\node[lab,anchor=east] at (17.78,2.48) {PE out: 24 b $\times$ 64 ch $\times$ 2 lanes};
+
+%% ===================================================================
+%% (d) write-back
+%% ===================================================================
+\node[ttl] at (0,2.30) {(d) Write-back};
+
+% memory glyphs (two stripes each)
+\node[lab,anchor=south west] at (0,1.82) {1-bit map: 4 banks $\times$ 2 stripes};
+\foreach \r in {0,1}{
+  \foreach \k in {0,1,2,3}{ \bankcell{0.46*\k}{1.28+0.27*\r}{0.42}{0.25} }
+}
+\node[lab,anchor=south west] at (0,0.64) {boundary map $k{+}1$: 64 banks $\times$ 2 stripes};
+\foreach \r in {0,1}{
+  \foreach \dx in {0,0.46,0.92,1.84}{ \bankcell{\dx}{0.08+0.27*\r}{0.42}{0.25} }
+  \node[lab] at (1.51,{0.205+0.27*\r}) {$\cdots$};
+}
+
+% pair queue: 16 slots
+\foreach \k in {0,...,15}{ \draw[cTeal,fill=tTeal,line width=0.3pt] ({7.50+0.1625*\k},0.76) rectangle ++(0.1625,0.52); }
+\draw[cTeal,line width=0.65pt] (7.50,0.76) rectangle (10.10,1.28);
+\node[lab,anchor=south] at (8.80,1.32) {pair queue: 16 $\times$ 3,072 b};
+
+% queue output alternates between the two maps (conv1 phase / conv2 phase)
+\draw[line] (7.50,1.02) -- (6.55,1.02);
+\fill[cInk] (6.55,1.02) circle (0.7pt);
+\draw[flow] (6.55,1.02) |- (1.92,1.55);
+\draw[flow] (6.55,1.02) |- (2.30,0.35);
+\node[lab,anchor=south] at (4.35,1.58) {\mkF\,conv1: 128 b};
+\node[lab,anchor=north] at (4.35,1.52) {32 pair writes};
+\node[lab,anchor=south] at (4.35,0.38) {\mkH\,conv2: 3,072 b};
+\node[lab,anchor=north] at (4.35,0.32) {32 pair writes};
+
+% PE out: conv1 goes through RSign (conv2 beta), conv2 goes straight; both enter the queue
+\fill[cInk] (17.92,1.62) circle (0.7pt);
+\draw[flow] (17.92,1.62) -- (16.12,1.62);
+\node[blk,minimum width=1.85cm,minimum height=0.56cm,font=\fA,inner sep=1pt] (rs2) at (15.20,1.62) {RSign, conv2 $\beta$\\24 b $\to$ 1 b};
+\draw[line] (rs2.west) -- (10.65,1.62) -- (10.65,1.02);
+\draw[line] (17.92,0.48) -- (10.65,0.48) -- (10.65,1.02);
+\draw[flow] (10.65,1.02) -- (10.10,1.02);
+\fill[cInk] (10.65,1.02) circle (0.7pt);
+\node[lab,anchor=south east] at (17.80,1.64) {\mkF\,conv1};
+\node[lab,anchor=south east] at (17.80,0.50) {\mkH\,conv2};
+\node[lab,anchor=south] at (12.40,1.64) {128 b};
+\node[lab,anchor=south] at (14.00,0.50) {3,072 b};
+
+\end{tikzpicture}
+\end{document}

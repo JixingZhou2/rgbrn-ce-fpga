@@ -1,0 +1,321 @@
+variant,comparator,metric,variant_mean_db,comparator_mean_db,variant_minus_comparator_db,sign
+lsdnn1,deployed_V3,tgnb_test_macro_db,-22.017638085531498,-22.56585615986338,0.5482180743318814,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,tgnb_val_macro_db,-21.934445301931447,missing,missing,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,tgnb_test_ge25_db,-32.43604587026854,-35.26613276350855,2.830086893240008,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,tgnb_test_snr0_db,-14.395634610913314,-15.268584896055437,0.8729502851421227,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,tgnb_test_snr5_db,-19.403941920295534,-19.536627490816382,0.13268557052084873,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,tgnb_test_snr10_db,-24.10937858962606,-23.454791612297228,-0.6545869773288331,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,tgnb_test_snr15_db,-28.00331294222134,-26.716601527922705,-1.2867114142986331,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,tgnb_test_snr20_db,-30.03624020338421,-29.341794503340687,-0.6944457000435236,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,tgnb_test_snr25_db,-31.54156700343995,-32.048713933096764,0.5071469296568125,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,tgnb_test_snr30_db,-33.79256431350843,-34.93666536724892,1.144101053740492,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,tgnb_test_snr35_db,-34.23078365844717,-38.04177345986079,3.810989801413619,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,tgnb_test_snr40_db,-31.046693463104948,-40.55712801854013,9.510434555435186,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,phase0_macro_db,-22.017638085531498,-22.56585615986338,0.5482180743318814,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,phase5_macro_db,-22.008360563712568,-22.547483884876684,0.5391233211641158,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,phase10_macro_db,-21.980743756845698,-22.520846682272357,0.5401029254266589,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,phase15_macro_db,-21.935277403241287,-22.48027003532957,0.5449926320882845,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,phase20_macro_db,-21.871921013764364,-22.421522660411046,0.549601646646682,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,phase30_macro_db,-21.689318738477613,-22.233453486583173,0.5441347481055594,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,phase40_macro_db,-21.42797278568108,-21.98466507798761,0.5566922923065292,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,phase50_macro_db,-21.088604188658948,-21.65807923681619,0.5694750481572406,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,phase60_macro_db,-20.66582018358294,-21.2482669183058,0.5824467347228577,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,phase60_ge25_db,-32.229555885305935,-34.24124733012883,2.011691444822894,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,af_macro_db,-10.226858626418101,-17.58089554669143,7.3540369202733284,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,bf_macro_db,-9.481432730856286,-16.99356276994106,7.512130039084775,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,af_ge25_db,-10.502042794261842,-29.981679388308944,19.4796365940471,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,af_0_15_db,-9.914946976546618,-14.292330424406233,4.377383447859614,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,af_tgn_a_macro_db,-22.182491866173336,-23.172563209558614,0.9900713433852779,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,af_tgn_b_macro_db,-22.12550001401969,-22.557788585838875,0.43228857181918556,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,af_tgn_c_macro_db,-15.783280239708047,-19.61257715773309,3.829296918025042,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,af_tgn_d_macro_db,-11.362970164664626,-17.656229728650096,6.293259563985471,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,af_tgn_e_macro_db,-7.439871607689376,-15.527129803129938,8.087258195440562,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,deployed_V3,af_tgn_f_macro_db,-5.5672825481799535,-14.171850645027412,8.604568096847458,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,tgnb_test_macro_db,-22.017638085531498,-11.906135095170868,-10.11150299036063,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,tgnb_val_macro_db,-21.934445301931447,missing,missing,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,tgnb_test_ge25_db,-32.43604587026854,-33.18102850497612,0.7449826347075756,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,tgnb_test_snr0_db,-14.395634610913314,-4.012586815008671,-10.383047795904643,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,tgnb_test_snr5_db,-19.403941920295534,-9.009668005604754,-10.39427391469078,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,tgnb_test_snr10_db,-24.10937858962606,-14.048800004506871,-10.06057858511919,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,tgnb_test_snr15_db,-28.00331294222134,-19.036929255216396,-8.966383687004942,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,tgnb_test_snr20_db,-30.03624020338421,-24.056708736608584,-5.979531466775626,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,tgnb_test_snr25_db,-31.54156700343995,-28.95210464803884,-2.5894623554011105,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,tgnb_test_snr30_db,-33.79256431350843,-33.70849092308243,-0.08407339042599915,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,tgnb_test_snr35_db,-34.23078365844717,-38.08046584847614,3.8496821900289646,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,tgnb_test_snr40_db,-31.046693463104948,-41.63108498125232,10.584391518147374,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,phase0_macro_db,-22.017638085531498,-11.906135095170868,-10.11150299036063,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,phase5_macro_db,-22.008360563712568,-11.897168383077387,-10.11119218063518,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,phase10_macro_db,-21.980743756845698,-11.871313390613906,-10.109430366231791,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,phase15_macro_db,-21.935277403241287,-11.828482850231625,-10.106794553009662,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,phase20_macro_db,-21.871921013764364,-11.768526810356516,-10.103394203407849,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,phase30_macro_db,-21.689318738477613,-11.596308368194483,-10.09301037028313,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,phase40_macro_db,-21.42797278568108,-11.352077210347773,-10.075895575333309,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,phase50_macro_db,-21.088604188658948,-11.03195342081497,-10.056650767843978,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,phase60_macro_db,-20.66582018358294,-10.630463377093696,-10.035356806489245,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,phase60_ge25_db,-32.229555885305935,-31.968788594460523,-0.2607672908454113,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,af_macro_db,-10.226858626418101,-11.921065225322922,1.6942065989048203,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,bf_macro_db,-9.481432730856286,-11.934830063860453,2.453397333004167,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,af_ge25_db,-10.502042794261842,-33.14211427014333,22.64007147588149,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,af_0_15_db,-9.914946976546618,-8.443619017037543,-1.4713279595090754,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,af_tgn_a_macro_db,-22.182491866173336,-11.852887934178655,-10.329603931994681,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,af_tgn_b_macro_db,-22.12550001401969,-11.862883416450805,-10.262616597568885,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,af_tgn_c_macro_db,-15.783280239708047,-11.896105345831709,-3.887174893876338,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,af_tgn_d_macro_db,-11.362970164664626,-11.939233285910827,0.5762631212462015,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,af_tgn_e_macro_db,-7.439871607689376,-11.988806025305722,4.548934417616346,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,LS,af_tgn_f_macro_db,-5.5672825481799535,-11.988561947879353,6.421279399699399,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),tgnb_test_macro_db,-22.017638085531498,-22.85865010519082,0.8410120196593205,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),tgnb_val_macro_db,-21.934445301931447,-22.765557741309127,0.8311124393776801,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),tgnb_test_ge25_db,-32.43604587026854,-35.817475619721925,3.381429749453382,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),tgnb_test_snr0_db,-14.395634610913314,-15.424163560956146,1.0285289500428316,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),tgnb_test_snr5_db,-19.403941920295534,-19.861027125420375,0.45708520512484085,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),tgnb_test_snr10_db,-24.10937858962606,-24.018739984224705,-0.09063860540135593,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),tgnb_test_snr15_db,-28.00331294222134,-27.690986066467218,-0.31232687575412044,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),tgnb_test_snr20_db,-30.03624020338421,-30.558764840245733,0.5225246368615224,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),tgnb_test_snr25_db,-31.54156700343995,-32.92682006994384,1.3852530665038856,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),tgnb_test_snr30_db,-33.79256431350843,-35.45598828128339,1.6634239677749605,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),tgnb_test_snr35_db,-34.23078365844717,-38.08983374725131,3.859050088804139,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),tgnb_test_snr40_db,-31.046693463104948,-40.078754872958235,9.032061409853288,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),phase0_macro_db,-22.017638085531498,-22.85865010519082,0.8410120196593205,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),phase5_macro_db,-22.008360563712568,-22.84250479336336,0.8341442296507928,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),phase10_macro_db,-21.980743756845698,-22.812821911886985,0.8320781550412875,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),phase15_macro_db,-21.935277403241287,-22.768606517942676,0.8333291147013888,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),phase20_macro_db,-21.871921013764364,-22.69804208025764,0.8261210664932754,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),phase30_macro_db,-21.689318738477613,-22.504652981695937,0.8153342432183237,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),phase40_macro_db,-21.42797278568108,-22.23618500244336,0.8082122167622785,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),phase50_macro_db,-21.088604188658948,-21.875996872911372,0.7873926842524241,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),phase60_macro_db,-20.66582018358294,-21.413282066914082,0.747461883331141,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),phase60_ge25_db,-32.229555885305935,-34.59266775474706,2.363111869441127,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),af_macro_db,-10.226858626418101,-15.76374527097672,5.536886644558619,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),bf_macro_db,-9.481432730856286,-15.104094106074987,5.622661375218701,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),af_ge25_db,-10.502042794261842,-23.74297800718614,13.240935212924297,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),af_0_15_db,-9.914946976546618,-12.851655310041652,2.9367083334950337,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),af_tgn_a_macro_db,-22.182491866173336,-23.215229154153946,1.0327372879806092,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),af_tgn_b_macro_db,-22.12550001401969,-22.78451368839758,0.659013674377892,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),af_tgn_c_macro_db,-15.783280239708047,-19.312214136866658,3.528933897158611,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),af_tgn_d_macro_db,-11.362970164664626,-16.618059047117917,5.2550888824532915,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),af_tgn_e_macro_db,-7.439871607689376,-13.34673906092293,5.906867453233554,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_pc (RG-BRN single stage),af_tgn_f_macro_db,-5.5672825481799535,-11.591543745545358,6.024261197365405,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,tgnb_test_macro_db,-22.017638085531498,-23.367348523577327,1.349710438045829,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,tgnb_val_macro_db,-21.934445301931447,-23.261535747574776,1.3270904456433286,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,tgnb_test_ge25_db,-32.43604587026854,-38.29828454566221,5.8622386753936695,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,tgnb_test_snr0_db,-14.395634610913314,-15.809405235540797,1.4137706246274835,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,tgnb_test_snr5_db,-19.403941920295534,-20.267647419308005,0.8637054990124717,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,tgnb_test_snr10_db,-24.10937858962606,-24.703537736299754,0.5941591466736931,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,tgnb_test_snr15_db,-28.00331294222134,-28.923644875917464,0.9203319336961258,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,tgnb_test_snr20_db,-30.03624020338421,-32.67016710467988,2.6339269012956663,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,tgnb_test_snr25_db,-31.54156700343995,-35.6424560078314,4.100889004391448,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,tgnb_test_snr30_db,-33.79256431350843,-37.84447740318285,4.0519130896744215,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,tgnb_test_snr35_db,-34.23078365844717,-40.18857732342137,5.957793664974197,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,tgnb_test_snr40_db,-31.046693463104948,-42.283336489724825,11.236643026619877,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,phase0_macro_db,-22.017638085531498,-23.367348523577327,1.349710438045829,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,phase5_macro_db,-22.008360563712568,-23.325120404697326,1.3167598409847585,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,phase10_macro_db,-21.980743756845698,-23.200791114460745,1.220047357615048,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,phase15_macro_db,-21.935277403241287,-23.00823567572763,1.0729582724863427,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,phase20_macro_db,-21.871921013764364,-22.770004342497103,0.8980833287327386,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,phase30_macro_db,-21.689318738477613,-22.170647737291084,0.4813289988134706,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,phase40_macro_db,-21.42797278568108,-21.393033684760834,-0.03493910092024777,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,phase50_macro_db,-21.088604188658948,-20.42327608728365,-0.6653281013752981,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,phase60_macro_db,-20.66582018358294,-19.247589627467484,-1.4182305561154571,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,phase60_ge25_db,-32.229555885305935,-31.64901470762591,-0.5805411776800256,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,af_macro_db,-10.226858626418101,-15.639200790343738,5.412342163925636,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,bf_macro_db,-9.481432730856286,-14.961683036068479,5.480250305212193,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,af_ge25_db,-10.502042794261842,-24.968164302616742,14.4661215083549,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,af_0_15_db,-9.914946976546618,-12.601977230096146,2.687030253549528,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,af_tgn_a_macro_db,-22.182491866173336,-23.713603376098728,1.5311115099253918,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,af_tgn_b_macro_db,-22.12550001401969,-23.302966196787914,1.1774661827682245,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,af_tgn_c_macro_db,-15.783280239708047,-19.154418198544,3.371137958835954,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,af_tgn_d_macro_db,-11.362970164664626,-16.309973393302357,4.9470032286377315,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,af_tgn_e_macro_db,-7.439871607689376,-13.11939800559243,5.679526397903054,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,fp32_pc,af_tgn_f_macro_db,-5.5672825481799535,-11.516587374721473,5.949304826541519,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,tgnb_test_macro_db,-22.017638085531498,-22.777100544847965,0.7594624593164667,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,tgnb_val_macro_db,-21.934445301931447,-22.682738990999468,0.7482936890680207,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,tgnb_test_ge25_db,-32.43604587026854,-34.5618727102329,2.125826839964354,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,tgnb_test_snr0_db,-14.395634610913314,-15.332028158659945,0.936393547746631,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,tgnb_test_snr5_db,-19.403941920295534,-19.82820860093473,0.4242666806391959,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,tgnb_test_snr10_db,-24.10937858962606,-23.972657433375808,-0.13672115625025327,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,tgnb_test_snr15_db,-28.00331294222134,-27.86362081462802,-0.1396921275933174,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,tgnb_test_snr20_db,-30.03624020338421,-31.300576096210293,1.2643358928260824,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,tgnb_test_snr25_db,-31.54156700343995,-33.57872964030817,2.037162636868217,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,tgnb_test_snr30_db,-33.79256431350843,-34.6917886419994,0.8992243284909733,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,tgnb_test_snr35_db,-34.23078365844717,-35.1985653441706,0.9677816857234305,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,tgnb_test_snr40_db,-31.046693463104948,-34.96385408694785,3.9171606238429,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,phase0_macro_db,-22.017638085531498,-22.77710054484797,0.7594624593164703,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,phase5_macro_db,-22.008360563712568,-22.763624042872287,0.7552634791597193,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,phase10_macro_db,-21.980743756845698,-22.731373842899657,0.7506300860539596,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,phase15_macro_db,-21.935277403241287,-22.68581258899625,0.7505351857549627,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,phase20_macro_db,-21.871921013764364,-22.617524378127598,0.7456033643632338,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,phase30_macro_db,-21.689318738477613,-22.43585608530266,0.7465373468250469,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,phase40_macro_db,-21.42797278568108,-22.161408851304294,0.7334360656232128,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,phase50_macro_db,-21.088604188658948,-21.80856813520829,0.7199639465493419,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,phase60_macro_db,-20.66582018358294,-21.359225448512767,0.6934052649298259,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,phase60_ge25_db,-32.229555885305935,-33.06684674681645,0.8372908615105175,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,af_macro_db,-10.226858626418101,-13.85913931366685,3.6322806872487483,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,bf_macro_db,-9.481432730856286,-13.154245914062125,3.6728131832058395,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,af_ge25_db,-10.502042794261842,-15.326661106008622,4.8246183117467805,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,af_0_15_db,-9.914946976546618,-12.54710039523745,2.632153418690832,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,af_tgn_a_macro_db,-22.182491866173336,-23.11218488107835,0.9296930149050127,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,af_tgn_b_macro_db,-22.12550001401969,-22.707530202419743,0.5820301884000543,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,af_tgn_c_macro_db,-15.783280239708047,-18.995263235791647,3.2119829960836004,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,af_tgn_d_macro_db,-11.362970164664626,-15.745012864050313,4.382042699385687,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,af_tgn_e_macro_db,-7.439871607689376,-11.340348826922199,3.9004772192328225,positive: variant has higher (worse) NMSE than comparator
+lsdnn1,bin_nogate,af_tgn_f_macro_db,-5.5672825481799535,-9.074939290876953,3.507656742697,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,tgnb_test_macro_db,-22.542051802255312,-22.56585615986338,0.02380435760806776,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,tgnb_val_macro_db,-22.433979737744504,missing,missing,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,tgnb_test_ge25_db,-32.35060108345999,-35.26613276350855,2.9155316800485593,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,tgnb_test_snr0_db,-14.946534471447848,-15.268584896055437,0.32205042460758904,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,tgnb_test_snr5_db,-20.0046202909171,-19.536627490816382,-0.467992800100717,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,tgnb_test_snr10_db,-24.692897656720685,-23.454791612297228,-1.238106044423457,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,tgnb_test_snr15_db,-28.47843216386892,-26.716601527922705,-1.7618306359462146,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,tgnb_test_snr20_db,-30.100991633043733,-29.341794503340687,-0.7591971297030469,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,tgnb_test_snr25_db,-31.47933181015715,-32.048713933096764,0.569382122939615,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,tgnb_test_snr30_db,-33.834071395593504,-34.93666536724892,1.1025939716554163,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,tgnb_test_snr35_db,-34.13640475110579,-38.04177345986079,3.905368708754999,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,tgnb_test_snr40_db,-30.876674704895006,-40.55712801854013,9.680453313645128,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,phase0_macro_db,-22.542051802255312,-22.56585615986338,0.02380435760806776,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,phase5_macro_db,-22.531573272672176,-22.547483884876684,0.0159106122045074,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,phase10_macro_db,-22.50296426399567,-22.520846682272357,0.017882418276688128,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,phase15_macro_db,-22.456654450466704,-22.48027003532957,0.023615584862866967,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,phase20_macro_db,-22.39187288314109,-22.421522660411046,0.02964977726995599,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,phase30_macro_db,-22.204819121456456,-22.233453486583173,0.028634365126716688,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,phase40_macro_db,-21.93921710766953,-21.98466507798761,0.045447970318079456,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,phase50_macro_db,-21.594860265320516,-21.65807923681619,0.06321897149567235,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,phase60_macro_db,-21.162441944851796,-21.2482669183058,0.08582497345400242,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,phase60_ge25_db,-32.156895089378175,-34.24124733012883,2.084352240750654,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,af_macro_db,-10.174099132684256,-17.58089554669143,7.406796414007173,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,bf_macro_db,-9.420342568826323,-16.99356276994106,7.573220201114738,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,af_ge25_db,-10.420484781941498,-29.981679388308944,19.561194606367444,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,af_0_15_db,-9.894454819411068,-14.292330424406233,4.397875604995164,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,af_tgn_a_macro_db,-22.98637431591637,-23.172563209558614,0.186188893642246,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,af_tgn_b_macro_db,-22.6791379192543,-22.557788585838875,-0.12134933341542364,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,af_tgn_c_macro_db,-15.727325537287845,-19.61257715773309,3.885251620445244,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,af_tgn_d_macro_db,-11.24489644315905,-17.656229728650096,6.411333285491047,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,af_tgn_e_macro_db,-7.382647976012973,-15.527129803129938,8.144481827116966,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,deployed_V3,af_tgn_f_macro_db,-5.505615591089303,-14.171850645027412,8.66623505393811,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,tgnb_test_macro_db,-22.542051802255312,-11.906135095170868,-10.635916707084444,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,tgnb_val_macro_db,-22.433979737744504,missing,missing,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,tgnb_test_ge25_db,-32.35060108345999,-33.18102850497612,0.8304274215161271,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,tgnb_test_snr0_db,-14.946534471447848,-4.012586815008671,-10.933947656439177,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,tgnb_test_snr5_db,-20.0046202909171,-9.009668005604754,-10.994952285312346,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,tgnb_test_snr10_db,-24.692897656720685,-14.048800004506871,-10.644097652213814,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,tgnb_test_snr15_db,-28.47843216386892,-19.036929255216396,-9.441502908652524,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,tgnb_test_snr20_db,-30.100991633043733,-24.056708736608584,-6.044282896435149,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,tgnb_test_snr25_db,-31.47933181015715,-28.95210464803884,-2.527227162118308,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,tgnb_test_snr30_db,-33.834071395593504,-33.70849092308243,-0.12558047251107496,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,tgnb_test_snr35_db,-34.13640475110579,-38.08046584847614,3.9440610973703443,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,tgnb_test_snr40_db,-30.876674704895006,-41.63108498125232,10.754410276357316,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,phase0_macro_db,-22.542051802255312,-11.906135095170868,-10.635916707084444,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,phase5_macro_db,-22.531573272672176,-11.897168383077387,-10.634404889594789,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,phase10_macro_db,-22.50296426399567,-11.871313390613906,-10.631650873381762,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,phase15_macro_db,-22.456654450466704,-11.828482850231625,-10.62817160023508,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,phase20_macro_db,-22.39187288314109,-11.768526810356516,-10.623346072784575,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,phase30_macro_db,-22.204819121456456,-11.596308368194483,-10.608510753261973,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,phase40_macro_db,-21.93921710766953,-11.352077210347773,-10.587139897321759,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,phase50_macro_db,-21.594860265320516,-11.03195342081497,-10.562906844505546,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,phase60_macro_db,-21.162441944851796,-10.630463377093696,-10.5319785677581,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,phase60_ge25_db,-32.156895089378175,-31.968788594460523,-0.1881064949176512,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,af_macro_db,-10.174099132684256,-11.921065225322922,1.7469660926386652,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,bf_macro_db,-9.420342568826323,-11.934830063860453,2.51448749503413,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,af_ge25_db,-10.420484781941498,-33.14211427014333,22.721629488201835,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,af_0_15_db,-9.894454819411068,-8.443619017037543,-1.4508358023735255,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,af_tgn_a_macro_db,-22.98637431591637,-11.852887934178655,-11.133486381737713,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,af_tgn_b_macro_db,-22.6791379192543,-11.862883416450805,-10.816254502803494,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,af_tgn_c_macro_db,-15.727325537287845,-11.896105345831709,-3.8312201914561363,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,af_tgn_d_macro_db,-11.24489644315905,-11.939233285910827,0.6943368427517775,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,af_tgn_e_macro_db,-7.382647976012973,-11.988806025305722,4.606158049292749,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,LS,af_tgn_f_macro_db,-5.505615591089303,-11.988561947879353,6.482946356790049,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),tgnb_test_macro_db,-22.542051802255312,-22.85865010519082,0.31659830293550684,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),tgnb_val_macro_db,-22.433979737744504,-22.765557741309127,0.33157800356462275,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),tgnb_test_ge25_db,-32.35060108345999,-35.817475619721925,3.4668745362619333,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),tgnb_test_snr0_db,-14.946534471447848,-15.424163560956146,0.47762908950829797,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),tgnb_test_snr5_db,-20.0046202909171,-19.861027125420375,-0.14359316549672485,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),tgnb_test_snr10_db,-24.692897656720685,-24.018739984224705,-0.6741576724959799,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),tgnb_test_snr15_db,-28.47843216386892,-27.690986066467218,-0.7874460974017019,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),tgnb_test_snr20_db,-30.100991633043733,-30.558764840245733,0.4577732072019991,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),tgnb_test_snr25_db,-31.47933181015715,-32.92682006994384,1.447488259786688,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),tgnb_test_snr30_db,-33.834071395593504,-35.45598828128339,1.6219168856898847,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),tgnb_test_snr35_db,-34.13640475110579,-38.08983374725131,3.9534289961455187,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),tgnb_test_snr40_db,-30.876674704895006,-40.078754872958235,9.20208016806323,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),phase0_macro_db,-22.542051802255312,-22.85865010519082,0.31659830293550684,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),phase5_macro_db,-22.531573272672176,-22.84250479336336,0.31093152069118446,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),phase10_macro_db,-22.50296426399567,-22.812821911886985,0.30985764789131665,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),phase15_macro_db,-22.456654450466704,-22.768606517942676,0.31195206747597126,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),phase20_macro_db,-22.39187288314109,-22.69804208025764,0.30616919711654944,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),phase30_macro_db,-22.204819121456456,-22.504652981695937,0.299833860239481,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),phase40_macro_db,-21.93921710766953,-22.23618500244336,0.2969678947738288,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),phase50_macro_db,-21.594860265320516,-21.875996872911372,0.2811366075908559,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),phase60_macro_db,-21.162441944851796,-21.413282066914082,0.2508401220622858,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),phase60_ge25_db,-32.156895089378175,-34.59266775474706,2.435772665368887,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),af_macro_db,-10.174099132684256,-15.76374527097672,5.589646138292464,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),bf_macro_db,-9.420342568826323,-15.104094106074987,5.683751537248664,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),af_ge25_db,-10.420484781941498,-23.74297800718614,13.32249322524464,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),af_0_15_db,-9.894454819411068,-12.851655310041652,2.9572004906305835,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),af_tgn_a_macro_db,-22.98637431591637,-23.215229154153946,0.22885483823757724,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),af_tgn_b_macro_db,-22.6791379192543,-22.78451368839758,0.10537576914328284,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),af_tgn_c_macro_db,-15.727325537287845,-19.312214136866658,3.5848885995788127,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),af_tgn_d_macro_db,-11.24489644315905,-16.618059047117917,5.373162603958868,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),af_tgn_e_macro_db,-7.382647976012973,-13.34673906092293,5.964091084909957,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_pc (RG-BRN single stage),af_tgn_f_macro_db,-5.505615591089303,-11.591543745545358,6.085928154456055,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,tgnb_test_macro_db,-22.542051802255312,-23.367348523577327,0.8252967213220153,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,tgnb_val_macro_db,-22.433979737744504,-23.261535747574776,0.8275560098302712,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,tgnb_test_ge25_db,-32.35060108345999,-38.29828454566221,5.947683462202221,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,tgnb_test_snr0_db,-14.946534471447848,-15.809405235540797,0.8628707640929498,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,tgnb_test_snr5_db,-20.0046202909171,-20.267647419308005,0.26302712839090603,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,tgnb_test_snr10_db,-24.692897656720685,-24.703537736299754,0.010640079579069095,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,tgnb_test_snr15_db,-28.47843216386892,-28.923644875917464,0.4452127120485443,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,tgnb_test_snr20_db,-30.100991633043733,-32.67016710467988,2.569175471636143,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,tgnb_test_snr25_db,-31.47933181015715,-35.6424560078314,4.16312419767425,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,tgnb_test_snr30_db,-33.834071395593504,-37.84447740318285,4.010406007589346,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,tgnb_test_snr35_db,-34.13640475110579,-40.18857732342137,6.052172572315577,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,tgnb_test_snr40_db,-30.876674704895006,-42.283336489724825,11.406661784829819,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,phase0_macro_db,-22.542051802255312,-23.367348523577327,0.8252967213220153,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,phase5_macro_db,-22.531573272672176,-23.325120404697326,0.7935471320251501,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,phase10_macro_db,-22.50296426399567,-23.200791114460745,0.6978268504650771,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,phase15_macro_db,-22.456654450466704,-23.00823567572763,0.5515812252609251,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,phase20_macro_db,-22.39187288314109,-22.770004342497103,0.37813145935601256,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,phase30_macro_db,-22.204819121456456,-22.170647737291084,-0.03417138416537213,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,phase40_macro_db,-21.93921710766953,-21.393033684760834,-0.5461834229086975,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,phase50_macro_db,-21.594860265320516,-20.42327608728365,-1.1715841780368663,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,phase60_macro_db,-21.162441944851796,-19.247589627467484,-1.9148523173843124,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,phase60_ge25_db,-32.156895089378175,-31.64901470762591,-0.5078803817522655,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,af_macro_db,-10.174099132684256,-15.639200790343738,5.465101657659481,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,bf_macro_db,-9.420342568826323,-14.961683036068479,5.541340467242156,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,af_ge25_db,-10.420484781941498,-24.968164302616742,14.547679520675244,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,af_0_15_db,-9.894454819411068,-12.601977230096146,2.707522410685078,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,af_tgn_a_macro_db,-22.98637431591637,-23.713603376098728,0.7272290601823599,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,af_tgn_b_macro_db,-22.6791379192543,-23.302966196787914,0.6238282775336152,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,af_tgn_c_macro_db,-15.727325537287845,-19.154418198544,3.4270926612561556,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,af_tgn_d_macro_db,-11.24489644315905,-16.309973393302357,5.0650769501433075,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,af_tgn_e_macro_db,-7.382647976012973,-13.11939800559243,5.736750029579457,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,fp32_pc,af_tgn_f_macro_db,-5.505615591089303,-11.516587374721473,6.010971783632169,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,tgnb_test_macro_db,-22.542051802255312,-22.777100544847965,0.23504874259265307,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,tgnb_val_macro_db,-22.433979737744504,-22.682738990999468,0.2487592532549634,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,tgnb_test_ge25_db,-32.35060108345999,-34.5618727102329,2.2112716267729056,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,tgnb_test_snr0_db,-14.946534471447848,-15.332028158659945,0.3854936872120973,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,tgnb_test_snr5_db,-20.0046202909171,-19.82820860093473,-0.17641168998236978,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,tgnb_test_snr10_db,-24.692897656720685,-23.972657433375808,-0.7202402233448773,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,tgnb_test_snr15_db,-28.47843216386892,-27.86362081462802,-0.6148113492408989,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,tgnb_test_snr20_db,-30.100991633043733,-31.300576096210293,1.199584463166559,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,tgnb_test_snr25_db,-31.47933181015715,-33.57872964030817,2.0993978301510197,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,tgnb_test_snr30_db,-33.834071395593504,-34.6917886419994,0.8577172464058975,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,tgnb_test_snr35_db,-34.13640475110579,-35.1985653441706,1.0621605930648101,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,tgnb_test_snr40_db,-30.876674704895006,-34.96385408694785,4.087179382052842,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,phase0_macro_db,-22.542051802255312,-22.77710054484797,0.23504874259265662,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,phase5_macro_db,-22.531573272672176,-22.763624042872287,0.2320507702001109,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,phase10_macro_db,-22.50296426399567,-22.731373842899657,0.22840957890398883,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,phase15_macro_db,-22.456654450466704,-22.68581258899625,0.22915813852954514,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,phase20_macro_db,-22.39187288314109,-22.617524378127598,0.22565149498650783,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,phase30_macro_db,-22.204819121456456,-22.43585608530266,0.2310369638462042,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,phase40_macro_db,-21.93921710766953,-22.161408851304294,0.22219174363476313,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,phase50_macro_db,-21.594860265320516,-21.80856813520829,0.21370786988777368,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,phase60_macro_db,-21.162441944851796,-21.359225448512767,0.19678350366097064,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,phase60_ge25_db,-32.156895089378175,-33.06684674681645,0.9099516574382776,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,af_macro_db,-10.174099132684256,-13.85913931366685,3.6850401809825932,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,bf_macro_db,-9.420342568826323,-13.154245914062125,3.7339033452358024,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,af_ge25_db,-10.420484781941498,-15.326661106008622,4.906176324067124,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,af_0_15_db,-9.894454819411068,-12.54710039523745,2.652645575826382,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,af_tgn_a_macro_db,-22.98637431591637,-23.11218488107835,0.12581056516198075,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,af_tgn_b_macro_db,-22.6791379192543,-22.707530202419743,0.028392283165445065,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,af_tgn_c_macro_db,-15.727325537287845,-18.995263235791647,3.2679376985038022,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,af_tgn_d_macro_db,-11.24489644315905,-15.745012864050313,4.500116420891263,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,af_tgn_e_macro_db,-7.382647976012973,-11.340348826922199,3.9577008509092257,positive: variant has higher (worse) NMSE than comparator
+lsdnn2,bin_nogate,af_tgn_f_macro_db,-5.505615591089303,-9.074939290876953,3.56932369978765,positive: variant has higher (worse) NMSE than comparator

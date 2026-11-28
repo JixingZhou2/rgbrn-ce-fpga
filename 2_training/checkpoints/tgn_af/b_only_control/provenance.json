@@ -1,0 +1,52 @@
+{
+  "arm": "b_only_control",
+  "description": "TGn-B train/val split, warm start, paper recipe (control arm of the TGn A-F campaign; tensor-identical to checkpoints/paper_model)",
+  "source_checkpoint_sha256": "fe9398ab66b7e8da51b8eeb75298133807574962b23b285e58295e0c430692e1",
+  "selection": {
+    "epoch": 40,
+    "epoch_numbering": "one_based",
+    "best_linear_nmse": 0.005615778587287543,
+    "best_linear_mean_nmse_db": -22.505900234236268,
+    "criterion": "minimum validation sample-linear-mean NMSE, epochs >= 1 only"
+  },
+  "warm_start_validation_nmse_db": -20.244403453584106,
+  "warm_start_portable_sha256": "6c91310c5af6acf434a83524fdea26310331134b43e45275a1b16c15bb6ed763",
+  "format": "portable_RG-BRN_v1",
+  "purpose": "Exact tensor copy; workstation paths, optimizer, and unrelated run metadata omitted.",
+  "portable_checkpoint_sha256": "d41039f53481bd0e43cf8198d373eab1b5cf882df6ccce52299f4f982ac3793b",
+  "data_identity_sha256": "cd00cacecc1d5a2ddf8afbaf9dae413c30a1baa9efea224e34c5dc5de8f3428b",
+  "tensor_count": 249,
+  "tensors_unchanged": true,
+  "model_config": {
+    "model": "binary",
+    "gate": "pc",
+    "channels": 64,
+    "blocks": 7,
+    "dilation": "mixed",
+    "uniform_dilation": 1,
+    "padding": "circular",
+    "fixed_gate": 0.5,
+    "mlp_width": 128,
+    "mlp_depth": 2
+  },
+  "training_config": {
+    "epochs": 40,
+    "batch_size": 128,
+    "lr": 5e-05,
+    "seed": 11,
+    "device": "cuda",
+    "threads": 2,
+    "pin_memory": false,
+    "non_blocking": false,
+    "eq_weight": 0.1,
+    "stable_weight": 0.05,
+    "eq_tau": 0.05,
+    "high_snr_db": 25.0,
+    "residual_factor": 2.0
+  },
+  "environment_recorded_by_training_run": {
+    "torch": "2.14.0+cu130",
+    "numpy": "2.5.2",
+    "cuda_runtime": "13.0"
+  }
+}

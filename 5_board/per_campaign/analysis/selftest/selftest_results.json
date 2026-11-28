@@ -1,0 +1,131 @@
+{
+ "schema": "p0_2.board_per_selftest/1",
+ "generator": "compare_board_per.py --selftest",
+ "cpp_reference": {
+  "path": "5_board/per_campaign/analysis/cpp_per_reference.json",
+  "sha256": "712c07ef7cbcd18a6f68cf8db87cb53a2f679197b9caf113b44c9ce84ed0756c"
+ },
+ "scenarios": [
+  {
+   "scenario": "synthetic_pass",
+   "csv": "5_board/per_campaign/analysis/selftest/synthetic_pass.csv",
+   "expected_status": "PASS",
+   "status": "PASS",
+   "ok": true,
+   "criteria": {
+    "1_harness_counters": "PASS",
+    "2_board_per_vs_cpp_wilson_ci": "PASS",
+    "3_paired_agreement": "PASS_PACKET_LEVEL"
+   },
+   "criteria2_points_outside": 0,
+   "criteria3_status": "PASS_PACKET_LEVEL",
+   "criteria3_level": "packet",
+   "paired_fcs_csv": null,
+   "criteria3_agreement_packet": 1.0,
+   "criteria3_agreement_batch": 1.0,
+   "json": "5_board/per_campaign/analysis/selftest/synthetic_pass_analysis.json",
+   "csv_out": "5_board/per_campaign/analysis/selftest/synthetic_pass_analysis.csv"
+  },
+  {
+   "scenario": "synthetic_fail_per",
+   "csv": "5_board/per_campaign/analysis/selftest/synthetic_fail_per.csv",
+   "expected_status": "FAIL",
+   "status": "FAIL",
+   "ok": true,
+   "criteria": {
+    "1_harness_counters": "PASS",
+    "2_board_per_vs_cpp_wilson_ci": "FAIL",
+    "3_paired_agreement": "FAIL"
+   },
+   "criteria2_points_outside": 8,
+   "criteria3_status": "FAIL",
+   "criteria3_level": "packet",
+   "paired_fcs_csv": null,
+   "criteria3_agreement_packet": 1.0,
+   "criteria3_agreement_batch": 0.25,
+   "json": "5_board/per_campaign/analysis/selftest/synthetic_fail_per_analysis.json",
+   "csv_out": "5_board/per_campaign/analysis/selftest/synthetic_fail_per_analysis.csv"
+  },
+  {
+   "scenario": "synthetic_fail_paired",
+   "csv": "5_board/per_campaign/analysis/selftest/synthetic_fail_paired.csv",
+   "expected_status": "FAIL",
+   "status": "FAIL",
+   "ok": true,
+   "criteria": {
+    "1_harness_counters": "PASS",
+    "2_board_per_vs_cpp_wilson_ci": "PASS",
+    "3_paired_agreement": "FAIL"
+   },
+   "criteria2_points_outside": 0,
+   "criteria3_status": "FAIL",
+   "criteria3_level": "packet",
+   "paired_fcs_csv": null,
+   "criteria3_agreement_packet": 0.85,
+   "criteria3_agreement_batch": 1.0,
+   "json": "5_board/per_campaign/analysis/selftest/synthetic_fail_paired_analysis.json",
+   "csv_out": "5_board/per_campaign/analysis/selftest/synthetic_fail_paired_analysis.csv"
+  },
+  {
+   "scenario": "synthetic_incomplete",
+   "csv": "5_board/per_campaign/analysis/selftest/synthetic_incomplete.csv",
+   "expected_status": "PARTIAL",
+   "status": "PARTIAL",
+   "ok": true,
+   "criteria": {
+    "1_harness_counters": "INCOMPLETE",
+    "2_board_per_vs_cpp_wilson_ci": "PASS",
+    "3_paired_agreement": "PASS_PACKET_LEVEL"
+   },
+   "criteria2_points_outside": 0,
+   "criteria3_status": "PASS_PACKET_LEVEL",
+   "criteria3_level": "packet",
+   "paired_fcs_csv": null,
+   "criteria3_agreement_packet": 1.0,
+   "criteria3_agreement_batch": 1.0,
+   "json": "5_board/per_campaign/analysis/selftest/synthetic_incomplete_analysis.json",
+   "csv_out": "5_board/per_campaign/analysis/selftest/synthetic_incomplete_analysis.csv"
+  },
+  {
+   "scenario": "synthetic_pass_paired_export",
+   "csv": "5_board/per_campaign/analysis/selftest/synthetic_pass_paired_export.csv",
+   "expected_status": "PASS",
+   "status": "PASS",
+   "ok": true,
+   "criteria": {
+    "1_harness_counters": "PASS",
+    "2_board_per_vs_cpp_wilson_ci": "PASS",
+    "3_paired_agreement": "PASS_PACKET_LEVEL"
+   },
+   "criteria2_points_outside": 0,
+   "criteria3_status": "PASS_PACKET_LEVEL",
+   "criteria3_level": "packet",
+   "paired_fcs_csv": "5_board/per_campaign/analysis/selftest/paired_fcs_flags_ok.csv",
+   "criteria3_agreement_packet": 1.0,
+   "criteria3_agreement_batch": 1.0,
+   "json": "5_board/per_campaign/analysis/selftest/synthetic_pass_paired_export_analysis.json",
+   "csv_out": "5_board/per_campaign/analysis/selftest/synthetic_pass_paired_export_analysis.csv"
+  },
+  {
+   "scenario": "synthetic_fail_paired_export",
+   "csv": "5_board/per_campaign/analysis/selftest/synthetic_fail_paired_export.csv",
+   "expected_status": "FAIL",
+   "status": "FAIL",
+   "ok": true,
+   "criteria": {
+    "1_harness_counters": "PASS",
+    "2_board_per_vs_cpp_wilson_ci": "PASS",
+    "3_paired_agreement": "FAIL"
+   },
+   "criteria2_points_outside": 0,
+   "criteria3_status": "FAIL",
+   "criteria3_level": "packet",
+   "paired_fcs_csv": "5_board/per_campaign/analysis/selftest/paired_fcs_flags_bad.csv",
+   "criteria3_agreement_packet": 0.85,
+   "criteria3_agreement_batch": 1.0,
+   "json": "5_board/per_campaign/analysis/selftest/synthetic_fail_paired_export_analysis.json",
+   "csv_out": "5_board/per_campaign/analysis/selftest/synthetic_fail_paired_export_analysis.csv"
+  }
+ ],
+ "status": "PASS"
+}

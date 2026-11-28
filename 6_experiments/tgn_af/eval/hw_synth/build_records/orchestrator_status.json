@@ -1,0 +1,11 @@
+﻿{
+    "updated_utc":  "2026-11-23T08:02:24Z",
+    "stage":  "complete",
+    "state":  "PASS",
+    "detail":  "",
+    "training_summary":  true,
+    "mixed_checkpoint":  "127248e1db405153bf32ee5fbc33af6286f8822d70d6a8423181cdf758463480",
+    "mixed_params_dir":  "6_experiments/tgn_af/eval/hw_synth/params_mixed_af",
+    "v3_record":  "present",
+    "mixed_record":  "present"
+}

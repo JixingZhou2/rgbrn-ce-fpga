@@ -1,0 +1,47 @@
+{
+ "schema": "rgbrn.timing_summary/1",
+ "design": "jtf3 (PS-free JTAG-to-AXI platform, V3 weights, CE clock 200.02 MHz, RX clock 100.01 MHz)",
+ "design_timing_summary": {
+  "wns_ns": 0.096,
+  "tns_ns": 0.0,
+  "tns_failing_endpoints": 0,
+  "tns_total_endpoints": 843048,
+  "whs_ns": 0.01,
+  "ths_ns": 0.0,
+  "ths_failing_endpoints": 0,
+  "ths_total_endpoints": 842940,
+  "wpws_ns": 0.5,
+  "tpws_ns": 0.0,
+  "tpws_failing_endpoints": 0,
+  "tpws_total_endpoints": 245697
+ },
+ "implementation_database_stats": {
+  "WNS": 0.096191,
+  "TNS": 0.0,
+  "WHS": 0.009599,
+  "THS": 0.0,
+  "TPWS": 0.0,
+  "FAILED_NETS": 0.0
+ },
+ "clocks": {
+  "user_si570_sysclk_clk_p": {
+   "period_ns": 3.333,
+   "freq_mhz": 300.03
+  },
+  "clk_out1_system_clk_wiz_0_0": {
+   "period_ns": 9.999,
+   "freq_mhz": 100.01
+  },
+  "clk_out2_system_clk_wiz_0_0": {
+   "period_ns": 4.999,
+   "freq_mhz": 200.02
+  }
+ },
+ "all_user_specified_timing_constraints_met": true,
+ "source": {
+  "report": "openwifi-hw-cf2r2/results/jtag_full_200/timing_summary_impl.rpt (line 147, clock summary lines 158-163)",
+  "report_sha256": "9136a2d70b7e7eddc24842a1d897703f24f41aa96798cf1acdde3b815cc94954",
+  "build_log": "openwifi-hw-cf2r2/results/jtag_full_200/build_log.txt (STATS lines)",
+  "build_log_sha256": "2506f5750e3c8218d8c1648f541693e8b1e06054f538d47db31a60332ca5540f"
+ }
+}

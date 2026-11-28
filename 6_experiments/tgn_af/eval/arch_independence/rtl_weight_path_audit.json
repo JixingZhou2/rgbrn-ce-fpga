@@ -1,0 +1,3435 @@
+{
+  "schema_version": 1,
+  "analysis": "architecture_independence_rtl_weight_path_audit",
+  "generated_utc": "2026-11-23T07:14:10Z",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.2",
+    "torch": "2.14.0+cu130",
+    "platform": "win32"
+  },
+  "rtl_root": "<WS>/rgbrn_tcas2_github_20261119/3_simulation/rtl_cosim/openwifi-hw-cf2r2/channel_first",
+  "rtl_roots": {
+    "simulation_copy": {
+      "rtl_files": [
+        {
+          "file": "rtl/arithmetic/ce_bnn_layers.sv",
+          "present": true,
+          "sha256": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+          "bytes": 14504
+        },
+        {
+          "file": "rtl/arithmetic/ce_bnn_prepost.sv",
+          "present": true,
+          "sha256": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+          "bytes": 13511
+        },
+        {
+          "file": "rtl/arithmetic/ce_core_rtl_defs.vh",
+          "present": true,
+          "sha256": "86908b686d3c8dbb18b32cc40d98ca0a50bc7fc6922967df53ca21c415e3d7b5",
+          "bytes": 7614
+        },
+        {
+          "file": "rtl/arithmetic/ce_snr_pc.sv",
+          "present": true,
+          "sha256": "98c571d66f238d3c7e190c8713b3979a8929dc7edea7e1fd760cced2c851e8f1",
+          "bytes": 14891
+        },
+        {
+          "file": "rtl/ce_cf_accelerator.sv",
+          "present": true,
+          "sha256": "d03bac477b495a3f055f7ffdf1377291d86531dce2d6966f709cbfc9709a1612",
+          "bytes": 13163
+        },
+        {
+          "file": "rtl/ce_cf_stream.sv",
+          "present": true,
+          "sha256": "33b833e47d8fadf784d8d89d6b9917c6ff79b154940c15c6bd386d2e04dbdd04",
+          "bytes": 4855
+        },
+        {
+          "file": "rtl/cf_backend.sv",
+          "present": true,
+          "sha256": "e6da2ce10ac48761312c32836fd085a92452df69bd48f595af5a0e376d2b0770",
+          "bytes": 8422
+        },
+        {
+          "file": "rtl/cf_binary_pe.sv",
+          "present": true,
+          "sha256": "169fc8312cc8921b1396395ff25f4933cce395cb5b476cb67af8acacc82dac3d",
+          "bytes": 4194
+        },
+        {
+          "file": "rtl/cf_block.sv",
+          "present": true,
+          "sha256": "7c4d6bcaafaf31e2dd577b9c2c68957a434689f5ae7731fe8b70dd2c8653ce97",
+          "bytes": 17394
+        },
+        {
+          "file": "rtl/cf_block_shared.sv",
+          "present": true,
+          "sha256": "a94fa0ede764d3caf0114ee97b81c38ab2a2ea76cf5875fc427ed2bd678e1da9",
+          "bytes": 29186
+        },
+        {
+          "file": "rtl/cf_bram.sv",
+          "present": true,
+          "sha256": "52a0021bbca66b3d2cda3894b575b5e26d488377ee27e331799b036265025bc1",
+          "bytes": 1976
+        },
+        {
+          "file": "rtl/cf_frontend.sv",
+          "present": true,
+          "sha256": "d1cb1cb5cfadfc27eedcbdc200fff1926df737896750df3756a5ee4771b5700a",
+          "bytes": 12013
+        },
+        {
+          "file": "rtl/cf_map.sv",
+          "present": true,
+          "sha256": "517ca061bd7d3dcb319f5c2d19953123c5cc9512ee3dbeaa2b8dd69ef341b628",
+          "bytes": 5661
+        },
+        {
+          "file": "rtl/cf_map_spatial.sv",
+          "present": true,
+          "sha256": "23773e7101dec2d171d2e04fee6865aad5dde038e6dd61d8f504e7a98fe91b9b",
+          "bytes": 2467
+        },
+        {
+          "file": "rtl/cf_pkg.sv",
+          "present": true,
+          "sha256": "c275b6a6cb8bf434dca05a96a1be14b596ba0919e3f3454d96ae4ecb211ecdc7",
+          "bytes": 326
+        }
+      ],
+      "rtl_file_count": 15,
+      "ip_xci_count": 18,
+      "ip_xci_sha256": [
+        "9c445a24683ea66f37651877371a4bb8f0a92664f1a962d0ca76d78a7acddda8",
+        "ac1faf4134d08fc11e1a755ad9331b84fdb3f5a0fd6946b1abfafda4567c8510",
+        "293827675b8dcc8426c6308969f59001762f783802dafd183d76e60dffdb0084",
+        "5d9e5b2f2ec141db4d17fa4d3dce3c0350dd367aaefb628984c6fc67115d1ce2",
+        "5b352465bbf68f6dc519de8a559cf45c8b49ddda3f0f1b87f861d16fb6193116",
+        "3e267ff06d23399b2790634a31a3f2be518ac12ec1877d8c048dcc75c015ab60",
+        "b28d7df6e85bbf4ff0c757dab96c0beeec3a3327ae2c9daf77a2a438848d5ba8",
+        "7c9d3ddcddd10e4a4c913005d44a41fcb2ea028d965c75d97a2a5de50ccc2837",
+        "212e748a9a6c95a5649d5bccfe8f4bbbd73a3c53cb15cbf9f337d8178082ff9a",
+        "4cb0447eb88d3c574d3978ee8a71433c4a5e897a62eaa6f11dad899c845f67a1",
+        "239464da81d2d04f2382c80c386c6b6a347e704ef6a4ccf95ae2faeb11befeee",
+        "1bc1565c0d066486902a02972ffb26356b6e140bc109225aa6e4ce16b610e1fb",
+        "3866d9807f8e7c2695eb5f7a25e192a64862829df5dc8913f493e3efa92b0878",
+        "20ff6d713540fa7d9b61937ded28a8777c58ad665f96cab82da20d33b3b78305",
+        "bdf22f550ac34c39173198d34c56a3073ba079b986802937061eccb9fb0445b9",
+        "e8b76931e020b134e7399ed5b7acc650c133271bf9995c13ea176fdcaa0208e0",
+        "9672b94d43d7064854c39d3539dd6a7fe9838c3d053b50dfc5f6160de7a9eaf4",
+        "ebea66639009cfc82e4c13e0f88ce11a440eaa0a0f69d73f4e6ad3362400f335"
+      ],
+      "scripts": [
+        {
+          "file": "scripts/cf2_shared_config.py",
+          "sha256": "ae3dddc628a899e04e59c739d4d902879ab058fa67f5d654b148cd1f9ea8a2d2",
+          "bytes": 8232
+        }
+      ],
+      "param_dirs": {
+        "params": {
+          "path": "<WS>/rgbrn_tcas2_github_20261119/3_simulation/rtl_cosim/openwifi-hw-cf2r2/channel_first/model/params",
+          "files": {
+            "bnn_weights.mem": "9d2d8e88c6d38a1c50fc702126d47e8a782351afe005ccf8b9a67d6170b9243f",
+            "bnn_rsign.mem": "5edaf885898170ce8b2abca26c5d083b0aac9e1514d68c87e85520f4ace20b67",
+            "bnn_rprelu.mem": "806c58b1a622dc61094a42c27ec5b388b0f583b5c0b26c5a63351b23aac6c0e8",
+            "bnn_affine.mem": "4c97f62882c828ae6f5873c8547cf59de62ff1d715a7f72e80bd06b7728681fc",
+            "bnn_fp_layers.mem": "491698dfd1ae2978fb9bd7117ff234659cc870504e022df926995be61d387893",
+            "bnn_snr.mem": "259b43c4740c94e6db391b7ddf510d1c08bd79bce536ef1fd20f1306e2169eff"
+          }
+        }
+      }
+    },
+    "hardware_copy": {
+      "rtl_files": [
+        {
+          "file": "rtl/arithmetic/ce_bnn_layers.sv",
+          "present": true,
+          "sha256": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+          "bytes": 14504
+        },
+        {
+          "file": "rtl/arithmetic/ce_bnn_prepost.sv",
+          "present": true,
+          "sha256": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+          "bytes": 13511
+        },
+        {
+          "file": "rtl/arithmetic/ce_core_rtl_defs.vh",
+          "present": true,
+          "sha256": "86908b686d3c8dbb18b32cc40d98ca0a50bc7fc6922967df53ca21c415e3d7b5",
+          "bytes": 7614
+        },
+        {
+          "file": "rtl/arithmetic/ce_snr_pc.sv",
+          "present": true,
+          "sha256": "98c571d66f238d3c7e190c8713b3979a8929dc7edea7e1fd760cced2c851e8f1",
+          "bytes": 14891
+        },
+        {
+          "file": "rtl/ce_cf_accelerator.sv",
+          "present": true,
+          "sha256": "d03bac477b495a3f055f7ffdf1377291d86531dce2d6966f709cbfc9709a1612",
+          "bytes": 13163
+        },
+        {
+          "file": "rtl/ce_cf_stream.sv",
+          "present": true,
+          "sha256": "33b833e47d8fadf784d8d89d6b9917c6ff79b154940c15c6bd386d2e04dbdd04",
+          "bytes": 4855
+        },
+        {
+          "file": "rtl/cf_backend.sv",
+          "present": true,
+          "sha256": "e6da2ce10ac48761312c32836fd085a92452df69bd48f595af5a0e376d2b0770",
+          "bytes": 8422
+        },
+        {
+          "file": "rtl/cf_binary_pe.sv",
+          "present": true,
+          "sha256": "169fc8312cc8921b1396395ff25f4933cce395cb5b476cb67af8acacc82dac3d",
+          "bytes": 4194
+        },
+        {
+          "file": "rtl/cf_block.sv",
+          "present": true,
+          "sha256": "7c4d6bcaafaf31e2dd577b9c2c68957a434689f5ae7731fe8b70dd2c8653ce97",
+          "bytes": 17394
+        },
+        {
+          "file": "rtl/cf_block_shared.sv",
+          "present": true,
+          "sha256": "a94fa0ede764d3caf0114ee97b81c38ab2a2ea76cf5875fc427ed2bd678e1da9",
+          "bytes": 29186
+        },
+        {
+          "file": "rtl/cf_bram.sv",
+          "present": true,
+          "sha256": "52a0021bbca66b3d2cda3894b575b5e26d488377ee27e331799b036265025bc1",
+          "bytes": 1976
+        },
+        {
+          "file": "rtl/cf_frontend.sv",
+          "present": true,
+          "sha256": "d1cb1cb5cfadfc27eedcbdc200fff1926df737896750df3756a5ee4771b5700a",
+          "bytes": 12013
+        },
+        {
+          "file": "rtl/cf_map.sv",
+          "present": true,
+          "sha256": "517ca061bd7d3dcb319f5c2d19953123c5cc9512ee3dbeaa2b8dd69ef341b628",
+          "bytes": 5661
+        },
+        {
+          "file": "rtl/cf_map_spatial.sv",
+          "present": true,
+          "sha256": "23773e7101dec2d171d2e04fee6865aad5dde038e6dd61d8f504e7a98fe91b9b",
+          "bytes": 2467
+        },
+        {
+          "file": "rtl/cf_pkg.sv",
+          "present": true,
+          "sha256": "c275b6a6cb8bf434dca05a96a1be14b596ba0919e3f3454d96ae4ecb211ecdc7",
+          "bytes": 326
+        }
+      ],
+      "rtl_file_count": 15,
+      "ip_xci_count": 18,
+      "ip_xci_sha256": [
+        "9c445a24683ea66f37651877371a4bb8f0a92664f1a962d0ca76d78a7acddda8",
+        "ac1faf4134d08fc11e1a755ad9331b84fdb3f5a0fd6946b1abfafda4567c8510",
+        "293827675b8dcc8426c6308969f59001762f783802dafd183d76e60dffdb0084",
+        "5d9e5b2f2ec141db4d17fa4d3dce3c0350dd367aaefb628984c6fc67115d1ce2",
+        "5b352465bbf68f6dc519de8a559cf45c8b49ddda3f0f1b87f861d16fb6193116",
+        "3e267ff06d23399b2790634a31a3f2be518ac12ec1877d8c048dcc75c015ab60",
+        "b28d7df6e85bbf4ff0c757dab96c0beeec3a3327ae2c9daf77a2a438848d5ba8",
+        "7c9d3ddcddd10e4a4c913005d44a41fcb2ea028d965c75d97a2a5de50ccc2837",
+        "212e748a9a6c95a5649d5bccfe8f4bbbd73a3c53cb15cbf9f337d8178082ff9a",
+        "4cb0447eb88d3c574d3978ee8a71433c4a5e897a62eaa6f11dad899c845f67a1",
+        "239464da81d2d04f2382c80c386c6b6a347e704ef6a4ccf95ae2faeb11befeee",
+        "1bc1565c0d066486902a02972ffb26356b6e140bc109225aa6e4ce16b610e1fb",
+        "3866d9807f8e7c2695eb5f7a25e192a64862829df5dc8913f493e3efa92b0878",
+        "20ff6d713540fa7d9b61937ded28a8777c58ad665f96cab82da20d33b3b78305",
+        "bdf22f550ac34c39173198d34c56a3073ba079b986802937061eccb9fb0445b9",
+        "e8b76931e020b134e7399ed5b7acc650c133271bf9995c13ea176fdcaa0208e0",
+        "9672b94d43d7064854c39d3539dd6a7fe9838c3d053b50dfc5f6160de7a9eaf4",
+        "ebea66639009cfc82e4c13e0f88ce11a440eaa0a0f69d73f4e6ad3362400f335"
+      ],
+      "scripts": [
+        {
+          "file": "scripts/build.tcl",
+          "sha256": "76e4258f96531b094a0c7a194a6e889c415ed44fef8b73488e8e844ebfd2f7a8",
+          "bytes": 16406
+        },
+        {
+          "file": "scripts/capture_build_sources.py",
+          "sha256": "634e48816c11772f944d045aff3a38ab0bd1de8f32362131a4376483a447cd7a",
+          "bytes": 4422
+        },
+        {
+          "file": "scripts/cf2_shared_config.py",
+          "sha256": "ae3dddc628a899e04e59c739d4d902879ab058fa67f5d654b148cd1f9ea8a2d2",
+          "bytes": 8232
+        },
+        {
+          "file": "scripts/export_synth_for_board.tcl",
+          "sha256": "b64622e4fbfa7284abdbf01531195bde66548653c79061e117a8c08591373cda",
+          "bytes": 8407
+        },
+        {
+          "file": "scripts/implement_board.tcl",
+          "sha256": "87ebe89d3055e754bf7036c37040364051441682b5b4a4d22926c15e663582b4",
+          "bytes": 70511
+        },
+        {
+          "file": "scripts/cf2_board_sources.py",
+          "sha256": "4c7c01aafd88ce27a2f95a82885b192f45589d6d1e56169f489eaabea07cb808",
+          "bytes": 5676
+        },
+        {
+          "file": "scripts/cf2_parameter_layout.py",
+          "sha256": "cda92b87cc81030c135d110657396e5be9e174364103384bcbb3649d0bb0e876",
+          "bytes": 1526
+        },
+        {
+          "file": "scripts/create_ip.tcl",
+          "sha256": "3d865096b971ff267f048cfc5b79273bc83f9638c10802ce9308e16be4dfaf35",
+          "bytes": 4847
+        }
+      ],
+      "param_dirs": {
+        "params_v3": {
+          "path": "<WS>/rgbrn_tcas2_github_20261119/hardware/openwifi-hw-cf2r2/channel_first/model/params_v3",
+          "files": {
+            "bnn_weights.mem": "43ad08b6db7221598f3183f84b93b2d2d3facb5b132f44c9f397ff0275f5334f",
+            "bnn_rsign.mem": "2f9114aac7699dda081415e37a02c5c75ab123e876beb2217a46dd4f6baaafff",
+            "bnn_rprelu.mem": "d8b466ab189c854caed9ec4060491549574fd5816f2bdc2e76cf84e4b3d5decf",
+            "bnn_affine.mem": "b3254a8fdcd123943da306b823aab9bad00b9a8289e1fa8e3a37a1ba0c754d38",
+            "bnn_fp_layers.mem": "fa4648d3e7ab1b1de3d4c1d6956b93555e141ca0807f608e2cebeae65eaaafe9",
+            "bnn_snr.mem": "6dd57ee9beb582d7889c5afa6c2ab073941660b9916031ff54e91bf861583cdc"
+          }
+        },
+        "params_v6": {
+          "path": "<WS>/rgbrn_tcas2_github_20261119/hardware/openwifi-hw-cf2r2/channel_first/model/params_v6",
+          "files": {
+            "bnn_weights.mem": "9d2d8e88c6d38a1c50fc702126d47e8a782351afe005ccf8b9a67d6170b9243f",
+            "bnn_rsign.mem": "5edaf885898170ce8b2abca26c5d083b0aac9e1514d68c87e85520f4ace20b67",
+            "bnn_rprelu.mem": "806c58b1a622dc61094a42c27ec5b388b0f583b5c0b26c5a63351b23aac6c0e8",
+            "bnn_affine.mem": "4c97f62882c828ae6f5873c8547cf59de62ff1d715a7f72e80bd06b7728681fc",
+            "bnn_fp_layers.mem": "491698dfd1ae2978fb9bd7117ff234659cc870504e022df926995be61d387893",
+            "bnn_snr.mem": "259b43c4740c94e6db391b7ddf510d1c08bd79bce536ef1fd20f1306e2169eff"
+          }
+        }
+      }
+    }
+  },
+  "cross_root_identity": {
+    "rtl_files_byte_identical": true,
+    "ip_xci_byte_identical": true,
+    "rtl_file_count": 15,
+    "ip_xci_count": 18
+  },
+  "frozen_repository_manifest": {
+    "available": true,
+    "exit_code": 0,
+    "output": "checked 312 files: 0 mismatched, 0 missing",
+    "checked_files": 312,
+    "mismatched": 0,
+    "missing": 0,
+    "frozen_repository_unmodified": true
+  },
+  "parameter_rom_layout": {
+    "declared_memories": [
+      {
+        "mem_file": "bnn_weights.mem",
+        "layout_words": 2688,
+        "layout_width_bits": 64,
+        "rtl_depth_macro": "CE_ROM_W",
+        "rtl_declared_words": 2688,
+        "depth_matches": true,
+        "rtl_width_expression": "64",
+        "rtl_declared_width_bits": 64,
+        "width_matches_layout": true,
+        "rtl_rom_array": "w_rom",
+        "rtl_declared_element_bits": 64,
+        "rtl_declared_in_file": "rtl/cf_block_shared.sv"
+      },
+      {
+        "mem_file": "bnn_rsign.mem",
+        "layout_words": 896,
+        "layout_width_bits": 16,
+        "rtl_depth_macro": "CE_ROM_RS",
+        "rtl_declared_words": 896,
+        "depth_matches": true,
+        "rtl_width_expression": "CE_PW_ACT",
+        "rtl_declared_width_bits": 16,
+        "width_matches_layout": true,
+        "rtl_rom_array": "rs_rom",
+        "rtl_declared_element_bits": 16,
+        "rtl_declared_in_file": "rtl/cf_block_shared.sv"
+      },
+      {
+        "mem_file": "bnn_rprelu.mem",
+        "layout_words": 896,
+        "layout_width_bits": 48,
+        "rtl_depth_macro": "CE_ROM_ACT",
+        "rtl_declared_words": 896,
+        "depth_matches": true,
+        "rtl_width_expression": "2*CE_PW_ACT + CE_PW_SLOPE",
+        "rtl_declared_width_bits": 48,
+        "width_matches_layout": true,
+        "rtl_rom_array": "act_rom",
+        "rtl_declared_element_bits": 48,
+        "rtl_declared_in_file": "rtl/cf_block_shared.sv"
+      },
+      {
+        "mem_file": "bnn_affine.mem",
+        "layout_words": 960,
+        "layout_width_bits": 36,
+        "rtl_depth_macro": "CE_ROM_AFF",
+        "rtl_declared_words": 960,
+        "depth_matches": true,
+        "rtl_width_expression": "CE_PW_SCALE + CE_PW_ACT",
+        "rtl_declared_width_bits": 36,
+        "width_matches_layout": true,
+        "rtl_rom_array": "aff_rom",
+        "rtl_declared_element_bits": 36,
+        "rtl_declared_in_file": "rtl/cf_block_shared.sv"
+      },
+      {
+        "mem_file": "bnn_fp_layers.mem",
+        "layout_words": 2008,
+        "layout_width_bits": 16,
+        "rtl_depth_macro": "CE_ROM_FP",
+        "rtl_declared_words": 2008,
+        "depth_matches": true,
+        "rtl_width_expression": "CE_PW_FP",
+        "rtl_declared_width_bits": 16,
+        "width_matches_layout": true,
+        "rtl_rom_array": "fp_rom",
+        "rtl_declared_element_bits": 16,
+        "rtl_declared_in_file": "rtl/cf_backend.sv"
+      },
+      {
+        "mem_file": "bnn_snr.mem",
+        "layout_words": 128,
+        "layout_width_bits": 60,
+        "rtl_depth_macro": "CE_ROM_SNR",
+        "rtl_declared_words": 128,
+        "depth_matches": true,
+        "rtl_width_expression": "CE_PW_SNR",
+        "rtl_declared_width_bits": 60,
+        "width_matches_layout": true,
+        "rtl_rom_array": null,
+        "rtl_declared_element_bits": null,
+        "rtl_declared_in_file": null
+      }
+    ],
+    "readmemh_sites": [
+      {
+        "file": "rtl/arithmetic/ce_snr_pc.sv",
+        "line": 55,
+        "mem_file": "bnn_snr.mem",
+        "target_array": "rom",
+        "inside_initial_block": true,
+        "declared_element_bits": null,
+        "declared_depth_expression": null
+      },
+      {
+        "file": "rtl/cf_backend.sv",
+        "line": 31,
+        "mem_file": "bnn_fp_layers.mem",
+        "target_array": "fp_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 16,
+        "declared_depth_expression": "`CE_ROM_FP-1"
+      },
+      {
+        "file": "rtl/cf_backend.sv",
+        "line": 32,
+        "mem_file": "bnn_affine.mem",
+        "target_array": "affine_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": null,
+        "declared_depth_expression": null
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 58,
+        "mem_file": "bnn_weights.mem",
+        "target_array": "w_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 64,
+        "declared_depth_expression": "`CE_ROM_W-1"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 59,
+        "mem_file": "bnn_rsign.mem",
+        "target_array": "rs_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 16,
+        "declared_depth_expression": "`CE_ROM_RS-1"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 60,
+        "mem_file": "bnn_rprelu.mem",
+        "target_array": "act_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 48,
+        "declared_depth_expression": "`CE_ROM_ACT-1"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 61,
+        "mem_file": "bnn_affine.mem",
+        "target_array": "aff_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 36,
+        "declared_depth_expression": "`CE_ROM_AFF-1"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 83,
+        "mem_file": "bnn_weights.mem",
+        "target_array": "w_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 64,
+        "declared_depth_expression": "`CE_ROM_W-1"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 84,
+        "mem_file": "bnn_rsign.mem",
+        "target_array": "rs_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 16,
+        "declared_depth_expression": "`CE_ROM_RS-1"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 85,
+        "mem_file": "bnn_rprelu.mem",
+        "target_array": "act_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 48,
+        "declared_depth_expression": "`CE_ROM_ACT-1"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 86,
+        "mem_file": "bnn_affine.mem",
+        "target_array": "aff_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 36,
+        "declared_depth_expression": "`CE_ROM_AFF-1"
+      },
+      {
+        "file": "rtl/cf_frontend.sv",
+        "line": 61,
+        "mem_file": "bnn_fp_layers.mem",
+        "target_array": "fp_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 16,
+        "declared_depth_expression": "`CE_ROM_FP-1"
+      }
+    ],
+    "readmemh_site_count": 12,
+    "active_grouped_core_readmemh_sites": [
+      {
+        "file": "rtl/arithmetic/ce_snr_pc.sv",
+        "line": 55,
+        "mem_file": "bnn_snr.mem",
+        "target_array": "rom",
+        "inside_initial_block": true,
+        "declared_element_bits": null,
+        "declared_depth_expression": null
+      },
+      {
+        "file": "rtl/cf_backend.sv",
+        "line": 31,
+        "mem_file": "bnn_fp_layers.mem",
+        "target_array": "fp_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 16,
+        "declared_depth_expression": "`CE_ROM_FP-1"
+      },
+      {
+        "file": "rtl/cf_backend.sv",
+        "line": 32,
+        "mem_file": "bnn_affine.mem",
+        "target_array": "affine_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": null,
+        "declared_depth_expression": null
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 83,
+        "mem_file": "bnn_weights.mem",
+        "target_array": "w_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 64,
+        "declared_depth_expression": "`CE_ROM_W-1"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 84,
+        "mem_file": "bnn_rsign.mem",
+        "target_array": "rs_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 16,
+        "declared_depth_expression": "`CE_ROM_RS-1"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 85,
+        "mem_file": "bnn_rprelu.mem",
+        "target_array": "act_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 48,
+        "declared_depth_expression": "`CE_ROM_ACT-1"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 86,
+        "mem_file": "bnn_affine.mem",
+        "target_array": "aff_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 36,
+        "declared_depth_expression": "`CE_ROM_AFF-1"
+      },
+      {
+        "file": "rtl/cf_frontend.sv",
+        "line": 61,
+        "mem_file": "bnn_fp_layers.mem",
+        "target_array": "fp_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 16,
+        "declared_depth_expression": "`CE_ROM_FP-1"
+      }
+    ],
+    "active_grouped_core_readmemh_site_count": 8,
+    "unused_alternative_readmemh_sites": [
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 58,
+        "mem_file": "bnn_weights.mem",
+        "target_array": "w_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 64,
+        "declared_depth_expression": "`CE_ROM_W-1"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 59,
+        "mem_file": "bnn_rsign.mem",
+        "target_array": "rs_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 16,
+        "declared_depth_expression": "`CE_ROM_RS-1"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 60,
+        "mem_file": "bnn_rprelu.mem",
+        "target_array": "act_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 48,
+        "declared_depth_expression": "`CE_ROM_ACT-1"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 61,
+        "mem_file": "bnn_affine.mem",
+        "target_array": "aff_rom",
+        "inside_initial_block": true,
+        "declared_element_bits": 36,
+        "declared_depth_expression": "`CE_ROM_AFF-1"
+      }
+    ],
+    "unused_alternative_note": "cf_block.sv is the unused paired-baseline alternative; cf2_shared_config.py excludes it from the grouped core closure",
+    "mem_files_referenced": [
+      "bnn_affine.mem",
+      "bnn_fp_layers.mem",
+      "bnn_rprelu.mem",
+      "bnn_rsign.mem",
+      "bnn_snr.mem",
+      "bnn_weights.mem"
+    ],
+    "six_mem_files_referenced": true,
+    "all_depths_match_layout": true,
+    "all_widths_match_layout": true,
+    "architecture_constants": {
+      "CE_NL": 14,
+      "CE_PW_ACT": 16,
+      "CE_PF_ACT": 10,
+      "CE_PW_SLOPE": 16,
+      "CE_PF_SLOPE": 11,
+      "CE_PW_SCALE": 20,
+      "CE_PF_SCALE": 16,
+      "CE_PW_W": 16,
+      "CE_PF_W": 12,
+      "CE_PW_FP": 16,
+      "CE_FX_ACT": 10,
+      "CE_FW_ACT": 24,
+      "CE_FW_X": 18,
+      "CE_FW_BNO": 20,
+      "CE_FW_HEAD": 20,
+      "CE_SNR_NL": 40,
+      "CE_SNR_NE": 42
+    },
+    "rom_declarations": [
+      {
+        "file": "rtl/cf_backend.sv",
+        "line": 25,
+        "array": "fp_rom",
+        "element_bits": 16,
+        "depth_expression": "`CE_ROM_FP-1"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 53,
+        "array": "w_rom",
+        "element_bits": 64,
+        "depth_expression": "`CE_ROM_W-1"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 54,
+        "array": "rs_rom",
+        "element_bits": 16,
+        "depth_expression": "`CE_ROM_RS-1"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 55,
+        "array": "act_rom",
+        "element_bits": 48,
+        "depth_expression": "`CE_ROM_ACT-1"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 56,
+        "array": "aff_rom",
+        "element_bits": 36,
+        "depth_expression": "`CE_ROM_AFF-1"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 78,
+        "array": "w_rom",
+        "element_bits": 64,
+        "depth_expression": "`CE_ROM_W-1"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 79,
+        "array": "rs_rom",
+        "element_bits": 16,
+        "depth_expression": "`CE_ROM_RS-1"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 80,
+        "array": "act_rom",
+        "element_bits": 48,
+        "depth_expression": "`CE_ROM_ACT-1"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 81,
+        "array": "aff_rom",
+        "element_bits": 36,
+        "depth_expression": "`CE_ROM_AFF-1"
+      },
+      {
+        "file": "rtl/cf_frontend.sv",
+        "line": 55,
+        "array": "fp_rom",
+        "element_bits": 16,
+        "depth_expression": "`CE_ROM_FP-1"
+      }
+    ],
+    "parameter_dir_override": {
+      "macro": "CE_PARAM_DIR",
+      "defaults": [
+        "../../../verilog/bnn_params/",
+        "../../../../../verilog/bnn_params/"
+      ],
+      "note": "both build flows rewrite this macro to the private captured params directory; the RTL logic is unchanged by the rewrite"
+    }
+  },
+  "runtime_weight_path": {
+    "rom_array_writes": [],
+    "rom_array_writes_outside_initial": [],
+    "write_like_tokens_outside_roms": [
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 9,
+        "token": "wea"
+      }
+    ],
+    "top_level_ports": {
+      "ce_cf_stream.sv": {
+        "ports": [
+          "clk",
+          "rst",
+          "in_valid",
+          "in_ready",
+          "in_y1",
+          "in_y2",
+          "in_last",
+          "in_tag",
+          "input_protocol_error",
+          "out_valid",
+          "out_ready",
+          "out_h",
+          "out_last",
+          "out_tag",
+          "out_noise",
+          "out_snr",
+          "out_g"
+        ],
+        "port_count": 17,
+        "weight_or_config_ports": []
+      },
+      "ce_cf_accelerator.sv": {
+        "ports": [
+          "clk",
+          "rst",
+          "in_valid",
+          "in_ready",
+          "in_y1",
+          "in_y2",
+          "in_tag",
+          "out_valid",
+          "out_ready",
+          "out_h",
+          "out_noise",
+          "out_tag",
+          "out_snr",
+          "out_g"
+        ],
+        "port_count": 14,
+        "weight_or_config_ports": []
+      }
+    },
+    "receiver_adapter": {
+      "file": "<WS>/rgbrn_tcas2_github_20261119/hardware/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_cf_adapter.sv",
+      "ports": [
+        "clk",
+        "rst",
+        "start",
+        "ce_clk",
+        "ce_reset",
+        "y_raddr",
+        "y1_rdata",
+        "y2_rdata",
+        "h_we",
+        "h_waddr",
+        "h_wdata",
+        "done",
+        "noise_est",
+        "noise_est_stb",
+        "snr_hat_q4",
+        "g_q15",
+        "call_cnt",
+        "protocol_error"
+      ],
+      "port_count": 18,
+      "weight_or_config_ports": [],
+      "mode_guard": "initial if(MODE!==2) $fatal -> fixed-point mode only"
+    },
+    "runtime_weight_load_path_exists": false,
+    "evidence": "The only assignment to the five parameter arrays is the elaboration-time $readmemh in an initial block. The streaming top and the accelerator expose no address/data write port for weights or configuration; the only write path in the core is the activation-map BMG write port in cf_bram.sv (.wea(we)), which stores feature maps, not parameters."
+  },
+  "weight_consumption": {
+    "weight_bits_consumed_per_tap": 64,
+    "taps_per_layer": 3,
+    "weight_word_bits": 192,
+    "weight_magnitude_used_in_datapath": false,
+    "weight_magnitude_uses": [],
+    "sign_only_evidence": [
+      {
+        "line": 37,
+        "text": "wire [6:0] mism_m = pop64(weight_i[63:0] ^ a_m);"
+      },
+      {
+        "line": 84,
+        "text": "p1 <= 10'sd192-$signed({1'b0,mism,1'b0});"
+      },
+      {
+        "line": 69,
+        "text": "valid_pipe <= '0;"
+      }
+    ],
+    "per_output_scale_source": "bnn_affine.mem (alpha folded with BatchNorm), one scale/bias per output channel",
+    "explanation": "A 64-bit weight word is XORed with the 64-bit activation bitmap and reduced to a popcount mismatch; p1 = 192 - 2*mism is a fixed-width integer. Weight magnitude is not used by the convolution at all: the real-valued mean|w| scale is stored once per output channel in bnn_affine.mem, so changing a weight value can only change a sign bit or a per-channel scale constant, never the datapath structure."
+  },
+  "control_independence": {
+    "method": "Textual scan of every procedural if/case condition in the active RTL after removing comments and simulation-only blocks; each condition is tested against an explicit per-module set of arithmetic data signals. This is not a formal cone-of-influence proof.",
+    "condition_count_total": 195,
+    "modules_scanned": 13,
+    "control_conditions": [
+      {
+        "file": "rtl/arithmetic/ce_bnn_layers.sv",
+        "condition_count": 3,
+        "conditions": [
+          {
+            "line": 234,
+            "kind": "if",
+            "condition": "s1_v",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 266,
+            "kind": "if",
+            "condition": "RST != 0 && rst",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 290,
+            "kind": "if",
+            "condition": "we",
+            "data_signal_dependencies": []
+          }
+        ]
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_prepost.sv",
+        "condition_count": 13,
+        "conditions": [
+          {
+            "line": 42,
+            "kind": "case",
+            "condition": "r",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 79,
+            "kind": "if",
+            "condition": "rst",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 83,
+            "kind": "case",
+            "condition": "ps",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 84,
+            "kind": "if",
+            "condition": "go",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 90,
+            "kind": "if",
+            "condition": "pc == 5'd19",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 99,
+            "kind": "if",
+            "condition": "pc == 5'd15",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 106,
+            "kind": "if",
+            "condition": "pc == 5'd28",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 160,
+            "kind": "if",
+            "condition": "rst",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 164,
+            "kind": "if",
+            "condition": "v_i",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 214,
+            "kind": "if",
+            "condition": "rst",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 218,
+            "kind": "if",
+            "condition": "v_i",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 219,
+            "kind": "if",
+            "condition": "o_i",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 269,
+            "kind": "if",
+            "condition": "rst",
+            "data_signal_dependencies": []
+          }
+        ]
+      },
+      {
+        "file": "rtl/arithmetic/ce_snr_pc.sv",
+        "condition_count": 20,
+        "conditions": [
+          {
+            "line": 73,
+            "kind": "if",
+            "condition": "rst || clr",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 75,
+            "kind": "if",
+            "condition": "acc_en_d",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 103,
+            "kind": "if",
+            "condition": "v[j]",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 165,
+            "kind": "if",
+            "condition": "rst",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 170,
+            "kind": "case",
+            "condition": "es",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 171,
+            "kind": "if",
+            "condition": "go",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 187,
+            "kind": "if",
+            "condition": "it == 7'd36",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 199,
+            "kind": "if",
+            "condition": "it == 7'd56 - {1'b0, k}",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 201,
+            "kind": "if",
+            "condition": "it == 7'd54",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 218,
+            "kind": "if",
+            "condition": "da",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 219,
+            "kind": "if",
+            "condition": "db",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 222,
+            "kind": "if",
+            "condition": "it == `CE_SNR_NL",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 239,
+            "kind": "if",
+            "condition": "am >= ti_j",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 241,
+            "kind": "if",
+            "condition": "it == 7'd0",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 249,
+            "kind": "if",
+            "condition": "y1 >= $signed(te_i)",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 251,
+            "kind": "if",
+            "condition": "it == `CE_SNR_NE",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 262,
+            "kind": "if",
+            "condition": "it == 7'd16",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 272,
+            "kind": "if",
+            "condition": "upd",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 273,
+            "kind": "if",
+            "condition": "upd_d == 2'b10",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 274,
+            "kind": "if",
+            "condition": "upd_d == 2'b01",
+            "data_signal_dependencies": []
+          }
+        ]
+      },
+      {
+        "file": "rtl/ce_cf_accelerator.sv",
+        "condition_count": 21,
+        "conditions": [
+          {
+            "line": 72,
+            "kind": "if",
+            "condition": "phase",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 77,
+            "kind": "if",
+            "condition": "phase==(k%2)",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 101,
+            "kind": "if",
+            "condition": "m==0",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 115,
+            "kind": "if",
+            "condition": "m==7",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 163,
+            "kind": "if",
+            "condition": "!rst && !engine_busy[e] && !engine_done[e]",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 165,
+            "kind": "if",
+            "condition": "block_waiting[OWNER_BASE+s] && dispatch=='0",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 177,
+            "kind": "if",
+            "condition": "engine_selected[e]==s",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 217,
+            "kind": "if",
+            "condition": "rst",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 223,
+            "kind": "if",
+            "condition": "in_valid && in_ready",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 226,
+            "kind": "if",
+            "condition": "out_valid && out_ready",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 227,
+            "kind": "if",
+            "condition": "job_done[0] && active[0]",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 229,
+            "kind": "if",
+            "condition": "job_done[k+1] && active[k+1]",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 230,
+            "kind": "if",
+            "condition": "job_done[8] && active[8]",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 235,
+            "kind": "case",
+            "condition": "sched_state",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 238,
+            "kind": "if",
+            "condition": "eligible!=0",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 240,
+            "kind": "if",
+            "condition": "eligible[0]",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 246,
+            "kind": "if",
+            "condition": "((seen_done | job_done) & active)==active",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 249,
+            "kind": "if",
+            "condition": "active[k+1]",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 252,
+            "kind": "if",
+            "condition": "active[0]",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 253,
+            "kind": "if",
+            "condition": "active[8]",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 260,
+            "kind": "if",
+            "condition": "SPATIAL_LANES!=2",
+            "data_signal_dependencies": []
+          }
+        ]
+      },
+      {
+        "file": "rtl/ce_cf_stream.sv",
+        "condition_count": 11,
+        "conditions": [
+          {
+            "line": 71,
+            "kind": "if",
+            "condition": "rst",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 78,
+            "kind": "if",
+            "condition": "input_full && core_in_ready",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 79,
+            "kind": "if",
+            "condition": "in_valid && in_ready",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 80,
+            "kind": "if",
+            "condition": "discard_frame",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 81,
+            "kind": "if",
+            "condition": "in_last",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 82,
+            "kind": "if",
+            "condition": "(input_bin != 0 && in_tag != input_tag) || (in_last != (input_bin == 63))",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 90,
+            "kind": "if",
+            "condition": "input_bin == 0",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 91,
+            "kind": "if",
+            "condition": "input_bin == 63",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 97,
+            "kind": "if",
+            "condition": "output_pop",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 98,
+            "kind": "if",
+            "condition": "output_bin == 63",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 103,
+            "kind": "if",
+            "condition": "core_out_valid && core_out_ready",
+            "data_signal_dependencies": []
+          }
+        ]
+      },
+      {
+        "file": "rtl/cf_backend.sv",
+        "condition_count": 9,
+        "conditions": [
+          {
+            "line": 28,
+            "kind": "if",
+            "condition": "SRC_BANKS < 1 || SRC_BANKS > 64 || (64 % SRC_BANKS) != 0 || (SRC_BANKS & (SRC_BANKS-1)) != 0",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 132,
+            "kind": "if",
+            "condition": "rst",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 157,
+            "kind": "if",
+            "condition": "go && !busy",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 162,
+            "kind": "if",
+            "condition": "busy",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 163,
+            "kind": "if",
+            "condition": "rd_req && rd_ready",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 164,
+            "kind": "if",
+            "condition": "receive",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 165,
+            "kind": "if",
+            "condition": "&h_valid",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 169,
+            "kind": "if",
+            "condition": "output_count == 63",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 171,
+            "kind": "if",
+            "condition": "finish_pending",
+            "data_signal_dependencies": []
+          }
+        ]
+      },
+      {
+        "file": "rtl/cf_binary_pe.sv",
+        "condition_count": 2,
+        "conditions": [
+          {
+            "line": 68,
+            "kind": "if",
+            "condition": "rst",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 94,
+            "kind": "if",
+            "condition": "AW!=24 || FA!=10",
+            "data_signal_dependencies": []
+          }
+        ]
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "condition_count": 22,
+        "conditions": [
+          {
+            "line": 170,
+            "kind": "if",
+            "condition": "FOLDED",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 207,
+            "kind": "if",
+            "condition": "rst",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 221,
+            "kind": "if",
+            "condition": "capture_partial",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 227,
+            "kind": "if",
+            "condition": "push",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 228,
+            "kind": "if",
+            "condition": "cooldown!=0",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 229,
+            "kind": "if",
+            "condition": "short_pending && short_delay>1",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 230,
+            "kind": "if",
+            "condition": "short_fire",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 231,
+            "kind": "if",
+            "condition": "launch",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 234,
+            "kind": "if",
+            "condition": "second && RD_DIFF!=0",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 239,
+            "kind": "if",
+            "condition": "stream_valid",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 248,
+            "kind": "case",
+            "condition": "{reserve,pop}",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 253,
+            "kind": "case",
+            "condition": "{push,pop}",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 258,
+            "kind": "if",
+            "condition": "push",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 263,
+            "kind": "if",
+            "condition": "pop",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 264,
+            "kind": "if",
+            "condition": "busy && write_ack",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 265,
+            "kind": "if",
+            "condition": "(state==IDLE && go) || complete",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 270,
+            "kind": "if",
+            "condition": "state==IDLE",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 271,
+            "kind": "if",
+            "condition": "state==CONV1",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 277,
+            "kind": "if",
+            "condition": "QDEPTH!=8 && QDEPTH!=16",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 278,
+            "kind": "if",
+            "condition": "PE_COUNT!=32 && PE_COUNT!=64",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 279,
+            "kind": "if",
+            "condition": "BLOCK_ID<0 || BLOCK_ID>6",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 280,
+            "kind": "if",
+            "condition": "SRC_BANKS<1 || SRC_BANKS>64 || (SRC_BANKS&(SRC_BANKS-1)) || MID_BANKS<1 || MID_BANKS>4 || (MID_BANKS&(MID_BANKS-1)) || DST_BANKS<1 || DST_BANKS>64 || (DST_BANKS&(DST_BANKS-1))",
+            "data_signal_dependencies": []
+          }
+        ]
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "condition_count": 25,
+        "conditions": [
+          {
+            "line": 188,
+            "kind": "if",
+            "condition": "tap_column<32",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 190,
+            "kind": "if",
+            "condition": "tap_column==32",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 210,
+            "kind": "if",
+            "condition": "stream_valid",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 294,
+            "kind": "if",
+            "condition": "FOLDED",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 331,
+            "kind": "if",
+            "condition": "rst",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 345,
+            "kind": "if",
+            "condition": "capture_partial",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 351,
+            "kind": "if",
+            "condition": "push",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 352,
+            "kind": "if",
+            "condition": "cooldown!=0",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 353,
+            "kind": "if",
+            "condition": "short_pending && short_delay>1",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 354,
+            "kind": "if",
+            "condition": "short_fire",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 355,
+            "kind": "if",
+            "condition": "launch",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 358,
+            "kind": "if",
+            "condition": "second && RD_DIFF!=0",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 363,
+            "kind": "if",
+            "condition": "stream_valid",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 372,
+            "kind": "case",
+            "condition": "{reserve,pop}",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 377,
+            "kind": "case",
+            "condition": "{push,pop}",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 382,
+            "kind": "if",
+            "condition": "push",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 387,
+            "kind": "if",
+            "condition": "pop",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 388,
+            "kind": "if",
+            "condition": "busy && write_ack",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 389,
+            "kind": "if",
+            "condition": "(state==IDLE && go) || complete",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 394,
+            "kind": "if",
+            "condition": "state==IDLE",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 398,
+            "kind": "if",
+            "condition": "state==CONV1",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 404,
+            "kind": "if",
+            "condition": "QDEPTH!=8 && QDEPTH!=16",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 405,
+            "kind": "if",
+            "condition": "PE_COUNT!=32 && PE_COUNT!=64",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 406,
+            "kind": "if",
+            "condition": "BLOCK_BASE<0 || BLOCK_BASE>6 || OWNERS<1 || OWNERS>4 || BLOCK_BASE+OWNERS>7",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 411,
+            "kind": "if",
+            "condition": "SRC_BANKS[check_cfg]<1 || SRC_BANKS[check_cfg]>64 || (SRC_BANKS[check_cfg]&(SRC_BANKS[check_cfg]-1)) || MID_BANKS[check_cfg]<1 || MID_BANKS[check_cfg]>4 || (MID_BANKS[check_cfg]&(MID_BANKS[check_cfg]-1)) || DST_BANKS[check_cfg]<1 || DST_BANKS[check_cfg]>64 || (DST_BANKS[check_cfg]&(DST_BANKS[check_cfg]-1))",
+            "data_signal_dependencies": []
+          }
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "condition_count": 21,
+        "conditions": [
+          {
+            "line": 11,
+            "kind": "if",
+            "condition": "WIDTH==24",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 12,
+            "kind": "if",
+            "condition": "DEPTH==64",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 13,
+            "kind": "if",
+            "condition": "DEPTH==128",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 14,
+            "kind": "if",
+            "condition": "DEPTH==256",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 15,
+            "kind": "if",
+            "condition": "DEPTH==512",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 16,
+            "kind": "if",
+            "condition": "DEPTH==1024",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 17,
+            "kind": "if",
+            "condition": "DEPTH==2048",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 18,
+            "kind": "if",
+            "condition": "DEPTH==4096",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 19,
+            "kind": "if",
+            "condition": "WIDTH==16",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 20,
+            "kind": "if",
+            "condition": "DEPTH==64",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 21,
+            "kind": "if",
+            "condition": "DEPTH==128",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 22,
+            "kind": "if",
+            "condition": "DEPTH==256",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 23,
+            "kind": "if",
+            "condition": "WIDTH==1",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 24,
+            "kind": "if",
+            "condition": "DEPTH==64",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 25,
+            "kind": "if",
+            "condition": "DEPTH==128",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 26,
+            "kind": "if",
+            "condition": "DEPTH==256",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 27,
+            "kind": "if",
+            "condition": "DEPTH==512",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 28,
+            "kind": "if",
+            "condition": "DEPTH==1024",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 29,
+            "kind": "if",
+            "condition": "DEPTH==2048",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 30,
+            "kind": "if",
+            "condition": "DEPTH==4096",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 35,
+            "kind": "if",
+            "condition": "!(WIDTH==1 || WIDTH==24 || WIDTH==16) || DEPTH<64 || DEPTH>4096 || (DEPTH & (DEPTH-1)) || (WIDTH==16 && DEPTH>256)",
+            "data_signal_dependencies": []
+          }
+        ]
+      },
+      {
+        "file": "rtl/cf_frontend.sv",
+        "condition_count": 25,
+        "conditions": [
+          {
+            "line": 58,
+            "kind": "if",
+            "condition": "DST_BANKS < 1 || DST_BANKS > 64 || (64 % DST_BANKS) != 0 || (DST_BANKS & (DST_BANKS-1)) != 0",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 83,
+            "kind": "if",
+            "condition": "rst || start_job",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 148,
+            "kind": "if",
+            "condition": "rst || start_job",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 176,
+            "kind": "if",
+            "condition": "rst",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 186,
+            "kind": "if",
+            "condition": "normalizing",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 187,
+            "kind": "if",
+            "condition": "input_bin == 63",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 190,
+            "kind": "case",
+            "condition": "{reserve_column, pop}",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 195,
+            "kind": "case",
+            "condition": "{push, pop}",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 200,
+            "kind": "if",
+            "condition": "push",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 205,
+            "kind": "if",
+            "condition": "pop",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 209,
+            "kind": "if",
+            "condition": "wr_done && state != IDLE",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 210,
+            "kind": "if",
+            "condition": "state != IDLE && snr_done",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 214,
+            "kind": "if",
+            "condition": "state != IDLE && rms_stb",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 215,
+            "kind": "if",
+            "condition": "xn_valid",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 222,
+            "kind": "case",
+            "condition": "state",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 223,
+            "kind": "if",
+            "condition": "go",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 230,
+            "kind": "if",
+            "condition": "input_bin == 63",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 233,
+            "kind": "if",
+            "condition": "wait_count == 4",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 235,
+            "kind": "if",
+            "condition": "rms_last",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 238,
+            "kind": "if",
+            "condition": "xn_valid && xn_bin == 4",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 241,
+            "kind": "if",
+            "condition": "stem_issue",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 242,
+            "kind": "if",
+            "condition": "channel == 3",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 244,
+            "kind": "if",
+            "condition": "bin == 1",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 248,
+            "kind": "if",
+            "condition": "ack_count == 64 && !normalizing && (&x_ready)",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 249,
+            "kind": "if",
+            "condition": "scalars_ready",
+            "data_signal_dependencies": []
+          }
+        ]
+      },
+      {
+        "file": "rtl/cf_map.sv",
+        "condition_count": 22,
+        "conditions": [
+          {
+            "line": 44,
+            "kind": "if",
+            "condition": "rst",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 46,
+            "kind": "if",
+            "condition": "rd_req && rd_ready",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 47,
+            "kind": "if",
+            "condition": "wr_valid && wr_ready",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 50,
+            "kind": "if",
+            "condition": "GROUPS>1",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 53,
+            "kind": "if",
+            "condition": "rst",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 55,
+            "kind": "if",
+            "condition": "rbusy",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 56,
+            "kind": "if",
+            "condition": "rg_q==GROUPS-1",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 59,
+            "kind": "if",
+            "condition": "rd_req && rd_ready",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 60,
+            "kind": "if",
+            "condition": "wbusy",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 61,
+            "kind": "if",
+            "condition": "wg_q==GROUPS-1",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 64,
+            "kind": "if",
+            "condition": "wr_valid && wr_ready",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 92,
+            "kind": "if",
+            "condition": "rst",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 101,
+            "kind": "if",
+            "condition": "rv_pipe",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 103,
+            "kind": "if",
+            "condition": "rg_pipe==GROUPS-1",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 109,
+            "kind": "if",
+            "condition": "rbusy",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 110,
+            "kind": "if",
+            "condition": "rg==GROUPS-1",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 113,
+            "kind": "if",
+            "condition": "rd_req && rd_ready",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 114,
+            "kind": "if",
+            "condition": "wbusy",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 115,
+            "kind": "if",
+            "condition": "wg==GROUPS-1",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 118,
+            "kind": "if",
+            "condition": "wr_valid && wr_ready",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 122,
+            "kind": "if",
+            "condition": "BANKS<1 || BANKS>64 || (BANKS&(BANKS-1)) || LANES<1 || BANKS*LANES>64 || (64%SPAN)!=0",
+            "data_signal_dependencies": []
+          },
+          {
+            "line": 125,
+            "kind": "if",
+            "condition": "!((WIDTH==24 && LANES==1) || (WIDTH==1 && (LANES==1 || LANES==16)))",
+            "data_signal_dependencies": []
+          }
+        ]
+      },
+      {
+        "file": "rtl/cf_map_spatial.sv",
+        "condition_count": 1,
+        "conditions": [
+          {
+            "line": 46,
+            "kind": "if",
+            "condition": "SPATIAL_LANES!=2",
+            "data_signal_dependencies": []
+          }
+        ]
+      }
+    ],
+    "data_dependent_control_conditions": [],
+    "data_dependent_control_condition_count": 0,
+    "numeric_datapath_selections": [
+      {
+        "file": "rtl/arithmetic/ce_bnn_layers.sv",
+        "line": 101,
+        "condition": "v > AMAX"
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_layers.sv",
+        "line": 101,
+        "condition": "v < AMIN"
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_layers.sv",
+        "line": 130,
+        "condition": "v > AMAX"
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_layers.sv",
+        "line": 130,
+        "condition": "v < AMIN"
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_layers.sv",
+        "line": 137,
+        "condition": "v2 > 0"
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_layers.sv",
+        "line": 189,
+        "condition": "f_shr > FMAX"
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_layers.sv",
+        "line": 189,
+        "condition": "f_shr < FMIN"
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_layers.sv",
+        "line": 219,
+        "condition": "v > AMAX"
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_layers.sv",
+        "line": 219,
+        "condition": "v < AMIN"
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_prepost.sv",
+        "line": 38,
+        "condition": "dv_r4 >= 6'd39"
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_prepost.sv",
+        "line": 38,
+        "condition": "dv_r4 >= 6'd26"
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_prepost.sv",
+        "line": 38,
+        "condition": "dv_r4 >= 6'd13"
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_prepost.sv",
+        "line": 267,
+        "condition": "hr > 32'sd32767"
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_prepost.sv",
+        "line": 267,
+        "condition": "hr < -32'sd32768"
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_prepost.sv",
+        "line": 42,
+        "condition": "case(r)"
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_prepost.sv",
+        "line": 83,
+        "condition": "case(ps)"
+      },
+      {
+        "file": "rtl/arithmetic/ce_snr_pc.sv",
+        "line": 144,
+        "condition": "xs > 41'd104000000000"
+      },
+      {
+        "file": "rtl/arithmetic/ce_snr_pc.sv",
+        "line": 144,
+        "condition": "xs >= 41'd312000000000"
+      },
+      {
+        "file": "rtl/arithmetic/ce_snr_pc.sv",
+        "line": 146,
+        "condition": "acc > SNR_HI"
+      },
+      {
+        "file": "rtl/arithmetic/ce_snr_pc.sv",
+        "line": 146,
+        "condition": "acc < SNR_LO"
+      },
+      {
+        "file": "rtl/arithmetic/ce_snr_pc.sv",
+        "line": 213,
+        "condition": "ne_raw > {37'd0, ne_cl}"
+      },
+      {
+        "file": "rtl/arithmetic/ce_snr_pc.sv",
+        "line": 170,
+        "condition": "case(es)"
+      },
+      {
+        "file": "rtl/ce_cf_accelerator.sv",
+        "line": 235,
+        "condition": "case(sched_state)"
+      },
+      {
+        "file": "rtl/cf_binary_pe.sv",
+        "line": 26,
+        "condition": "x > AMAX"
+      },
+      {
+        "file": "rtl/cf_binary_pe.sv",
+        "line": 27,
+        "condition": "x < AMIN"
+      },
+      {
+        "file": "rtl/cf_binary_pe.sv",
+        "line": 55,
+        "condition": "shifted6>0"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 39,
+        "condition": "SG>MG"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 40,
+        "condition": "SM>DG"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 41,
+        "condition": "SG>MG"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 45,
+        "condition": "FOLDED && STEP<2"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 107,
+        "condition": "SG<MG"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 113,
+        "condition": "SG<MG"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 115,
+        "condition": "MG<SG"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 233,
+        "condition": "requests<16"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 236,
+        "condition": "SG<MG"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 248,
+        "condition": "case({reserve,pop})"
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 253,
+        "condition": "case({push,pop})"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 57,
+        "condition": "SG_THIS>MG_THIS"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 58,
+        "condition": "SM_THIS>DG_THIS"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 59,
+        "condition": "SG_THIS>MG_THIS"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 70,
+        "condition": "FOLDED && STEP<2"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 142,
+        "condition": "SG<MG"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 148,
+        "condition": "SG<MG"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 150,
+        "condition": "MG<SG"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 357,
+        "condition": "requests<16"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 360,
+        "condition": "SG<MG"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 372,
+        "condition": "case({reserve,pop})"
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 377,
+        "condition": "case({push,pop})"
+      },
+      {
+        "file": "rtl/cf_frontend.sv",
+        "line": 190,
+        "condition": "case({reserve_column, pop})"
+      },
+      {
+        "file": "rtl/cf_frontend.sv",
+        "line": 195,
+        "condition": "case({push, pop})"
+      },
+      {
+        "file": "rtl/cf_frontend.sv",
+        "line": 222,
+        "condition": "case(state)"
+      },
+      {
+        "file": "rtl/cf_map.sv",
+        "line": 16,
+        "condition": "BANKS>0 && LANES>0"
+      },
+      {
+        "file": "rtl/cf_map.sv",
+        "line": 19,
+        "condition": "GROUPS>1"
+      }
+    ],
+    "fixed_iteration_counts": [
+      {
+        "file": "rtl/arithmetic/ce_bnn_layers.sv",
+        "line": 266,
+        "condition": "RST != 0 && rst",
+        "integer_constants": [
+          0
+        ]
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_prepost.sv",
+        "line": 90,
+        "condition": "pc == 5'd19",
+        "integer_constants": [
+          5
+        ]
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_prepost.sv",
+        "line": 99,
+        "condition": "pc == 5'd15",
+        "integer_constants": [
+          5
+        ]
+      },
+      {
+        "file": "rtl/arithmetic/ce_bnn_prepost.sv",
+        "line": 106,
+        "condition": "pc == 5'd28",
+        "integer_constants": [
+          5
+        ]
+      },
+      {
+        "file": "rtl/arithmetic/ce_snr_pc.sv",
+        "line": 187,
+        "condition": "it == 7'd36",
+        "integer_constants": [
+          7
+        ]
+      },
+      {
+        "file": "rtl/arithmetic/ce_snr_pc.sv",
+        "line": 199,
+        "condition": "it == 7'd56 - {1'b0, k}",
+        "integer_constants": [
+          7
+        ]
+      },
+      {
+        "file": "rtl/arithmetic/ce_snr_pc.sv",
+        "line": 201,
+        "condition": "it == 7'd54",
+        "integer_constants": [
+          7
+        ]
+      },
+      {
+        "file": "rtl/arithmetic/ce_snr_pc.sv",
+        "line": 241,
+        "condition": "it == 7'd0",
+        "integer_constants": [
+          7
+        ]
+      },
+      {
+        "file": "rtl/arithmetic/ce_snr_pc.sv",
+        "line": 262,
+        "condition": "it == 7'd16",
+        "integer_constants": [
+          7
+        ]
+      },
+      {
+        "file": "rtl/arithmetic/ce_snr_pc.sv",
+        "line": 273,
+        "condition": "upd_d == 2'b10",
+        "integer_constants": [
+          2
+        ]
+      },
+      {
+        "file": "rtl/arithmetic/ce_snr_pc.sv",
+        "line": 274,
+        "condition": "upd_d == 2'b01",
+        "integer_constants": [
+          2
+        ]
+      },
+      {
+        "file": "rtl/ce_cf_accelerator.sv",
+        "line": 101,
+        "condition": "m==0",
+        "integer_constants": [
+          0
+        ]
+      },
+      {
+        "file": "rtl/ce_cf_accelerator.sv",
+        "line": 115,
+        "condition": "m==7",
+        "integer_constants": [
+          7
+        ]
+      },
+      {
+        "file": "rtl/ce_cf_accelerator.sv",
+        "line": 238,
+        "condition": "eligible!=0",
+        "integer_constants": [
+          0
+        ]
+      },
+      {
+        "file": "rtl/ce_cf_accelerator.sv",
+        "line": 260,
+        "condition": "SPATIAL_LANES!=2",
+        "integer_constants": [
+          2
+        ]
+      },
+      {
+        "file": "rtl/ce_cf_stream.sv",
+        "line": 82,
+        "condition": "(input_bin != 0 && in_tag != input_tag) || (in_last != (input_bin == 63))",
+        "integer_constants": [
+          0,
+          63
+        ]
+      },
+      {
+        "file": "rtl/ce_cf_stream.sv",
+        "line": 90,
+        "condition": "input_bin == 0",
+        "integer_constants": [
+          0
+        ]
+      },
+      {
+        "file": "rtl/ce_cf_stream.sv",
+        "line": 91,
+        "condition": "input_bin == 63",
+        "integer_constants": [
+          63
+        ]
+      },
+      {
+        "file": "rtl/ce_cf_stream.sv",
+        "line": 98,
+        "condition": "output_bin == 63",
+        "integer_constants": [
+          63
+        ]
+      },
+      {
+        "file": "rtl/cf_backend.sv",
+        "line": 28,
+        "condition": "SRC_BANKS < 1 || SRC_BANKS > 64 || (64 % SRC_BANKS) != 0 || (SRC_BANKS & (SRC_BANKS-1)) != 0",
+        "integer_constants": [
+          1,
+          64,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "rtl/cf_backend.sv",
+        "line": 169,
+        "condition": "output_count == 63",
+        "integer_constants": [
+          63
+        ]
+      },
+      {
+        "file": "rtl/cf_binary_pe.sv",
+        "line": 94,
+        "condition": "AW!=24 || FA!=10",
+        "integer_constants": [
+          24,
+          10
+        ]
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 228,
+        "condition": "cooldown!=0",
+        "integer_constants": [
+          0
+        ]
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 229,
+        "condition": "short_pending && short_delay>1",
+        "integer_constants": [
+          1
+        ]
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 234,
+        "condition": "second && RD_DIFF!=0",
+        "integer_constants": [
+          0
+        ]
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 277,
+        "condition": "QDEPTH!=8 && QDEPTH!=16",
+        "integer_constants": [
+          8,
+          16
+        ]
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 278,
+        "condition": "PE_COUNT!=32 && PE_COUNT!=64",
+        "integer_constants": [
+          32,
+          64
+        ]
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 279,
+        "condition": "BLOCK_ID<0 || BLOCK_ID>6",
+        "integer_constants": [
+          0,
+          6
+        ]
+      },
+      {
+        "file": "rtl/cf_block.sv",
+        "line": 280,
+        "condition": "SRC_BANKS<1 || SRC_BANKS>64 || (SRC_BANKS&(SRC_BANKS-1)) || MID_BANKS<1 || MID_BANKS>4 || (MID_BANKS&(MID_BANKS-1)) || DST_BANKS<1 || DST_BANKS>64 || (DST_BANKS&(DST_BANKS-1))",
+        "integer_constants": [
+          1,
+          64,
+          1,
+          4,
+          1,
+          64
+        ]
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 188,
+        "condition": "tap_column<32",
+        "integer_constants": [
+          32
+        ]
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 190,
+        "condition": "tap_column==32",
+        "integer_constants": [
+          32
+        ]
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 352,
+        "condition": "cooldown!=0",
+        "integer_constants": [
+          0
+        ]
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 353,
+        "condition": "short_pending && short_delay>1",
+        "integer_constants": [
+          1
+        ]
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 358,
+        "condition": "second && RD_DIFF!=0",
+        "integer_constants": [
+          0
+        ]
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 404,
+        "condition": "QDEPTH!=8 && QDEPTH!=16",
+        "integer_constants": [
+          8,
+          16
+        ]
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 405,
+        "condition": "PE_COUNT!=32 && PE_COUNT!=64",
+        "integer_constants": [
+          32,
+          64
+        ]
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 406,
+        "condition": "BLOCK_BASE<0 || BLOCK_BASE>6 || OWNERS<1 || OWNERS>4 || BLOCK_BASE+OWNERS>7",
+        "integer_constants": [
+          0,
+          6,
+          1,
+          4,
+          7
+        ]
+      },
+      {
+        "file": "rtl/cf_block_shared.sv",
+        "line": 411,
+        "condition": "SRC_BANKS[check_cfg]<1 || SRC_BANKS[check_cfg]>64 || (SRC_BANKS[check_cfg]&(SRC_BANKS[check_cfg]-1)) || MID_BANKS[check_cfg]<1 || MID_BANKS[check_cfg]>4 || (MID_BANKS[check_cfg]&(MID_BANKS[check_cfg]-1)) || DST_BANKS[check_cfg]<1 || DST_BANKS[check_cfg]>64 || (DST_BANKS[check_cfg]&(DST_BANKS[check_cfg]-1))",
+        "integer_constants": [
+          1,
+          64,
+          1,
+          4,
+          1,
+          64
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 11,
+        "condition": "WIDTH==24",
+        "integer_constants": [
+          24
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 12,
+        "condition": "DEPTH==64",
+        "integer_constants": [
+          64
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 13,
+        "condition": "DEPTH==128",
+        "integer_constants": [
+          128
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 14,
+        "condition": "DEPTH==256",
+        "integer_constants": [
+          256
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 15,
+        "condition": "DEPTH==512",
+        "integer_constants": [
+          512
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 16,
+        "condition": "DEPTH==1024",
+        "integer_constants": [
+          1024
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 17,
+        "condition": "DEPTH==2048",
+        "integer_constants": [
+          2048
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 18,
+        "condition": "DEPTH==4096",
+        "integer_constants": [
+          4096
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 19,
+        "condition": "WIDTH==16",
+        "integer_constants": [
+          16
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 20,
+        "condition": "DEPTH==64",
+        "integer_constants": [
+          64
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 21,
+        "condition": "DEPTH==128",
+        "integer_constants": [
+          128
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 22,
+        "condition": "DEPTH==256",
+        "integer_constants": [
+          256
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 23,
+        "condition": "WIDTH==1",
+        "integer_constants": [
+          1
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 24,
+        "condition": "DEPTH==64",
+        "integer_constants": [
+          64
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 25,
+        "condition": "DEPTH==128",
+        "integer_constants": [
+          128
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 26,
+        "condition": "DEPTH==256",
+        "integer_constants": [
+          256
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 27,
+        "condition": "DEPTH==512",
+        "integer_constants": [
+          512
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 28,
+        "condition": "DEPTH==1024",
+        "integer_constants": [
+          1024
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 29,
+        "condition": "DEPTH==2048",
+        "integer_constants": [
+          2048
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 30,
+        "condition": "DEPTH==4096",
+        "integer_constants": [
+          4096
+        ]
+      },
+      {
+        "file": "rtl/cf_bram.sv",
+        "line": 35,
+        "condition": "!(WIDTH==1 || WIDTH==24 || WIDTH==16) || DEPTH<64 || DEPTH>4096 || (DEPTH & (DEPTH-1)) || (WIDTH==16 && DEPTH>256)",
+        "integer_constants": [
+          1,
+          24,
+          16,
+          64,
+          4096,
+          16,
+          256
+        ]
+      },
+      {
+        "file": "rtl/cf_frontend.sv",
+        "line": 58,
+        "condition": "DST_BANKS < 1 || DST_BANKS > 64 || (64 % DST_BANKS) != 0 || (DST_BANKS & (DST_BANKS-1)) != 0",
+        "integer_constants": [
+          1,
+          64,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "rtl/cf_frontend.sv",
+        "line": 187,
+        "condition": "input_bin == 63",
+        "integer_constants": [
+          63
+        ]
+      },
+      {
+        "file": "rtl/cf_frontend.sv",
+        "line": 230,
+        "condition": "input_bin == 63",
+        "integer_constants": [
+          63
+        ]
+      },
+      {
+        "file": "rtl/cf_frontend.sv",
+        "line": 233,
+        "condition": "wait_count == 4",
+        "integer_constants": [
+          4
+        ]
+      },
+      {
+        "file": "rtl/cf_frontend.sv",
+        "line": 238,
+        "condition": "xn_valid && xn_bin == 4",
+        "integer_constants": [
+          4
+        ]
+      },
+      {
+        "file": "rtl/cf_frontend.sv",
+        "line": 242,
+        "condition": "channel == 3",
+        "integer_constants": [
+          3
+        ]
+      },
+      {
+        "file": "rtl/cf_frontend.sv",
+        "line": 244,
+        "condition": "bin == 1",
+        "integer_constants": [
+          1
+        ]
+      },
+      {
+        "file": "rtl/cf_frontend.sv",
+        "line": 248,
+        "condition": "ack_count == 64 && !normalizing && (&x_ready)",
+        "integer_constants": [
+          64
+        ]
+      },
+      {
+        "file": "rtl/cf_map.sv",
+        "line": 50,
+        "condition": "GROUPS>1",
+        "integer_constants": [
+          1
+        ]
+      },
+      {
+        "file": "rtl/cf_map.sv",
+        "line": 122,
+        "condition": "BANKS<1 || BANKS>64 || (BANKS&(BANKS-1)) || LANES<1 || BANKS*LANES>64 || (64%SPAN)!=0",
+        "integer_constants": [
+          1,
+          64,
+          1,
+          64,
+          0
+        ]
+      },
+      {
+        "file": "rtl/cf_map.sv",
+        "line": 125,
+        "condition": "!((WIDTH==24 && LANES==1) || (WIDTH==1 && (LANES==1 || LANES==16)))",
+        "integer_constants": [
+          24,
+          1,
+          1,
+          1,
+          16
+        ]
+      },
+      {
+        "file": "rtl/cf_map_spatial.sv",
+        "line": 46,
+        "condition": "SPATIAL_LANES!=2",
+        "integer_constants": [
+          2
+        ]
+      }
+    ],
+    "conclusion": "No control condition depends on a weight or activation value. The only numeric comparisons in the datapath (RPReLU sign select, saturating add) choose which value is registered; validity/token timing is driven exclusively by the valid pipeline, handshakes and fixed counters."
+  },
+  "build_flow": {
+    "build_tcl": {
+      "sha256": "76e4258f96531b094a0c7a194a6e889c415ed44fef8b73488e8e844ebfd2f7a8",
+      "params_option": true,
+      "params_option_lines": [
+        "set opts [dict create -engine-pe 64,64 -spatial-lanes 2 -top {} -interface core -period 5 -profile 64 -stage route -params {} -clock-site BUFGCE_X0Y48 -threads 1 -out {}]",
+        "if {[dict get $opts -params] ne {}} {lappend capture --params [file normalize [dict get $opts -params]]}"
+      ],
+      "generated_constraints": "timing.xdc is generated from the clock period/clock site options only"
+    },
+    "capture_build_sources": {
+      "sha256": "634e48816c11772f944d045aff3a38ab0bd1de8f32362131a4376483a447cd7a",
+      "snapshot_inputs": "14 active RTL files + 18 XCI + 6 MEMs + 3 workflow scripts",
+      "mem_names_line": "memory_names = ('bnn_affine.mem', 'bnn_fp_layers.mem', 'bnn_rprelu.mem',",
+      "adaptation": "only CE_PARAM_DIR is rewritten to the private params snapshot; RTL logic is unchanged"
+    },
+    "cf2_board_sources": {
+      "sha256": "4c7c01aafd88ce27a2f95a82885b192f45589d6d1e56169f489eaabea07cb808",
+      "parameter_dir_line": "parameters = cf.parent / \"ip/openofdm_rx/verilog/bnn_params\"",
+      "word_hash_check": true,
+      "binding": "board project copies the six MEMs and verifies per-MEM canonical word hashes"
+    }
+  },
+  "citations": [
+    {
+      "file": "rtl/cf_binary_pe.sv",
+      "line": 2,
+      "purpose": "fixed pipeline latency: 8 register stages",
+      "text": "// Eight-stage binary PE. Numeric widths, rounding and saturation"
+    },
+    {
+      "file": "rtl/cf_binary_pe.sv",
+      "line": 72,
+      "purpose": "valid pipeline is the only token timing; no data-dependent stall",
+      "text": "valid_pipe <= {valid_pipe[6:0],v_i};"
+    },
+    {
+      "file": "rtl/cf_binary_pe.sv",
+      "line": 37,
+      "purpose": "binary weights enter as sign bits through XOR",
+      "text": "wire [6:0] mism_m = pop64(weight_i[63:0] ^ a_m);"
+    },
+    {
+      "file": "rtl/cf_binary_pe.sv",
+      "line": 84,
+      "purpose": "conv result is a fixed-width popcount difference, not a multiply",
+      "text": "p1 <= 10'sd192-$signed({1'b0,mism,1'b0});"
+    },
+    {
+      "file": "rtl/cf_binary_pe.sv",
+      "line": 51,
+      "purpose": "fixed right shift; the only weight-derived scale is per-output-channel in aff_rom",
+      "text": "wire signed [44:0] affine_shift = affine_sum >>> (16-FA);"
+    },
+    {
+      "file": "rtl/cf_block_shared.sv",
+      "line": 83,
+      "purpose": "weights load at elaboration into a constant-address ROM",
+      "text": "$readmemh({`CE_PARAM_DIR,\"bnn_weights.mem\"},w_rom);"
+    },
+    {
+      "file": "rtl/cf_block_shared.sv",
+      "line": 362,
+      "purpose": "fixed iteration counts per convolution",
+      "text": "wire complete=busy && requests==48 && responses==48 && accepted_writes==32 && acknowledgements==32 &&"
+    },
+    {
+      "file": "rtl/cf_block_shared.sv",
+      "line": 203,
+      "purpose": "tap shifts are elaboration-time constants from the dilation lists",
+      "text": "localparam integer TD1=(tap_group==0)?1:(tap_group==1)?2:(tap_group==2)?3:"
+    },
+    {
+      "file": "rtl/cf_frontend.sv",
+      "line": 187,
+      "purpose": "fixed normalization scan count",
+      "text": "if (input_bin == 63) normalizing <= 0;"
+    },
+    {
+      "file": "rtl/cf_frontend.sv",
+      "line": 248,
+      "purpose": "fixed stem column count",
+      "text": "STEM_DRAIN: if (ack_count == 64 && !normalizing && (&x_ready)) state <= FINISH;"
+    },
+    {
+      "file": "rtl/cf_backend.sv",
+      "line": 34,
+      "purpose": "fixed backend read count",
+      "text": "assign rd_req = busy && (request_count < 68);"
+    },
+    {
+      "file": "rtl/cf_backend.sv",
+      "line": 169,
+      "purpose": "fixed backend output count",
+      "text": "if (output_count == 63) finish_pending <= 1;"
+    },
+    {
+      "file": "rtl/cf_backend.sv",
+      "line": 5,
+      "purpose": "fixed head reduction pipeline",
+      "text": "// Every 64-input sum is a six-stage balanced tree, with 44-bit exact partial"
+    },
+    {
+      "file": "rtl/cf_bram.sv",
+      "line": 2,
+      "purpose": "activation maps use BMG IP; weight ROMs do not",
+      "text": "// Real Vivado Block Memory Generator instances. No inferred-RAM implementation."
+    },
+    {
+      "file": "rtl/arithmetic/ce_core_rtl_defs.vh",
+      "line": 40,
+      "purpose": "ROM depth is a compile-time constant",
+      "text": "`define CE_ROM_W      (14*64*3)     // bnn_weights.mem   64 bit, addr (L*64 + o)*3 + t, bit c = input channel c (1 = +1)"
+    },
+    {
+      "file": "rtl/arithmetic/ce_core_rtl_defs.vh",
+      "line": 55,
+      "purpose": "fixed-point formats are compile-time constants",
+      "text": "`define CE_FX_ACT     10            // fraction bits of the activations (stem, affine, RPReLU, residual stream)"
+    }
+  ],
+  "what_changes_with_new_weights": {
+    "changes": [
+      "the six fixed-point parameter MEM files (bnn_weights, bnn_rsign, bnn_rprelu, bnn_affine, bnn_fp_layers, bnn_snr)",
+      "the derived software artifacts: the floating C++ header, ce_core_params_fx.h and bnn_params.json",
+      "SHA-256 bindings and build products that embed the MEM constants: source_manifest.json, synthesized.dcp, routed.dcp and the generated bitstream"
+    ],
+    "does_not_change": [
+      "14 active RTL source files (byte-identical simulation/hardware/workspace copies)",
+      "18 Block Memory Generator XCI configurations for the activation maps",
+      "parameter word counts, word widths, address maps and fixed-point formats",
+      "the module ports, FSM structure, pipeline depth, PE count, engine ownership and bank profile",
+      "build.tcl / capture_build_sources.py / board binding scripts, the generated timing.xdc (period and clock site are command-line options) and the board XDC pin constraints"
+    ]
+  },
+  "bitstream_consequences": {
+    "weights_are_elaboration_time_constants": true,
+    "runtime_reconfiguration_supported": false,
+    "rtl_redesign_required": false,
+    "rebuild_required": true,
+    "reason": "The six MEM files are read by $readmemh in initial blocks. Vivado resolves those contents during elaboration/synthesis and bakes them into the netlist (and therefore the bitstream). There is no AXI/register/DMA write path to any parameter array, so the weights cannot be changed after configuration. Adapting to new weight values therefore means re-running synthesis/implementation with the new MEM contents: a new bitstream, not an RTL change.",
+    "provable_structural_invariants": [
+      "same number and depth/width of parameter memories (6 files, 7576 words)",
+      "same ROM address map and fixed-point formats (checked by the exporter and the RTL defines)",
+      "same 1080 RAMB18-equivalent activation-map BRAM count: build.tcl asserts the default profile map inventory equals 64/4 banks and exactly 1080 RAM18 equivalents",
+      "same arithmetic operator widths and pipeline stages: no data-dependent control flow",
+      "same DSP inference conditions: multipliers are fixed-width operators whose operand values do not affect inference"
+    ],
+    "not_proven": [
+      "bit-identical LUT/FF counts: synthesis constant propagation of the ROM contents can change LUT packing and carry-chain optimisation",
+      "bit-identical post-route timing: placement/routing of constant-driven logic can shift WNS/WHS",
+      "bit-identical bitstream"
+    ],
+    "upstream_stated_caveat": "hardware/openwifi-hw-cf2r2/channel_first/README.md: 'Hardware cost is checkpoint-invariant only up to synthesis constant propagation: the two checkpoints have the same word formats and ROM sizes, so LUT/FF/DSP/BRAM counts are expected to be identical or nearly identical, but no cycle-accurate or post-synthesis equivalence is claimed for the other checkpoint.'"
+  },
+  "existing_measurements": {
+    "packaged_release": {
+      "available": true,
+      "path": "4_fpga/VALIDATION.md",
+      "sha256": "645c9e20c35c7261447240bfd563a8f085af6894af745e4f5de194cb7b6c1fa5",
+      "ooc_synthesis_build_result": {
+        "architecture": "channel_first_spatial2_grouped",
+        "spatial_lanes": 2,
+        "banks_per_lane": true,
+        "engine_pe": [
+          64,
+          64
+        ],
+        "engine_owners": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ],
+        "status": "COMPLETED",
+        "stage": "synth",
+        "period_ns": 5,
+        "setup_slack_ns": 1.417,
+        "hold_slack_ns": -0.047,
+        "RAMB18E2": 1080,
+        "RAMB36E2": 0,
+        "map_RAM18_equivalents": 1080,
+        "DSP48E2": 1831,
+        "blackbox_count": 0,
+        "LUT_primitives": 228377,
+        "FF_primitives": 169286,
+        "timing_reports_require_review": true,
+        "synthesis_threads": 1
+      },
+      "ooc_synthesis_elapsed_min": 61,
+      "routed_build_status": "NOT RUN in the packaged environment (no routed DCP or bitstream shipped)"
+    },
+    "development_workspace": {
+      "available": true,
+      "path": "<WS>/openwifi-hw-cf2r2/channel_first",
+      "rtl_files": {
+        "arithmetic/ce_bnn_layers.sv": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+        "arithmetic/ce_bnn_prepost.sv": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+        "arithmetic/ce_core_rtl_defs.vh": "86908b686d3c8dbb18b32cc40d98ca0a50bc7fc6922967df53ca21c415e3d7b5",
+        "arithmetic/ce_snr_pc.sv": "98c571d66f238d3c7e190c8713b3979a8929dc7edea7e1fd760cced2c851e8f1",
+        "ce_cf_accelerator.sv": "d03bac477b495a3f055f7ffdf1377291d86531dce2d6966f709cbfc9709a1612",
+        "ce_cf_stream.sv": "33b833e47d8fadf784d8d89d6b9917c6ff79b154940c15c6bd386d2e04dbdd04",
+        "cf_backend.sv": "e6da2ce10ac48761312c32836fd085a92452df69bd48f595af5a0e376d2b0770",
+        "cf_binary_pe.sv": "169fc8312cc8921b1396395ff25f4933cce395cb5b476cb67af8acacc82dac3d",
+        "cf_block.sv": "7c4d6bcaafaf31e2dd577b9c2c68957a434689f5ae7731fe8b70dd2c8653ce97",
+        "cf_block_shared.sv": "a94fa0ede764d3caf0114ee97b81c38ab2a2ea76cf5875fc427ed2bd678e1da9",
+        "cf_bram.sv": "52a0021bbca66b3d2cda3894b575b5e26d488377ee27e331799b036265025bc1",
+        "cf_frontend.sv": "d1cb1cb5cfadfc27eedcbdc200fff1926df737896750df3756a5ee4771b5700a",
+        "cf_map.sv": "517ca061bd7d3dcb319f5c2d19953123c5cc9512ee3dbeaa2b8dd69ef341b628",
+        "cf_map_spatial.sv": "23773e7101dec2d171d2e04fee6865aad5dde038e6dd61d8f504e7a98fe91b9b",
+        "cf_pkg.sv": "c275b6a6cb8bf434dca05a96a1be14b596ba0919e3f3454d96ae4ecb211ecdc7"
+      },
+      "rtl_file_count": 15,
+      "existing_builds": {
+        "ooc_synthesis": {
+          "path": "<WS>/openwifi-hw-cf2r2/channel_first/project/c1/build_result.json",
+          "sha256": "e91485ed133aadb5e74f97834d423cc69598a7f7e454ad20485c8baf1f56a455",
+          "result": {
+            "architecture": "channel_first_spatial2_grouped",
+            "spatial_lanes": 2,
+            "banks_per_lane": true,
+            "engine_pe": [
+              64,
+              64
+            ],
+            "engine_owners": [
+              [
+                0,
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6
+              ]
+            ],
+            "status": "COMPLETED",
+            "stage": "synth",
+            "period_ns": 5,
+            "setup_slack_ns": 1.417,
+            "hold_slack_ns": -0.047,
+            "RAMB18E2": 1080,
+            "RAMB36E2": 0,
+            "map_RAM18_equivalents": 1080,
+            "DSP48E2": 1831,
+            "blackbox_count": 0,
+            "LUT_primitives": 228377,
+            "FF_primitives": 169286,
+            "timing_reports_require_review": true,
+            "synthesis_threads": 1
+          }
+        },
+        "routed_board": {
+          "path": "<WS>/openwifi-hw-cf2r2/channel_first/project/r1/board_result.json",
+          "sha256": "fa5639915cf433e77a168700edac216eb31ea07c4a12297bae87ff107342a39b",
+          "result": {
+            "schema_version": 1,
+            "architecture": "channel_first_spatial2_grouped",
+            "spatial_lanes": 2,
+            "banks_per_lane": true,
+            "engine_pe": [
+              64,
+              64
+            ],
+            "engine_owners": [
+              [
+                0,
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6
+              ]
+            ],
+            "status": "COMPLETED_NEEDS_REVIEW",
+            "stage": "route",
+            "mode": "board",
+            "top": "system_wrapper",
+            "device": "xczu9eg-ffvb1156-2-e",
+            "ce_mhz": 200,
+            "clock_profile_sha256": "60ab1ab54ceef222806ecc75f8d6b515909f7f596335e7c0b1ddbe866d794de0",
+            "routed_checkpoint_sha256": "57b7554272aaafdbef027911b4e8331c40741aa3b49cd3ca8a34bbe58ea788cd",
+            "ps_unused_clock_connectivity_sha256": "ce9acc09350cbad0fd177957a8a56dc693f06fff1ca37ed4e77e79a9568f9469",
+            "setup_slack_ns": 0.015,
+            "hold_slack_ns": 0.01,
+            "blackbox_count": 0,
+            "RAMB18E2": 1087,
+            "RAMB36E2": 12,
+            "DSP48E2": 1940,
+            "coreclk_name": "clk_out2_system_clk_wiz_0_0",
+            "rxclk_name": "clk_out1_system_clk_wiz_0_0",
+            "coreclk_period_ns": 4.999,
+            "rxclk_period_ns": 9.999,
+            "timing_reports_require_review": true,
+            "physical_strategy_sha256": "3501e729352394983e5541c24ee5aa20c1323df0add2e78d06e79032df420d09",
+            "postroute_optimization_sha256": "f1f6669bbe83e8d1139932f8ba3e29f5c1e09bb49cd684e7ceb23bbd51f2dfac",
+            "rx_status_synchronizers_sha256": "a6c599b30d1018b34a67bf219faf8e3b5b0b8f33d9333ba557906a66ca731b5c",
+            "bank_binding_sha256": "74049661adbb138637dd144ed38ec3ae42f2265c04a24446be16a4e8df90260c",
+            "bank_binding_recheck_sha256": "74049661adbb138637dd144ed38ec3ae42f2265c04a24446be16a4e8df90260c"
+          }
+        }
+      },
+      "workspace_weight_sets_detected": {
+        "b1/cf_config/params/bnn_weights.mem": "d0e53d78cae09afebb0d62bc171b517d1f4f01a496752f8eae203c14fce635b8",
+        "g1/cf_config/params/bnn_weights.mem": "d0e53d78cae09afebb0d62bc171b517d1f4f01a496752f8eae203c14fce635b8",
+        "g2/cf_config/params/bnn_weights.mem": "d0e53d78cae09afebb0d62bc171b517d1f4f01a496752f8eae203c14fce635b8",
+        "g3/cf_config/params/bnn_weights.mem": "e1f6c5a1289d718d8f3ff6dc1b4adf39c54f08b659e0ffb95cb2fba1d91d713a",
+        "g4/cf_config/params/bnn_weights.mem": "d0e53d78cae09afebb0d62bc171b517d1f4f01a496752f8eae203c14fce635b8",
+        "jtf1/cf_config/params/bnn_weights.mem": "e1f6c5a1289d718d8f3ff6dc1b4adf39c54f08b659e0ffb95cb2fba1d91d713a",
+        "jtf2/cf_config/params/bnn_weights.mem": "e1f6c5a1289d718d8f3ff6dc1b4adf39c54f08b659e0ffb95cb2fba1d91d713a",
+        "jtf3/cf_config/params/bnn_weights.mem": "e1f6c5a1289d718d8f3ff6dc1b4adf39c54f08b659e0ffb95cb2fba1d91d713a",
+        "p1/cf_config/params/bnn_weights.mem": "d0e53d78cae09afebb0d62bc171b517d1f4f01a496752f8eae203c14fce635b8",
+        "project/c1/source/params/bnn_weights.mem": "d0e53d78cae09afebb0d62bc171b517d1f4f01a496752f8eae203c14fce635b8",
+        "validation/af1/params/bnn_weights.mem": "d0e53d78cae09afebb0d62bc171b517d1f4f01a496752f8eae203c14fce635b8"
+      },
+      "workspace_weight_set_classification": {
+        "b1/cf_config/params/bnn_weights.mem": [
+          "params_v6"
+        ],
+        "g1/cf_config/params/bnn_weights.mem": [
+          "params_v6"
+        ],
+        "g2/cf_config/params/bnn_weights.mem": [
+          "params_v6"
+        ],
+        "g3/cf_config/params/bnn_weights.mem": [
+          "params_v3"
+        ],
+        "g4/cf_config/params/bnn_weights.mem": [
+          "params_v6"
+        ],
+        "jtf1/cf_config/params/bnn_weights.mem": [
+          "params_v3"
+        ],
+        "jtf2/cf_config/params/bnn_weights.mem": [
+          "params_v3"
+        ],
+        "jtf3/cf_config/params/bnn_weights.mem": [
+          "params_v3"
+        ],
+        "p1/cf_config/params/bnn_weights.mem": [
+          "params_v6"
+        ],
+        "project/c1/source/params/bnn_weights.mem": [
+          "params_v6"
+        ],
+        "validation/af1/params/bnn_weights.mem": [
+          "params_v6"
+        ]
+      },
+      "shipped_parameter_baselines": {
+        "params_v3": {
+          "raw_bnn_weights_sha256": "43ad08b6db7221598f3183f84b93b2d2d3facb5b132f44c9f397ff0275f5334f",
+          "canonical_bnn_weights_sha256": "e1f6c5a1289d718d8f3ff6dc1b4adf39c54f08b659e0ffb95cb2fba1d91d713a"
+        },
+        "params_v6": {
+          "raw_bnn_weights_sha256": "9d2d8e88c6d38a1c50fc702126d47e8a782351afe005ccf8b9a67d6170b9243f",
+          "canonical_bnn_weights_sha256": "d0e53d78cae09afebb0d62bc171b517d1f4f01a496752f8eae203c14fce635b8"
+        }
+      },
+      "ooc_synthesis_parameter_snapshot": {
+        "bnn_weights.mem": {
+          "raw_sha256": "2334bfd6b80d44a5c97e74141ec79eca48c4f7d8c770d2f2e53ad55a9d4b6028",
+          "canonical_words_sha256": "d0e53d78cae09afebb0d62bc171b517d1f4f01a496752f8eae203c14fce635b8",
+          "matches_shipped_raw": [],
+          "matches_shipped_canonical": [
+            "params_v6"
+          ]
+        }
+      },
+      "netlist_export_parameter_sources": {
+        "bnn_affine.mem": "ed75eeef547a9190fdfd73e13b0f155ff261e0d8194ea61f5f01dbf73c95b701",
+        "bnn_fp_layers.mem": "6c8a793761f205fc02ee1d00f74f1e36c036fea6643e7f169cabbc361eb0bf59",
+        "bnn_rprelu.mem": "53d4ed8c00e1f195c83e9c82c8d223ae17c5ae1aa87badea9eac10092d9e3b4c",
+        "bnn_rsign.mem": "4316b279e34b28211a9ff66ceef4f21a9770ce475b73b463e83a52c4f90e2671",
+        "bnn_snr.mem": "b8f3956b06439a8a4ff4796ee82b97f334935ab223984c84488224b9e8298ba6",
+        "bnn_weights.mem": "2334bfd6b80d44a5c97e74141ec79eca48c4f7d8c770d2f2e53ad55a9d4b6028"
+      },
+      "imported_route_report_hashes": {
+        "g2/results/implementation/reports/utilization_route_flat.rpt": "49ff7537d575c95f2c3c383088dd736dc8ea8e31840d713fdf024367fcc2e173",
+        "g3/results/implementation/reports/utilization_route_flat.rpt": "49ff7537d575c95f2c3c383088dd736dc8ea8e31840d713fdf024367fcc2e173",
+        "g4/results/implementation/reports/utilization_route_flat.rpt": "49ff7537d575c95f2c3c383088dd736dc8ea8e31840d713fdf024367fcc2e173"
+      },
+      "distinct_route_reports": 1,
+      "measured_cross_weight_set_comparison_available": false,
+      "note": "The development workspace contains one OOC core synthesis result and one routed board build. Several g*/ directories contain the same imported route reports (identical SHA-256) combined with different parameter directories, so they are parameter-binding variants of one build, not independent builds per weight set. No measured resource/timing comparison between two weight sets exists; producing one requires a new synthesis run."
+    },
+    "summary": "One OOC synthesis (v6 parameters) and one routed board build exist with recorded resource and timing numbers. No independent build with a second weight set exists in either tree, so cross-weight-set resource/timing equality is NOT established by existing evidence."
+  },
+  "optional_next_steps": [
+    {
+      "action": "OOC synthesis rebuild with the second weight MEM set",
+      "command": "4_fpga/rebuild_core_synth.ps1 -Stage synth -Params <new-params-dir>",
+      "estimated_cost": "about 61 min for one OOC synthesis, measured on the packaging host (4_fpga/VALIDATION.md: 23:29:07-00:30:23); a full route/bitstream adds hours",
+      "what_it_would_prove": "whether LUT/FF/DSP counts and post-synthesis setup slack are bit-identical or only near-identical for the second weight set"
+    },
+    {
+      "action": "XSim co-simulation of both parameter sets on the retained frames",
+      "command": "3_simulation/rtl_cosim/run_rtl_sim.py --checkpoint <second-checkpoint> --frames 12",
+      "estimated_cost": "about 5 min per parameter set (measured 278.6 s during packaging)",
+      "what_it_would_prove": "identical per-frame cycle/latency counts and protocol behaviour with different weight values (empirical cycle-count invariance)"
+    },
+    {
+      "action": "Routed board implementation with the second weight set",
+      "command": "4_fpga/rebuild_board.ps1 -Params <new-params-dir>",
+      "estimated_cost": "hours per build; needs ZCU102 board files and the AMD Viterbi IP licence",
+      "what_it_would_prove": "post-route WNS/WHS equality at 200 MHz for the second weight set"
+    }
+  ],
+  "scope": "Static RTL/artifact audit and existing-evidence review. No synthesis, implementation, bitstream generation or RTL simulation was run for this analysis."
+}

@@ -1,0 +1,18 @@
+{
+ "schema": "p0_2.ce_bitexact/1",
+ "case": "m3_snr11_b001",
+ "board_records": "5_board/ce_coverage/board_records/m3_snr11_b001_records.txt",
+ "board_records_sha256": "c1c1336fa9d27c196728fa5c9f5cd59f6bedd29d3674007cec6cf9b971351240",
+ "rtl_reference": "5_board/ce_coverage/rtl_reference/m3_snr11_b001/new_lts.txt",
+ "rtl_reference_sha256": "d7a3f569e7d5fa2acc52edb7e615e4893b075eea6e9e65a9f7422643f52977d5",
+ "board_csi_words": 1280,
+ "rtl_reference_words": 1280,
+ "compared_words": 1280,
+ "payload_mismatches": 0,
+ "sample_index_mismatches": 0,
+ "first_mismatches": [],
+ "board_stream_sha256": "ce05d28d05cb3e2f3f2556f985a0d9e980c4dd553771a817e3bccaa324671eed",
+ "rtl_stream_sha256": "ce05d28d05cb3e2f3f2556f985a0d9e980c4dd553771a817e3bccaa324671eed",
+ "full_stream_identical": true,
+ "status": "PASS"
+}

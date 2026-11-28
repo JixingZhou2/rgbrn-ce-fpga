@@ -1,0 +1,30 @@
+﻿{
+    "label":  "synth_v3_tgnb",
+    "status":  "FAIL",
+    "started_utc":  "2026-11-23T06:38:24Z",
+    "finished_utc":  "2026-11-23T06:38:36Z",
+    "elapsed_seconds":  11.5,
+    "vivado_exit_code":  1,
+    "completion_marker_present":  false,
+    "marker":  "CF-BUILD-COMPLETED",
+    "failure":  null,
+    "vivado":  "<VIVADO_ROOT>/bin/vivado.bat",
+    "cf_python":  "<PYTHON>",
+    "tcl_source":  "<ABS>/build.tcl",
+    "params_directory":  "6_experiments/tgn_af/eval/arch_independence/runs/20261123_standin_paper_model_vs_warm_start/exports/paper_model/params",
+    "out_directory_requested":  "<ABS>/synth_v3_tgnb",
+    "out_directory_physical":  "6_experiments/tgn_af/eval/hw_synth/synth_v3_tgnb",
+    "out_via_transient_junction":  "<ABS>/_ext_hw_synth",
+    "log":  "6_experiments/tgn_af/eval/hw_synth/logs/synth_v3_tgnb.log",
+    "params_mem_sha256":  {
+                              "bnn_fp_layers.mem":  "32eb65ca75e7ae0df1b1b2aa8fb5e10ff8b5fef9e21a3d5af3aeca5e637e7b4c",
+                              "bnn_affine.mem":  "2767613482a26a8b772f6f63885fa7799e3f9e7e1a21125f964188e08af84cd9",
+                              "bnn_snr.mem":  "d6d7e2198548eb45797c19fa6e7c10618ca09a4b502adb7d754aa8b5dcd3f795",
+                              "bnn_weights.mem":  "035346666dac6370093f6c8fb9fdeff7671d9a10bfb72c0f0e2fb7733082a689",
+                              "bnn_rprelu.mem":  "d66cf9a1f41a77f7e98e5feb8781ea2052baae768ee3dd9c2e56d1fccf6357e9",
+                              "bnn_rsign.mem":  "c78049c0cdb0b4a5a9533b2d71abf3698f5ad32b9c1fc606fe83017e08f5a562"
+                          },
+    "source_manifest_parameters_directory":  null,
+    "build_result":  null,
+    "build_config":  null
+}

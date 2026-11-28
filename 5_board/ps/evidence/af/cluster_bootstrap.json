@@ -1,0 +1,113 @@
+{
+ "packet_pairs": 4800,
+ "clusters": 1200,
+ "resamples": 20000,
+ "seed": 20261125,
+ "all": {
+  "clusters": 1200,
+  "v3_errors": 2207,
+  "mixed_errors": 1909,
+  "reduction_pct": 13.5,
+  "ci95_pct": [
+   11.43,
+   15.57
+  ],
+  "clusters_mixed_fewer_errors": 306,
+  "clusters_mixed_more_errors": 98,
+  "clusters_equal": 796,
+  "sign_test_p_two_sided": 5.284932974163365e-26
+ },
+ "by_profile": {
+  "A": {
+   "clusters": 200,
+   "v3_errors": 219,
+   "mixed_errors": 209,
+   "reduction_pct": 4.57,
+   "ci95_pct": [
+    0.0,
+    8.96
+   ],
+   "clusters_mixed_fewer_errors": 18,
+   "clusters_mixed_more_errors": 8,
+   "clusters_equal": 174,
+   "sign_test_p_two_sided": 0.07551869750022888
+  },
+  "B": {
+   "clusters": 200,
+   "v3_errors": 235,
+   "mixed_errors": 247,
+   "reduction_pct": -5.11,
+   "ci95_pct": [
+    -11.61,
+    0.74
+   ],
+   "clusters_mixed_fewer_errors": 18,
+   "clusters_mixed_more_errors": 29,
+   "clusters_equal": 153,
+   "sign_test_p_two_sided": 0.14386508844054902
+  },
+  "C": {
+   "clusters": 200,
+   "v3_errors": 330,
+   "mixed_errors": 322,
+   "reduction_pct": 2.42,
+   "ci95_pct": [
+    -2.15,
+    6.63
+   ],
+   "clusters_mixed_fewer_errors": 29,
+   "clusters_mixed_more_errors": 21,
+   "clusters_equal": 150,
+   "sign_test_p_two_sided": 0.3222363203575469
+  },
+  "D": {
+   "clusters": 200,
+   "v3_errors": 407,
+   "mixed_errors": 376,
+   "reduction_pct": 7.62,
+   "ci95_pct": [
+    3.45,
+    11.71
+   ],
+   "clusters_mixed_fewer_errors": 48,
+   "clusters_mixed_more_errors": 20,
+   "clusters_equal": 132,
+   "sign_test_p_two_sided": 0.0009143907212875583
+  },
+  "E": {
+   "clusters": 200,
+   "v3_errors": 480,
+   "mixed_errors": 400,
+   "reduction_pct": 16.67,
+   "ci95_pct": [
+    12.88,
+    20.44
+   ],
+   "clusters_mixed_fewer_errors": 75,
+   "clusters_mixed_more_errors": 10,
+   "clusters_equal": 115,
+   "sign_test_p_two_sided": 1.8582753310340622e-13
+  },
+  "F": {
+   "clusters": 200,
+   "v3_errors": 536,
+   "mixed_errors": 355,
+   "reduction_pct": 33.77,
+   "ci95_pct": [
+    29.09,
+    38.48
+   ],
+   "clusters_mixed_fewer_errors": 118,
+   "clusters_mixed_more_errors": 10,
+   "clusters_equal": 72,
+   "sign_test_p_two_sided": 1.4543144629831681e-24
+  }
+ },
+ "all_stratified_by_profile": {
+  "reduction_pct": 13.5,
+  "ci95_pct": [
+   11.59,
+   15.41
+  ]
+ }
+}

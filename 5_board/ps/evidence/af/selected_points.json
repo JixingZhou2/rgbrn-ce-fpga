@@ -1,0 +1,174 @@
+{
+ "rule": "DESIGN_FIXED_BEFORE_RESULTS.md",
+ "screening_runs": [
+  "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/phase9_S_v3/campaign",
+  "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/af_followup_20261127_093301/mixed_S/campaign"
+ ],
+ "groups": [
+  {
+   "profile": "A",
+   "mcs": 3,
+   "n_qualifying": 2,
+   "qualifying_snr_db": [
+    8,
+    10
+   ],
+   "rule": "2 qualify: all taken",
+   "main_snr_db": [
+    8,
+    10
+   ]
+  },
+  {
+   "profile": "A",
+   "mcs": 7,
+   "n_qualifying": 0,
+   "qualifying_snr_db": [],
+   "rule": "no transition on the grid",
+   "main_snr_db": []
+  },
+  {
+   "profile": "B",
+   "mcs": 3,
+   "n_qualifying": 2,
+   "qualifying_snr_db": [
+    10,
+    12
+   ],
+   "rule": "2 qualify: all taken",
+   "main_snr_db": [
+    10,
+    12
+   ]
+  },
+  {
+   "profile": "B",
+   "mcs": 7,
+   "n_qualifying": 2,
+   "qualifying_snr_db": [
+    20,
+    24
+   ],
+   "rule": "2 qualify: all taken",
+   "main_snr_db": [
+    20,
+    24
+   ]
+  },
+  {
+   "profile": "C",
+   "mcs": 3,
+   "n_qualifying": 2,
+   "qualifying_snr_db": [
+    10,
+    12
+   ],
+   "rule": "2 qualify: all taken",
+   "main_snr_db": [
+    10,
+    12
+   ]
+  },
+  {
+   "profile": "C",
+   "mcs": 7,
+   "n_qualifying": 2,
+   "qualifying_snr_db": [
+    20,
+    24
+   ],
+   "rule": "2 qualify: all taken",
+   "main_snr_db": [
+    20,
+    24
+   ]
+  },
+  {
+   "profile": "D",
+   "mcs": 3,
+   "n_qualifying": 2,
+   "qualifying_snr_db": [
+    10,
+    12
+   ],
+   "rule": "2 qualify: all taken",
+   "main_snr_db": [
+    10,
+    12
+   ]
+  },
+  {
+   "profile": "D",
+   "mcs": 7,
+   "n_qualifying": 3,
+   "qualifying_snr_db": [
+    20,
+    24,
+    28
+   ],
+   "rule": "3 qualify: all taken",
+   "main_snr_db": [
+    20,
+    24,
+    28
+   ]
+  },
+  {
+   "profile": "E",
+   "mcs": 3,
+   "n_qualifying": 2,
+   "qualifying_snr_db": [
+    10,
+    12
+   ],
+   "rule": "2 qualify: all taken",
+   "main_snr_db": [
+    10,
+    12
+   ]
+  },
+  {
+   "profile": "E",
+   "mcs": 7,
+   "n_qualifying": 1,
+   "qualifying_snr_db": [
+    24
+   ],
+   "rule": "1 qualify: two grid points around the first 0.5 crossing",
+   "main_snr_db": [
+    20,
+    24
+   ]
+  },
+  {
+   "profile": "F",
+   "mcs": 3,
+   "n_qualifying": 1,
+   "qualifying_snr_db": [
+    12
+   ],
+   "rule": "1 qualify: two grid points around the first 0.5 crossing",
+   "main_snr_db": [
+    10,
+    12
+   ]
+  },
+  {
+   "profile": "F",
+   "mcs": 7,
+   "n_qualifying": 3,
+   "qualifying_snr_db": [
+    28,
+    32,
+    36
+   ],
+   "rule": "3 qualify: all taken",
+   "main_snr_db": [
+    28,
+    32,
+    36
+   ]
+  }
+ ],
+ "main_points": 24
+}

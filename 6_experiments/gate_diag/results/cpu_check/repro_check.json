@@ -1,0 +1,289 @@
+{
+ "checks": {
+  "A1 row keys (snr, n, phase) exact": {
+   "ok": true
+  },
+  "A2 proxy moments (dB)": {
+   "ok": true,
+   "max_dev_db": "1.19e-04",
+   "tol": 0.01
+  },
+  "A3 proxy percentiles / extremes (dB)": {
+   "ok": true,
+   "max_dev_db": "4.66e-03",
+   "tol": 0.01
+  },
+  "A4 gate statistics": {
+   "ok": true,
+   "max_dev": "2.81e-05",
+   "tol": 0.0001
+  },
+  "A5 proxy RMSE ranges at phi = 0 (dB)": {
+   "ok": true,
+   "max_dev_db": "3.72e-05",
+   "tol": 0.01
+  },
+  "B1 per-sample q_pc, q_l2, g vs full run": {
+   "ok": true,
+   "samples": 576,
+   "max_dev": "0.00e+00",
+   "tol": 0.0001
+  },
+  "B2 gate = sigmoid((q_pc-mu)/width)": {
+   "ok": true,
+   "max_dev": "8.86e-08",
+   "tol": 0.0001
+  },
+  "B2 g = 1 equals LS per sample (dB)": {
+   "ok": true,
+   "max_dev_db": "1.66e-05",
+   "tol": 0.001
+  },
+  "B3 per-level gate mean (z of subset mean)": {
+   "ok": true,
+   "max_abs_z": "1.94",
+   "limit": 4.0
+  },
+  "B4 paired deltas (gate swap, phase)": {
+   "ok": true,
+   "items": 19,
+   "failed": 0,
+   "max_abs_dev_db": "0.248"
+  }
+ },
+ "timings_s": {
+  "proxy_full": 11.4,
+  "subset": 74.0
+ },
+ "A_tables_max_dev": {
+  "proxy_moments_db": 0.00011921432316119862,
+  "proxy_extremes_db": 0.004657745361328125,
+  "gate": 2.8133392333984375e-05,
+  "l2_proxy_columns_db": 2.86102294921875e-06,
+  "per_column": {
+   "proxy_vs_snr": {
+    "snr_db": 0.0,
+    "n": 0.0,
+    "q_pc_mean_db": 3.43819459303063e-05,
+    "q_pc_bias_db": 3.438194592791932e-05,
+    "q_pc_std_db": 0.0001143794527687092,
+    "q_pc_rmse_db": 0.00011921432316119862,
+    "q_pc_p05_db": 0.0012903213500976562,
+    "q_pc_p95_db": 0.0019044876098632812,
+    "q_l2_mean_db": 9.611248970031738e-07,
+    "q_l2_bias_db": 9.611248970031738e-07,
+    "q_l2_std_db": 1.0066852640377988e-07,
+    "q_l2_rmse_db": 8.613988375927306e-07,
+    "q_l2_p05_db": 1.430511474609375e-06,
+    "q_l2_p95_db": 2.86102294921875e-06,
+    "activetone_snr_mean_db": 0.0,
+    "q_pc_minus_activetone_bias_db": 3.4381945928085855e-05,
+    "q_pc_minus_activetone_rmse_db": 9.503128810695038e-05
+   },
+   "gate_g_vs_snr": {
+    "snr_db": 0.0,
+    "n": 0.0,
+    "g_mean": 2.748177696521026e-07,
+    "g_std": 5.461901847053641e-07,
+    "g_p05": 9.208917617797852e-06,
+    "g_p50": 9.000301361083984e-06,
+    "g_p95": 1.4230608940124512e-05,
+    "g_min": 5.781650543212891e-06,
+    "g_max": 2.8133392333984375e-05
+   },
+   "phase_feature_drift": {
+    "phase_deg": 0.0,
+    "equivalent_cfo_khz": 0.0,
+    "q_pc_mean_change_db": 1.861124881677959e-05,
+    "q_pc_max_abs_change_db": 0.004657745361328125,
+    "g_pc_mean": 1.3816019495127563e-07,
+    "g_pc_max_abs_change": 2.6345252990722656e-05,
+    "q_l2_mean_change_db": 5.215987535223121e-07,
+    "q_l2_max_abs_change_db": 9.5367431640625e-07
+   }
+  }
+ },
+ "f32_vs_f64_q_pc_max_dev_db_by_snr": {
+  "0.0": 3.0335570100348264e-06,
+  "5.0": 6.4217020065981956e-06,
+  "10.0": 1.4366382469432892e-05,
+  "15.0": 4.082952225559211e-05,
+  "20.0": 0.00012495084178709703,
+  "25.0": 0.00040956925542090517,
+  "30.0": 0.0012305764931532792,
+  "35.0": 0.004305547973160628,
+  "40.0": 0.012906266748110795
+ },
+ "B3_gate_mean_z": {
+  "0.0": -0.8549517598526256,
+  "5.0": 0.09355052574509357,
+  "10.0": 0.6873844043745748,
+  "15.0": -0.07570057562632439,
+  "20.0": 1.291770172264445,
+  "25.0": -1.0226952880987787,
+  "30.0": -1.177420553867737,
+  "35.0": -1.9376401178373652,
+  "40.0": 0.9226374672987088
+ },
+ "B4_rows": [
+  {
+   "item": "gate: true packet SNR in the gate (same mu,width)",
+   "recorded_db": -0.014361471249703328,
+   "subset_db": -0.01702055770620703,
+   "se_db": 0.006548509776431876,
+   "dev_db": -0.002659086456503701,
+   "ok": true
+  },
+  {
+   "item": "gate: L2 proxy instead of PC proxy",
+   "recorded_db": 0.06539819179629802,
+   "subset_db": 0.0541180941670838,
+   "se_db": 0.009050024052195375,
+   "dev_db": -0.011280097629214225,
+   "ok": true
+  },
+  {
+   "item": "gate: g fixed to the per-SNR-level mean of the deployed gate",
+   "recorded_db": -0.02343666426142832,
+   "subset_db": -0.022037117556156005,
+   "se_db": 0.005063358929235487,
+   "dev_db": 0.0013995467052723143,
+   "ok": true
+  },
+  {
+   "item": "gate: g shuffled across samples within the SNR level",
+   "recorded_db": -0.009186897483992595,
+   "subset_db": -0.003252056509101209,
+   "se_db": 0.006694655613372412,
+   "dev_db": 0.005934840974891387,
+   "ok": true
+  },
+  {
+   "item": "gate: proxy shifted by -6 dB",
+   "recorded_db": 0.47733697936367747,
+   "subset_db": 0.4420700773889017,
+   "se_db": 0.022834456112386034,
+   "dev_db": -0.03526690197477578,
+   "ok": true
+  },
+  {
+   "item": "gate: proxy shifted by -3 dB",
+   "recorded_db": 0.11561171352620292,
+   "subset_db": 0.10370272164144723,
+   "se_db": 0.011854768594344948,
+   "dev_db": -0.011908991884755693,
+   "ok": true
+  },
+  {
+   "item": "gate: proxy shifted by +3 dB",
+   "recorded_db": 0.24005279357356102,
+   "subset_db": 0.23334819450802868,
+   "se_db": 0.019518102846164304,
+   "dev_db": -0.006704599065532335,
+   "ok": true
+  },
+  {
+   "item": "gate: proxy shifted by +6 dB",
+   "recorded_db": 0.8710151162252728,
+   "subset_db": 0.8394150127232081,
+   "se_db": 0.04776946334921605,
+   "dev_db": -0.03160010350206477,
+   "ok": true
+  },
+  {
+   "item": "gate: g = 0 (full correction)",
+   "recorded_db": 6.023685567758871,
+   "subset_db": 5.775317295659466,
+   "se_db": 0.12337007105226262,
+   "dev_db": -0.24836827209940537,
+   "ok": true
+  },
+  {
+   "item": "gate: g = 0.5",
+   "recorded_db": 1.6845431520685068,
+   "subset_db": 1.6335152005606552,
+   "se_db": 0.06609356147182287,
+   "dev_db": -0.051027951507851554,
+   "ok": true
+  },
+  {
+   "item": "gate: g = 1 (pure LS)",
+   "recorded_db": 10.659721068668109,
+   "subset_db": 10.503281481650276,
+   "se_db": 0.16108031699850248,
+   "dev_db": -0.15643958701783234,
+   "ok": true
+  },
+  {
+   "item": "phase 30 deg minus 0 deg: LS (pair average)",
+   "recorded_db": 0.30982672697638236,
+   "subset_db": 0.30614382166260157,
+   "se_db": 0.01846155975638194,
+   "dev_db": -0.0036829053137807932,
+   "ok": true
+  },
+  {
+   "item": "phase 30 deg minus 0 deg: RG-BRN V3 (deployed PC gate)",
+   "recorded_db": 0.3324026732802068,
+   "subset_db": 0.35349811332377357,
+   "se_db": 0.07065851705632281,
+   "dev_db": 0.021095440043566782,
+   "ok": true
+  },
+  {
+   "item": "phase 30 deg minus 0 deg: V3 weights, L2-proxy gate (frozen)",
+   "recorded_db": 1.447105952711226,
+   "subset_db": 1.3829056877846853,
+   "se_db": 0.06643538143843634,
+   "dev_db": -0.06420026492654074,
+   "ok": true
+  },
+  {
+   "item": "phase 30 deg minus 0 deg: V3 + observation-only phase alignment (diagnostic)",
+   "recorded_db": 0.1163239822753468,
+   "subset_db": 0.11935414851236814,
+   "se_db": 0.042104406648505247,
+   "dev_db": 0.003030166237021348,
+   "ok": true
+  },
+  {
+   "item": "phase 60 deg minus 0 deg: LS (pair average)",
+   "recorded_db": 1.275671718077172,
+   "subset_db": 1.2456156371919267,
+   "se_db": 0.03844348465918516,
+   "dev_db": -0.03005608088524525,
+   "ok": true
+  },
+  {
+   "item": "phase 60 deg minus 0 deg: RG-BRN V3 (deployed PC gate)",
+   "recorded_db": 1.3175892415575774,
+   "subset_db": 1.2374251175867848,
+   "se_db": 0.12219359159872174,
+   "dev_db": -0.08016412397079264,
+   "ok": true
+  },
+  {
+   "item": "phase 60 deg minus 0 deg: V3 weights, L2-proxy gate (frozen)",
+   "recorded_db": 3.1188416870595006,
+   "subset_db": 2.9622094973979998,
+   "se_db": 0.10698365853614229,
+   "dev_db": -0.15663218966150083,
+   "ok": true
+  },
+  {
+   "item": "phase 60 deg minus 0 deg: V3 + observation-only phase alignment (diagnostic)",
+   "recorded_db": 0.5114299647660161,
+   "subset_db": 0.4963714139681876,
+   "se_db": 0.0987096842753714,
+   "dev_db": -0.015058550797828474,
+   "ok": true
+  }
+ ],
+ "subset_macro_db": {
+  "deployed": -22.222185513054843,
+  "ls": -11.718904046512336,
+  "n": 576
+ },
+ "seconds_total": 92.3,
+ "verdict": "PASS"
+}

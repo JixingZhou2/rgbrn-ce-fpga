@@ -1,0 +1,3020 @@
+{
+ "schema": "jtag_axi_golden_provenance_v1",
+ "generator": "verification/jtag_axi_20261121/golden/provenance_check.py",
+ "workspace": "<WS>",
+ "inputs": {
+  "campaign": "<WS>/verification/rtl_per_tgnb_20261119_0157",
+  "v3_simulation": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation",
+  "current_tree": "<WS>/openwifi-hw-cf2r2"
+ },
+ "verdicts": {
+  "campaign_cf_core_rtl_equals_current_channel_first_rtl": true,
+  "campaign_cf_core_rtl_equals_v3_snapshot": true,
+  "campaign_receiver_rtl_equals_current_openofdm_rx_verilog": true,
+  "campaign_board_harness_byte_identical_to_current": true,
+  "campaign_param_words_equal_v3_export": true,
+  "campaign_param_byte_difference_is_only_header_timestamp": true,
+  "current_ip_repo_params_are_v3": false,
+  "stimuli_byte_identical": true
+ },
+ "required_verdicts_ok": true,
+ "overall_verdict": "PROVEN",
+ "checks": {
+  "cf_core_rtl_vs_current": {
+   "left": "campaign cf_snapshot",
+   "right": "current channel_first/rtl",
+   "left_root": "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl",
+   "right_root": "<WS>/openwifi-hw-cf2r2/channel_first/rtl",
+   "files": {
+    "arithmetic/ce_bnn_layers.sv": {
+     "sha256": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "arithmetic/ce_bnn_prepost.sv": {
+     "sha256": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "arithmetic/ce_core_rtl_defs.vh": {
+     "kind": "parameter_path_define_only",
+     "functional_identical": true,
+     "first_diff": {
+      "line": 20,
+      "left": "    `define CE_PARAM_DIR \"<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/\"",
+      "right": "    `define CE_PARAM_DIR \"../../../verilog/bnn_params/\""
+     },
+     "left_path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/arithmetic/ce_core_rtl_defs.vh",
+     "right_path": "<WS>/openwifi-hw-cf2r2/channel_first/rtl/arithmetic/ce_core_rtl_defs.vh",
+     "left_sha256": "0edf78aaf57a8bf6103c8c155725a0e5e32b2ca52e17788923b55046c9cba279",
+     "right_sha256": "86908b686d3c8dbb18b32cc40d98ca0a50bc7fc6922967df53ca21c415e3d7b5"
+    },
+    "arithmetic/ce_snr_pc.sv": {
+     "sha256": "98c571d66f238d3c7e190c8713b3979a8929dc7edea7e1fd760cced2c851e8f1",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "ce_cf_accelerator.sv": {
+     "sha256": "d03bac477b495a3f055f7ffdf1377291d86531dce2d6966f709cbfc9709a1612",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "ce_cf_stream.sv": {
+     "sha256": "33b833e47d8fadf784d8d89d6b9917c6ff79b154940c15c6bd386d2e04dbdd04",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "cf_backend.sv": {
+     "sha256": "e6da2ce10ac48761312c32836fd085a92452df69bd48f595af5a0e376d2b0770",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "cf_binary_pe.sv": {
+     "sha256": "169fc8312cc8921b1396395ff25f4933cce395cb5b476cb67af8acacc82dac3d",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "cf_block_shared.sv": {
+     "sha256": "a94fa0ede764d3caf0114ee97b81c38ab2a2ea76cf5875fc427ed2bd678e1da9",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "cf_bram.sv": {
+     "sha256": "52a0021bbca66b3d2cda3894b575b5e26d488377ee27e331799b036265025bc1",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "cf_frontend.sv": {
+     "sha256": "d1cb1cb5cfadfc27eedcbdc200fff1926df737896750df3756a5ee4771b5700a",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "cf_map.sv": {
+     "sha256": "517ca061bd7d3dcb319f5c2d19953123c5cc9512ee3dbeaa2b8dd69ef341b628",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "cf_map_spatial.sv": {
+     "sha256": "23773e7101dec2d171d2e04fee6865aad5dde038e6dd61d8f504e7a98fe91b9b",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "cf_pkg.sv": {
+     "sha256": "c275b6a6cb8bf434dca05a96a1be14b596ba0919e3f3454d96ae4ecb211ecdc7",
+     "kind": "identical",
+     "functional_identical": true
+    }
+   },
+   "identical": [
+    "arithmetic/ce_bnn_layers.sv",
+    "arithmetic/ce_bnn_prepost.sv",
+    "arithmetic/ce_snr_pc.sv",
+    "ce_cf_accelerator.sv",
+    "ce_cf_stream.sv",
+    "cf_backend.sv",
+    "cf_binary_pe.sv",
+    "cf_block_shared.sv",
+    "cf_bram.sv",
+    "cf_frontend.sv",
+    "cf_map.sv",
+    "cf_map_spatial.sv",
+    "cf_pkg.sv"
+   ],
+   "different": {
+    "arithmetic/ce_core_rtl_defs.vh": {
+     "kind": "parameter_path_define_only",
+     "functional_identical": true,
+     "first_diff": {
+      "line": 20,
+      "left": "    `define CE_PARAM_DIR \"<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/\"",
+      "right": "    `define CE_PARAM_DIR \"../../../verilog/bnn_params/\""
+     },
+     "left_path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/arithmetic/ce_core_rtl_defs.vh",
+     "right_path": "<WS>/openwifi-hw-cf2r2/channel_first/rtl/arithmetic/ce_core_rtl_defs.vh",
+     "left_sha256": "0edf78aaf57a8bf6103c8c155725a0e5e32b2ca52e17788923b55046c9cba279",
+     "right_sha256": "86908b686d3c8dbb18b32cc40d98ca0a50bc7fc6922967df53ca21c415e3d7b5"
+    }
+   },
+   "left_only": [],
+   "right_only": [
+    "cf_block.sv"
+   ],
+   "count": {
+    "total": 14,
+    "identical": 13,
+    "different": 1,
+    "functional_differences": 0
+   },
+   "functional_differences": [],
+   "verdict": "IDENTICAL_MODULO_NONFUNCTIONAL"
+  },
+  "cf_core_rtl_vs_v3": {
+   "left": "campaign cf_snapshot",
+   "right": "V3 simulation snapshot",
+   "left_root": "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl",
+   "right_root": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl",
+   "files": {
+    "arithmetic/ce_bnn_layers.sv": {
+     "sha256": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "arithmetic/ce_bnn_prepost.sv": {
+     "sha256": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "arithmetic/ce_core_rtl_defs.vh": {
+     "kind": "parameter_path_define_only",
+     "functional_identical": true,
+     "first_diff": {
+      "line": 20,
+      "left": "    `define CE_PARAM_DIR \"<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/\"",
+      "right": "    `define CE_PARAM_DIR \"<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/\""
+     },
+     "left_path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/arithmetic/ce_core_rtl_defs.vh",
+     "right_path": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/arithmetic/ce_core_rtl_defs.vh",
+     "left_sha256": "0edf78aaf57a8bf6103c8c155725a0e5e32b2ca52e17788923b55046c9cba279",
+     "right_sha256": "032c21e4c57af6655604c642e4051da70f6daa416bd10bddea4e52d4b26a3038"
+    },
+    "arithmetic/ce_snr_pc.sv": {
+     "sha256": "98c571d66f238d3c7e190c8713b3979a8929dc7edea7e1fd760cced2c851e8f1",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "ce_cf_accelerator.sv": {
+     "sha256": "d03bac477b495a3f055f7ffdf1377291d86531dce2d6966f709cbfc9709a1612",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "ce_cf_stream.sv": {
+     "sha256": "33b833e47d8fadf784d8d89d6b9917c6ff79b154940c15c6bd386d2e04dbdd04",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "cf_backend.sv": {
+     "sha256": "e6da2ce10ac48761312c32836fd085a92452df69bd48f595af5a0e376d2b0770",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "cf_binary_pe.sv": {
+     "sha256": "169fc8312cc8921b1396395ff25f4933cce395cb5b476cb67af8acacc82dac3d",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "cf_block_shared.sv": {
+     "sha256": "a94fa0ede764d3caf0114ee97b81c38ab2a2ea76cf5875fc427ed2bd678e1da9",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "cf_bram.sv": {
+     "sha256": "52a0021bbca66b3d2cda3894b575b5e26d488377ee27e331799b036265025bc1",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "cf_frontend.sv": {
+     "sha256": "d1cb1cb5cfadfc27eedcbdc200fff1926df737896750df3756a5ee4771b5700a",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "cf_map.sv": {
+     "sha256": "517ca061bd7d3dcb319f5c2d19953123c5cc9512ee3dbeaa2b8dd69ef341b628",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "cf_map_spatial.sv": {
+     "sha256": "23773e7101dec2d171d2e04fee6865aad5dde038e6dd61d8f504e7a98fe91b9b",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "cf_pkg.sv": {
+     "sha256": "c275b6a6cb8bf434dca05a96a1be14b596ba0919e3f3454d96ae4ecb211ecdc7",
+     "kind": "identical",
+     "functional_identical": true
+    }
+   },
+   "identical": [
+    "arithmetic/ce_bnn_layers.sv",
+    "arithmetic/ce_bnn_prepost.sv",
+    "arithmetic/ce_snr_pc.sv",
+    "ce_cf_accelerator.sv",
+    "ce_cf_stream.sv",
+    "cf_backend.sv",
+    "cf_binary_pe.sv",
+    "cf_block_shared.sv",
+    "cf_bram.sv",
+    "cf_frontend.sv",
+    "cf_map.sv",
+    "cf_map_spatial.sv",
+    "cf_pkg.sv"
+   ],
+   "different": {
+    "arithmetic/ce_core_rtl_defs.vh": {
+     "kind": "parameter_path_define_only",
+     "functional_identical": true,
+     "first_diff": {
+      "line": 20,
+      "left": "    `define CE_PARAM_DIR \"<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/\"",
+      "right": "    `define CE_PARAM_DIR \"<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/\""
+     },
+     "left_path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/arithmetic/ce_core_rtl_defs.vh",
+     "right_path": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/arithmetic/ce_core_rtl_defs.vh",
+     "left_sha256": "0edf78aaf57a8bf6103c8c155725a0e5e32b2ca52e17788923b55046c9cba279",
+     "right_sha256": "032c21e4c57af6655604c642e4051da70f6daa416bd10bddea4e52d4b26a3038"
+    }
+   },
+   "left_only": [],
+   "right_only": [],
+   "count": {
+    "total": 14,
+    "identical": 13,
+    "different": 1,
+    "functional_differences": 0
+   },
+   "functional_differences": [],
+   "verdict": "IDENTICAL_MODULO_NONFUNCTIONAL"
+  },
+  "cf_extra_files_current_only": {
+   "cf_block.sv": {
+    "path": "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_block.sv",
+    "sha256": "7c4d6bcaafaf31e2dd577b9c2c68957a434689f5ae7731fe8b70dd2c8653ce97",
+    "present_in_campaign_or_v3": false,
+    "instantiated_in_current_rtl": false,
+    "instantiations": [],
+    "note": "unused alternative block module; the two-lane grouped profile instantiates cf_block_shared (see ce_cf_accelerator.sv)"
+   }
+  },
+  "receiver_rtl_vs_current": {
+   "left": "campaign receiver snapshot",
+   "right": "current ip/openofdm_rx/verilog",
+   "left_root": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog",
+   "right_root": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog",
+   "files": {
+    "bits_to_bytes.v": {
+     "sha256": "496f483c65613bbc398b82bd68aadaab7a72477c28a4d3f5dd32d233085d3dfe",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "calc_mean.v": {
+     "sha256": "e67b5027d8f2a2b0b7ced4b6084c7fda5016b30a1c48e40f3d04aa9ee6eca49b",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "ce_bnn_layers.v": {
+     "sha256": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "ce_bnn_pe.v": {
+     "sha256": "9c2e02a7022d9b90296c5d01fcc68be51e7cd30dc671c10d749a76ddd2c5eb50",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "ce_bnn_prepost.v": {
+     "sha256": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "ce_core_bhv.sv": {
+     "sha256": "9a06d01ea05360d4dfeeea162812ca07858e31e6f047bdd86504be1c989a8172",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "ce_core_cf_adapter.sv": {
+     "sha256": "b0ed1cee8618896599d0e391dfc890b5d2ca8b25038de533acd9d717aff44001",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "ce_core_dpi.sv": {
+     "sha256": "db90706db1008085bdc25a15bc055acc897ab1c3b4cdca60df005b6b6ff4537b",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "ce_core_rtl.v": {
+     "sha256": "271276f9d14ce2608c6f97758198f4e9bf9f1bc1e5cd0f822cd1ff8bd5e62494",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "ce_core_rtl_defs.vh": {
+     "kind": "parameter_path_define_only",
+     "functional_identical": true,
+     "first_diff": {
+      "line": 20,
+      "left": "    `define CE_PARAM_DIR \"<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/\"",
+      "right": "    `define CE_PARAM_DIR \"../../../verilog/bnn_params/\""
+     },
+     "left_path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_rtl_defs.vh",
+     "right_path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_rtl_defs.vh",
+     "left_sha256": "e35b24092618ded55d72db1700eaec49b567813f52f381543edabff99b09ec6b",
+     "right_sha256": "86908b686d3c8dbb18b32cc40d98ca0a50bc7fc6922967df53ca21c415e3d7b5"
+    },
+    "ce_core_trace.vh": {
+     "sha256": "7ab7d41c7951f5f6f0629fb33ba25865a00a8246765a406a278b12acc7eff7ac",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "ce_snr_pc.v": {
+     "sha256": "c3379d08a38261a70918f85e129dd3b380145c3d7423e9a86061a9ab56f68a9f",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "chan_est.v": {
+     "sha256": "017f008c6591ad3794df45a4d824e6097fff598c0737486135c6075f8a5f3916",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "common_defs.v": {
+     "sha256": "4b295c36d99ca395583feaea6b40f81f56a2ca645f3c7778881e0370aba4abde",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "common_params.v": {
+     "sha256": "7c4d7f17bf76802888f94ce7d70898729766ec6c2f7342f7e21e1e6205fd8712",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "complex_mult.v": {
+     "sha256": "fe41dbdca2a6b56f60594362c77623bc417463dc6838b447ba6464ec51586d33",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "complex_to_mag.v": {
+     "sha256": "65e2120c7cc6f20487d5ee58af83d8817b5819f14ed3f6c01e97811bdf607c36",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "complex_to_mag_sq.v": {
+     "sha256": "042985a28bba69001a318b7cf9cc51719ded4dd6856aa7f266aa788c3d84abe5",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "cosim_defs.v": {
+     "kind": "comment_only",
+     "functional_identical": true,
+     "first_diff": {
+      "line": 1,
+      "left": "`ifndef COSIM_DEFS_V",
+      "right": "// cosim_defs.v variant i2m2 (claude_work\\rtlbnn\\cfg): IMPL 2, MODE 2, LAT 130"
+     },
+     "left_path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/cosim_defs.v",
+     "right_path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/cosim_defs.v",
+     "left_sha256": "bc7dcfa82836fb6b05617d6a73d76f3ea4a27037b93ff3b205bd22d3d57b0f56",
+     "right_sha256": "6db74eb85a853cc10d4fe4f90ad057393a04b6c7451639c0b9063ff09fa3e281"
+    },
+    "crc32.v": {
+     "sha256": "2901e4c8f40077cdaf20bbe6e96e63cccb6129ec54154f5038f15f7c65d573fe",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "deinterleave.v": {
+     "sha256": "c2ff313a0f57ea7d2738f7bdb2cb2b6a0d89e6544b9a9e73f078eccdf7e52e27",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "delayT.v": {
+     "sha256": "d15ae5131af2d04db612e7b6df0a450d255785a2eb281ac3a01d23f3614ffb8b",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "demodulate.v": {
+     "sha256": "aa2d1aa9cedb3e8cb5df2a262eb3643fd0602b7715e63fae4a090104c96de642",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "descramble.v": {
+     "sha256": "d10b830a3d903a7e866ccb62161644e9b4da5f0fbd92dd83a537a79c43812baf",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "divider.v": {
+     "sha256": "ee3e7ba3119288615498e14c0cd86e06b5d22e72b61d83b2b0799056133464ff",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "dot11.v": {
+     "sha256": "8dd7bf26db03fe41f9bcf3dbf3fc10267aaf3618f941741a67f712c287ee22ba",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "dot11_setting_agent.v": {
+     "sha256": "1fc186aab1a6bc37594194ee80f6eee13a07fb2e12551a9e655ef0c3d50c3a36",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "dot11_side_ch_tb.v": {
+     "sha256": "ebf29f00ce93110a84e521613fd5eba225fc6c5a9d1e3f3e8e5cfb295b7e7504",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "dot11_tb.v": {
+     "kind": "testbench_only",
+     "functional_identical": true,
+     "first_diff": {
+      "line": 363,
+      "left": "    // TB_NORMAL_FINISH_HOOK: private event END at the actual input boundary.",
+      "right": "    // TB_NORMAL_FINISH_HOOK"
+     },
+     "note": "campaign copy adds the MODEL_RECORD_PROBE_V1 record probe; testbench file, not part of the synthesized DUT",
+     "left_path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dot11_tb.v",
+     "right_path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dot11_tb.v",
+     "left_sha256": "af543481218836ef27c54ba40bdace513d6bfb293d041ecdfd1e0ca6a7ba0a13",
+     "right_sha256": "1103b23ae2474a4a46930d029c0511874d89130d80e3d348fba202eddf24adfe"
+    },
+    "dpram.v": {
+     "sha256": "cc7b06a9827e61c85bee720683c340c8c531b9ea90c394d16a040b505159ffce",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "equalizer.v": {
+     "sha256": "0dc6cbee2898f7482a37cdea482bf44eebf019da156050c14634610d9a4cd749",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "fifo_sample_delay.v": {
+     "sha256": "a8d084a073c2d127d20fffb0a228779c3af7c10052d47bf689beaac02eba0725",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "ht_sig_crc.v": {
+     "sha256": "62db3b7fb1b4b12bf18f076941beddf06bb167540c70acced2d78a01a4de3984",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "intf_64bit.v": {
+     "sha256": "e22c352a842d8fc632265c1fe30d49248f0021bc16f6e56d2db32e06f0c0bf20",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "mv_avg.v": {
+     "sha256": "432e89529898b21cb4a45f6eba27ee674a82cda4b82c28cb4cbaed7bfe36f5c8",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "mv_avg_dual_ch.v": {
+     "sha256": "60b39ff7b170c8eb4e5928017bc56ac088bb2369613c4d770f2dc7b9ea2fa6da",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "ofdm_decoder.v": {
+     "sha256": "e06cd653bf47e775bcc752c14d8c153b2eccca8e9c4557131a6680bd5405ea9a",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "openofdm_rx.v": {
+     "sha256": "051a5f9fd3f1fbd3cc2e419ce39b3239cc101be71d6b19bbad087c616fea1f9a",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "openofdm_rx_git_rev.v": {
+     "sha256": "8d41d75c928c28ffe07c2f2b3d57b2f9bc3c3b81856581649967cd5d0b5cb7eb",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "openofdm_rx_pre_def.v": {
+     "kind": "testbench_input_path_define_only",
+     "functional_identical": true,
+     "first_diff": {
+      "line": 4,
+      "left": "`define SAMPLE_FILE \"board_stim.txt\"",
+      "right": "`define SAMPLE_FILE \"../../../../../testing_inputs/simulated/ber_stimulus.txt\""
+     },
+     "left_path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/openofdm_rx_pre_def.v",
+     "right_path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/openofdm_rx_pre_def.v",
+     "left_sha256": "0facfa82acbd5c601ff17e4b3597eda11436087050b5c0e9a1acfaf606b6c397",
+     "right_sha256": "f26fe9ad22e4ba1e253415bed96751d693fbeee84e5a42cabe55b10372e8b0b3"
+    },
+    "openofdm_rx_s_axi.v": {
+     "sha256": "ed0a696125a708702978a8dd0579cf1ae6e79f1dd0413f5e4503bd9b086f11b5",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "phase.v": {
+     "sha256": "13d275cb6aae10cce1a12512b28eb22a3e054f87debd9983b57ba1366a8848c4",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "phy_len_calculation.v": {
+     "sha256": "b36593be7ebbfa6431dc472d7c17434a711af5152aa670e143ea2b74a347045f",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "power_trigger.v": {
+     "sha256": "245161393152959729bdeca7afcb48974405fd0172362cf49ef0223bfdc104eb",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "rand_gen.v": {
+     "sha256": "ecc2b8d803c8475cc701581e2bec7b72115a73471baac4adf6aaa63230345a61",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "rand_gen_tb.v": {
+     "sha256": "a4809e6c28c0b6f9d38b98b41f92e8f8fce9330baae0657dc80de80974b37ce4",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "rate_to_idx.v": {
+     "sha256": "70efa14b0f8e3b3253f5d46411b1dcd47dc214ce2ef56dcff361e9d280488659",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "rot_after_fft.v": {
+     "sha256": "d82b91477335c91c000fcc7cd2eee2eefd5bac51385591c55d90fd7230089608",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "rotate.v": {
+     "sha256": "88c5696b8410079c8a2816df7118eddaa09bab27939b9e0d7adcc6bd2c77cc1d",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "running_sum.v": {
+     "sha256": "2ea9f92401abc090a4e3daf16e564c1a83dbda75701e5c1bf70db1452e2e907e",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "running_sum_dual_ch.v": {
+     "sha256": "29fc872faa8fd3ca4052d1232f5301186c6931a13f235186fda61d0d1b95ffa4",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "signal_watchdog.v": {
+     "sha256": "61faac638bbeb8484a5355474d592813c48ef3e497ac6c3d42e2a33a1d49cd24",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "stage_mult.v": {
+     "sha256": "e66842d3466848832681002850608795df454ed42678fbe4692a7a7f16134697",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "sync_long.v": {
+     "sha256": "4ed48ee4d58ab4051bcb8de039790f300debc6ec371921caf884df39fdea17f9",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "sync_short.v": {
+     "sha256": "8cebfecfdb1048e58cab4175398377c03bb84c27cc55f1277b83838bb7b42f73",
+     "kind": "identical",
+     "functional_identical": true
+    },
+    "viterbi.v": {
+     "sha256": "c342a8cba3b5beea692d09f0541fee781856b81b1a6a7c0c85821970400da479",
+     "kind": "identical",
+     "functional_identical": true
+    }
+   },
+   "identical": [
+    "bits_to_bytes.v",
+    "calc_mean.v",
+    "ce_bnn_layers.v",
+    "ce_bnn_pe.v",
+    "ce_bnn_prepost.v",
+    "ce_core_bhv.sv",
+    "ce_core_cf_adapter.sv",
+    "ce_core_dpi.sv",
+    "ce_core_rtl.v",
+    "ce_core_trace.vh",
+    "ce_snr_pc.v",
+    "chan_est.v",
+    "common_defs.v",
+    "common_params.v",
+    "complex_mult.v",
+    "complex_to_mag.v",
+    "complex_to_mag_sq.v",
+    "crc32.v",
+    "deinterleave.v",
+    "delayT.v",
+    "demodulate.v",
+    "descramble.v",
+    "divider.v",
+    "dot11.v",
+    "dot11_setting_agent.v",
+    "dot11_side_ch_tb.v",
+    "dpram.v",
+    "equalizer.v",
+    "fifo_sample_delay.v",
+    "ht_sig_crc.v",
+    "intf_64bit.v",
+    "mv_avg.v",
+    "mv_avg_dual_ch.v",
+    "ofdm_decoder.v",
+    "openofdm_rx.v",
+    "openofdm_rx_git_rev.v",
+    "openofdm_rx_s_axi.v",
+    "phase.v",
+    "phy_len_calculation.v",
+    "power_trigger.v",
+    "rand_gen.v",
+    "rand_gen_tb.v",
+    "rate_to_idx.v",
+    "rot_after_fft.v",
+    "rotate.v",
+    "running_sum.v",
+    "running_sum_dual_ch.v",
+    "signal_watchdog.v",
+    "stage_mult.v",
+    "sync_long.v",
+    "sync_short.v",
+    "viterbi.v"
+   ],
+   "different": {
+    "ce_core_rtl_defs.vh": {
+     "kind": "parameter_path_define_only",
+     "functional_identical": true,
+     "first_diff": {
+      "line": 20,
+      "left": "    `define CE_PARAM_DIR \"<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/\"",
+      "right": "    `define CE_PARAM_DIR \"../../../verilog/bnn_params/\""
+     },
+     "left_path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_rtl_defs.vh",
+     "right_path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_rtl_defs.vh",
+     "left_sha256": "e35b24092618ded55d72db1700eaec49b567813f52f381543edabff99b09ec6b",
+     "right_sha256": "86908b686d3c8dbb18b32cc40d98ca0a50bc7fc6922967df53ca21c415e3d7b5"
+    },
+    "cosim_defs.v": {
+     "kind": "comment_only",
+     "functional_identical": true,
+     "first_diff": {
+      "line": 1,
+      "left": "`ifndef COSIM_DEFS_V",
+      "right": "// cosim_defs.v variant i2m2 (claude_work\\rtlbnn\\cfg): IMPL 2, MODE 2, LAT 130"
+     },
+     "left_path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/cosim_defs.v",
+     "right_path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/cosim_defs.v",
+     "left_sha256": "bc7dcfa82836fb6b05617d6a73d76f3ea4a27037b93ff3b205bd22d3d57b0f56",
+     "right_sha256": "6db74eb85a853cc10d4fe4f90ad057393a04b6c7451639c0b9063ff09fa3e281"
+    },
+    "dot11_tb.v": {
+     "kind": "testbench_only",
+     "functional_identical": true,
+     "first_diff": {
+      "line": 363,
+      "left": "    // TB_NORMAL_FINISH_HOOK: private event END at the actual input boundary.",
+      "right": "    // TB_NORMAL_FINISH_HOOK"
+     },
+     "note": "campaign copy adds the MODEL_RECORD_PROBE_V1 record probe; testbench file, not part of the synthesized DUT",
+     "left_path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dot11_tb.v",
+     "right_path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dot11_tb.v",
+     "left_sha256": "af543481218836ef27c54ba40bdace513d6bfb293d041ecdfd1e0ca6a7ba0a13",
+     "right_sha256": "1103b23ae2474a4a46930d029c0511874d89130d80e3d348fba202eddf24adfe"
+    },
+    "openofdm_rx_pre_def.v": {
+     "kind": "testbench_input_path_define_only",
+     "functional_identical": true,
+     "first_diff": {
+      "line": 4,
+      "left": "`define SAMPLE_FILE \"board_stim.txt\"",
+      "right": "`define SAMPLE_FILE \"../../../../../testing_inputs/simulated/ber_stimulus.txt\""
+     },
+     "left_path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/openofdm_rx_pre_def.v",
+     "right_path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/openofdm_rx_pre_def.v",
+     "left_sha256": "0facfa82acbd5c601ff17e4b3597eda11436087050b5c0e9a1acfaf606b6c397",
+     "right_sha256": "f26fe9ad22e4ba1e253415bed96751d693fbeee84e5a42cabe55b10372e8b0b3"
+    }
+   },
+   "left_only": [],
+   "right_only": [],
+   "count": {
+    "total": 56,
+    "identical": 52,
+    "different": 4,
+    "functional_differences": 0
+   },
+   "functional_differences": [],
+   "verdict": "IDENTICAL_MODULO_NONFUNCTIONAL"
+  },
+  "board_harness": {
+   "sim_tb_system.sv": {
+    "left": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/board_zcu102/sim/tb_system.sv",
+    "right": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/board_zcu102/sim/tb_system.sv",
+    "left_sha256": "71cb24779b73ab59849309748f2676a71899c106a0dcb8458d05f46a279f938d",
+    "right_sha256": "71cb24779b73ab59849309748f2676a71899c106a0dcb8458d05f46a279f938d",
+    "byte_identical": true
+   },
+   "ofdm_rx_dma_bridge.v": {
+    "left": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/board_zcu102/ofdm_rx_dma_bridge.v",
+    "right": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/board_zcu102/ofdm_rx_dma_bridge.v",
+    "left_sha256": "8e7667cf23bc00ec3f071162e2024d75e51ea6daba79db3f2a73522b2dd2eea5",
+    "right_sha256": "8e7667cf23bc00ec3f071162e2024d75e51ea6daba79db3f2a73522b2dd2eea5",
+    "byte_identical": true
+   }
+  },
+  "parameters_numeric": {
+   "layout": {
+    "bnn_weights.mem": [
+     2688,
+     64
+    ],
+    "bnn_rsign.mem": [
+     896,
+     16
+    ],
+    "bnn_rprelu.mem": [
+     896,
+     48
+    ],
+    "bnn_affine.mem": [
+     960,
+     36
+    ],
+    "bnn_fp_layers.mem": [
+     2008,
+     16
+    ],
+    "bnn_snr.mem": [
+     128,
+     60
+    ]
+   },
+   "groups": {
+    "campaign_model": {
+     "bnn_weights.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_weights.mem",
+      "present": true,
+      "sha256": "b6cd1fcc7a512e21235ba6a537d785a9fdb6eb15283be141287451a886b2dcfb",
+      "words": 2688,
+      "layout_ok": true
+     },
+     "bnn_rsign.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_rsign.mem",
+      "present": true,
+      "sha256": "294e12a65e9cedbc82f129f888379c89c9facf7c63fa07457f231a39de365b34",
+      "words": 896,
+      "layout_ok": true
+     },
+     "bnn_rprelu.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_rprelu.mem",
+      "present": true,
+      "sha256": "25ca8db482f80b570610515611237774997d9ebd71cf364712c6d5e775d8aedc",
+      "words": 896,
+      "layout_ok": true
+     },
+     "bnn_affine.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_affine.mem",
+      "present": true,
+      "sha256": "1f2d27391994c00b90ad52d3154717b7fe4fae9a9da9d9b586003423bc964612",
+      "words": 960,
+      "layout_ok": true
+     },
+     "bnn_fp_layers.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_fp_layers.mem",
+      "present": true,
+      "sha256": "c4e2769df69a0a28efc1add1b0e073906563df9db01f42203d493cb7cf30807e",
+      "words": 2008,
+      "layout_ok": true
+     },
+     "bnn_snr.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_snr.mem",
+      "present": true,
+      "sha256": "02fce4e5154c80ba04bc5fd5dfd6c5990f45284afcc7cc3b3988b8aaf01a2ea5",
+      "words": 128,
+      "layout_ok": true
+     }
+    },
+    "campaign_cf_snapshot": {
+     "bnn_weights.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_weights.mem",
+      "present": true,
+      "sha256": "b6cd1fcc7a512e21235ba6a537d785a9fdb6eb15283be141287451a886b2dcfb",
+      "words": 2688,
+      "layout_ok": true
+     },
+     "bnn_rsign.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_rsign.mem",
+      "present": true,
+      "sha256": "294e12a65e9cedbc82f129f888379c89c9facf7c63fa07457f231a39de365b34",
+      "words": 896,
+      "layout_ok": true
+     },
+     "bnn_rprelu.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_rprelu.mem",
+      "present": true,
+      "sha256": "25ca8db482f80b570610515611237774997d9ebd71cf364712c6d5e775d8aedc",
+      "words": 896,
+      "layout_ok": true
+     },
+     "bnn_affine.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_affine.mem",
+      "present": true,
+      "sha256": "1f2d27391994c00b90ad52d3154717b7fe4fae9a9da9d9b586003423bc964612",
+      "words": 960,
+      "layout_ok": true
+     },
+     "bnn_fp_layers.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_fp_layers.mem",
+      "present": true,
+      "sha256": "c4e2769df69a0a28efc1add1b0e073906563df9db01f42203d493cb7cf30807e",
+      "words": 2008,
+      "layout_ok": true
+     },
+     "bnn_snr.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_snr.mem",
+      "present": true,
+      "sha256": "02fce4e5154c80ba04bc5fd5dfd6c5990f45284afcc7cc3b3988b8aaf01a2ea5",
+      "words": 128,
+      "layout_ok": true
+     }
+    },
+    "campaign_source_bnn_params": {
+     "bnn_weights.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_weights.mem",
+      "present": true,
+      "sha256": "b6cd1fcc7a512e21235ba6a537d785a9fdb6eb15283be141287451a886b2dcfb",
+      "words": 2688,
+      "layout_ok": true
+     },
+     "bnn_rsign.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_rsign.mem",
+      "present": true,
+      "sha256": "294e12a65e9cedbc82f129f888379c89c9facf7c63fa07457f231a39de365b34",
+      "words": 896,
+      "layout_ok": true
+     },
+     "bnn_rprelu.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_rprelu.mem",
+      "present": true,
+      "sha256": "25ca8db482f80b570610515611237774997d9ebd71cf364712c6d5e775d8aedc",
+      "words": 896,
+      "layout_ok": true
+     },
+     "bnn_affine.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_affine.mem",
+      "present": true,
+      "sha256": "1f2d27391994c00b90ad52d3154717b7fe4fae9a9da9d9b586003423bc964612",
+      "words": 960,
+      "layout_ok": true
+     },
+     "bnn_fp_layers.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_fp_layers.mem",
+      "present": true,
+      "sha256": "c4e2769df69a0a28efc1add1b0e073906563df9db01f42203d493cb7cf30807e",
+      "words": 2008,
+      "layout_ok": true
+     },
+     "bnn_snr.mem": {
+      "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_snr.mem",
+      "present": true,
+      "sha256": "02fce4e5154c80ba04bc5fd5dfd6c5990f45284afcc7cc3b3988b8aaf01a2ea5",
+      "words": 128,
+      "layout_ok": true
+     }
+    },
+    "v3_export_model": {
+     "bnn_weights.mem": {
+      "path": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_weights.mem",
+      "present": true,
+      "sha256": "7d33cfdf768f80b541020d4eccb3bb4d5460a887b10d22e0e438ecde033c94ff",
+      "words": 2688,
+      "layout_ok": true
+     },
+     "bnn_rsign.mem": {
+      "path": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_rsign.mem",
+      "present": true,
+      "sha256": "de4b2fd14d7e297f2e5063dd8eb47c56939c09c7af06750510c6eb937e58f229",
+      "words": 896,
+      "layout_ok": true
+     },
+     "bnn_rprelu.mem": {
+      "path": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_rprelu.mem",
+      "present": true,
+      "sha256": "c5166117f01fcb4c8d83e7df8c5c149dfabf49613f7b7e0abd211fb68013af21",
+      "words": 896,
+      "layout_ok": true
+     },
+     "bnn_affine.mem": {
+      "path": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_affine.mem",
+      "present": true,
+      "sha256": "627ab98644b41e70d40b1b21f878a2c6599f0038d372a611b9456ea5e980b0c5",
+      "words": 960,
+      "layout_ok": true
+     },
+     "bnn_fp_layers.mem": {
+      "path": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_fp_layers.mem",
+      "present": true,
+      "sha256": "20615523e43656bbd78e14cce5d48c5269ba1861b8c7f75f385d7c4b6d0041d0",
+      "words": 2008,
+      "layout_ok": true
+     },
+     "bnn_snr.mem": {
+      "path": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_snr.mem",
+      "present": true,
+      "sha256": "dc93e46b4809c32f96a8231d3b8b8d850846f2f211f062d08d2424dc0f198e9f",
+      "words": 128,
+      "layout_ok": true
+     }
+    },
+    "v3_export_source": {
+     "bnn_weights.mem": {
+      "path": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_weights.mem",
+      "present": true,
+      "sha256": "7d33cfdf768f80b541020d4eccb3bb4d5460a887b10d22e0e438ecde033c94ff",
+      "words": 2688,
+      "layout_ok": true
+     },
+     "bnn_rsign.mem": {
+      "path": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_rsign.mem",
+      "present": true,
+      "sha256": "de4b2fd14d7e297f2e5063dd8eb47c56939c09c7af06750510c6eb937e58f229",
+      "words": 896,
+      "layout_ok": true
+     },
+     "bnn_rprelu.mem": {
+      "path": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_rprelu.mem",
+      "present": true,
+      "sha256": "c5166117f01fcb4c8d83e7df8c5c149dfabf49613f7b7e0abd211fb68013af21",
+      "words": 896,
+      "layout_ok": true
+     },
+     "bnn_affine.mem": {
+      "path": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_affine.mem",
+      "present": true,
+      "sha256": "627ab98644b41e70d40b1b21f878a2c6599f0038d372a611b9456ea5e980b0c5",
+      "words": 960,
+      "layout_ok": true
+     },
+     "bnn_fp_layers.mem": {
+      "path": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_fp_layers.mem",
+      "present": true,
+      "sha256": "20615523e43656bbd78e14cce5d48c5269ba1861b8c7f75f385d7c4b6d0041d0",
+      "words": 2008,
+      "layout_ok": true
+     },
+     "bnn_snr.mem": {
+      "path": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_snr.mem",
+      "present": true,
+      "sha256": "dc93e46b4809c32f96a8231d3b8b8d850846f2f211f062d08d2424dc0f198e9f",
+      "words": 128,
+      "layout_ok": true
+     }
+    },
+    "current_ip_repo": {
+     "bnn_weights.mem": {
+      "path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_weights.mem",
+      "present": true,
+      "sha256": "d7b55bb9585f61aa09bef8ab0c933dd9e242ccad146376ad6d0ea9ba12ad91e8",
+      "words": 2688,
+      "layout_ok": true
+     },
+     "bnn_rsign.mem": {
+      "path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_rsign.mem",
+      "present": true,
+      "sha256": "aaa4f6e3e687ff76eb9c78fe71cb3bc8da884cb7f88a5ad853f9cfb32d939c50",
+      "words": 896,
+      "layout_ok": true
+     },
+     "bnn_rprelu.mem": {
+      "path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_rprelu.mem",
+      "present": true,
+      "sha256": "bc555620d91d553b946282b658598dfea19f219c197006b581728b40393410bd",
+      "words": 896,
+      "layout_ok": true
+     },
+     "bnn_affine.mem": {
+      "path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_affine.mem",
+      "present": true,
+      "sha256": "52014b1076e3e893fb4ac05186a9d35deb84a3f63d01b9fcec8962a1bc0162fc",
+      "words": 960,
+      "layout_ok": true
+     },
+     "bnn_fp_layers.mem": {
+      "path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_fp_layers.mem",
+      "present": true,
+      "sha256": "376e1d018e70b17435d3c4dc6e84b988072736f3b0569b8ef884125eacd0b5cc",
+      "words": 2008,
+      "layout_ok": true
+     },
+     "bnn_snr.mem": {
+      "path": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_snr.mem",
+      "present": true,
+      "sha256": "8464466926b7630c2952683a2c3ec680c5ea0a5b3250e2b2d91e216cfbb20235",
+      "words": 128,
+      "layout_ok": true
+     }
+    }
+   },
+   "comparisons": [
+    {
+     "left": "campaign_model",
+     "right": "v3_export_model",
+     "mems": {
+      "bnn_weights.mem": {
+       "left_words": 2688,
+       "right_words": 2688,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_weights.mem -- checkpoint_b329c62f521a binarized weights, generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_weights.mem -- checkpoint_b329c62f521a binarized weights, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_rsign.mem": {
+       "left_words": 896,
+       "right_words": 896,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_rsign.mem -- checkpoint_b329c62f521a RSign thresholds beta, generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_rsign.mem -- checkpoint_b329c62f521a RSign thresholds beta, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_rprelu.mem": {
+       "left_words": 896,
+       "right_words": 896,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_rprelu.mem -- checkpoint_b329c62f521a RPReLU parameters, generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_rprelu.mem -- checkpoint_b329c62f521a RPReLU parameters, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_affine.mem": {
+       "left_words": 960,
+       "right_words": 960,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_affine.mem -- checkpoint_b329c62f521a per-channel affine after each binary conv (alpha[o] * BN folded) and bn_out, generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_affine.mem -- checkpoint_b329c62f521a per-channel affine after each binary conv (alpha[o] * BN folded) and bn_out, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_fp_layers.mem": {
+       "left_words": 2008,
+       "right_words": 2008,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_fp_layers.mem -- checkpoint_b329c62f521a stem / head (real-valued conv, k=5, circular) and gate, generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_fp_layers.mem -- checkpoint_b329c62f521a stem / head (real-valued conv, k=5, circular) and gate, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_snr.mem": {
+       "left_words": 128,
+       "right_words": 128,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_snr.mem -- checkpoint_b329c62f521a SNR estimator + gate constants of ce_core_rtl.v (ce_snr_pc), generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_snr.mem -- checkpoint_b329c62f521a SNR estimator + gate constants of ce_core_rtl.v (ce_snr_pc), generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      }
+     },
+     "numeric_identical_all_mems": true
+    },
+    {
+     "left": "campaign_cf_snapshot",
+     "right": "v3_export_model",
+     "mems": {
+      "bnn_weights.mem": {
+       "left_words": 2688,
+       "right_words": 2688,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_weights.mem -- checkpoint_b329c62f521a binarized weights, generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_weights.mem -- checkpoint_b329c62f521a binarized weights, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_rsign.mem": {
+       "left_words": 896,
+       "right_words": 896,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_rsign.mem -- checkpoint_b329c62f521a RSign thresholds beta, generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_rsign.mem -- checkpoint_b329c62f521a RSign thresholds beta, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_rprelu.mem": {
+       "left_words": 896,
+       "right_words": 896,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_rprelu.mem -- checkpoint_b329c62f521a RPReLU parameters, generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_rprelu.mem -- checkpoint_b329c62f521a RPReLU parameters, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_affine.mem": {
+       "left_words": 960,
+       "right_words": 960,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_affine.mem -- checkpoint_b329c62f521a per-channel affine after each binary conv (alpha[o] * BN folded) and bn_out, generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_affine.mem -- checkpoint_b329c62f521a per-channel affine after each binary conv (alpha[o] * BN folded) and bn_out, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_fp_layers.mem": {
+       "left_words": 2008,
+       "right_words": 2008,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_fp_layers.mem -- checkpoint_b329c62f521a stem / head (real-valued conv, k=5, circular) and gate, generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_fp_layers.mem -- checkpoint_b329c62f521a stem / head (real-valued conv, k=5, circular) and gate, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_snr.mem": {
+       "left_words": 128,
+       "right_words": 128,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_snr.mem -- checkpoint_b329c62f521a SNR estimator + gate constants of ce_core_rtl.v (ce_snr_pc), generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_snr.mem -- checkpoint_b329c62f521a SNR estimator + gate constants of ce_core_rtl.v (ce_snr_pc), generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      }
+     },
+     "numeric_identical_all_mems": true
+    },
+    {
+     "left": "campaign_source_bnn_params",
+     "right": "v3_export_model",
+     "mems": {
+      "bnn_weights.mem": {
+       "left_words": 2688,
+       "right_words": 2688,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_weights.mem -- checkpoint_b329c62f521a binarized weights, generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_weights.mem -- checkpoint_b329c62f521a binarized weights, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_rsign.mem": {
+       "left_words": 896,
+       "right_words": 896,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_rsign.mem -- checkpoint_b329c62f521a RSign thresholds beta, generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_rsign.mem -- checkpoint_b329c62f521a RSign thresholds beta, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_rprelu.mem": {
+       "left_words": 896,
+       "right_words": 896,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_rprelu.mem -- checkpoint_b329c62f521a RPReLU parameters, generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_rprelu.mem -- checkpoint_b329c62f521a RPReLU parameters, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_affine.mem": {
+       "left_words": 960,
+       "right_words": 960,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_affine.mem -- checkpoint_b329c62f521a per-channel affine after each binary conv (alpha[o] * BN folded) and bn_out, generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_affine.mem -- checkpoint_b329c62f521a per-channel affine after each binary conv (alpha[o] * BN folded) and bn_out, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_fp_layers.mem": {
+       "left_words": 2008,
+       "right_words": 2008,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_fp_layers.mem -- checkpoint_b329c62f521a stem / head (real-valued conv, k=5, circular) and gate, generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_fp_layers.mem -- checkpoint_b329c62f521a stem / head (real-valued conv, k=5, circular) and gate, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_snr.mem": {
+       "left_words": 128,
+       "right_words": 128,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "comment_only",
+        "functional_identical": true,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_snr.mem -- checkpoint_b329c62f521a SNR estimator + gate constants of ce_core_rtl.v (ce_snr_pc), generated 2026-11-19 01:56 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_snr.mem -- checkpoint_b329c62f521a SNR estimator + gate constants of ce_core_rtl.v (ce_snr_pc), generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      }
+     },
+     "numeric_identical_all_mems": true
+    },
+    {
+     "left": "v3_export_source",
+     "right": "v3_export_model",
+     "mems": {
+      "bnn_weights.mem": {
+       "left_words": 2688,
+       "right_words": 2688,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": true
+      },
+      "bnn_rsign.mem": {
+       "left_words": 896,
+       "right_words": 896,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": true
+      },
+      "bnn_rprelu.mem": {
+       "left_words": 896,
+       "right_words": 896,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": true
+      },
+      "bnn_affine.mem": {
+       "left_words": 960,
+       "right_words": 960,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": true
+      },
+      "bnn_fp_layers.mem": {
+       "left_words": 2008,
+       "right_words": 2008,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": true
+      },
+      "bnn_snr.mem": {
+       "left_words": 128,
+       "right_words": 128,
+       "mismatched_words": 0,
+       "first_mismatches": [],
+       "numeric_identical": true,
+       "raw_bytes_identical": true
+      }
+     },
+     "numeric_identical_all_mems": true
+    },
+    {
+     "left": "current_ip_repo",
+     "right": "v3_export_model",
+     "mems": {
+      "bnn_weights.mem": {
+       "left_words": 2688,
+       "right_words": 2688,
+       "mismatched_words": 2688,
+       "first_mismatches": [
+        [
+         0,
+         [
+          0,
+          17382205884495690214
+         ],
+         [
+          0,
+          8388845986584172348
+         ]
+        ],
+        [
+         1,
+         [
+          1,
+          9378977268923167882
+         ],
+         [
+          1,
+          13292372722427507874
+         ]
+        ],
+        [
+         2,
+         [
+          2,
+          10577760505041166362
+         ],
+         [
+          2,
+          16599377247581115485
+         ]
+        ],
+        [
+         3,
+         [
+          3,
+          6008023732134684806
+         ],
+         [
+          3,
+          9483091008157969099
+         ]
+        ],
+        [
+         4,
+         [
+          4,
+          11736553643401637278
+         ],
+         [
+          4,
+          11425708976528354210
+         ]
+        ],
+        [
+         5,
+         [
+          5,
+          15191726052662736447
+         ],
+         [
+          5,
+          13897692039527590659
+         ]
+        ],
+        [
+         6,
+         [
+          6,
+          17416203459845287110
+         ],
+         [
+          6,
+          5367563920583005284
+         ]
+        ],
+        [
+         7,
+         [
+          7,
+          9430572095723498906
+         ],
+         [
+          7,
+          2480054752942860997
+         ]
+        ]
+       ],
+       "numeric_identical": false,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "functional_diff",
+        "functional_identical": false,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_weights.mem -- s16mr_pc_v6 binarized weights, generated 2026-09-18 07:06 from ce_core_weights_s16mr_pc_v6.h",
+         "right": "// bnn_weights.mem -- checkpoint_b329c62f521a binarized weights, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_rsign.mem": {
+       "left_words": 896,
+       "right_words": 896,
+       "mismatched_words": 894,
+       "first_mismatches": [
+        [
+         0,
+         [
+          0,
+          976
+         ],
+         [
+          0,
+          789
+         ]
+        ],
+        [
+         1,
+         [
+          1,
+          65375
+         ],
+         [
+          1,
+          69
+         ]
+        ],
+        [
+         2,
+         [
+          2,
+          1543
+         ],
+         [
+          2,
+          65088
+         ]
+        ],
+        [
+         3,
+         [
+          3,
+          64911
+         ],
+         [
+          3,
+          250
+         ]
+        ],
+        [
+         4,
+         [
+          4,
+          65009
+         ],
+         [
+          4,
+          65022
+         ]
+        ],
+        [
+         5,
+         [
+          5,
+          64342
+         ],
+         [
+          5,
+          64863
+         ]
+        ],
+        [
+         6,
+         [
+          6,
+          64836
+         ],
+         [
+          6,
+          279
+         ]
+        ],
+        [
+         7,
+         [
+          7,
+          291
+         ],
+         [
+          7,
+          65325
+         ]
+        ]
+       ],
+       "numeric_identical": false,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "functional_diff",
+        "functional_identical": false,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_rsign.mem -- s16mr_pc_v6 RSign thresholds beta, generated 2026-09-18 07:06 from ce_core_weights_s16mr_pc_v6.h",
+         "right": "// bnn_rsign.mem -- checkpoint_b329c62f521a RSign thresholds beta, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_rprelu.mem": {
+       "left_words": 896,
+       "right_words": 896,
+       "mismatched_words": 896,
+       "first_mismatches": [
+        [
+         0,
+         [
+          0,
+          1958471995146
+         ],
+         [
+          0,
+          281002521005055
+         ]
+        ],
+        [
+         1,
+         [
+          1,
+          7717940036743
+         ],
+         [
+          1,
+          3474615503777
+         ]
+        ],
+        [
+         2,
+         [
+          2,
+          7370048865452
+         ],
+         [
+          2,
+          115977553812
+         ]
+        ],
+        [
+         3,
+         [
+          3,
+          1589095237544
+         ],
+         [
+          3,
+          944905783020
+         ]
+        ],
+        [
+         4,
+         [
+          4,
+          279512211337796
+         ],
+         [
+          4,
+          1979990476283
+         ]
+        ],
+        [
+         5,
+         [
+          5,
+          278090551079344
+         ],
+         [
+          5,
+          1589139932542
+         ]
+        ],
+        [
+         6,
+         [
+          6,
+          7314212521080
+         ],
+         [
+          6,
+          1421645252103
+         ]
+        ],
+        [
+         7,
+         [
+          7,
+          3384449500001
+         ],
+         [
+          7,
+          1760928663573
+         ]
+        ]
+       ],
+       "numeric_identical": false,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "functional_diff",
+        "functional_identical": false,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_rprelu.mem -- s16mr_pc_v6 RPReLU parameters, generated 2026-09-18 07:06 from ce_core_weights_s16mr_pc_v6.h",
+         "right": "// bnn_rprelu.mem -- checkpoint_b329c62f521a RPReLU parameters, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_affine.mem": {
+       "left_words": 960,
+       "right_words": 960,
+       "mismatched_words": 960,
+       "first_mismatches": [
+        [
+         0,
+         [
+          0,
+          726797078
+         ],
+         [
+          0,
+          194642071
+         ]
+        ],
+        [
+         1,
+         [
+          1,
+          1541399449
+         ],
+         [
+          1,
+          440990868
+         ]
+        ],
+        [
+         2,
+         [
+          2,
+          1287120513
+         ],
+         [
+          2,
+          260701717
+         ]
+        ],
+        [
+         3,
+         [
+          3,
+          783877034
+         ],
+         [
+          3,
+          243073411
+         ]
+        ],
+        [
+         4,
+         [
+          4,
+          210961072
+         ],
+         [
+          4,
+          283836419
+         ]
+        ],
+        [
+         5,
+         [
+          5,
+          323616577
+         ],
+         [
+          5,
+          416544816
+         ]
+        ],
+        [
+         6,
+         [
+          6,
+          1382930237
+         ],
+         [
+          6,
+          246677567
+         ]
+        ],
+        [
+         7,
+         [
+          7,
+          577435633
+         ],
+         [
+          7,
+          411763160
+         ]
+        ]
+       ],
+       "numeric_identical": false,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "functional_diff",
+        "functional_identical": false,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_affine.mem -- s16mr_pc_v6 per-channel affine after each binary conv (alpha[o] * BN folded) and bn_out, generated 2026-09-18 07:06 from ce_core_weights_s16mr_pc_v6.h",
+         "right": "// bnn_affine.mem -- checkpoint_b329c62f521a per-channel affine after each binary conv (alpha[o] * BN folded) and bn_out, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_fp_layers.mem": {
+       "left_words": 2008,
+       "right_words": 2008,
+       "mismatched_words": 2007,
+       "first_mismatches": [
+        [
+         0,
+         [
+          0,
+          860
+         ],
+         [
+          0,
+          1813
+         ]
+        ],
+        [
+         1,
+         [
+          1,
+          79
+         ],
+         [
+          1,
+          418
+         ]
+        ],
+        [
+         2,
+         [
+          2,
+          174
+         ],
+         [
+          2,
+          65323
+         ]
+        ],
+        [
+         3,
+         [
+          3,
+          65476
+         ],
+         [
+          3,
+          63808
+         ]
+        ],
+        [
+         4,
+         [
+          4,
+          861
+         ],
+         [
+          4,
+          64133
+         ]
+        ],
+        [
+         5,
+         [
+          5,
+          64988
+         ],
+         [
+          5,
+          65482
+         ]
+        ],
+        [
+         6,
+         [
+          6,
+          64980
+         ],
+         [
+          6,
+          64385
+         ]
+        ],
+        [
+         7,
+         [
+          7,
+          65308
+         ],
+         [
+          7,
+          64414
+         ]
+        ]
+       ],
+       "numeric_identical": false,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "functional_diff",
+        "functional_identical": false,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_fp_layers.mem -- s16mr_pc_v6 stem / head (real-valued conv, k=5, circular) and gate, generated 2026-09-18 07:06 from ce_core_weights_s16mr_pc_v6.h",
+         "right": "// bnn_fp_layers.mem -- checkpoint_b329c62f521a stem / head (real-valued conv, k=5, circular) and gate, generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      },
+      "bnn_snr.mem": {
+       "left_words": 128,
+       "right_words": 128,
+       "mismatched_words": 45,
+       "first_mismatches": [
+        [
+         64,
+         [
+          64,
+          2917101790560256
+         ],
+         [
+          64,
+          3286626818064384
+         ]
+        ],
+        [
+         65,
+         [
+          65,
+          1394897252654357
+         ],
+         [
+          65,
+          2099692005159729
+         ]
+        ],
+        [
+         66,
+         [
+          66,
+          2012411348954080
+         ],
+         [
+          66,
+          3029215243238146
+         ]
+        ],
+        [
+         73,
+         [
+          73,
+          815962585161763
+         ],
+         [
+          73,
+          1228241086082454
+         ]
+        ],
+        [
+         74,
+         [
+          74,
+          449056615110633
+         ],
+         [
+          74,
+          675949847071298
+         ]
+        ],
+        [
+         75,
+         [
+          75,
+          237027917669169
+         ],
+         [
+          75,
+          356790167005179
+         ]
+        ],
+        [
+         76,
+         [
+          76,
+          122001676969443
+         ],
+         [
+          76,
+          183645028521892
+         ]
+        ],
+        [
+         77,
+         [
+          77,
+          61925235127116
+         ],
+         [
+          77,
+          93213977493051
+         ]
+        ]
+       ],
+       "numeric_identical": false,
+       "raw_bytes_identical": false,
+       "text_difference": {
+        "kind": "functional_diff",
+        "functional_identical": false,
+        "first_diff": {
+         "line": 1,
+         "left": "// bnn_snr.mem -- s16mr_pc_v6 SNR estimator + gate constants of ce_core_rtl.v (ce_snr_pc), generated 2026-09-22 23:06 from ce_core_weights_s16mr_pc.h",
+         "right": "// bnn_snr.mem -- checkpoint_b329c62f521a SNR estimator + gate constants of ce_core_rtl.v (ce_snr_pc), generated 2026-11-18 22:48 from ce_core_weights_s16mr_pc.h"
+        }
+       }
+      }
+     },
+     "numeric_identical_all_mems": false
+    }
+   ],
+   "verdict": {
+    "campaign_param_words_equal_v3_export": true,
+    "campaign_param_files_byte_identical_to_v3_export": false,
+    "campaign_param_byte_difference_is_only_header_timestamp": true,
+    "current_ip_repo_params_equal_v3": false
+   }
+  },
+  "candidate_param_dirs": [
+   {
+    "dir": "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params",
+    "present": true,
+    "mems": {
+     "bnn_weights.mem": {
+      "left_words": 2688,
+      "right_words": 2688,
+      "mismatched_words": 2688,
+      "first_mismatches": [
+       [
+        0,
+        [
+         0,
+         17382205884495690214
+        ],
+        [
+         0,
+         8388845986584172348
+        ]
+       ],
+       [
+        1,
+        [
+         1,
+         9378977268923167882
+        ],
+        [
+         1,
+         13292372722427507874
+        ]
+       ],
+       [
+        2,
+        [
+         2,
+         10577760505041166362
+        ],
+        [
+         2,
+         16599377247581115485
+        ]
+       ],
+       [
+        3,
+        [
+         3,
+         6008023732134684806
+        ],
+        [
+         3,
+         9483091008157969099
+        ]
+       ],
+       [
+        4,
+        [
+         4,
+         11736553643401637278
+        ],
+        [
+         4,
+         11425708976528354210
+        ]
+       ],
+       [
+        5,
+        [
+         5,
+         15191726052662736447
+        ],
+        [
+         5,
+         13897692039527590659
+        ]
+       ],
+       [
+        6,
+        [
+         6,
+         17416203459845287110
+        ],
+        [
+         6,
+         5367563920583005284
+        ]
+       ],
+       [
+        7,
+        [
+         7,
+         9430572095723498906
+        ],
+        [
+         7,
+         2480054752942860997
+        ]
+       ]
+      ],
+      "numeric_identical": false,
+      "present": true,
+      "sha256": "d7b55bb9585f61aa09bef8ab0c933dd9e242ccad146376ad6d0ea9ba12ad91e8"
+     },
+     "bnn_rsign.mem": {
+      "left_words": 896,
+      "right_words": 896,
+      "mismatched_words": 894,
+      "first_mismatches": [
+       [
+        0,
+        [
+         0,
+         976
+        ],
+        [
+         0,
+         789
+        ]
+       ],
+       [
+        1,
+        [
+         1,
+         65375
+        ],
+        [
+         1,
+         69
+        ]
+       ],
+       [
+        2,
+        [
+         2,
+         1543
+        ],
+        [
+         2,
+         65088
+        ]
+       ],
+       [
+        3,
+        [
+         3,
+         64911
+        ],
+        [
+         3,
+         250
+        ]
+       ],
+       [
+        4,
+        [
+         4,
+         65009
+        ],
+        [
+         4,
+         65022
+        ]
+       ],
+       [
+        5,
+        [
+         5,
+         64342
+        ],
+        [
+         5,
+         64863
+        ]
+       ],
+       [
+        6,
+        [
+         6,
+         64836
+        ],
+        [
+         6,
+         279
+        ]
+       ],
+       [
+        7,
+        [
+         7,
+         291
+        ],
+        [
+         7,
+         65325
+        ]
+       ]
+      ],
+      "numeric_identical": false,
+      "present": true,
+      "sha256": "aaa4f6e3e687ff76eb9c78fe71cb3bc8da884cb7f88a5ad853f9cfb32d939c50"
+     },
+     "bnn_rprelu.mem": {
+      "left_words": 896,
+      "right_words": 896,
+      "mismatched_words": 896,
+      "first_mismatches": [
+       [
+        0,
+        [
+         0,
+         1958471995146
+        ],
+        [
+         0,
+         281002521005055
+        ]
+       ],
+       [
+        1,
+        [
+         1,
+         7717940036743
+        ],
+        [
+         1,
+         3474615503777
+        ]
+       ],
+       [
+        2,
+        [
+         2,
+         7370048865452
+        ],
+        [
+         2,
+         115977553812
+        ]
+       ],
+       [
+        3,
+        [
+         3,
+         1589095237544
+        ],
+        [
+         3,
+         944905783020
+        ]
+       ],
+       [
+        4,
+        [
+         4,
+         279512211337796
+        ],
+        [
+         4,
+         1979990476283
+        ]
+       ],
+       [
+        5,
+        [
+         5,
+         278090551079344
+        ],
+        [
+         5,
+         1589139932542
+        ]
+       ],
+       [
+        6,
+        [
+         6,
+         7314212521080
+        ],
+        [
+         6,
+         1421645252103
+        ]
+       ],
+       [
+        7,
+        [
+         7,
+         3384449500001
+        ],
+        [
+         7,
+         1760928663573
+        ]
+       ]
+      ],
+      "numeric_identical": false,
+      "present": true,
+      "sha256": "bc555620d91d553b946282b658598dfea19f219c197006b581728b40393410bd"
+     },
+     "bnn_affine.mem": {
+      "left_words": 960,
+      "right_words": 960,
+      "mismatched_words": 960,
+      "first_mismatches": [
+       [
+        0,
+        [
+         0,
+         726797078
+        ],
+        [
+         0,
+         194642071
+        ]
+       ],
+       [
+        1,
+        [
+         1,
+         1541399449
+        ],
+        [
+         1,
+         440990868
+        ]
+       ],
+       [
+        2,
+        [
+         2,
+         1287120513
+        ],
+        [
+         2,
+         260701717
+        ]
+       ],
+       [
+        3,
+        [
+         3,
+         783877034
+        ],
+        [
+         3,
+         243073411
+        ]
+       ],
+       [
+        4,
+        [
+         4,
+         210961072
+        ],
+        [
+         4,
+         283836419
+        ]
+       ],
+       [
+        5,
+        [
+         5,
+         323616577
+        ],
+        [
+         5,
+         416544816
+        ]
+       ],
+       [
+        6,
+        [
+         6,
+         1382930237
+        ],
+        [
+         6,
+         246677567
+        ]
+       ],
+       [
+        7,
+        [
+         7,
+         577435633
+        ],
+        [
+         7,
+         411763160
+        ]
+       ]
+      ],
+      "numeric_identical": false,
+      "present": true,
+      "sha256": "52014b1076e3e893fb4ac05186a9d35deb84a3f63d01b9fcec8962a1bc0162fc"
+     },
+     "bnn_fp_layers.mem": {
+      "left_words": 2008,
+      "right_words": 2008,
+      "mismatched_words": 2007,
+      "first_mismatches": [
+       [
+        0,
+        [
+         0,
+         860
+        ],
+        [
+         0,
+         1813
+        ]
+       ],
+       [
+        1,
+        [
+         1,
+         79
+        ],
+        [
+         1,
+         418
+        ]
+       ],
+       [
+        2,
+        [
+         2,
+         174
+        ],
+        [
+         2,
+         65323
+        ]
+       ],
+       [
+        3,
+        [
+         3,
+         65476
+        ],
+        [
+         3,
+         63808
+        ]
+       ],
+       [
+        4,
+        [
+         4,
+         861
+        ],
+        [
+         4,
+         64133
+        ]
+       ],
+       [
+        5,
+        [
+         5,
+         64988
+        ],
+        [
+         5,
+         65482
+        ]
+       ],
+       [
+        6,
+        [
+         6,
+         64980
+        ],
+        [
+         6,
+         64385
+        ]
+       ],
+       [
+        7,
+        [
+         7,
+         65308
+        ],
+        [
+         7,
+         64414
+        ]
+       ]
+      ],
+      "numeric_identical": false,
+      "present": true,
+      "sha256": "376e1d018e70b17435d3c4dc6e84b988072736f3b0569b8ef884125eacd0b5cc"
+     },
+     "bnn_snr.mem": {
+      "left_words": 128,
+      "right_words": 128,
+      "mismatched_words": 45,
+      "first_mismatches": [
+       [
+        64,
+        [
+         64,
+         2917101790560256
+        ],
+        [
+         64,
+         3286626818064384
+        ]
+       ],
+       [
+        65,
+        [
+         65,
+         1394897252654357
+        ],
+        [
+         65,
+         2099692005159729
+        ]
+       ],
+       [
+        66,
+        [
+         66,
+         2012411348954080
+        ],
+        [
+         66,
+         3029215243238146
+        ]
+       ],
+       [
+        73,
+        [
+         73,
+         815962585161763
+        ],
+        [
+         73,
+         1228241086082454
+        ]
+       ],
+       [
+        74,
+        [
+         74,
+         449056615110633
+        ],
+        [
+         74,
+         675949847071298
+        ]
+       ],
+       [
+        75,
+        [
+         75,
+         237027917669169
+        ],
+        [
+         75,
+         356790167005179
+        ]
+       ],
+       [
+        76,
+        [
+         76,
+         122001676969443
+        ],
+        [
+         76,
+         183645028521892
+        ]
+       ],
+       [
+        77,
+        [
+         77,
+         61925235127116
+        ],
+        [
+         77,
+         93213977493051
+        ]
+       ]
+      ],
+      "numeric_identical": false,
+      "present": true,
+      "sha256": "8464466926b7630c2952683a2c3ec680c5ea0a5b3250e2b2d91e216cfbb20235"
+     }
+    },
+    "numeric_identical_all_mems": false,
+    "verdict": "NOT_V3_NUMERIC"
+   },
+   {
+    "dir": "<WS>/openwifi-hw-cf2r2/channel_first/jtf3/cf_config/params",
+    "present": true,
+    "mems": {
+     "bnn_weights.mem": {
+      "left_words": 2688,
+      "right_words": 2688,
+      "mismatched_words": 0,
+      "first_mismatches": [],
+      "numeric_identical": true,
+      "present": true,
+      "sha256": "7d33cfdf768f80b541020d4eccb3bb4d5460a887b10d22e0e438ecde033c94ff"
+     },
+     "bnn_rsign.mem": {
+      "left_words": 896,
+      "right_words": 896,
+      "mismatched_words": 0,
+      "first_mismatches": [],
+      "numeric_identical": true,
+      "present": true,
+      "sha256": "de4b2fd14d7e297f2e5063dd8eb47c56939c09c7af06750510c6eb937e58f229"
+     },
+     "bnn_rprelu.mem": {
+      "left_words": 896,
+      "right_words": 896,
+      "mismatched_words": 0,
+      "first_mismatches": [],
+      "numeric_identical": true,
+      "present": true,
+      "sha256": "c5166117f01fcb4c8d83e7df8c5c149dfabf49613f7b7e0abd211fb68013af21"
+     },
+     "bnn_affine.mem": {
+      "left_words": 960,
+      "right_words": 960,
+      "mismatched_words": 0,
+      "first_mismatches": [],
+      "numeric_identical": true,
+      "present": true,
+      "sha256": "627ab98644b41e70d40b1b21f878a2c6599f0038d372a611b9456ea5e980b0c5"
+     },
+     "bnn_fp_layers.mem": {
+      "left_words": 2008,
+      "right_words": 2008,
+      "mismatched_words": 0,
+      "first_mismatches": [],
+      "numeric_identical": true,
+      "present": true,
+      "sha256": "20615523e43656bbd78e14cce5d48c5269ba1861b8c7f75f385d7c4b6d0041d0"
+     },
+     "bnn_snr.mem": {
+      "left_words": 128,
+      "right_words": 128,
+      "mismatched_words": 0,
+      "first_mismatches": [],
+      "numeric_identical": true,
+      "present": true,
+      "sha256": "dc93e46b4809c32f96a8231d3b8b8d850846f2f211f062d08d2424dc0f198e9f"
+     }
+    },
+    "numeric_identical_all_mems": true,
+    "verdict": "V3_NUMERIC"
+   }
+  ],
+  "stimuli": {
+   "m7_snr22_b000": {
+    "campaign_input": {
+     "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr22_b000/stimulus.txt",
+     "sha256": "62dae1f5f6b5490b2cbdfd7376c6b392920ac23ea8b97da669309dbe28f5279b"
+    },
+    "board_asset": {
+     "path": "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr22_b000/stimulus.txt",
+     "sha256": "62dae1f5f6b5490b2cbdfd7376c6b392920ac23ea8b97da669309dbe28f5279b"
+    },
+    "byte_identical": true,
+    "lines": 16201,
+    "samples": 16200,
+    "first_line": "0 0 0 0 0 0 0 5220 1",
+    "note": "the first line is a 9-field metadata line; a sample line has exactly 2 integers",
+    "packet_manifest": {
+     "campaign_sha256": "00e975afbc27e76d2f176be678c95a0d9a9324503358ecc8c09bae8bf7819771",
+     "asset_sha256": "e7392056a5259a6419f9b27fa4e1cf22fea5e8838a1aef199c30f306fd8953ab",
+     "byte_identical": false,
+     "note": "metadata differs (campaign path / receiver-mode fields); the stimulus_sha256 recorded inside both files is identical"
+    }
+   },
+   "m7_snr20_b000": {
+    "campaign_input": {
+     "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr20_b000/stimulus.txt",
+     "sha256": "d09555b32a3be28e388a00b39fa132a05708f92b8e3803df462c22480434cc21"
+    },
+    "board_asset": {
+     "path": "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr20_b000/stimulus.txt",
+     "sha256": "d09555b32a3be28e388a00b39fa132a05708f92b8e3803df462c22480434cc21"
+    },
+    "byte_identical": true,
+    "lines": 16201,
+    "samples": 16200,
+    "first_line": "0 0 0 0 0 0 0 5220 1",
+    "note": "the first line is a 9-field metadata line; a sample line has exactly 2 integers",
+    "packet_manifest": {
+     "campaign_sha256": "1d65810196fa0843a739aa545b07e43abcdf0a4eb2506183a0ec574a4acea5af",
+     "asset_sha256": "e32ffa981412cfbe9a106c7fd5644fbb5a48b819b574e9b396033b4cfd506c93",
+     "byte_identical": false,
+     "note": "metadata differs (campaign path / receiver-mode fields); the stimulus_sha256 recorded inside both files is identical"
+    }
+   }
+  },
+  "prior_board_clock_profile": {
+   "path": "<WS>/openwifi-hw-cf2r2/channel_first/validation/s1/board_snapshot/cf_config/board_clock_profile.json",
+   "sha256": "129821bd009f4757a82ae8eb2f8fb0b95d2fa42ee9ce37d607b1455b207f7e6c",
+   "requested": {
+    "input_mhz": 300,
+    "rx_mhz": 100,
+    "ce_mhz": 200
+   },
+   "mmcm": {
+    "primitive": "MMCME4_ADV",
+    "DIVCLK_DIVIDE": 1,
+    "CLKFBOUT_MULT_F": 4.0,
+    "CLKOUT0_DIVIDE_F": 12.0,
+    "CLKOUT1_DIVIDE": 6,
+    "CLKIN1_PERIOD": 3.333,
+    "CLKOUT0_PHASE": 0.0,
+    "CLKOUT1_PHASE": 0.0,
+    "CLKFBOUT_PHASE": 0.0
+   },
+   "calculated": {
+    "rx_mhz": 100.0,
+    "ce_mhz": 200.0,
+    "rx_period_ns_from_mmcm": 9.999,
+    "ce_period_ns_from_mmcm": 4.9995
+   },
+   "note": "previous (V6-era) ZCU102 board design clock profile: 100 MHz receiver / 200 MHz CE, both MMCM output phases 0.0 deg; the PS-free build is expected to keep the same profile, but that is not proven for the new build here"
+  }
+ },
+ "caveats": [
+  "All checks are byte/numeric comparisons of files on disk.  They prove that the record stream in verification/rtl_per_tgnb_20261119_0157/cases/<case>/model_records.txt was produced by the same DUT (receiver RTL + channel-first core RTL + V3 fixed-point parameters) that the current tree holds, for the same stimulus.  They do NOT prove that the eventually programmed bitstream contains those sources.",
+  "The in-tree IP parameter directory openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params holds V6 weights, not V3.  A board build that compiles that directory without overriding CE_PARAM_DIR would NOT match this golden reference; run --candidate-params-dir on the build's injected parameter directory to check it.",
+  "The campaign RTL was simulated behaviourally (XSim) at 100 MHz receiver / 200 MHz CE, CE phase 0 ps; silicon timing/CDC behaviour is not covered.",
+  "The 2026-11-19 campaign ran dot11_tb, not tb_system/bridge; the bridge merge order and FIFO behaviour are therefore not exercised by the golden stream (per-type content is what the comparator checks)."
+ ],
+ "hashes": {
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/arithmetic/ce_bnn_layers.sv": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/arithmetic/ce_bnn_layers.sv": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/arithmetic/ce_bnn_prepost.sv": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/arithmetic/ce_bnn_prepost.sv": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/arithmetic/ce_core_rtl_defs.vh": "0edf78aaf57a8bf6103c8c155725a0e5e32b2ca52e17788923b55046c9cba279",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/arithmetic/ce_core_rtl_defs.vh": "86908b686d3c8dbb18b32cc40d98ca0a50bc7fc6922967df53ca21c415e3d7b5",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/arithmetic/ce_snr_pc.sv": "98c571d66f238d3c7e190c8713b3979a8929dc7edea7e1fd760cced2c851e8f1",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/arithmetic/ce_snr_pc.sv": "98c571d66f238d3c7e190c8713b3979a8929dc7edea7e1fd760cced2c851e8f1",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/ce_cf_accelerator.sv": "d03bac477b495a3f055f7ffdf1377291d86531dce2d6966f709cbfc9709a1612",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/ce_cf_accelerator.sv": "d03bac477b495a3f055f7ffdf1377291d86531dce2d6966f709cbfc9709a1612",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/ce_cf_stream.sv": "33b833e47d8fadf784d8d89d6b9917c6ff79b154940c15c6bd386d2e04dbdd04",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/ce_cf_stream.sv": "33b833e47d8fadf784d8d89d6b9917c6ff79b154940c15c6bd386d2e04dbdd04",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_backend.sv": "e6da2ce10ac48761312c32836fd085a92452df69bd48f595af5a0e376d2b0770",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_backend.sv": "e6da2ce10ac48761312c32836fd085a92452df69bd48f595af5a0e376d2b0770",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_binary_pe.sv": "169fc8312cc8921b1396395ff25f4933cce395cb5b476cb67af8acacc82dac3d",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_binary_pe.sv": "169fc8312cc8921b1396395ff25f4933cce395cb5b476cb67af8acacc82dac3d",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_block_shared.sv": "a94fa0ede764d3caf0114ee97b81c38ab2a2ea76cf5875fc427ed2bd678e1da9",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_block_shared.sv": "a94fa0ede764d3caf0114ee97b81c38ab2a2ea76cf5875fc427ed2bd678e1da9",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_bram.sv": "52a0021bbca66b3d2cda3894b575b5e26d488377ee27e331799b036265025bc1",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_bram.sv": "52a0021bbca66b3d2cda3894b575b5e26d488377ee27e331799b036265025bc1",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_frontend.sv": "d1cb1cb5cfadfc27eedcbdc200fff1926df737896750df3756a5ee4771b5700a",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_frontend.sv": "d1cb1cb5cfadfc27eedcbdc200fff1926df737896750df3756a5ee4771b5700a",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_map.sv": "517ca061bd7d3dcb319f5c2d19953123c5cc9512ee3dbeaa2b8dd69ef341b628",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_map.sv": "517ca061bd7d3dcb319f5c2d19953123c5cc9512ee3dbeaa2b8dd69ef341b628",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_map_spatial.sv": "23773e7101dec2d171d2e04fee6865aad5dde038e6dd61d8f504e7a98fe91b9b",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_map_spatial.sv": "23773e7101dec2d171d2e04fee6865aad5dde038e6dd61d8f504e7a98fe91b9b",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/rtl/cf_pkg.sv": "c275b6a6cb8bf434dca05a96a1be14b596ba0919e3f3454d96ae4ecb211ecdc7",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_pkg.sv": "c275b6a6cb8bf434dca05a96a1be14b596ba0919e3f3454d96ae4ecb211ecdc7",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/arithmetic/ce_bnn_layers.sv": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/arithmetic/ce_bnn_prepost.sv": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/arithmetic/ce_core_rtl_defs.vh": "032c21e4c57af6655604c642e4051da70f6daa416bd10bddea4e52d4b26a3038",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/arithmetic/ce_snr_pc.sv": "98c571d66f238d3c7e190c8713b3979a8929dc7edea7e1fd760cced2c851e8f1",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/ce_cf_accelerator.sv": "d03bac477b495a3f055f7ffdf1377291d86531dce2d6966f709cbfc9709a1612",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/ce_cf_stream.sv": "33b833e47d8fadf784d8d89d6b9917c6ff79b154940c15c6bd386d2e04dbdd04",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_backend.sv": "e6da2ce10ac48761312c32836fd085a92452df69bd48f595af5a0e376d2b0770",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_binary_pe.sv": "169fc8312cc8921b1396395ff25f4933cce395cb5b476cb67af8acacc82dac3d",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_block_shared.sv": "a94fa0ede764d3caf0114ee97b81c38ab2a2ea76cf5875fc427ed2bd678e1da9",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_bram.sv": "52a0021bbca66b3d2cda3894b575b5e26d488377ee27e331799b036265025bc1",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_frontend.sv": "d1cb1cb5cfadfc27eedcbdc200fff1926df737896750df3756a5ee4771b5700a",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_map.sv": "517ca061bd7d3dcb319f5c2d19953123c5cc9512ee3dbeaa2b8dd69ef341b628",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_map_spatial.sv": "23773e7101dec2d171d2e04fee6865aad5dde038e6dd61d8f504e7a98fe91b9b",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/rtl/cf_pkg.sv": "c275b6a6cb8bf434dca05a96a1be14b596ba0919e3f3454d96ae4ecb211ecdc7",
+  "<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_block.sv": "7c4d6bcaafaf31e2dd577b9c2c68957a434689f5ae7731fe8b70dd2c8653ce97",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bits_to_bytes.v": "496f483c65613bbc398b82bd68aadaab7a72477c28a4d3f5dd32d233085d3dfe",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bits_to_bytes.v": "496f483c65613bbc398b82bd68aadaab7a72477c28a4d3f5dd32d233085d3dfe",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/calc_mean.v": "e67b5027d8f2a2b0b7ced4b6084c7fda5016b30a1c48e40f3d04aa9ee6eca49b",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/calc_mean.v": "e67b5027d8f2a2b0b7ced4b6084c7fda5016b30a1c48e40f3d04aa9ee6eca49b",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_bnn_layers.v": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_bnn_layers.v": "0d5e3723ee8cb2a4ca7496f881af23896017560b0ae724c0a75d65465202e946",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_bnn_pe.v": "9c2e02a7022d9b90296c5d01fcc68be51e7cd30dc671c10d749a76ddd2c5eb50",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_bnn_pe.v": "9c2e02a7022d9b90296c5d01fcc68be51e7cd30dc671c10d749a76ddd2c5eb50",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_bnn_prepost.v": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_bnn_prepost.v": "5a3e8cfa7ff18ed352cbf5a805c2eb45db2f5db69eb8ea056ac8bee37a71efe6",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_bhv.sv": "9a06d01ea05360d4dfeeea162812ca07858e31e6f047bdd86504be1c989a8172",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_bhv.sv": "9a06d01ea05360d4dfeeea162812ca07858e31e6f047bdd86504be1c989a8172",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_cf_adapter.sv": "b0ed1cee8618896599d0e391dfc890b5d2ca8b25038de533acd9d717aff44001",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_cf_adapter.sv": "b0ed1cee8618896599d0e391dfc890b5d2ca8b25038de533acd9d717aff44001",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_dpi.sv": "db90706db1008085bdc25a15bc055acc897ab1c3b4cdca60df005b6b6ff4537b",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_dpi.sv": "db90706db1008085bdc25a15bc055acc897ab1c3b4cdca60df005b6b6ff4537b",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_rtl.v": "271276f9d14ce2608c6f97758198f4e9bf9f1bc1e5cd0f822cd1ff8bd5e62494",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_rtl.v": "271276f9d14ce2608c6f97758198f4e9bf9f1bc1e5cd0f822cd1ff8bd5e62494",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_rtl_defs.vh": "e35b24092618ded55d72db1700eaec49b567813f52f381543edabff99b09ec6b",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_rtl_defs.vh": "86908b686d3c8dbb18b32cc40d98ca0a50bc7fc6922967df53ca21c415e3d7b5",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_core_trace.vh": "7ab7d41c7951f5f6f0629fb33ba25865a00a8246765a406a278b12acc7eff7ac",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_trace.vh": "7ab7d41c7951f5f6f0629fb33ba25865a00a8246765a406a278b12acc7eff7ac",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ce_snr_pc.v": "c3379d08a38261a70918f85e129dd3b380145c3d7423e9a86061a9ab56f68a9f",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_snr_pc.v": "c3379d08a38261a70918f85e129dd3b380145c3d7423e9a86061a9ab56f68a9f",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/chan_est.v": "017f008c6591ad3794df45a4d824e6097fff598c0737486135c6075f8a5f3916",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/chan_est.v": "017f008c6591ad3794df45a4d824e6097fff598c0737486135c6075f8a5f3916",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/common_defs.v": "4b295c36d99ca395583feaea6b40f81f56a2ca645f3c7778881e0370aba4abde",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/common_defs.v": "4b295c36d99ca395583feaea6b40f81f56a2ca645f3c7778881e0370aba4abde",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/common_params.v": "7c4d7f17bf76802888f94ce7d70898729766ec6c2f7342f7e21e1e6205fd8712",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/common_params.v": "7c4d7f17bf76802888f94ce7d70898729766ec6c2f7342f7e21e1e6205fd8712",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/complex_mult.v": "fe41dbdca2a6b56f60594362c77623bc417463dc6838b447ba6464ec51586d33",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/complex_mult.v": "fe41dbdca2a6b56f60594362c77623bc417463dc6838b447ba6464ec51586d33",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/complex_to_mag.v": "65e2120c7cc6f20487d5ee58af83d8817b5819f14ed3f6c01e97811bdf607c36",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/complex_to_mag.v": "65e2120c7cc6f20487d5ee58af83d8817b5819f14ed3f6c01e97811bdf607c36",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/complex_to_mag_sq.v": "042985a28bba69001a318b7cf9cc51719ded4dd6856aa7f266aa788c3d84abe5",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/complex_to_mag_sq.v": "042985a28bba69001a318b7cf9cc51719ded4dd6856aa7f266aa788c3d84abe5",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/cosim_defs.v": "bc7dcfa82836fb6b05617d6a73d76f3ea4a27037b93ff3b205bd22d3d57b0f56",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/cosim_defs.v": "6db74eb85a853cc10d4fe4f90ad057393a04b6c7451639c0b9063ff09fa3e281",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/crc32.v": "2901e4c8f40077cdaf20bbe6e96e63cccb6129ec54154f5038f15f7c65d573fe",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/crc32.v": "2901e4c8f40077cdaf20bbe6e96e63cccb6129ec54154f5038f15f7c65d573fe",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/deinterleave.v": "c2ff313a0f57ea7d2738f7bdb2cb2b6a0d89e6544b9a9e73f078eccdf7e52e27",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/deinterleave.v": "c2ff313a0f57ea7d2738f7bdb2cb2b6a0d89e6544b9a9e73f078eccdf7e52e27",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/delayT.v": "d15ae5131af2d04db612e7b6df0a450d255785a2eb281ac3a01d23f3614ffb8b",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/delayT.v": "d15ae5131af2d04db612e7b6df0a450d255785a2eb281ac3a01d23f3614ffb8b",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/demodulate.v": "aa2d1aa9cedb3e8cb5df2a262eb3643fd0602b7715e63fae4a090104c96de642",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/demodulate.v": "aa2d1aa9cedb3e8cb5df2a262eb3643fd0602b7715e63fae4a090104c96de642",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/descramble.v": "d10b830a3d903a7e866ccb62161644e9b4da5f0fbd92dd83a537a79c43812baf",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/descramble.v": "d10b830a3d903a7e866ccb62161644e9b4da5f0fbd92dd83a537a79c43812baf",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/divider.v": "ee3e7ba3119288615498e14c0cd86e06b5d22e72b61d83b2b0799056133464ff",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/divider.v": "ee3e7ba3119288615498e14c0cd86e06b5d22e72b61d83b2b0799056133464ff",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dot11.v": "8dd7bf26db03fe41f9bcf3dbf3fc10267aaf3618f941741a67f712c287ee22ba",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dot11.v": "8dd7bf26db03fe41f9bcf3dbf3fc10267aaf3618f941741a67f712c287ee22ba",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dot11_setting_agent.v": "1fc186aab1a6bc37594194ee80f6eee13a07fb2e12551a9e655ef0c3d50c3a36",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dot11_setting_agent.v": "1fc186aab1a6bc37594194ee80f6eee13a07fb2e12551a9e655ef0c3d50c3a36",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dot11_side_ch_tb.v": "ebf29f00ce93110a84e521613fd5eba225fc6c5a9d1e3f3e8e5cfb295b7e7504",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dot11_side_ch_tb.v": "ebf29f00ce93110a84e521613fd5eba225fc6c5a9d1e3f3e8e5cfb295b7e7504",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dot11_tb.v": "af543481218836ef27c54ba40bdace513d6bfb293d041ecdfd1e0ca6a7ba0a13",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dot11_tb.v": "1103b23ae2474a4a46930d029c0511874d89130d80e3d348fba202eddf24adfe",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/dpram.v": "cc7b06a9827e61c85bee720683c340c8c531b9ea90c394d16a040b505159ffce",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/dpram.v": "cc7b06a9827e61c85bee720683c340c8c531b9ea90c394d16a040b505159ffce",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/equalizer.v": "0dc6cbee2898f7482a37cdea482bf44eebf019da156050c14634610d9a4cd749",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/equalizer.v": "0dc6cbee2898f7482a37cdea482bf44eebf019da156050c14634610d9a4cd749",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/fifo_sample_delay.v": "a8d084a073c2d127d20fffb0a228779c3af7c10052d47bf689beaac02eba0725",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/fifo_sample_delay.v": "a8d084a073c2d127d20fffb0a228779c3af7c10052d47bf689beaac02eba0725",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ht_sig_crc.v": "62db3b7fb1b4b12bf18f076941beddf06bb167540c70acced2d78a01a4de3984",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ht_sig_crc.v": "62db3b7fb1b4b12bf18f076941beddf06bb167540c70acced2d78a01a4de3984",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/intf_64bit.v": "e22c352a842d8fc632265c1fe30d49248f0021bc16f6e56d2db32e06f0c0bf20",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/intf_64bit.v": "e22c352a842d8fc632265c1fe30d49248f0021bc16f6e56d2db32e06f0c0bf20",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/mv_avg.v": "432e89529898b21cb4a45f6eba27ee674a82cda4b82c28cb4cbaed7bfe36f5c8",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/mv_avg.v": "432e89529898b21cb4a45f6eba27ee674a82cda4b82c28cb4cbaed7bfe36f5c8",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/mv_avg_dual_ch.v": "60b39ff7b170c8eb4e5928017bc56ac088bb2369613c4d770f2dc7b9ea2fa6da",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/mv_avg_dual_ch.v": "60b39ff7b170c8eb4e5928017bc56ac088bb2369613c4d770f2dc7b9ea2fa6da",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/ofdm_decoder.v": "e06cd653bf47e775bcc752c14d8c153b2eccca8e9c4557131a6680bd5405ea9a",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ofdm_decoder.v": "e06cd653bf47e775bcc752c14d8c153b2eccca8e9c4557131a6680bd5405ea9a",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/openofdm_rx.v": "051a5f9fd3f1fbd3cc2e419ce39b3239cc101be71d6b19bbad087c616fea1f9a",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/openofdm_rx.v": "051a5f9fd3f1fbd3cc2e419ce39b3239cc101be71d6b19bbad087c616fea1f9a",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/openofdm_rx_git_rev.v": "8d41d75c928c28ffe07c2f2b3d57b2f9bc3c3b81856581649967cd5d0b5cb7eb",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/openofdm_rx_git_rev.v": "8d41d75c928c28ffe07c2f2b3d57b2f9bc3c3b81856581649967cd5d0b5cb7eb",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/openofdm_rx_pre_def.v": "0facfa82acbd5c601ff17e4b3597eda11436087050b5c0e9a1acfaf606b6c397",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/openofdm_rx_pre_def.v": "f26fe9ad22e4ba1e253415bed96751d693fbeee84e5a42cabe55b10372e8b0b3",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/openofdm_rx_s_axi.v": "ed0a696125a708702978a8dd0579cf1ae6e79f1dd0413f5e4503bd9b086f11b5",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/openofdm_rx_s_axi.v": "ed0a696125a708702978a8dd0579cf1ae6e79f1dd0413f5e4503bd9b086f11b5",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/phase.v": "13d275cb6aae10cce1a12512b28eb22a3e054f87debd9983b57ba1366a8848c4",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/phase.v": "13d275cb6aae10cce1a12512b28eb22a3e054f87debd9983b57ba1366a8848c4",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/phy_len_calculation.v": "b36593be7ebbfa6431dc472d7c17434a711af5152aa670e143ea2b74a347045f",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/phy_len_calculation.v": "b36593be7ebbfa6431dc472d7c17434a711af5152aa670e143ea2b74a347045f",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/power_trigger.v": "245161393152959729bdeca7afcb48974405fd0172362cf49ef0223bfdc104eb",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/power_trigger.v": "245161393152959729bdeca7afcb48974405fd0172362cf49ef0223bfdc104eb",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/rand_gen.v": "ecc2b8d803c8475cc701581e2bec7b72115a73471baac4adf6aaa63230345a61",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/rand_gen.v": "ecc2b8d803c8475cc701581e2bec7b72115a73471baac4adf6aaa63230345a61",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/rand_gen_tb.v": "a4809e6c28c0b6f9d38b98b41f92e8f8fce9330baae0657dc80de80974b37ce4",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/rand_gen_tb.v": "a4809e6c28c0b6f9d38b98b41f92e8f8fce9330baae0657dc80de80974b37ce4",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/rate_to_idx.v": "70efa14b0f8e3b3253f5d46411b1dcd47dc214ce2ef56dcff361e9d280488659",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/rate_to_idx.v": "70efa14b0f8e3b3253f5d46411b1dcd47dc214ce2ef56dcff361e9d280488659",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/rot_after_fft.v": "d82b91477335c91c000fcc7cd2eee2eefd5bac51385591c55d90fd7230089608",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/rot_after_fft.v": "d82b91477335c91c000fcc7cd2eee2eefd5bac51385591c55d90fd7230089608",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/rotate.v": "88c5696b8410079c8a2816df7118eddaa09bab27939b9e0d7adcc6bd2c77cc1d",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/rotate.v": "88c5696b8410079c8a2816df7118eddaa09bab27939b9e0d7adcc6bd2c77cc1d",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/running_sum.v": "2ea9f92401abc090a4e3daf16e564c1a83dbda75701e5c1bf70db1452e2e907e",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/running_sum.v": "2ea9f92401abc090a4e3daf16e564c1a83dbda75701e5c1bf70db1452e2e907e",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/running_sum_dual_ch.v": "29fc872faa8fd3ca4052d1232f5301186c6931a13f235186fda61d0d1b95ffa4",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/running_sum_dual_ch.v": "29fc872faa8fd3ca4052d1232f5301186c6931a13f235186fda61d0d1b95ffa4",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/signal_watchdog.v": "61faac638bbeb8484a5355474d592813c48ef3e497ac6c3d42e2a33a1d49cd24",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/signal_watchdog.v": "61faac638bbeb8484a5355474d592813c48ef3e497ac6c3d42e2a33a1d49cd24",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/stage_mult.v": "e66842d3466848832681002850608795df454ed42678fbe4692a7a7f16134697",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/stage_mult.v": "e66842d3466848832681002850608795df454ed42678fbe4692a7a7f16134697",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/sync_long.v": "4ed48ee4d58ab4051bcb8de039790f300debc6ec371921caf884df39fdea17f9",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/sync_long.v": "4ed48ee4d58ab4051bcb8de039790f300debc6ec371921caf884df39fdea17f9",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/sync_short.v": "8cebfecfdb1048e58cab4175398377c03bb84c27cc55f1277b83838bb7b42f73",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/sync_short.v": "8cebfecfdb1048e58cab4175398377c03bb84c27cc55f1277b83838bb7b42f73",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/viterbi.v": "c342a8cba3b5beea692d09f0541fee781856b81b1a6a7c0c85821970400da479",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/viterbi.v": "c342a8cba3b5beea692d09f0541fee781856b81b1a6a7c0c85821970400da479",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/board_zcu102/sim/tb_system.sv": "71cb24779b73ab59849309748f2676a71899c106a0dcb8458d05f46a279f938d",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/board_zcu102/sim/tb_system.sv": "71cb24779b73ab59849309748f2676a71899c106a0dcb8458d05f46a279f938d",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/board_zcu102/ofdm_rx_dma_bridge.v": "8e7667cf23bc00ec3f071162e2024d75e51ea6daba79db3f2a73522b2dd2eea5",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/board_zcu102/ofdm_rx_dma_bridge.v": "8e7667cf23bc00ec3f071162e2024d75e51ea6daba79db3f2a73522b2dd2eea5",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_weights.mem": "b6cd1fcc7a512e21235ba6a537d785a9fdb6eb15283be141287451a886b2dcfb",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_rsign.mem": "294e12a65e9cedbc82f129f888379c89c9facf7c63fa07457f231a39de365b34",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_rprelu.mem": "25ca8db482f80b570610515611237774997d9ebd71cf364712c6d5e775d8aedc",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_affine.mem": "1f2d27391994c00b90ad52d3154717b7fe4fae9a9da9d9b586003423bc964612",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_fp_layers.mem": "c4e2769df69a0a28efc1add1b0e073906563df9db01f42203d493cb7cf30807e",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/model/params/bnn_snr.mem": "02fce4e5154c80ba04bc5fd5dfd6c5990f45284afcc7cc3b3988b8aaf01a2ea5",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_weights.mem": "b6cd1fcc7a512e21235ba6a537d785a9fdb6eb15283be141287451a886b2dcfb",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_rsign.mem": "294e12a65e9cedbc82f129f888379c89c9facf7c63fa07457f231a39de365b34",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_rprelu.mem": "25ca8db482f80b570610515611237774997d9ebd71cf364712c6d5e775d8aedc",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_affine.mem": "1f2d27391994c00b90ad52d3154717b7fe4fae9a9da9d9b586003423bc964612",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_fp_layers.mem": "c4e2769df69a0a28efc1add1b0e073906563df9db01f42203d493cb7cf30807e",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/cf_snapshot/source/params/bnn_snr.mem": "02fce4e5154c80ba04bc5fd5dfd6c5990f45284afcc7cc3b3988b8aaf01a2ea5",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_weights.mem": "b6cd1fcc7a512e21235ba6a537d785a9fdb6eb15283be141287451a886b2dcfb",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_rsign.mem": "294e12a65e9cedbc82f129f888379c89c9facf7c63fa07457f231a39de365b34",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_rprelu.mem": "25ca8db482f80b570610515611237774997d9ebd71cf364712c6d5e775d8aedc",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_affine.mem": "1f2d27391994c00b90ad52d3154717b7fe4fae9a9da9d9b586003423bc964612",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_fp_layers.mem": "c4e2769df69a0a28efc1add1b0e073906563df9db01f42203d493cb7cf30807e",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/source/ip/openofdm_rx/verilog/bnn_params/bnn_snr.mem": "02fce4e5154c80ba04bc5fd5dfd6c5990f45284afcc7cc3b3988b8aaf01a2ea5",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_weights.mem": "7d33cfdf768f80b541020d4eccb3bb4d5460a887b10d22e0e438ecde033c94ff",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_rsign.mem": "de4b2fd14d7e297f2e5063dd8eb47c56939c09c7af06750510c6eb937e58f229",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_rprelu.mem": "c5166117f01fcb4c8d83e7df8c5c149dfabf49613f7b7e0abd211fb68013af21",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_affine.mem": "627ab98644b41e70d40b1b21f878a2c6599f0038d372a611b9456ea5e980b0c5",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_fp_layers.mem": "20615523e43656bbd78e14cce5d48c5269ba1861b8c7f75f385d7c4b6d0041d0",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_snr.mem": "dc93e46b4809c32f96a8231d3b8b8d850846f2f211f062d08d2424dc0f198e9f",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_weights.mem": "7d33cfdf768f80b541020d4eccb3bb4d5460a887b10d22e0e438ecde033c94ff",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_rsign.mem": "de4b2fd14d7e297f2e5063dd8eb47c56939c09c7af06750510c6eb937e58f229",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_rprelu.mem": "c5166117f01fcb4c8d83e7df8c5c149dfabf49613f7b7e0abd211fb68013af21",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_affine.mem": "627ab98644b41e70d40b1b21f878a2c6599f0038d372a611b9456ea5e980b0c5",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_fp_layers.mem": "20615523e43656bbd78e14cce5d48c5269ba1861b8c7f75f385d7c4b6d0041d0",
+  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/source/params/bnn_snr.mem": "dc93e46b4809c32f96a8231d3b8b8d850846f2f211f062d08d2424dc0f198e9f",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_weights.mem": "d7b55bb9585f61aa09bef8ab0c933dd9e242ccad146376ad6d0ea9ba12ad91e8",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_rsign.mem": "aaa4f6e3e687ff76eb9c78fe71cb3bc8da884cb7f88a5ad853f9cfb32d939c50",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_rprelu.mem": "bc555620d91d553b946282b658598dfea19f219c197006b581728b40393410bd",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_affine.mem": "52014b1076e3e893fb4ac05186a9d35deb84a3f63d01b9fcec8962a1bc0162fc",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_fp_layers.mem": "376e1d018e70b17435d3c4dc6e84b988072736f3b0569b8ef884125eacd0b5cc",
+  "<WS>/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/bnn_params/bnn_snr.mem": "8464466926b7630c2952683a2c3ec680c5ea0a5b3250e2b2d91e216cfbb20235",
+  "<WS>/openwifi-hw-cf2r2/channel_first/jtf3/cf_config/params/bnn_weights.mem": "7d33cfdf768f80b541020d4eccb3bb4d5460a887b10d22e0e438ecde033c94ff",
+  "<WS>/openwifi-hw-cf2r2/channel_first/jtf3/cf_config/params/bnn_rsign.mem": "de4b2fd14d7e297f2e5063dd8eb47c56939c09c7af06750510c6eb937e58f229",
+  "<WS>/openwifi-hw-cf2r2/channel_first/jtf3/cf_config/params/bnn_rprelu.mem": "c5166117f01fcb4c8d83e7df8c5c149dfabf49613f7b7e0abd211fb68013af21",
+  "<WS>/openwifi-hw-cf2r2/channel_first/jtf3/cf_config/params/bnn_affine.mem": "627ab98644b41e70d40b1b21f878a2c6599f0038d372a611b9456ea5e980b0c5",
+  "<WS>/openwifi-hw-cf2r2/channel_first/jtf3/cf_config/params/bnn_fp_layers.mem": "20615523e43656bbd78e14cce5d48c5269ba1861b8c7f75f385d7c4b6d0041d0",
+  "<WS>/openwifi-hw-cf2r2/channel_first/jtf3/cf_config/params/bnn_snr.mem": "dc93e46b4809c32f96a8231d3b8b8d850846f2f211f062d08d2424dc0f198e9f",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr22_b000/stimulus.txt": "62dae1f5f6b5490b2cbdfd7376c6b392920ac23ea8b97da669309dbe28f5279b",
+  "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr22_b000/stimulus.txt": "62dae1f5f6b5490b2cbdfd7376c6b392920ac23ea8b97da669309dbe28f5279b",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr22_b000/packet_manifest.json": "00e975afbc27e76d2f176be678c95a0d9a9324503358ecc8c09bae8bf7819771",
+  "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr22_b000/packet_manifest.json": "e7392056a5259a6419f9b27fa4e1cf22fea5e8838a1aef199c30f306fd8953ab",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr20_b000/stimulus.txt": "d09555b32a3be28e388a00b39fa132a05708f92b8e3803df462c22480434cc21",
+  "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr20_b000/stimulus.txt": "d09555b32a3be28e388a00b39fa132a05708f92b8e3803df462c22480434cc21",
+  "<WS>/verification/rtl_per_tgnb_20261119_0157/inputs/m7_snr20_b000/packet_manifest.json": "1d65810196fa0843a739aa545b07e43abcdf0a4eb2506183a0ec574a4acea5af",
+  "iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr20_b000/packet_manifest.json": "e32ffa981412cfbe9a106c7fd5644fbb5a48b819b574e9b396033b4cfd506c93",
+  "<WS>/openwifi-hw-cf2r2/channel_first/validation/s1/board_snapshot/cf_config/board_clock_profile.json": "129821bd009f4757a82ae8eb2f8fb0b95d2fa42ee9ce37d607b1455b207f7e6c"
+ }
+}

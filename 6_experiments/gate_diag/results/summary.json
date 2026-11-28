@@ -1,0 +1,70 @@
+{
+ "checkpoint": "<WS>/results/receiver_tgnb_v3_20261008/model/best.pt",
+ "checkpoint_sha256_expected": "b329c62f521a059c60065477a66b6192636bebc4d69c220471132438f74876ca",
+ "test_split": "<WS>/results/receiver_tgnb_v3_20261008/data/test/dataset.npz",
+ "n": 13824,
+ "device": "cuda",
+ "torch_threads": 3,
+ "reproduced_macro_v3_db": -22.56585615986338,
+ "reproduced_macro_ls_db": -11.906135095170868,
+ "gate": {
+  "mu_db": 11.676444053649902,
+  "width_db": 10.761934852600097
+ },
+ "symbol_spacing_us": 3.2,
+ "cfo_formula": "equivalent_CFO_kHz = phi_deg/360 / 3.2 us / 1e3  (60 deg -> 52.08 kHz; 1 deg -> 0.868 kHz)",
+ "proxy_rmse_range_pc_db": [
+  1.0144791956926837,
+  1.5413479511920865
+ ],
+ "proxy_bias_range_pc_db": [
+  -0.30371249467134476,
+  1.1604384202510118
+ ],
+ "proxy_rmse_range_l2_db": [
+  1.0162959822996545,
+  3.5926271989754905
+ ],
+ "proxy_vs_activetone_bias_range_db": [
+  -1.35773964893184,
+  0.11704991455084808
+ ],
+ "gate_mean_by_snr": {
+  "0.0": 0.27319972670132603,
+  "5.0": 0.37457565480144694,
+  "10.0": 0.4880261629393014,
+  "15.0": 0.6023146422036613,
+  "20.0": 0.7061148485712087,
+  "25.0": 0.792126124802356,
+  "30.0": 0.8569522264879197,
+  "35.0": 0.9021318116380522,
+  "40.0": 0.9306783681580176
+ },
+ "gate_std_by_snr": {
+  "0.0": 0.019377836706457135,
+  "5.0": 0.016766753473043034,
+  "10.0": 0.015190697033053731,
+  "15.0": 0.013902022352651597,
+  "20.0": 0.011710898629186076,
+  "25.0": 0.009468117038128837,
+  "30.0": 0.007708411468589584,
+  "35.0": 0.0068932513272741925,
+  "40.0": 0.008405404461947567
+ },
+ "gate_swap_macro_db": {
+  "actual blind PC-proxy gate (deployed)": -22.56585615986338,
+  "true packet SNR in the gate (same mu,width)": -22.580217631113083,
+  "L2 proxy instead of PC proxy": -22.50045796806708,
+  "g fixed to the per-SNR-level mean of the deployed gate": -22.589292824124808,
+  "g shuffled across samples within the SNR level": -22.575043057347372,
+  "proxy shifted by -6 dB": -22.088519180499702,
+  "proxy shifted by -3 dB": -22.450244446337177,
+  "proxy shifted by +3 dB": -22.32580336628982,
+  "proxy shifted by +6 dB": -21.694841043638107,
+  "g = 0 (full correction)": -16.542170592104508,
+  "g = 0.5": -20.881313007794873,
+  "g = 1 (pure LS)": -11.90613509119527
+ },
+ "wall_seconds": 110.7,
+ "stress_scope": "controlled constant frequency-domain rotation of the second L-LTF symbol (common phase error); not a full CFO simulation (no intra-symbol rotation/ICI, receiver CFO correction not re-simulated); target = pair-average plane"
+}

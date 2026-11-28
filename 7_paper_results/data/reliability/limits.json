@@ -1,0 +1,18 @@
+{
+  "n": 13824,
+  "q_max_err": 0.031248507821228344,
+  "g_max_err": 1.5257988693395674e-05,
+  "q_gt_half": 0,
+  "g_gt_half": 0,
+  "mu": 11.676444053649902,
+  "s": 10.761934430683144,
+  "af_0_25_max_mean_abs_bias_db": {
+    "tgn_a": 0.20083732086981826,
+    "tgn_b": 0.20859178263802625,
+    "tgn_c": 0.29407389178197474,
+    "tgn_d": 0.09448937194599567,
+    "tgn_e": 0.11614817482558601,
+    "tgn_f": 0.15500688584501282
+  },
+  "comparison": "The double-precision g reference uses the gate constants of the integer weight ROM and the unrounded double-precision q."
+}

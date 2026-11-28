@@ -1,0 +1,19 @@
+{
+  "seeds_agent_csv": "<WS>/verification/tcas1_new_seeds_20261125/gate_diag/results/phase_stress.csv",
+  "seeds_agent_csv_sha256": "ffb1f5a5316815cd91cf4bc69a5b5b918ffd8910a4921eee81ca50472cd51303",
+  "v3_checkpoint_sha256": "b329c62f521a059c60065477a66b6192636bebc4d69c220471132438f74876ca",
+  "max_abs_diff_db_v3_all_columns": 0.0,
+  "max_abs_diff_db_ls_all_columns": 0.0,
+  "phases": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    30,
+    40,
+    50,
+    60
+  ],
+  "seconds": 103.24396061897278
+}

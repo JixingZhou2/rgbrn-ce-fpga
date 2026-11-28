@@ -1,0 +1,4 @@
+method,label,macro_nmse_db,per_snr_nmse_db,source
+ls,Dual-L-LTF LS,-11.906135095170868,"[-4.013, -9.01, -14.049, -19.037, -24.057, -28.952, -33.708, -38.08, -41.631]",<ABS>/nmse_by_snr.csv
+openwifi_lltf,openwifi L-LTF smoothing,-16.33639192018735,"[-8.44, -13.476, -18.498, -23.459, -28.353, -32.825, -36.364, -38.759, -39.728]",<ABS>/nmse_by_snr.csv
+tgnb_adapted,TGn-B-adapted BNN V3,-22.56585615986338,"[-15.269, -19.537, -23.455, -26.717, -29.342, -32.049, -34.937, -38.042, -40.557]",<ABS>/nmse_by_snr.csv

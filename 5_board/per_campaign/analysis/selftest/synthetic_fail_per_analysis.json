@@ -1,0 +1,737 @@
+{
+ "schema": "p0_2.board_per_analysis/1",
+ "generator": "verification/p0_2_board_per_20261121/analysis/compare_board_per.py",
+ "status": "FAIL",
+ "what_this_is": "board PER vs the C++ behavioural reference and the 2026-11-19 RTL campaign for 8 SNR points x 200 packets on the PS-free ZCU102 design",
+ "wilson": {
+  "z": 1.959964,
+  "formula": "p +- z sqrt(p(1-p)/n) in score form: (p + z^2/2n +- z sqrt(p(1-p)/n + z^2/4n^2)) / (1 + z^2/n)"
+ },
+ "board_campaign": {
+  "board_csv": "5_board/per_campaign/analysis/selftest/synthetic_fail_per.csv",
+  "points": 8,
+  "trials_per_point": 200,
+  "batches_present": 160,
+  "batches_expected": 160,
+  "packets_present": 1600,
+  "underflow_total": 0,
+  "drops_total": 0
+ },
+ "criteria": {
+  "1_harness_counters": {
+   "name": "harness_counters_complete",
+   "requirement": "every point: 20 batches, PKTS=200, UNDERFLOW=0, DROPS=0, each batch status PASS and samples == retained stimulus length",
+   "status": "PASS",
+   "points": {
+    "m3_snr9": {
+     "status": "PASS",
+     "reasons": [],
+     "batches": 20
+    },
+    "m3_snr10": {
+     "status": "PASS",
+     "reasons": [],
+     "batches": 20
+    },
+    "m3_snr11": {
+     "status": "PASS",
+     "reasons": [],
+     "batches": 20
+    },
+    "m3_snr13": {
+     "status": "PASS",
+     "reasons": [],
+     "batches": 20
+    },
+    "m7_snr18": {
+     "status": "PASS",
+     "reasons": [],
+     "batches": 20
+    },
+    "m7_snr20": {
+     "status": "PASS",
+     "reasons": [],
+     "batches": 20
+    },
+    "m7_snr22": {
+     "status": "PASS",
+     "reasons": [],
+     "batches": 20
+    },
+    "m7_snr25": {
+     "status": "PASS",
+     "reasons": [],
+     "batches": 20
+    }
+   }
+  },
+  "2_board_per_vs_cpp_wilson_ci": {
+   "name": "board_per_inside_cpp_wilson_ci",
+   "requirement": "board PER inside the C++ Wilson 95% CI; at most 1 point outside",
+   "status": "FAIL",
+   "points": {
+    "m3_snr9": false,
+    "m3_snr10": false,
+    "m3_snr11": false,
+    "m3_snr13": false,
+    "m7_snr18": false,
+    "m7_snr20": false,
+    "m7_snr22": false,
+    "m7_snr25": false
+   },
+   "points_outside_ci": 8
+  },
+  "3_paired_agreement": {
+   "name": "paired_agreement_ge_95pct",
+   "requirement": "paired agreement >= 95 % against the 2026-11-19 RTL campaign on the overlapping batches b000/b001 (20 packets/point)",
+   "status": "FAIL",
+   "level": "packet",
+   "packet_level": {
+    "pairs": 30,
+    "agreement": 1.0,
+    "details": [
+     {
+      "point": "m7_snr20",
+      "batch": "b000",
+      "pairs": 10,
+      "agree": 10,
+      "agreement": 1.0,
+      "board_flags": [
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       0,
+       0
+      ],
+      "rtl_fcs_pass": [
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       0,
+       0
+      ],
+      "source": "5_board/ce_coverage/board_records/m7_snr20_b000_records.txt",
+      "source_sha256": "eb44feca0bde2bd50719657caa3eff2171e2bf0eca1036057dc91f5c9adacd34"
+     },
+     {
+      "point": "m7_snr22",
+      "batch": "b000",
+      "pairs": 10,
+      "agree": 10,
+      "agreement": 1.0,
+      "board_flags": [
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0
+      ],
+      "rtl_fcs_pass": [
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0
+      ],
+      "source": "5_board/ce_coverage/board_records/m7_snr22_b000_records.txt",
+      "source_sha256": "61fc5ef8eddab748cda4f5180cbf794fb9b08ad93340dfeaf868f3b2902028d1"
+     },
+     {
+      "point": "m7_snr25",
+      "batch": "b000",
+      "pairs": 10,
+      "agree": 10,
+      "agreement": 1.0,
+      "board_flags": [
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0
+      ],
+      "rtl_fcs_pass": [
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0
+      ],
+      "source": "5_board/ce_coverage/board_records/m7_snr25_b000_records.txt",
+      "source_sha256": "96d3e5ed438bc1c6ac5a15deff75482acc556761270065ebc37593a28087377c"
+     }
+    ],
+    "agree": 30
+   },
+   "batch_level": {
+    "pairs": 16,
+    "agreement": 0.25,
+    "details": [
+     {
+      "point": "m3_snr9",
+      "batch": "b000",
+      "board_fcs_ok": 10,
+      "rtl_packet_successes": 4,
+      "equal": false
+     },
+     {
+      "point": "m3_snr9",
+      "batch": "b001",
+      "board_fcs_ok": 10,
+      "rtl_packet_successes": 4,
+      "equal": false
+     },
+     {
+      "point": "m3_snr10",
+      "batch": "b000",
+      "board_fcs_ok": 10,
+      "rtl_packet_successes": 5,
+      "equal": false
+     },
+     {
+      "point": "m3_snr10",
+      "batch": "b001",
+      "board_fcs_ok": 10,
+      "rtl_packet_successes": 6,
+      "equal": false
+     },
+     {
+      "point": "m3_snr11",
+      "batch": "b000",
+      "board_fcs_ok": 10,
+      "rtl_packet_successes": 10,
+      "equal": true
+     },
+     {
+      "point": "m3_snr11",
+      "batch": "b001",
+      "board_fcs_ok": 10,
+      "rtl_packet_successes": 9,
+      "equal": false
+     },
+     {
+      "point": "m3_snr13",
+      "batch": "b000",
+      "board_fcs_ok": 10,
+      "rtl_packet_successes": 10,
+      "equal": true
+     },
+     {
+      "point": "m3_snr13",
+      "batch": "b001",
+      "board_fcs_ok": 10,
+      "rtl_packet_successes": 10,
+      "equal": true
+     },
+     {
+      "point": "m7_snr18",
+      "batch": "b000",
+      "board_fcs_ok": 10,
+      "rtl_packet_successes": 0,
+      "equal": false
+     },
+     {
+      "point": "m7_snr18",
+      "batch": "b001",
+      "board_fcs_ok": 10,
+      "rtl_packet_successes": 0,
+      "equal": false
+     },
+     {
+      "point": "m7_snr20",
+      "batch": "b000",
+      "board_fcs_ok": 10,
+      "rtl_packet_successes": 7,
+      "equal": false
+     },
+     {
+      "point": "m7_snr20",
+      "batch": "b001",
+      "board_fcs_ok": 10,
+      "rtl_packet_successes": 4,
+      "equal": false
+     },
+     {
+      "point": "m7_snr22",
+      "batch": "b000",
+      "board_fcs_ok": 10,
+      "rtl_packet_successes": 8,
+      "equal": false
+     },
+     {
+      "point": "m7_snr22",
+      "batch": "b001",
+      "board_fcs_ok": 10,
+      "rtl_packet_successes": 9,
+      "equal": false
+     },
+     {
+      "point": "m7_snr25",
+      "batch": "b000",
+      "board_fcs_ok": 10,
+      "rtl_packet_successes": 8,
+      "equal": false
+     },
+     {
+      "point": "m7_snr25",
+      "batch": "b001",
+      "board_fcs_ok": 10,
+      "rtl_packet_successes": 10,
+      "equal": true
+     }
+    ],
+    "agree": 4,
+    "note": "board per-batch fcs_ok vs the RTL campaign packet_successes of the same batch; a count-level proxy only, used when no per-packet board flags are available"
+   },
+   "cpp_vs_rtl_baseline": {
+    "pairs": 160,
+    "agree": 151,
+    "agreement": 0.94375,
+    "note": "C++ behavioural packet_success vs RTL campaign packet_success on the same 20 packets/point, for interpretation of the 95 % criterion"
+   }
+  }
+ },
+ "points": {
+  "m3_snr9": {
+   "point": "m3_snr9",
+   "mcs": 3,
+   "snr_db": 9.0,
+   "data_status": "COMPLETE",
+   "batches_expected": 20,
+   "batches_present": 20,
+   "cpp": {
+    "transmitted_packets": 200,
+    "packet_errors": 140,
+    "per": 0.7,
+    "per_wilson95_lower": 0.6332093162728074,
+    "per_wilson95_upper": 0.7592525531762859,
+    "per_wilson_recomputed": [
+     0.6332093157249852,
+     0.7592525536074295
+    ],
+    "wilson_cross_check_match": true
+   },
+   "underflow": 0,
+   "drops": 0,
+   "packets": 200,
+   "fcs_ok": 200,
+   "trials": 200,
+   "board_errors": 0,
+   "board_per": 0.0,
+   "board_per_wilson95": [
+    0.0,
+    0.018845326668962936
+   ],
+   "board_minus_cpp_per": -0.7,
+   "inside_cpp_wilson_ci": false,
+   "board_packet_flags_for_paired": null,
+   "board_batch_fcs_ok": {
+    "b000": 10,
+    "b001": 10
+   },
+   "criteria1": {
+    "status": "PASS",
+    "reasons": [],
+    "batches": 20
+   }
+  },
+  "m3_snr10": {
+   "point": "m3_snr10",
+   "mcs": 3,
+   "snr_db": 10.0,
+   "data_status": "COMPLETE",
+   "batches_expected": 20,
+   "batches_present": 20,
+   "cpp": {
+    "transmitted_packets": 200,
+    "packet_errors": 78,
+    "per": 0.39,
+    "per_wilson95_lower": 0.3250834313746962,
+    "per_wilson95_upper": 0.4590625404283025,
+    "per_wilson_recomputed": [
+     0.3250834308878392,
+     0.45906254097933263
+    ],
+    "wilson_cross_check_match": true
+   },
+   "underflow": 0,
+   "drops": 0,
+   "packets": 200,
+   "fcs_ok": 200,
+   "trials": 200,
+   "board_errors": 0,
+   "board_per": 0.0,
+   "board_per_wilson95": [
+    0.0,
+    0.018845326668962936
+   ],
+   "board_minus_cpp_per": -0.39,
+   "inside_cpp_wilson_ci": false,
+   "board_packet_flags_for_paired": null,
+   "board_batch_fcs_ok": {
+    "b000": 10,
+    "b001": 10
+   },
+   "criteria1": {
+    "status": "PASS",
+    "reasons": [],
+    "batches": 20
+   }
+  },
+  "m3_snr11": {
+   "point": "m3_snr11",
+   "mcs": 3,
+   "snr_db": 11.0,
+   "data_status": "COMPLETE",
+   "batches_expected": 20,
+   "batches_present": 20,
+   "cpp": {
+    "transmitted_packets": 200,
+    "packet_errors": 31,
+    "per": 0.155,
+    "per_wilson95_lower": 0.11139636927689314,
+    "per_wilson95_upper": 0.21160690592342077,
+    "per_wilson_recomputed": [
+     0.11139636898322336,
+     0.21160690641836105
+    ],
+    "wilson_cross_check_match": true
+   },
+   "underflow": 0,
+   "drops": 0,
+   "packets": 200,
+   "fcs_ok": 200,
+   "trials": 200,
+   "board_errors": 0,
+   "board_per": 0.0,
+   "board_per_wilson95": [
+    0.0,
+    0.018845326668962936
+   ],
+   "board_minus_cpp_per": -0.155,
+   "inside_cpp_wilson_ci": false,
+   "board_packet_flags_for_paired": null,
+   "board_batch_fcs_ok": {
+    "b000": 10,
+    "b001": 10
+   },
+   "criteria1": {
+    "status": "PASS",
+    "reasons": [],
+    "batches": 20
+   }
+  },
+  "m3_snr13": {
+   "point": "m3_snr13",
+   "mcs": 3,
+   "snr_db": 13.0,
+   "data_status": "COMPLETE",
+   "batches_expected": 20,
+   "batches_present": 20,
+   "cpp": {
+    "transmitted_packets": 200,
+    "packet_errors": 10,
+    "per": 0.05,
+    "per_wilson95_lower": 0.02738264560076393,
+    "per_wilson95_upper": 0.08957814813877599,
+    "per_wilson_recomputed": [
+     0.027382645473457017,
+     0.08957814852860962
+    ],
+    "wilson_cross_check_match": true
+   },
+   "underflow": 0,
+   "drops": 0,
+   "packets": 200,
+   "fcs_ok": 200,
+   "trials": 200,
+   "board_errors": 0,
+   "board_per": 0.0,
+   "board_per_wilson95": [
+    0.0,
+    0.018845326668962936
+   ],
+   "board_minus_cpp_per": -0.05,
+   "inside_cpp_wilson_ci": false,
+   "board_packet_flags_for_paired": null,
+   "board_batch_fcs_ok": {
+    "b000": 10,
+    "b001": 10
+   },
+   "criteria1": {
+    "status": "PASS",
+    "reasons": [],
+    "batches": 20
+   }
+  },
+  "m7_snr18": {
+   "point": "m7_snr18",
+   "mcs": 7,
+   "snr_db": 18.0,
+   "data_status": "COMPLETE",
+   "batches_expected": 20,
+   "batches_present": 20,
+   "cpp": {
+    "transmitted_packets": 200,
+    "packet_errors": 195,
+    "per": 0.975,
+    "per_wilson95_lower": 0.942821659593358,
+    "per_wilson95_upper": 0.9892752803482386,
+    "per_wilson_recomputed": [
+     0.9428216592483453,
+     0.9892752804161399
+    ],
+    "wilson_cross_check_match": true
+   },
+   "underflow": 0,
+   "drops": 0,
+   "packets": 200,
+   "fcs_ok": 200,
+   "trials": 200,
+   "board_errors": 0,
+   "board_per": 0.0,
+   "board_per_wilson95": [
+    0.0,
+    0.018845326668962936
+   ],
+   "board_minus_cpp_per": -0.975,
+   "inside_cpp_wilson_ci": false,
+   "board_packet_flags_for_paired": null,
+   "board_batch_fcs_ok": {
+    "b000": 10,
+    "b001": 10
+   },
+   "criteria1": {
+    "status": "PASS",
+    "reasons": [],
+    "batches": 20
+   }
+  },
+  "m7_snr20": {
+   "point": "m7_snr20",
+   "mcs": 7,
+   "snr_db": 20.0,
+   "data_status": "COMPLETE",
+   "batches_expected": 20,
+   "batches_present": 20,
+   "cpp": {
+    "transmitted_packets": 200,
+    "packet_errors": 98,
+    "per": 0.49,
+    "per_wilson95_lower": 0.4215627833121318,
+    "per_wilson95_upper": 0.5588141232154135,
+    "per_wilson_recomputed": [
+     0.4215627827839354,
+     0.5588141237494438
+    ],
+    "wilson_cross_check_match": true
+   },
+   "underflow": 0,
+   "drops": 0,
+   "packets": 200,
+   "fcs_ok": 200,
+   "trials": 200,
+   "board_errors": 0,
+   "board_per": 0.0,
+   "board_per_wilson95": [
+    0.0,
+    0.018845326668962936
+   ],
+   "board_minus_cpp_per": -0.49,
+   "inside_cpp_wilson_ci": false,
+   "board_packet_flags_for_paired": {
+    "b000": {
+     "flags": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "source": "5_board/ce_coverage/board_records/m7_snr20_b000_records.txt",
+     "sha256": "eb44feca0bde2bd50719657caa3eff2171e2bf0eca1036057dc91f5c9adacd34"
+    }
+   },
+   "board_batch_fcs_ok": {
+    "b000": 10,
+    "b001": 10
+   },
+   "criteria1": {
+    "status": "PASS",
+    "reasons": [],
+    "batches": 20
+   }
+  },
+  "m7_snr22": {
+   "point": "m7_snr22",
+   "mcs": 7,
+   "snr_db": 22.0,
+   "data_status": "COMPLETE",
+   "batches_expected": 20,
+   "batches_present": 20,
+   "cpp": {
+    "transmitted_packets": 200,
+    "packet_errors": 40,
+    "per": 0.2,
+    "per_wilson95_lower": 0.15045200926098115,
+    "per_wilson95_upper": 0.26085518656537876,
+    "per_wilson_recomputed": [
+     0.15045200891679145,
+     0.2608551870845863
+    ],
+    "wilson_cross_check_match": true
+   },
+   "underflow": 0,
+   "drops": 0,
+   "packets": 200,
+   "fcs_ok": 200,
+   "trials": 200,
+   "board_errors": 0,
+   "board_per": 0.0,
+   "board_per_wilson95": [
+    0.0,
+    0.018845326668962936
+   ],
+   "board_minus_cpp_per": -0.2,
+   "inside_cpp_wilson_ci": false,
+   "board_packet_flags_for_paired": {
+    "b000": {
+     "flags": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "source": "5_board/ce_coverage/board_records/m7_snr22_b000_records.txt",
+     "sha256": "61fc5ef8eddab748cda4f5180cbf794fb9b08ad93340dfeaf868f3b2902028d1"
+    }
+   },
+   "board_batch_fcs_ok": {
+    "b000": 10,
+    "b001": 10
+   },
+   "criteria1": {
+    "status": "PASS",
+    "reasons": [],
+    "batches": 20
+   }
+  },
+  "m7_snr25": {
+   "point": "m7_snr25",
+   "mcs": 7,
+   "snr_db": 25.0,
+   "data_status": "COMPLETE",
+   "batches_expected": 20,
+   "batches_present": 20,
+   "cpp": {
+    "transmitted_packets": 200,
+    "packet_errors": 17,
+    "per": 0.085,
+    "per_wilson95_lower": 0.053745750177475606,
+    "per_wilson95_upper": 0.13189587071565564,
+    "per_wilson_recomputed": [
+     0.05374574998400461,
+     0.13189587115123463
+    ],
+    "wilson_cross_check_match": true
+   },
+   "underflow": 0,
+   "drops": 0,
+   "packets": 200,
+   "fcs_ok": 200,
+   "trials": 200,
+   "board_errors": 0,
+   "board_per": 0.0,
+   "board_per_wilson95": [
+    0.0,
+    0.018845326668962936
+   ],
+   "board_minus_cpp_per": -0.085,
+   "inside_cpp_wilson_ci": false,
+   "board_packet_flags_for_paired": {
+    "b000": {
+     "flags": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "source": "5_board/ce_coverage/board_records/m7_snr25_b000_records.txt",
+     "sha256": "96d3e5ed438bc1c6ac5a15deff75482acc556761270065ebc37593a28087377c"
+    }
+   },
+   "board_batch_fcs_ok": {
+    "b000": 10,
+    "b001": 10
+   },
+   "criteria1": {
+    "status": "PASS",
+    "reasons": [],
+    "batches": 20
+   }
+  }
+ },
+ "rtl_reference": {
+  "sources": {
+   "rtl_packet_outcomes": {
+    "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/rtl_packet_outcomes.csv",
+    "sha256": "c4fd302aac14618ba90f2e2f33438dc3a4f34b9ade0c02ad104dff6671e2100f"
+   },
+   "rtl_per_by_case": {
+    "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/rtl_per_by_case.csv",
+    "sha256": "867599355f34b0268d0340a115a18eb9c0479e32a2544431ea8ad25f094be170"
+   }
+  }
+ },
+ "criterion3_level_explicit": "criterion 3 level FAIL: 30 packet pairs (agreement 1.0), 16 batch pairs (agreement 0.25)",
+ "data_gaps": [
+  "board_per_batches.csv itself carries per-batch counters only (the 160-batch PER campaign runs REC_MASK=0 END-record-only). The packet-level paired comparison is fed by the dedicated REC_MASK=0x04 (FCS) re-run export in paired/ (harness CSV with packet_ordinal + its normalised form with packet_index), auto-detected by this script; full record-stream exports and an fcs_flags column are also accepted. When no per-packet flags exist at all, criterion 3 falls back to batch-count level (16/16) and says so.",
+  "cases_p0_2_per_200.json records samples=16200 for every batch, but the retained MCS3 stimuli have 21000 samples; the harness uses the actual asset length (samples_policy in run_per_campaign.py). This tool checks the board samples column against the retained stimulus files, not against the advisory field."
+ ]
+}

@@ -1,0 +1,200 @@
+{
+  "status": "completed",
+  "epochs": 40,
+  "best_epoch": 40,
+  "best_linear_nmse": 0.005615778587287543,
+  "best_validation": {
+    "samples": 6912,
+    "mean_linear_nmse": 0.005615778587287543,
+    "linear_mean_nmse_db": -22.505900234236268,
+    "equalization_proxy": 0.006939105365573981,
+    "excess_residual": 1.0342936284654796e-07,
+    "by_snr": {
+      "0": {
+        "samples": 768,
+        "mean_linear_nmse": 0.030753759704719174,
+        "linear_mean_nmse_db": -15.121017833291672,
+        "equalization_proxy": 0.037916191136131205,
+        "excess_residual": 0.0
+      },
+      "5": {
+        "samples": 768,
+        "mean_linear_nmse": 0.010825502712748541,
+        "linear_mean_nmse_db": -19.655519268172466,
+        "equalization_proxy": 0.013382728699265926,
+        "excess_residual": 0.0
+      },
+      "10": {
+        "samples": 768,
+        "mean_linear_nmse": 0.004487702108105654,
+        "linear_mean_nmse_db": -23.479759790913963,
+        "equalization_proxy": 0.005626787089706283,
+        "excess_residual": 0.0
+      },
+      "15": {
+        "samples": 768,
+        "mean_linear_nmse": 0.0021348671017703065,
+        "linear_mean_nmse_db": -26.70629155188958,
+        "equalization_proxy": 0.002647832595831836,
+        "excess_residual": 0.0
+      },
+      "20": {
+        "samples": 768,
+        "mean_linear_nmse": 0.001152543257548656,
+        "linear_mean_nmse_db": -29.383427655807203,
+        "equalization_proxy": 0.0014106706961978163,
+        "excess_residual": 0.0
+      },
+      "25": {
+        "samples": 768,
+        "mean_linear_nmse": 0.000622189342669071,
+        "linear_mean_nmse_db": -32.060774320888605,
+        "equalization_proxy": 0.000766795918719194,
+        "excess_residual": 0.0
+      },
+      "30": {
+        "samples": 768,
+        "mean_linear_nmse": 0.00031978160674245613,
+        "linear_mean_nmse_db": -34.95146519701671,
+        "equalization_proxy": 0.0003930138027924787,
+        "excess_residual": 1.5422656844341147e-07
+      },
+      "35": {
+        "samples": 768,
+        "mean_linear_nmse": 0.00015992587023141443,
+        "linear_mean_nmse_db": -37.96081277404691,
+        "equalization_proxy": 0.0002030727227276465,
+        "excess_residual": 7.766376971755202e-07
+      },
+      "40": {
+        "samples": 768,
+        "mean_linear_nmse": 8.573558105261728e-05,
+        "linear_mean_nmse_db": -40.66838904472699,
+        "equalization_proxy": 0.0001048556287934394,
+        "excess_residual": 0.0
+      }
+    },
+    "by_profile": {
+      "tgn_b_nlos": {
+        "samples": 6912,
+        "mean_linear_nmse": 0.005615778587287543,
+        "linear_mean_nmse_db": -22.505900234236268,
+        "equalization_proxy": 0.006939105365573981,
+        "excess_residual": 1.0342936284654796e-07
+      }
+    },
+    "high_snr": {
+      "samples": 3072,
+      "mean_linear_nmse": 0.00029690810017388966,
+      "linear_mean_nmse_db": -35.27377953926907,
+      "equalization_proxy": 0.00036693451825818964,
+      "excess_residual": 2.3271606640473291e-07
+    },
+    "high_snr_threshold_db": 25.0
+  },
+  "baseline_validation": {
+    "samples": 6912,
+    "mean_linear_nmse": 0.009452782268353001,
+    "linear_mean_nmse_db": -20.244403453584106,
+    "equalization_proxy": 0.011482439411416946,
+    "excess_residual": 0.0,
+    "by_snr": {
+      "0": {
+        "samples": 768,
+        "mean_linear_nmse": 0.05030731170803499,
+        "linear_mean_nmse_db": -12.983688896223725,
+        "equalization_proxy": 0.061417480098731124,
+        "excess_residual": 0.0
+      },
+      "5": {
+        "samples": 768,
+        "mean_linear_nmse": 0.01948786945239728,
+        "linear_mean_nmse_db": -17.102356383397776,
+        "equalization_proxy": 0.023325872402422943,
+        "excess_residual": 0.0
+      },
+      "10": {
+        "samples": 768,
+        "mean_linear_nmse": 0.008006966297658161,
+        "linear_mean_nmse_db": -20.96531999489819,
+        "equalization_proxy": 0.009818403813949363,
+        "excess_residual": 0.0
+      },
+      "15": {
+        "samples": 768,
+        "mean_linear_nmse": 0.0037055948513765448,
+        "linear_mean_nmse_db": -24.31142065705211,
+        "equalization_proxy": 0.004542411258948382,
+        "excess_residual": 0.0
+      },
+      "20": {
+        "samples": 768,
+        "mean_linear_nmse": 0.0018768979482825356,
+        "linear_mean_nmse_db": -27.2655934043281,
+        "equalization_proxy": 0.0022440179417917423,
+        "excess_residual": 0.0
+      },
+      "25": {
+        "samples": 768,
+        "mean_linear_nmse": 0.0009277907138118199,
+        "linear_mean_nmse_db": -30.325499786166418,
+        "equalization_proxy": 0.001092843845833744,
+        "excess_residual": 0.0
+      },
+      "30": {
+        "samples": 768,
+        "mean_linear_nmse": 0.00044347272141082044,
+        "linear_mean_nmse_db": -33.531330890343014,
+        "equalization_proxy": 0.0005208782754220396,
+        "excess_residual": 0.0
+      },
+      "35": {
+        "samples": 768,
+        "mean_linear_nmse": 0.00020978641984095207,
+        "linear_mean_nmse_db": -36.782226285305704,
+        "equalization_proxy": 0.0002522322822423957,
+        "excess_residual": 0.0
+      },
+      "40": {
+        "samples": 768,
+        "mean_linear_nmse": 0.00010935030236391105,
+        "linear_mean_nmse_db": -39.61180011759435,
+        "equalization_proxy": 0.0001278147834107965,
+        "excess_residual": 0.0
+      }
+    },
+    "by_profile": {
+      "tgn_b_nlos": {
+        "samples": 6912,
+        "mean_linear_nmse": 0.009452782268353001,
+        "linear_mean_nmse_db": -20.244403453584106,
+        "equalization_proxy": 0.011482439411416946,
+        "excess_residual": 0.0
+      }
+    },
+    "high_snr": {
+      "samples": 3072,
+      "mean_linear_nmse": 0.0004226000393568758,
+      "linear_mean_nmse_db": -33.740704668377205,
+      "equalization_proxy": 0.0004984422967272439,
+      "excess_residual": 0.0
+    },
+    "high_snr_threshold_db": 25.0
+  },
+  "validation_comparison": {
+    "mean_nmse_improved": true,
+    "equalization_proxy_not_worse": true,
+    "high_snr_nmse_not_worse": true,
+    "all_available_validation_checks_pass": true,
+    "scope": "Validation only; no BER/PER improvement or old-weight replacement is claimed."
+  },
+  "model_disposition": "candidate_validation_improved",
+  "original_weights_replaced": false,
+  "checkpoint": "work/tgn_af/runs/b_only_control/best.pt",
+  "checkpoint_sha256": "fe9398ab66b7e8da51b8eeb75298133807574962b23b285e58295e0c430692e1",
+  "elapsed_seconds": 1229.927322998643,
+  "baseline_seconds": 2.916064199991524,
+  "started_at": "2026-11-23T06:31:47.301258+00:00",
+  "finished_at": "2026-11-23T06:52:19.397279+00:00",
+  "timing_definition": "committed train+validation epoch wall seconds; excludes setup, baseline validation, checkpoint IO and discarded partial epochs"
+}

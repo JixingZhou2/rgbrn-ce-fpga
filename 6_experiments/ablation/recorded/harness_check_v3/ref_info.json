@@ -1,0 +1,13 @@
+{
+  "checkpoint": "<WS>/results/receiver_tgnb_v3_20261008/model/best.pt",
+  "checkpoint_sha256": "b329c62f521a059c60065477a66b6192636bebc4d69c220471132438f74876ca",
+  "best_epoch": 40,
+  "best_val_nmse_db": -22.505900234236268,
+  "final_val_nmse_db": -22.505900234236268,
+  "epochs": 40,
+  "epoch_seconds_mean": 32.08413423250313,
+  "epoch_seconds_median": 31.676181000075303,
+  "train_seconds": 1283.3653693001252,
+  "params_total": 179544,
+  "packed_bytes": 62816
+}

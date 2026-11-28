@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "format": "paper_float_cpp_header_v1",
+  "checkpoint": "<DEVELOPMENT_WORKSPACE>/openwifi-hw-cf2r2/channel_first/validation/s1/model/normalized_checkpoint.pt",
+  "checkpoint_sha256": "a16815eff8f5f23641aa68c14d0a2b680cdcbfd214e829923dead6ba58339c05",
+  "weights_file": "ce_core_weights_s16mr_pc.h",
+  "weights_sha256": "70b463e815adca64cb072d285a0f73a86a9fa7af6eea7e8eadde27ff07c56a64",
+  "model_config": {
+    "model": "binary",
+    "gate": "pc",
+    "channels": 64,
+    "blocks": 7,
+    "dilation": "mixed",
+    "uniform_dilation": 1,
+    "padding": "circular",
+    "fixed_gate": 0.5,
+    "mlp_width": 128,
+    "mlp_depth": 2
+  },
+  "exporter_sha256": "dcdca8091a3d2fa21e019e3d26a28a9ff674397638d67b59acb0dfe83ca6f704",
+  "source_hashes": {
+    "models.py": "0475eb4b3b4b52f38ca702e1998c81b89f858c6b2419effebe5012ec6d16e2fb",
+    "data.py": "322cb3fb8756a55f87f3075591d9d435eac628ecfb1cfde43d6fad86ac479fa0"
+  },
+  "real_parameter_encoding": "round-trip double literals of stored parameters; per-output binary alpha calculated in float64",
+  "binary_sign_encoding": "uint64 bit c is (latent_weight[o,c,t] >= 0)",
+  "scope": "standalone floating C++ behavioral reference; no integer network or hardware implementation"
+}

@@ -1,0 +1,225 @@
+{
+ "created_utc": "2026-11-26T01:34:56+00:00",
+ "python": "<PYTHON>",
+ "python_version": "3.12.14",
+ "numpy": "2.5.2",
+ "torch": "2.14.0+cu130",
+ "host": {
+  "machine": "i7-12700K (12C/20T), 31.7 GB RAM, Windows 11",
+  "simulator": "Vivado xsim 2025.2 (SW Build 6299465)"
+ },
+ "checkpoints": {
+  "tgnb_v3_system": {
+   "path": "<WS>/results/receiver_tgnb_v3_20261008/model/best.pt",
+   "sha256": "b329c62f521a059c60065477a66b6192636bebc4d69c220471132438f74876ca",
+   "note": "checkpoint used by all TGn-B system PER campaigns"
+  },
+  "tgnb_paper_model": {
+   "path": "<WS>/rgbrn_tcas2_github_20261119/2_training/checkpoints/paper_model/model.pt",
+   "sha256": "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d",
+   "note": "checkpoint evaluated as RG-BRN-TGnB in the A-F NMSE campaign"
+  },
+  "tgnb_paper_vs_v3_max_abs_tensor_difference": 0.0,
+  "mixed_af": {
+   "path": "<WS>/results/tgn_generalization_20261123/runs/mixed_af/best.pt",
+   "sha256": "127248e1db405153bf32ee5fbc33af6286f8822d70d6a8423181cdf758463480"
+  }
+ },
+ "cpp_headers": {
+  "v3": {
+   "path": "<WS>/results/receiver_tgnb_v3_20261008/evaluation/cpp_export/receiver_checkpoint_weights.h",
+   "sha256": "434e7cdc5b8c763882a7ada27e73efa53297b73ab6fa80210f060b0bfa18d790"
+  },
+  "mixed": {
+   "path": "work/af_per/assets/mixed_af_weights.h",
+   "sha256": "e229b9b11ae08dff36b1f79047a1fcc21536d0b5c16289bb87d902cab6dcaec6",
+   "manifest_sha256": "bcea86c6cbf33244458aa43e9a88f7932a064de6d534552a3fca2d2da7baffe4",
+   "export_command": "python -m paper_experiments.export_cpp --checkpoint <mixed_af/best.pt> --out assets/mixed_af_weights.h"
+  }
+ },
+ "banks": {
+  "A": {
+   "manifest_sha256": "93a55d86253e77c15e2c0e2833d37cf2037997f4ef85e2d3a5a9a0f6b8b7c120",
+   "data_sha256": "1d52e03d6a9fd9231c103eb1e26219bc3c189428f33b5db0c27a5c4f6bdab01b"
+  },
+  "B": {
+   "manifest_sha256": "8495bf24072539609b1d2d170fa7878f57175fbfdef2ad3cb0ae0c1987610afc",
+   "data_sha256": "24af900dc866c0b43212c9c5911eee5d7125fdce57e180015f7bf288a36980fa"
+  },
+  "C": {
+   "manifest_sha256": "070deea522cafbd214c5294a79f9c78461693691f47499b0f0d31e9f2fb83be3",
+   "data_sha256": "3a8075898517eae4754530d65768c58b06b9e32ebba80c3eefa030f8ee080eb4"
+  },
+  "D": {
+   "manifest_sha256": "b8d4808750335bfbde9486586136181bdd8eb70537aacf920a911c3a803024e3",
+   "data_sha256": "04b7d815e0475e9849abc156ed8dfa6ee0f0fde0ac8379523b8efc25d562102c"
+  },
+  "E": {
+   "manifest_sha256": "968fb16d22eeeaad3124610fe6ece88a9482171fe87c44ee0828bb4c666487fe",
+   "data_sha256": "131ff765fb02de9bb35a352fd33e52297896341faca487aa6814eb22667eab22"
+  },
+  "F": {
+   "manifest_sha256": "0274ad8232897ea8e21e5a2c95a6a4edb3b3f241b910818aad5e4362ab5f9609",
+   "data_sha256": "66e6793118e6a20c81b4125dcebbde7424db1df3434c4656441ba22c93357417"
+  }
+ },
+ "waveform_manifests": {
+  "3": {
+   "path": "<WS>/results/system_tgnb_mcs3_200_assets_20261009/waveforms/manifest.json",
+   "sha256": "39df697ef210765be4ee6415f211722d5a10c1a0b81eeb27be768e0fa7ec05ff"
+  },
+  "7": {
+   "path": "<WS>/results/system_tgnb300_assets_20261008/waveforms/manifest.json",
+   "sha256": "9889d3a3c9029ae1e0ea059e42cb9f734dea62b750c6528cb0f5e6dcfe5caa61"
+  }
+ },
+ "scripts": {
+  "af_per.py": "5bb7a3f0d595adbab21da1aced643e8f56e8af5766595b82f891f0493389025e",
+  "af_stimuli.py": "84dd9e3c39206c07348fffb79998df70c297dfb820d6dac9bd3f83453de80eeb",
+  "check_independence.py": "478e1e5ea8f5ca9fcddcc35e6104e64c670351af13e109ac6c079c8d6bfda3b6",
+  "collect_provenance.py": "b31015766c97cecbed8300cefcbc8973050916dc770ba148115c6903965546cc",
+  "cpp_check_mixed.py": "f9c51d2798b08d048d8172982e1103a1ea714adebf76c1f2dc6f7f6eb12d7e4f",
+  "failure_report.py": "f38b4512e273ea6f2401bd63ebedc5b95dbd4d5718683464e0ed2b04ed1ac1da",
+  "make_analysis.py": "e71dc14711157750106f3c76b5aad472154ff525538999fd56e9ddccf7358742",
+  "make_main_plan.py": "1bd7dd824a219dbb176235abf816f80e8fd1cf5c2f4071b2bcff4cdfc88c975f",
+  "make_pilot_plan.py": "3d0c836a6898b073267234eca92f35dbdbd65ee6ac3e2130ff10e2e4fe85de3b",
+  "memguard.py": "6054b7d1c8ab1c78ddc5ad8fcd17645766b8bbf5795d64ed9d2ce11f8ee22dda",
+  "nmse_table.py": "a9b30c896c7fd3e88e49b1fd22bab44633abaacc2a3f7278ce28c8df240e717b",
+  "partial_pilot.py": "cc4e2c9917318d7388f5560160ef38f5b5a6e668fc0c16291fea06f10d72c76e",
+  "speedtest.py": "e59d22242945200ea9f35bbbff9ca74c2ec89915247e7be097e7388d2ea871bb",
+  "summarize.py": "5ad8a93c9b4c60ce1f932d5f00d2c5b2a94728e97d5819d1db0dd85ef09a81b9"
+ },
+ "frozen_receiver_scripts": {
+  "scripts/system_error_rate_backend.py": "c0326283519c715939383b5d1649dd7a3c59dc59311d76152582ea3057e2fafb",
+  "scripts/system_error_window_guard.py": "8a5f88db52c2758e441e986d9069cd31ad123fc2133170af5c90f18e6f61c38f",
+  "paper_experiments/system_error_metrics.py": "c9210099ff197b9b68e5a8c062e1583259279f3a130e20d3ca6506b1d4c19054",
+  "paper_experiments/system_stimuli.py": "41282f221cc5a400e38362ad5fb5faef61a871ffc0d5b6c0863e6633346838e5",
+  "paper_experiments/tgnb_system_stimuli.py": "5384a2902b13ed5ac2e9db0289b6d445d8a2ab2c857d6edf93bf066da56ef60f",
+  "paper_experiments/export_cpp.py": "dcdca8091a3d2fa21e019e3d26a28a9ff674397638d67b59acb0dfe83ca6f704"
+ },
+ "backends": {
+  "v3": {
+   "example_dir": "s00_v3",
+   "estimator": "cpp",
+   "status": "compiled",
+   "weights_sha256": "434e7cdc5b8c763882a7ada27e73efa53297b73ab6fa80210f060b0bfa18d790",
+   "configuration": {
+    "CE_EN": 1,
+    "HT_KEEP": 1,
+    "CE_LAT_parameter": 130,
+    "dpi_linked": true,
+    "CE_arithmetic": "C++ double with INT16 interfaces",
+    "CE_MODE_runtime_plusarg": [
+     0,
+     1,
+     3
+    ],
+    "force_ht_smoothing": 1,
+    "disable_all_smoothing": 0,
+    "clock_hz": 100000000,
+    "sample_rate_hz": 20000000,
+    "waveform_logging": false,
+    "elaboration_debug": "off",
+    "receiver_window_guard": "initial_fft_history_window_v2",
+    "four_state_fft_ltf_checks": true
+   },
+   "guard_receipt_sha256": "b669000d48a1d39c0a443dd00fac27b3f1655337ce779fba0003dd0b8d7f4476",
+   "dpi_sha256": "a147c9c538d1cfedf5bfdcf8a81bcf768cc8a73c333216ce6ae7cee81e5455f9"
+  },
+  "mixed": {
+   "example_dir": "s01_mixed",
+   "estimator": "cpp",
+   "status": "compiled",
+   "weights_sha256": "e229b9b11ae08dff36b1f79047a1fcc21536d0b5c16289bb87d902cab6dcaec6",
+   "configuration": {
+    "CE_EN": 1,
+    "HT_KEEP": 1,
+    "CE_LAT_parameter": 130,
+    "dpi_linked": true,
+    "CE_arithmetic": "C++ double with INT16 interfaces",
+    "CE_MODE_runtime_plusarg": [
+     0,
+     1,
+     3
+    ],
+    "force_ht_smoothing": 1,
+    "disable_all_smoothing": 0,
+    "clock_hz": 100000000,
+    "sample_rate_hz": 20000000,
+    "waveform_logging": false,
+    "elaboration_debug": "off",
+    "receiver_window_guard": "initial_fft_history_window_v2",
+    "four_state_fft_ltf_checks": true
+   },
+   "guard_receipt_sha256": "1bf711c8a7c96f4a3532a984ef49db0798db04656d66cd28e021cc6333159cf3",
+   "dpi_sha256": "5da5ddffc05ba5a199ec7e30767e876cf3de92511c702f3d4d872d3e017ca9be"
+  },
+  "orig": {
+   "example_dir": "s02_orig",
+   "estimator": "original_openwifi",
+   "status": "compiled",
+   "weights_sha256": "e66c9cb7e2f9cac5626e00eb3a86812ded992cdffa2d4d4dba7c85b77df7d9b3",
+   "configuration": {
+    "CE_EN": 0,
+    "HT_KEEP": 0,
+    "CE_LAT_parameter": null,
+    "dpi_linked": false,
+    "CE_arithmetic": "Original openwifi fixed-point channel estimator",
+    "CE_MODE_runtime_plusarg": [],
+    "force_ht_smoothing": 1,
+    "disable_all_smoothing": 0,
+    "clock_hz": 100000000,
+    "sample_rate_hz": 20000000,
+    "waveform_logging": false,
+    "elaboration_debug": "off",
+    "receiver_window_guard": "initial_fft_history_window_v2",
+    "four_state_fft_ltf_checks": true
+   },
+   "guard_receipt_sha256": "dce7472db160c5602dea85309acc702667c4e39b8e9c303b24285c6d7a18c640",
+   "dpi_sha256": null
+  },
+  "v3_O3": {
+   "example_dir": "t11_v3_O3",
+   "estimator": "cpp",
+   "status": "compiled",
+   "weights_sha256": "434e7cdc5b8c763882a7ada27e73efa53297b73ab6fa80210f060b0bfa18d790",
+   "configuration": {
+    "CE_EN": 1,
+    "HT_KEEP": 1,
+    "CE_LAT_parameter": 130,
+    "dpi_linked": true,
+    "CE_arithmetic": "C++ double with INT16 interfaces",
+    "CE_MODE_runtime_plusarg": [
+     0,
+     1,
+     3
+    ],
+    "force_ht_smoothing": 1,
+    "disable_all_smoothing": 0,
+    "clock_hz": 100000000,
+    "sample_rate_hz": 20000000,
+    "waveform_logging": false,
+    "elaboration_debug": "off",
+    "receiver_window_guard": "initial_fft_history_window_v2",
+    "four_state_fft_ltf_checks": true
+   },
+   "guard_receipt_sha256": "cf6abd407a3ef9b5779d0167352b5c1368b841d2b987a1f728de3513e63b2f86",
+   "dpi_sha256": "88a0e46888002c4e671d602181c2faaaa500f302dfe1fca6448ca5e1687c4a28"
+  }
+ },
+ "plans": {
+  "main1.json": "4e085bb4daefa2b79497847689c6509e75d522b4f97e286fba6a7fc992d5f22c",
+  "main1_cases.json": "9969b5140ce48bc0b539fc7b8de9f80fd6f38682e6f4f99303e3eb81a0d66feb",
+  "main1_spec.json": "a37e35bac0e9aa0077b0dcb25b1d25caa3c6334949eedb1ada9fe5a259a4d62c",
+  "main1_spec_v2.json": "62117cf5fb67cba78257ce1e290510debbe9accc0c10c985660e14a2e532ae25",
+  "main1_v1_aborted.json": "d53279263463ab077c71387f6b2608a7fe36055428bb1b75e0fedbe61ce1b3a4",
+  "main1_v1_aborted_cases.json": "911eafa813fa3af095d6df952cb230ccfdff1e8f0915a9f89fd1ebbd520b2867",
+  "main2.json": "f5f6cb95596b8047bbd8ac6920509518c12a5c93a696986f923682600a1db392",
+  "main2_cases.json": "7852f5f76dc977603a899d51039a53296a08f970cf281b66c2727b4d9d5da3e5",
+  "main2_spec.json": "a4da6e95693de78008d5888ab760c2335f39597de12ed7840acf7e3d4ec66ae0",
+  "pilot.json": "44f62a1a891b11aa143b24c655b6d471eee0ae9c75af9a4dfaeb7ebb9d07f530",
+  "pilot_cases.json": "b728bd86a71ac0586eeb2d6e43cb17b61b64afd7c504910c47e89000ffbced39",
+  "smoke.json": "dc28cd6e2909c6c425409353a5077a09a792b95b771fd1632100fd64f12c8455",
+  "smoke_cases.json": "c4bc558ceb60867906dce1d7e63a6ec109274c79bd78066d172c16db4dcaec3a"
+ }
+}

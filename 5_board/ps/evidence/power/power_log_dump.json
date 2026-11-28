@@ -1,0 +1,1 @@
+{"schema":"tcas1_psboard.power_dump/1","time":"2026-11-27T00:15:05.382","file":"<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/phase7_retry/power/power_log.bin","count":2508,"words":22580,"header":"magic 1347376978 version 1 count 2508 errors 0 nrails 8 status 2","invalid":[],"sha256":"1c2d13d36ef670710120b5b27a4954315e7e6214ef2f7246505cddba3cfe0d25"}

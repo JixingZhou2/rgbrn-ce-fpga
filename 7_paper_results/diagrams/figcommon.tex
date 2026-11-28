@@ -1,0 +1,70 @@
+﻿% ---------------------------------------------------------------------------
+% Common style for every diagram of the manuscript (TikZ, standalone class).
+% One palette, one type scale, one set of node styles -> all figures match.
+% Fonts: Times (matches IEEEtran body text).  Type scale: 7 pt labels,
+% 6.5 pt annotations, 8 pt panel titles.
+% ---------------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric,
+  decorations.pathreplacing,decorations.markings,patterns,matrix,shadows.blur,
+  intersections,through}
+
+% --- palette ---------------------------------------------------------------
+\definecolor{cInk}{HTML}{1F2A37}      % text and outlines
+\definecolor{cBlue}{HTML}{2457A6}     % compute / proposed network
+\definecolor{cTeal}{HTML}{15867B}     % memory / storage
+\definecolor{cAmber}{HTML}{D98A1D}    % control / schedule
+% deadline / emphasis.  Drawn in ink: in the manuscript red marks only the board values that still wait for
+% measurement (main.tex \pend, DECISIONS 5n); {HTML}{B63A2B} restores the red emphasis once nothing is pending.
+\definecolor{cRed}{HTML}{1F2A37}
+\definecolor{cPurple}{HTML}{6B4C9A}   % reference
+\definecolor{cGrey}{HTML}{6F7782}     % neutral / baseline
+\colorlet{tBlue}{cBlue!11}
+\colorlet{tTeal}{cTeal!12}
+\colorlet{tAmber}{cAmber!16}
+\colorlet{tRed}{cRed!10}
+\colorlet{tPurple}{cPurple!11}
+\colorlet{tGrey}{cGrey!12}
+\colorlet{mBlue}{cBlue!28}
+\colorlet{mTeal}{cTeal!30}
+\colorlet{mAmber}{cAmber!38}
+
+% --- type scale ------------------------------------------------------------
+\newcommand{\fL}{\fontsize{7}{8}\selectfont}       % labels
+\newcommand{\fA}{\fontsize{6.2}{7}\selectfont}     % annotations
+\newcommand{\fT}{\fontsize{8}{9}\selectfont}       % panel titles
+\newcommand{\fS}{\fontsize{5.6}{6.4}\selectfont}   % tiny tags
+
+% --- node / edge styles ----------------------------------------------------
+\tikzset{
+  >={Stealth[length=3.0pt,width=2.4pt]},
+  every node/.style={font=\fL,text=cInk,inner sep=1.6pt,outer sep=0pt},
+  line/.style={draw=cInk,line width=0.55pt},
+  thin/.style={draw=cInk,line width=0.35pt},
+  flow/.style={->,draw=cInk,line width=0.7pt},
+  flowB/.style={->,draw=cBlue,line width=0.9pt},
+  flowT/.style={->,draw=cTeal,line width=0.9pt},
+  flowR/.style={->,draw=cRed,line width=0.9pt},
+  dsh/.style={dash pattern=on 2.2pt off 1.6pt},
+  blk/.style={draw=cBlue,fill=tBlue,line width=0.65pt,rounded corners=1.6pt,
+              minimum height=0.62cm,align=center},
+  blkS/.style={blk,minimum height=0.50cm},
+  mem/.style={draw=cTeal,fill=tTeal,line width=0.65pt,rounded corners=1.0pt,
+              minimum height=0.50cm,align=center},
+  ctl/.style={draw=cAmber,fill=tAmber,line width=0.65pt,rounded corners=1.6pt,
+              minimum height=0.50cm,align=center},
+  ref/.style={draw=cPurple,fill=tPurple,line width=0.65pt,rounded corners=1.6pt,
+              minimum height=0.50cm,align=center},
+  neu/.style={draw=cGrey,fill=tGrey,line width=0.65pt,rounded corners=1.6pt,
+              minimum height=0.50cm,align=center},
+  alert/.style={draw=cRed,fill=tRed,line width=0.65pt,rounded corners=1.6pt,
+              minimum height=0.50cm,align=center},
+  zone/.style={draw=cGrey!70,line width=0.5pt,rounded corners=3pt,dash pattern=on 3pt off 2pt},
+  zonefill/.style={rounded corners=3pt},
+  tag/.style={font=\fA,text=cGrey,inner sep=0.8pt},
+  ttl/.style={font=\fT\bfseries,text=cInk,inner sep=0pt,anchor=west},
+}
+

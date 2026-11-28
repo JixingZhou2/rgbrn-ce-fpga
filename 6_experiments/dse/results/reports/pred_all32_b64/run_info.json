@@ -1,0 +1,15 @@
+{
+    "run":  "pred_all32_b64",
+    "flow":  "predecessor tree scripts\\build.tcl (unmodified)",
+    "build_tcl":  "<WS>/openwifi-hw-rtlbnn-channel-first/channel_first/scripts/build.tcl",
+    "stage":  "synth",
+    "period_ns":  "5",
+    "banks":  "64,4,64,4,64,4,64,4,64,4,64,4,64,4,64",
+    "synthesis_threads":  2,
+    "params":  "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params",
+    "free_ram_gb_at_launch":  16.4,
+    "start":  "2026-11-25T20:35:19",
+    "end":  "2026-11-25T21:05:27",
+    "wall_s":  1808,
+    "exit_code":  0
+}

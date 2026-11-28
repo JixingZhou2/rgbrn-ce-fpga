@@ -1,0 +1,17 @@
+check,value,reference,abs_diff,tolerance,passed
+1 V3 TGn-B test macro (dB),-22.56585615986338,-22.565856,1.5986337942308637e-07,0.0001,True
+2 A-F LS per-sample linear NMSE max abs diff,9.990923019453923e-17,0.0,9.990923019453923e-17,1e-08,True
+2 A-F V3 per-sample linear NMSE max abs diff,9.996344030316351e-17,0.0,9.996344030316351e-17,1e-08,True
+pipeline V3 A-F macro (dB),-17.58089554669143,-17.581,0.00010445330856967416,0.0005,True
+3 lsdnn1_s1: E4 at 0 deg minus E1 macro (dB),0.0,0.0,0.0,0.0001,True
+3 lsdnn2_s1: E4 at 0 deg minus E1 macro (dB),0.0,0.0,0.0,0.0001,True
+3 lsdnn1_s2: E4 at 0 deg minus E1 macro (dB),0.0,0.0,0.0,0.0001,True
+3 lsdnn2_s2: E4 at 0 deg minus E1 macro (dB),0.0,0.0,0.0,0.0001,True
+3 lsdnn1_s3: E4 at 0 deg minus E1 macro (dB),0.0,0.0,0.0,0.0001,True
+3 lsdnn2_s3: E4 at 0 deg minus E1 macro (dB),0.0,0.0,0.0,0.0001,True
+4 lsdnn1_s1: checkpoint SHA-256 equals end of training,3a08f4415bd815998e2a32808f26c70cd97e05240b9c4482bc3d1cfdb16a37f9,3a08f4415bd815998e2a32808f26c70cd97e05240b9c4482bc3d1cfdb16a37f9,,exact,True
+4 lsdnn2_s1: checkpoint SHA-256 equals end of training,d3cc4e309369f1187d981e7106e6aecd4c19804e07bc8cbd2ae3c14182887973,d3cc4e309369f1187d981e7106e6aecd4c19804e07bc8cbd2ae3c14182887973,,exact,True
+4 lsdnn1_s2: checkpoint SHA-256 equals end of training,3a3554ead4df8fc6301fc4813af2664ed2f51dc800f159c9082f746f109adc46,3a3554ead4df8fc6301fc4813af2664ed2f51dc800f159c9082f746f109adc46,,exact,True
+4 lsdnn2_s2: checkpoint SHA-256 equals end of training,e908b1c70db9d5e98521979c8704796d99f18eee3317142207d29fa6e1ca0448,e908b1c70db9d5e98521979c8704796d99f18eee3317142207d29fa6e1ca0448,,exact,True
+4 lsdnn1_s3: checkpoint SHA-256 equals end of training,38f25e31289e4fabfd52f8fdf098096824e5127cc6390cb6e37898ca92d2c6d3,38f25e31289e4fabfd52f8fdf098096824e5127cc6390cb6e37898ca92d2c6d3,,exact,True
+4 lsdnn2_s3: checkpoint SHA-256 equals end of training,f4c7c0e21dd42708b1203a715a8c361d4c5edecd3cd417c940cf702853922096,f4c7c0e21dd42708b1203a715a8c361d4c5edecd3cd417c940cf702853922096,,exact,True

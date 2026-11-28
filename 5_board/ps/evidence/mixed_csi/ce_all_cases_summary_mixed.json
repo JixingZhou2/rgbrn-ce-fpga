@@ -1,0 +1,175 @@
+{
+ "schema": "tcas1_supp.ce_all_cases/1",
+ "task": "CE bit-exact board readback vs RTL on the PS-containing design, 3 cases",
+ "bitstream_mixed": "<ABS>/system_wrapper.bit",
+ "bitstream_mixed_sha256": "3ad2dcba7f13fe68d7a542e8da888411e478060dc615d4983d7fc7568848f6e6",
+ "cases": [
+  {
+   "case": "m3_snr11_b000",
+   "mcs": 3,
+   "batch": "b000",
+   "weights": "mixture A-F",
+   "board_words": 1280,
+   "payload_mismatches": 0,
+   "sample_index_mismatches": 0,
+   "board_stream_sha256": "655c054fa51f718f920b4941c44ba593e2a41595adcada19a92b4c3204178c5c",
+   "rtl_stream_sha256": "655c054fa51f718f920b4941c44ba593e2a41595adcada19a92b4c3204178c5c",
+   "rtl_reference_file_sha256": "c448ea60cdc08ae4fc3ac442f609b499d57ba0cef0d3aa3da6cb3267d4cb8a39",
+   "board_records_sha256": "24ba4c3cde416bb9585c1d45064579c49972837bde20f11922baa6b3477b5107",
+   "source": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/af_followup_20261127_093301/mixed_CSI/csi_mixed/analysis/m3_snr11_b000_ce_h.json",
+   "mapping": {
+    "interface_0_bridge_csi_vs_rtl_capture": {
+     "compared_words": 1280,
+     "mismatches": 0,
+     "bit_identical": true
+    }
+   },
+   "mapping_sha256": "736348c2467d9b87c915750854540f9e7f47a2e2dee833b1bef268207d22c1c3",
+   "ce_h_status": "PASS"
+  },
+  {
+   "case": "m3_snr13_b000",
+   "mcs": 3,
+   "batch": "b000",
+   "weights": "mixture A-F",
+   "board_words": 1280,
+   "payload_mismatches": 0,
+   "sample_index_mismatches": 0,
+   "board_stream_sha256": "bff4ae3627d2bafc04c76ead6eb97343dfabe965c1cfbeba130e6178c5e24668",
+   "rtl_stream_sha256": "bff4ae3627d2bafc04c76ead6eb97343dfabe965c1cfbeba130e6178c5e24668",
+   "rtl_reference_file_sha256": "c5db54b25782c6a0e3d09302af66dafd55bff071116889900a283094f01232e7",
+   "board_records_sha256": "633009383fa6da5728bdda187084b38b3b79bbd3726e924dd728774b632d57f5",
+   "source": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/af_followup_20261127_093301/mixed_CSI/csi_mixed/analysis/m3_snr13_b000_ce_h.json",
+   "mapping": {
+    "interface_0_bridge_csi_vs_rtl_capture": {
+     "compared_words": 1280,
+     "mismatches": 0,
+     "bit_identical": true
+    }
+   },
+   "mapping_sha256": "736348c2467d9b87c915750854540f9e7f47a2e2dee833b1bef268207d22c1c3",
+   "ce_h_status": "PASS"
+  },
+  {
+   "case": "m7_snr22_b000",
+   "mcs": 7,
+   "batch": "b000",
+   "weights": "mixture A-F",
+   "board_words": 1280,
+   "payload_mismatches": 0,
+   "sample_index_mismatches": 0,
+   "board_stream_sha256": "70324c4faa6a5b21c5e4410572dcb18023979b057cf0e132f122a94ce50b8b2d",
+   "rtl_stream_sha256": "70324c4faa6a5b21c5e4410572dcb18023979b057cf0e132f122a94ce50b8b2d",
+   "rtl_reference_file_sha256": "6ea9d02d500ce6a7c08d12db9d733c5eb1c700f85872f7f8aa1f7c9fd8f38e3f",
+   "board_records_sha256": "7d5e90a93de957f2d50523f37e8ae0c5fc4fd9a13d096391314189d1abc600c2",
+   "source": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/af_followup_20261127_093301/mixed_CSI/csi_mixed/analysis/m7_snr22_b000_ce_h.json",
+   "mapping": {
+    "interface_0_bridge_csi_vs_rtl_capture": {
+     "compared_words": 1280,
+     "mismatches": 0,
+     "bit_identical": true
+    }
+   },
+   "mapping_sha256": "736348c2467d9b87c915750854540f9e7f47a2e2dee833b1bef268207d22c1c3",
+   "ce_h_status": "PASS"
+  }
+ ],
+ "totals": {
+  "cases": 3,
+  "csi_words": 3840,
+  "payload_mismatches": 0,
+  "sample_index_mismatches": 0,
+  "streams_identical": 3
+ },
+ "composition": {
+  "early_ls": 1920,
+  "refined": 1560,
+  "edge_tones": 120,
+  "dc_guard_zero": 240,
+  "dc_guard_nonzero": 0
+ },
+ "record_streams": {
+  "m7_snr22_b000": {
+   "records_board": 2701,
+   "records_rtl": 2701,
+   "byte_identical_to_model_records": true,
+   "per_type_sequences_identical": true,
+   "per_type": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "7": true,
+    "15": true
+   },
+   "board_records_sha256": "7d5e90a93de957f2d50523f37e8ae0c5fc4fd9a13d096391314189d1abc600c2",
+   "model_records_sha256": "7d5e90a93de957f2d50523f37e8ae0c5fc4fd9a13d096391314189d1abc600c2",
+   "composition_of_rtl_capture": {
+    "early_ls": 640,
+    "refined": 520,
+    "edge_tones": 40,
+    "dc_guard_zero": 80,
+    "dc_guard_nonzero": 0
+   }
+  },
+  "m3_snr11_b000": {
+   "records_board": 2701,
+   "records_rtl": 2701,
+   "byte_identical_to_model_records": true,
+   "per_type_sequences_identical": true,
+   "per_type": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "7": true,
+    "15": true
+   },
+   "board_records_sha256": "24ba4c3cde416bb9585c1d45064579c49972837bde20f11922baa6b3477b5107",
+   "model_records_sha256": "24ba4c3cde416bb9585c1d45064579c49972837bde20f11922baa6b3477b5107",
+   "composition_of_rtl_capture": {
+    "early_ls": 640,
+    "refined": 520,
+    "edge_tones": 40,
+    "dc_guard_zero": 80,
+    "dc_guard_nonzero": 0
+   }
+  },
+  "m3_snr13_b000": {
+   "records_board": 2701,
+   "records_rtl": 2701,
+   "byte_identical_to_model_records": true,
+   "per_type_sequences_identical": true,
+   "per_type": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "7": true,
+    "15": true
+   },
+   "board_records_sha256": "633009383fa6da5728bdda187084b38b3b79bbd3726e924dd728774b632d57f5",
+   "model_records_sha256": "633009383fa6da5728bdda187084b38b3b79bbd3726e924dd728774b632d57f5",
+   "composition_of_rtl_capture": {
+    "early_ls": 640,
+    "refined": 520,
+    "edge_tones": 40,
+    "dc_guard_zero": 80,
+    "dc_guard_nonzero": 0
+   }
+  }
+ },
+ "record_streams_identical": 3,
+ "paper_wording": "complete read-back streams byte-identical to their RTL-simulation counterparts",
+ "sources": {
+  "run_dir": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/af_followup_20261127_093301/mixed_CSI/csi_mixed",
+  "campaign": "<WS>/verification/tcas1_supp_20261124/rtl_mixed_run_20261124/cases",
+  "mapping": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/af_followup_20261127_093301/mixed_CSI/csi_mixed/analysis/mapping_analysis_mixed.json",
+  "comparator_sha256": "b90579e6132610aa06b05026c677ac25ad7e377630a56fe37cb59414e3e12a07"
+ },
+ "mapping_analysis_exit": 0,
+ "status": "PASS"
+}

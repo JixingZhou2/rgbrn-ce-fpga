@@ -1,0 +1,823 @@
+{
+  "model_config": {
+    "model": "binary",
+    "gate": "pc",
+    "channels": 64,
+    "blocks": 7,
+    "dilation": "mixed",
+    "uniform_dilation": 1,
+    "padding": "circular",
+    "fixed_gate": 0.5,
+    "mlp_width": 128,
+    "mlp_depth": 2
+  },
+  "training_config": {
+    "train": "<WS>/results/receiver_tgnb_v3_20261008/data/train/dataset.npz",
+    "val": "<WS>/results/receiver_tgnb_v3_20261008/data/val/dataset.npz",
+    "pretrained": "<WS>/rgbrn_tcas2_github_20261119/2_training/checkpoints/warm_start/model.pt",
+    "out": "6_experiments/tgn_af/runs/b_only_control",
+    "epochs": 40,
+    "batch_size": 128,
+    "lr": 5e-05,
+    "seed": 11,
+    "device": "cuda",
+    "threads": 2,
+    "pin_memory": false,
+    "non_blocking": false,
+    "eq_weight": 0.1,
+    "stable_weight": 0.05,
+    "eq_tau": 0.05,
+    "high_snr_db": 25.0,
+    "residual_factor": 2.0
+  },
+  "data": {
+    "train": {
+      "path": "<WS>/results/receiver_tgnb_v3_20261008/data/train/dataset.npz",
+      "sha256": "e5f87c1e143fdae25dcc45b976aecd875643b0864ef65af227dd0fe31ccfff17",
+      "manifests": {
+        "<WS>/results/receiver_tgnb_v3_20261008/data/train/manifest.json": "93dfe5c4aff0b1ac70e36f6bfafde62bfdcf64983c6ee03238155b8180d36b59"
+      }
+    },
+    "validation": {
+      "path": "<WS>/results/receiver_tgnb_v3_20261008/data/val/dataset.npz",
+      "sha256": "a71ce914841036c4d5a7df6974fb43e99604b135407cb8f3cb7bc6cfde6f5657",
+      "manifests": {
+        "<WS>/results/receiver_tgnb_v3_20261008/data/val/manifest.json": "edad3d7420bc0320605d6320de1427bc82c3511d611e3fe4638b8bff31d7ebda"
+      }
+    },
+    "pretrained": {
+      "path": "<WS>/rgbrn_tcas2_github_20261119/2_training/checkpoints/warm_start/model.pt",
+      "sha256": "6c91310c5af6acf434a83524fdea26310331134b43e45275a1b16c15bb6ed763",
+      "manifests": {}
+    }
+  },
+  "source_sha256": {
+    "receiver_training.py": "7ddd4c383ff5e35273c6ab05a07e3c79bf095b918421713ba51048a255e69f2a",
+    "training.py": "8c86038a0ec325a810a01e70e762c5ed259d14bd1e71871749ca1fe46416789d",
+    "models.py": "0475eb4b3b4b52f38ca702e1998c81b89f858c6b2419effebe5012ec6d16e2fb",
+    "data.py": "322cb3fb8756a55f87f3075591d9d435eac628ecfb1cfde43d6fad86ac479fa0",
+    "export_cpp.py": "dcdca8091a3d2fa21e019e3d26a28a9ff674397638d67b59acb0dfe83ca6f704"
+  },
+  "dataset_metadata": {
+    "train": {
+      "accepted_quota_per_profile_snr": 6000,
+      "added_cfo_hz": 0.0,
+      "added_iq_imbalance": false,
+      "added_phase_noise": false,
+      "bit_exact_receiver_claim": false,
+      "candidate_count": 76313,
+      "channel_bank": "<WS>/results/tgnb_training_assets_20261008/channel_bank/manifest.json",
+      "channel_bank_data_sha256": "63f9d90be7c9880a90cdbd8d5dc804ecb213621e9086a14639bae93edf015e3a",
+      "channel_bank_sha256": "65974934678fe6be4c9a18b42ca9a010799f6c0cf473f9753210b1ea41b2f755",
+      "channel_filter_delay_samples": 7,
+      "channel_implementation": "MATLAB WLAN Toolbox wlanTGnChannel",
+      "channel_model": "TGn-B",
+      "channel_namespace": "receiver-tgnb-v3-independent",
+      "channel_normalization": "Official ensemble path-gain normalization; no per-realization CIR normalization",
+      "channel_parameters": {
+        "CarrierFrequency": 5250000000,
+        "ChannelFiltering": false,
+        "DelayProfile": "Model-B",
+        "EnvironmentalSpeed": 0,
+        "LargeScaleFadingEffect": "None",
+        "NormalizeChannelOutputs": false,
+        "NormalizePathGains": true,
+        "NumReceiveAntennas": 1,
+        "NumSamples": 1,
+        "NumTransmitAntennas": 1,
+        "OutputDataType": "double",
+        "RandomStream": "mt19937ar with seed",
+        "SampleRate": 20000000,
+        "TransmitReceiveDistance": 10
+      },
+      "cpp_scale": 1.0,
+      "delay_scale": null,
+      "fft_win_shift": 4,
+      "fractional_delay_filter": "All official MATLAB coefficients retained; no rounding of physical delays to integer taps",
+      "frontend_samples": 640,
+      "generation_batch_size": 128,
+      "generation_cells": [
+        {
+          "accepted": 6000,
+          "attempted": 28296,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 6000,
+            "no_short_detection": 20794,
+            "timing_outside_tgn_physical_support": 1483,
+            "unwritten_initial_window": 19
+          },
+          "rejected": 22296,
+          "snr_db": 0.0
+        },
+        {
+          "accepted": 6000,
+          "attempted": 6002,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 6000,
+            "no_short_detection": 2
+          },
+          "rejected": 2,
+          "snr_db": 5.0
+        },
+        {
+          "accepted": 6000,
+          "attempted": 6000,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 6000
+          },
+          "rejected": 0,
+          "snr_db": 10.0
+        },
+        {
+          "accepted": 6000,
+          "attempted": 6000,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 6000
+          },
+          "rejected": 0,
+          "snr_db": 15.0
+        },
+        {
+          "accepted": 6000,
+          "attempted": 6003,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 6000,
+            "no_short_detection": 3
+          },
+          "rejected": 3,
+          "snr_db": 20.0
+        },
+        {
+          "accepted": 6000,
+          "attempted": 6002,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 6000,
+            "no_short_detection": 2
+          },
+          "rejected": 2,
+          "snr_db": 25.0
+        },
+        {
+          "accepted": 6000,
+          "attempted": 6004,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 6000,
+            "no_short_detection": 4
+          },
+          "rejected": 4,
+          "snr_db": 30.0
+        },
+        {
+          "accepted": 6000,
+          "attempted": 6003,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 6000,
+            "no_short_detection": 3
+          },
+          "rejected": 3,
+          "snr_db": 35.0
+        },
+        {
+          "accepted": 6000,
+          "attempted": 6003,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 6000,
+            "no_short_detection": 3
+          },
+          "rejected": 3,
+          "snr_db": 40.0
+        }
+      ],
+      "independent_actual_capture_validation": "not performed for TGn-B; approximate receiver training only",
+      "input_quantization": "Receiver INT16 ADC round-even saturation followed by quantized LUT rotations and approximate FFT",
+      "label_adc_quantized": true,
+      "label_control_source": "noisy observation; no clean redetection",
+      "limitations": [
+        "NumPy FFT plus truncation approximates the vendor FFT; historical probes had nonzero differences up to 2 output LSB, not a universal error bound.",
+        "Sample-level first-detection model, not the complete clocked dot11 state machine, restart logic, pipeline or buffer-initialization model.",
+        "Invalid initial ring-buffer windows (addr1 < 10) are rejected and counted; this is a training data validity rule, not an applied receiver guard.",
+        "Wide integer arithmetic does not establish every RTL intermediate-width overflow behavior. Independent fresh capture validation is required.",
+        "Only the 52-tone L-LTF CE input is modeled; no HT outer-tone updates, payload decoding, BER or PER claim follows from this dataset.",
+        "Training examples are conditional on a valid modeled first detection; all rejected candidates remain in the generation audit denominator.",
+        "TGn fractional-delay filtering changes the window-validity rule; previous 24-packet synthetic-channel comparison is not TGn-specific validation.",
+        "Packet-static TGn-B spatial/path statistics at NLOS 10 m; no within-packet Doppler is claimed."
+      ],
+      "max_delay": 2,
+      "min_plateau": 100,
+      "normalization": "Existing normalize_observations: RMS of the noisy dual-LTF mean on 52 active tones",
+      "old_test_data_used": false,
+      "path_delays_seconds": [
+        0,
+        1e-08,
+        2e-08,
+        3e-08,
+        4e-08,
+        5e-08,
+        6e-08,
+        7e-08,
+        8e-08
+      ],
+      "profiles": [
+        "tgn_b_nlos"
+      ],
+      "receiver_reset_samples": 20,
+      "reference_plane": "receiver_lltf_replay_approx_v1",
+      "requested_samples": 54000,
+      "sampling_rate_hz": 20000000,
+      "schema_version": 1,
+      "seed": 20261009,
+      "snr_definition": "Received active-packet time-domain signal power divided by injected complex AWGN variance; not active-tone CE SNR or Eb/N0.",
+      "snr_grid": [
+        0.0,
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0,
+        30.0,
+        35.0,
+        40.0
+      ],
+      "source_hashes": {
+        "<WS>/claude_work/fe_model/atan_lut.npy": "c06b44e219d7033c3914481d44f606e919d5be200e09a12621fa286d7f94f420",
+        "<WS>/claude_work/fe_model/rot_lut_cos.npy": "eed5904bd2858818e0dfc5eeecbb72136b0cf9bf0e6af6b784ac8783e5cff993",
+        "<WS>/claude_work/fe_model/rot_lut_sin.npy": "0adcf60b300a8228b136fe0496e33379003c94a2ebdce0fb35a9af38b458c864",
+        "<WS>/claude_work/fe_model/rtlfe_batch.py": "d4bec22dfb45c23e4ab819369fd462792eafeaac5bd83f1f7e97e852104e0e4e",
+        "<WS>/paper_experiments/data.py": "322cb3fb8756a55f87f3075591d9d435eac628ecfb1cfde43d6fad86ac479fa0",
+        "<WS>/paper_experiments/receiver_data.py": "2de81fce951f8b6de40b6ca2ecbec1536d324aee7a79e3944a327c77202c57cb",
+        "<WS>/paper_experiments/system_stimuli.py": "41282f221cc5a400e38362ad5fb5faef61a871ffc0d5b6c0863e6633346838e5",
+        "<WS>/paper_experiments/tgnb_receiver_data.py": "a9d58a8bfe06b83a98cd69385251a5df7d9ffd519eec4f636fcaaadcc7ad7173"
+      },
+      "split": "train",
+      "target_definition": "Mean of two noiseless INT16 L-LTF observations, replaying the noisy sample-level frontend's window and integer CFO decisions through the same quantized LUT rotations and approximate FFT; known LTS signs removed; receiver CE integer LSB units. Not the later DATA or HT-LTF channel.",
+      "training_window_rule": "Window bounds use the earliest/latest physical TGn path delays, rounded outward to samples, plus the common MATLAB ChannelFilterDelay. All fractional-delay FIR coefficients are retained in both noisy inputs and noiseless replay labels; this is not an assertion of exact FIR-support cyclic isolation.",
+      "units": "receiver CE integer LSB after removing known LTS signs",
+      "waveform_manifest": "<WS>/results/tgnb_training_assets_20261008/waveforms/manifest.json",
+      "waveform_manifest_sha256": "240b4cf80b7b98c07795e1f7571b1bee4fcba2c7604a049d95d589c49a9b505f",
+      "waveforms": [
+        {
+          "packet_id": "rxtgnb_train_000",
+          "sha256": "6ff13c3037c14e99cc4006d0ce5902b6428e8479fcd0ff155c6d2ddf71e2c7e5",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_000_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_001",
+          "sha256": "00d6e688fb4337f4ac34d97b16b93ea075d45f405249aea43ebbaed2b18b1523",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_001_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_002",
+          "sha256": "8bfdccd5839fa11f4cdc32c14ab92247cc2eda94b386e743af32b5136ca1700f",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_002_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_003",
+          "sha256": "dbb45e33bcb56a7863ca88b61bdc81969382d2f6d69c0ab68999f6d302c612f7",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_003_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_004",
+          "sha256": "235cb65de8d80f3f8a033eeeb75874fd9eb6e8b8e21fc468f072cefd7700c2af",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_004_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_005",
+          "sha256": "7e57ede8277379b4d7e7f7ab0a2584bb95913750207c2b452fa1bd200e0afa08",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_005_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_006",
+          "sha256": "1c38f9c674a994cb7875bd6ff9d93588abd5060ccdf90a85466e9f6f0c6e65de",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_006_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_007",
+          "sha256": "a331442ba47230dd1227b53ac69df80cb6447cdc70bbca55c2f00f02ccba5c6d",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_007_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_008",
+          "sha256": "c70c9c146b2620e3559eefcfc15fca7af12f1f48c3facd1fcd8cefe9258e2dab",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_008_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_009",
+          "sha256": "8c9045306056e11f8d07f838bff469e41e398bbd6163992a2d2e79884db754c0",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_009_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_010",
+          "sha256": "8bbea12ff57d3e1b23239cf604b83a304eaeacc79384d02114a4571b7ad11808",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_010_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_011",
+          "sha256": "e7293800bcfe16a7063314a016072de08321632f623b456c76f858a0baf5cd55",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_011_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_012",
+          "sha256": "601892e4da648386d6acd1289e72ccc0c05cf2c45e526d2132dc9705c639b6db",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_012_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_013",
+          "sha256": "e927528d7ad76f9f8b43ec5555690b8989545ca6c4d58680cdddf79b1e9d7ac1",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_013_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_014",
+          "sha256": "7df46dbbb3ab7343abeb1834c94fe0a4f097a3d3378efd190af5ca192dfe472c",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_014_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_015",
+          "sha256": "7a0ba9a2d1abc54221f9813b21c3bc01032fe7596e2b97465eac1a29b8e101b7",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_015_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_016",
+          "sha256": "6be7192d8a5fa28e5c70471fbdce92b8b9a1817ddae1cb5bb91c752bb265ec43",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_016_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_017",
+          "sha256": "ac508320aa45cd33f69b2d92bec0efed4b3a05abd1cd077bb393a2bb71efea45",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_017_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_018",
+          "sha256": "4e50d461c3aba92578a1cddd857f26ad1845977d1e1fba93106ddfcd5ff4ab28",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_018_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_019",
+          "sha256": "91468536bd4047b1d49c521b61427428caae9afca7a48fd593cc862df5f2aa21",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_019_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_020",
+          "sha256": "69ab2c682f8565399e389e8bf634fe13bf5e14f894ddbe5a51a99aa9fb39d70c",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_020_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_021",
+          "sha256": "7f73f0a9e724dd7f4f927d0c87efc634f09227008d616039f5c26ec6d296e935",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_021_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_022",
+          "sha256": "3c4b7c8882152cced14174e9ac77b4349b2de8df5948d9794d26b83fcd0845ff",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_022_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_023",
+          "sha256": "5128bc44548df4fbbfb54494f06ae94e13deb21a7a9d7cd44aec98b7c8c59d9f",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_023_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_024",
+          "sha256": "ec09a56badaeb61c2fc805168ef1c3fc120d0c9caf96fc0fbd6da4367cab1d97",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_024_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_025",
+          "sha256": "894f85e1d960d27fb9e88fdd9130d3bae24d4142cf39896b56776ebbc781eb27",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_025_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_026",
+          "sha256": "c770631aab514308cfaa5e5249d0375bb81b4a2032364459babb0809c7855ea0",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_026_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_027",
+          "sha256": "214bdea981e878905500b8b4778465900e43288e44cc35ed124b048a1c38deca",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_027_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_028",
+          "sha256": "c610ea67d8f829a12ad3d6c9a0a570a00c47327c6e6f2a00d4f07f3751122d16",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_028_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_029",
+          "sha256": "1c279a2742c583b3b5189f7a68775c6e9c52533955f54b5fbda8ddf682b24ae0",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_029_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_030",
+          "sha256": "f7f05f6f2d7e529cde980aa19c7377ed0ebc834c41f4b61e2b420b9022438f31",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_030_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_train_031",
+          "sha256": "ef164589ac19e9e3e205670886c1e2b4672fd18020f2b7502ca2021789f0e1c5",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_train_031_iq.txt"
+        }
+      ],
+      "file_sha256": "e5f87c1e143fdae25dcc45b976aecd875643b0864ef65af227dd0fe31ccfff17"
+    },
+    "validation": {
+      "accepted_quota_per_profile_snr": 768,
+      "added_cfo_hz": 0.0,
+      "added_iq_imbalance": false,
+      "added_phase_noise": false,
+      "bit_exact_receiver_claim": false,
+      "candidate_count": 9955,
+      "channel_bank": "<WS>/results/tgnb_training_assets_20261008/channel_bank/manifest.json",
+      "channel_bank_data_sha256": "63f9d90be7c9880a90cdbd8d5dc804ecb213621e9086a14639bae93edf015e3a",
+      "channel_bank_sha256": "65974934678fe6be4c9a18b42ca9a010799f6c0cf473f9753210b1ea41b2f755",
+      "channel_filter_delay_samples": 7,
+      "channel_implementation": "MATLAB WLAN Toolbox wlanTGnChannel",
+      "channel_model": "TGn-B",
+      "channel_namespace": "receiver-tgnb-v3-independent",
+      "channel_normalization": "Official ensemble path-gain normalization; no per-realization CIR normalization",
+      "channel_parameters": {
+        "CarrierFrequency": 5250000000,
+        "ChannelFiltering": false,
+        "DelayProfile": "Model-B",
+        "EnvironmentalSpeed": 0,
+        "LargeScaleFadingEffect": "None",
+        "NormalizeChannelOutputs": false,
+        "NormalizePathGains": true,
+        "NumReceiveAntennas": 1,
+        "NumSamples": 1,
+        "NumTransmitAntennas": 1,
+        "OutputDataType": "double",
+        "RandomStream": "mt19937ar with seed",
+        "SampleRate": 20000000,
+        "TransmitReceiveDistance": 10
+      },
+      "cpp_scale": 1.0,
+      "delay_scale": null,
+      "fft_win_shift": 4,
+      "fractional_delay_filter": "All official MATLAB coefficients retained; no rounding of physical delays to integer taps",
+      "frontend_samples": 640,
+      "generation_batch_size": 128,
+      "generation_cells": [
+        {
+          "accepted": 768,
+          "attempted": 3811,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 768,
+            "no_short_detection": 2816,
+            "timing_outside_tgn_physical_support": 227
+          },
+          "rejected": 3043,
+          "snr_db": 0.0
+        },
+        {
+          "accepted": 768,
+          "attempted": 768,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 768
+          },
+          "rejected": 0,
+          "snr_db": 5.0
+        },
+        {
+          "accepted": 768,
+          "attempted": 768,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 768
+          },
+          "rejected": 0,
+          "snr_db": 10.0
+        },
+        {
+          "accepted": 768,
+          "attempted": 768,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 768
+          },
+          "rejected": 0,
+          "snr_db": 15.0
+        },
+        {
+          "accepted": 768,
+          "attempted": 768,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 768
+          },
+          "rejected": 0,
+          "snr_db": 20.0
+        },
+        {
+          "accepted": 768,
+          "attempted": 768,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 768
+          },
+          "rejected": 0,
+          "snr_db": 25.0
+        },
+        {
+          "accepted": 768,
+          "attempted": 768,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 768
+          },
+          "rejected": 0,
+          "snr_db": 30.0
+        },
+        {
+          "accepted": 768,
+          "attempted": 768,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 768
+          },
+          "rejected": 0,
+          "snr_db": 35.0
+        },
+        {
+          "accepted": 768,
+          "attempted": 768,
+          "profile": "tgn_b_nlos",
+          "reasons": {
+            "accepted": 768
+          },
+          "rejected": 0,
+          "snr_db": 40.0
+        }
+      ],
+      "independent_actual_capture_validation": "not performed for TGn-B; approximate receiver training only",
+      "input_quantization": "Receiver INT16 ADC round-even saturation followed by quantized LUT rotations and approximate FFT",
+      "label_adc_quantized": true,
+      "label_control_source": "noisy observation; no clean redetection",
+      "limitations": [
+        "NumPy FFT plus truncation approximates the vendor FFT; historical probes had nonzero differences up to 2 output LSB, not a universal error bound.",
+        "Sample-level first-detection model, not the complete clocked dot11 state machine, restart logic, pipeline or buffer-initialization model.",
+        "Invalid initial ring-buffer windows (addr1 < 10) are rejected and counted; this is a training data validity rule, not an applied receiver guard.",
+        "Wide integer arithmetic does not establish every RTL intermediate-width overflow behavior. Independent fresh capture validation is required.",
+        "Only the 52-tone L-LTF CE input is modeled; no HT outer-tone updates, payload decoding, BER or PER claim follows from this dataset.",
+        "Training examples are conditional on a valid modeled first detection; all rejected candidates remain in the generation audit denominator.",
+        "TGn fractional-delay filtering changes the window-validity rule; previous 24-packet synthetic-channel comparison is not TGn-specific validation.",
+        "Packet-static TGn-B spatial/path statistics at NLOS 10 m; no within-packet Doppler is claimed."
+      ],
+      "max_delay": 2,
+      "min_plateau": 100,
+      "normalization": "Existing normalize_observations: RMS of the noisy dual-LTF mean on 52 active tones",
+      "old_test_data_used": false,
+      "path_delays_seconds": [
+        0,
+        1e-08,
+        2e-08,
+        3e-08,
+        4e-08,
+        5e-08,
+        6e-08,
+        7e-08,
+        8e-08
+      ],
+      "profiles": [
+        "tgn_b_nlos"
+      ],
+      "receiver_reset_samples": 20,
+      "reference_plane": "receiver_lltf_replay_approx_v1",
+      "requested_samples": 6912,
+      "sampling_rate_hz": 20000000,
+      "schema_version": 1,
+      "seed": 20261009,
+      "snr_definition": "Received active-packet time-domain signal power divided by injected complex AWGN variance; not active-tone CE SNR or Eb/N0.",
+      "snr_grid": [
+        0.0,
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0,
+        30.0,
+        35.0,
+        40.0
+      ],
+      "source_hashes": {
+        "<WS>/claude_work/fe_model/atan_lut.npy": "c06b44e219d7033c3914481d44f606e919d5be200e09a12621fa286d7f94f420",
+        "<WS>/claude_work/fe_model/rot_lut_cos.npy": "eed5904bd2858818e0dfc5eeecbb72136b0cf9bf0e6af6b784ac8783e5cff993",
+        "<WS>/claude_work/fe_model/rot_lut_sin.npy": "0adcf60b300a8228b136fe0496e33379003c94a2ebdce0fb35a9af38b458c864",
+        "<WS>/claude_work/fe_model/rtlfe_batch.py": "d4bec22dfb45c23e4ab819369fd462792eafeaac5bd83f1f7e97e852104e0e4e",
+        "<WS>/paper_experiments/data.py": "322cb3fb8756a55f87f3075591d9d435eac628ecfb1cfde43d6fad86ac479fa0",
+        "<WS>/paper_experiments/receiver_data.py": "2de81fce951f8b6de40b6ca2ecbec1536d324aee7a79e3944a327c77202c57cb",
+        "<WS>/paper_experiments/system_stimuli.py": "41282f221cc5a400e38362ad5fb5faef61a871ffc0d5b6c0863e6633346838e5",
+        "<WS>/paper_experiments/tgnb_receiver_data.py": "a9d58a8bfe06b83a98cd69385251a5df7d9ffd519eec4f636fcaaadcc7ad7173"
+      },
+      "split": "val",
+      "target_definition": "Mean of two noiseless INT16 L-LTF observations, replaying the noisy sample-level frontend's window and integer CFO decisions through the same quantized LUT rotations and approximate FFT; known LTS signs removed; receiver CE integer LSB units. Not the later DATA or HT-LTF channel.",
+      "training_window_rule": "Window bounds use the earliest/latest physical TGn path delays, rounded outward to samples, plus the common MATLAB ChannelFilterDelay. All fractional-delay FIR coefficients are retained in both noisy inputs and noiseless replay labels; this is not an assertion of exact FIR-support cyclic isolation.",
+      "units": "receiver CE integer LSB after removing known LTS signs",
+      "waveform_manifest": "<WS>/results/tgnb_training_assets_20261008/waveforms/manifest.json",
+      "waveform_manifest_sha256": "240b4cf80b7b98c07795e1f7571b1bee4fcba2c7604a049d95d589c49a9b505f",
+      "waveforms": [
+        {
+          "packet_id": "rxtgnb_val_000",
+          "sha256": "0a9248b104080eb43a6aa883caf10522b320601e9f0df77db43ad3c751d3f691",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_000_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_001",
+          "sha256": "f856704c362c163b2f3e451c70512ab511a785d701dbd115c36e45f94f463033",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_001_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_002",
+          "sha256": "af78e87f6863890d2d7e7e3ce8f03d2e6b614ec125c2af6954401195d18f9356",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_002_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_003",
+          "sha256": "9931a547a1755ab0db3b2804f03b51ebe3ce58332aacd5c2afea591e093c73fb",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_003_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_004",
+          "sha256": "37473bbe2ed737a75b93d031413b85c3ec88296489e34968b8b6013b81229c26",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_004_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_005",
+          "sha256": "853a8bb4edec7c7de7f6a53db799138c7799a2b7bcc39442098d84a153772fa0",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_005_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_006",
+          "sha256": "859aeccd0571b6c38a0999a8fa295c613d6f8523151ebb97663fa007bc02ad45",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_006_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_007",
+          "sha256": "92c053f2ebe2dbb662bde60668c7c72e60b1a5bd87185f7f4f46e316907df717",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_007_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_008",
+          "sha256": "a11f10042de92a4f56639bbddafb89956cbe13fc2abdc86874d1b7bb0796500d",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_008_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_009",
+          "sha256": "ce0d686c3ea5c8e4af4a295cc46357317b1599ff1846d872d015177b51212c58",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_009_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_010",
+          "sha256": "65b0097b8289b373e5774f3202c29142412b30c444b716e5db354ebca6aa9f4e",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_010_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_011",
+          "sha256": "b8ca069dc2c01983a49e05c57a19792c34deaa0cb6bc1d968a26d27b4638bf8d",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_011_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_012",
+          "sha256": "13b8a67e34fee187d1ddf6f818bedfd04000fed0eefb3317bbac7e1a61013df5",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_012_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_013",
+          "sha256": "7ae751d929d3963ee966ed68e0635b49fb61a5d044bb2ac67cc027a61bc5f79b",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_013_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_014",
+          "sha256": "6ff0c991147d3cf4074ed3191d4a3baff473b51d0051bcda2cd90fdf3b72e477",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_014_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_015",
+          "sha256": "17a058261c40aedd43e216cd6351865a4800d41bb55077060231aaf539126c73",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_015_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_016",
+          "sha256": "5f9c64a07a33216ab482264c49c8d05948e86920b8e9e0b93e70e65c55e04840",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_016_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_017",
+          "sha256": "4670aa991e0e465536764ec6f03c4128d949ca6d8b38c989776898e35b6e2245",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_017_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_018",
+          "sha256": "f17e1d2fc0a1ba66c3e9fc4f703a08ffcfd518a89919d33b9f704d564b77aedb",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_018_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_019",
+          "sha256": "54911c39e027d2516d7f48d5655c8a44147738bb14c81960f2d3b08b9c90eda5",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_019_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_020",
+          "sha256": "ce05f588b7c4d8268daa7e1762d3fe832a73f04c6e0511595a1fcf55cbf21016",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_020_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_021",
+          "sha256": "6c6ea06b5ba0c798211f0d53664dea723b50e1fb6c4a5655c35e88cc036f0291",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_021_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_022",
+          "sha256": "1f345082a08ff57e2fadb70d702931b7b7f5988b308a6ad1fd86ab8d1ac686d5",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_022_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_023",
+          "sha256": "16bc7b314607aca02fbed183d6099cf81153fbbc5e5fe3c84b5df170c9c38348",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_023_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_024",
+          "sha256": "a462aa15d608836a9a044701fd8d79928ec2dbb0c19af335f4b459f9dc7fa756",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_024_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_025",
+          "sha256": "2a04002b2f14bd625df247573360c0d86260e1cad2a1c6ee9a1f58d7ad601548",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_025_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_026",
+          "sha256": "e2d739b1500806e4de7adb68189d4da615ccb316d309c32dd427d343db470804",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_026_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_027",
+          "sha256": "bed8917de638ac3dc9d873aaf989a1f16e0cc56fa1ab0836b9e906c6a22b16ea",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_027_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_028",
+          "sha256": "49f56812a13f31d67794f8a93dc2fa46b06316ccbd9fd2641243b9bcbeccb5e4",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_028_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_029",
+          "sha256": "6e981d25f7654d7c8e6da10af90d118582362dff28958b43175ab6dd4eee897a",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_029_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_030",
+          "sha256": "d4affe21a3e06bc3f9116f770cdea3fcfded59f5e4d4aadd45a6a7b7f32ed525",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_030_iq.txt"
+        },
+        {
+          "packet_id": "rxtgnb_val_031",
+          "sha256": "4d5f00ca3ed3f646286d42c88c005480950acf80af1838ae665c8e6f79de8ed8",
+          "source": "<WS>/results/tgnb_training_assets_20261008/waveforms/rxtgnb_val_031_iq.txt"
+        }
+      ],
+      "file_sha256": "a71ce914841036c4d5a7df6974fb43e99604b135407cb8f3cb7bc6cfde6f5657"
+    }
+  },
+  "torch": "2.14.0+cu130",
+  "numpy": "2.5.2",
+  "cuda_runtime": "13.0",
+  "initialization": "warm_start_same_architecture",
+  "pretraining_overlap_audit": "identities_recorded",
+  "selection_metric": "minimum validation sample-linear-mean NMSE, epochs >= 1 only",
+  "loss": {
+    "formula": "mean(sample NMSE)+eq_weight*mean(regularized reference equalization proxy)+stable_weight*mean(high-SNR excess residual)",
+    "parameters": {
+      "eq_weight": 0.1,
+      "stable_weight": 0.05,
+      "eq_tau": 0.05,
+      "high_snr_db": 25.0,
+      "residual_factor": 2.0
+    },
+    "equalization_is_proxy_not_BER": true
+  },
+  "optimizer": "Adam",
+  "scheduler": "cosine",
+  "training_domain": {
+    "reference_plane": "receiver_lltf_replay_approx_v1",
+    "target_definition": "Mean of two noiseless INT16 L-LTF observations, replaying the noisy sample-level frontend's window and integer CFO decisions through the same quantized LUT rotations and approximate FFT; known LTS signs removed; receiver CE integer LSB units. Not the later DATA or HT-LTF channel.",
+    "snr_definition": "Received active-packet time-domain signal power divided by injected complex AWGN variance; not active-tone CE SNR or Eb/N0."
+  },
+  "pause_behavior": "Epoch-boundary PAPER_TRAINING_PAUSE_FILE or out/PAUSE_REQUESTED; persistent marker blocks resume; CLI exit75",
+  "timing_definition": "committed train+validation epoch wall seconds; excludes setup, baseline validation, checkpoint IO and discarded partial epochs",
+  "original_weights_replaced": false,
+  "data_identity": {
+    "path": "data_identity.npz",
+    "sha256": "cd00cacecc1d5a2ddf8afbaf9dae413c30a1baa9efea224e34c5dc5de8f3428b"
+  }
+}

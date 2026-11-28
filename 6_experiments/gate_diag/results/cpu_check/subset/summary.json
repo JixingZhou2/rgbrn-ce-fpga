@@ -1,0 +1,77 @@
+{
+ "mode": "full_network",
+ "checkpoint": "2_training/checkpoints/paper_model/model.pt",
+ "checkpoint_sha256": "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d",
+ "checkpoint_source_sha256": "b329c62f521a059c60065477a66b6192636bebc4d69c220471132438f74876ca",
+ "test_split": "dataset.npz",
+ "test_split_sha256": "e4d6aad4ec78b3dff8c7783bc07c520aaa0947b0a65e35af7ce432e51673fc05",
+ "n": 576,
+ "n_test_split": 13824,
+ "subset_per_snr": 64,
+ "subset_seed": 20261125,
+ "device": "cpu",
+ "torch_threads": 3,
+ "torch": "2.14.0+cu130",
+ "gate": {
+  "mu_db": 11.676444053649902,
+  "width_db": 10.761934852600097
+ },
+ "symbol_spacing_us": 3.2,
+ "cfo_formula": "equivalent_CFO_kHz = phi_deg/360 / 3.2 us / 1e3  (60 deg -> 52.08 kHz; 1 deg -> 0.868 kHz)",
+ "proxy_rmse_range_pc_db": [
+  1.0628156579962411,
+  1.5723556402673218
+ ],
+ "proxy_bias_range_pc_db": [
+  -0.15978044271469116,
+  1.2166964709758759
+ ],
+ "proxy_rmse_range_l2_db": [
+  1.154862550530944,
+  3.4036206245048586
+ ],
+ "proxy_vs_activetone_bias_range_db": [
+  -1.2206895255182757,
+  0.15473345389881335
+ ],
+ "gate_mean_by_snr": {
+  "0.0": 0.27112883725203574,
+  "5.0": 0.37477172212675214,
+  "10.0": 0.48933139396831393,
+  "15.0": 0.602183093316853,
+  "20.0": 0.708005822263658,
+  "25.0": 0.7909157499670982,
+  "30.0": 0.8558177212253213,
+  "35.0": 0.9004622315987945,
+  "40.0": 0.9316477607935667
+ },
+ "gate_std_by_snr": {
+  "0.0": 0.021932102480162405,
+  "5.0": 0.01706199099431699,
+  "10.0": 0.016591631145249766,
+  "15.0": 0.014713632645373195,
+  "20.0": 0.011884362740045614,
+  "25.0": 0.009089817007900467,
+  "30.0": 0.007225001202703567,
+  "35.0": 0.010052226917645467,
+  "40.0": 0.006824754794186944
+ },
+ "wall_seconds": 66.6,
+ "stress_scope": "controlled constant frequency-domain rotation of the second L-LTF symbol (common phase error); not a full CFO simulation (no intra-symbol rotation/ICI, receiver CFO correction not re-simulated); target = pair-average plane",
+ "reproduced_macro_v3_db": -22.222185513054843,
+ "reproduced_macro_ls_db": -11.718904046512336,
+ "gate_swap_macro_db": {
+  "actual blind PC-proxy gate (deployed)": -22.222185513054843,
+  "true packet SNR in the gate (same mu,width)": -22.23920607076105,
+  "L2 proxy instead of PC proxy": -22.16806741888776,
+  "g fixed to the per-SNR-level mean of the deployed gate": -22.244222630611,
+  "g shuffled across samples within the SNR level": -22.225437569563944,
+  "proxy shifted by -6 dB": -21.78011543566594,
+  "proxy shifted by -3 dB": -22.118482791413395,
+  "proxy shifted by +3 dB": -21.988837318546814,
+  "proxy shifted by +6 dB": -21.382770500331635,
+  "g = 0 (full correction)": -16.446868217395377,
+  "g = 0.5": -20.588670312494187,
+  "g = 1 (pure LS)": -11.718904031404566
+ }
+}

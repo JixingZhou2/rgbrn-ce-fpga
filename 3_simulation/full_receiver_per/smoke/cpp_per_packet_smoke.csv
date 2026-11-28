@@ -1,0 +1,11 @@
+method,mcs,snr_db,packet_id,waveform_id,packet_error,packet_success,detected,header_ok,psdu_complete,psdu_matches_tx,fcs_pass,payload_bit_errors,payload_observed_bits,payload_transmitted_bits
+binary_cpp,7,20.0,tgn_b:0,tgn_b_mcs7_system300_0000,0,True,True,True,True,True,True,0,992,992
+binary_cpp,7,20.0,tgn_b:1,tgn_b_mcs7_system300_0001,0,True,True,True,True,True,True,0,992,992
+binary_cpp,7,20.0,tgn_b:2,tgn_b_mcs7_system300_0002,0,True,True,True,True,True,True,0,992,992
+binary_cpp,7,20.0,tgn_b:3,tgn_b_mcs7_system300_0003,1,False,True,True,True,False,False,222,992,992
+binary_cpp,7,20.0,tgn_b:4,tgn_b_mcs7_system300_0004,0,True,True,True,True,True,True,0,992,992
+binary_cpp,7,20.0,tgn_b:5,tgn_b_mcs7_system300_0005,0,True,True,True,True,True,True,0,992,992
+binary_cpp,7,20.0,tgn_b:6,tgn_b_mcs7_system300_0006,0,True,True,True,True,True,True,0,992,992
+binary_cpp,7,20.0,tgn_b:7,tgn_b_mcs7_system300_0007,0,True,True,True,True,True,True,0,992,992
+binary_cpp,7,20.0,tgn_b:8,tgn_b_mcs7_system300_0008,0,True,True,True,True,True,True,0,992,992
+binary_cpp,7,20.0,tgn_b:9,tgn_b_mcs7_system300_0009,1,False,True,True,True,False,False,348,992,992

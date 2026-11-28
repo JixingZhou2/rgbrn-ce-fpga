@@ -1,0 +1,32 @@
+{
+ "defaults": {
+  "packet_limit": 0,
+  "packet_stride_samples": 0,
+  "max_samples": 0,
+  "timeout_ms": 0,
+  "flush_samples": 300,
+  "drain_cycles": 20000,
+  "record_bytes": 1048576,
+  "verbose_dumps": 0
+ },
+ "cases": [
+  {
+   "name": "m7_snr22_b000",
+   "packet_manifest": "../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr22_b000/packet_manifest.json",
+   "stimulus": "../../5_board/per_campaign/iq_cohort/mcs7/stimuli/stage01_tgn_b_mcs7_snr22_b000/stimulus.txt",
+   "snr_db": 22.0
+  },
+  {
+   "name": "m3_snr11_b000",
+   "packet_manifest": "../../5_board/per_campaign/iq_cohort/mcs3_dense/stimuli/stage01_tgn_b_mcs3_dense_snr11_b000/packet_manifest.json",
+   "stimulus": "../../5_board/per_campaign/iq_cohort/mcs3_dense/stimuli/stage01_tgn_b_mcs3_dense_snr11_b000/stimulus.txt",
+   "snr_db": 11.0
+  },
+  {
+   "name": "m3_snr13_b000",
+   "packet_manifest": "../../5_board/per_campaign/iq_cohort/mcs3_dense/stimuli/stage01_tgn_b_mcs3_dense_snr13_b000/packet_manifest.json",
+   "stimulus": "../../5_board/per_campaign/iq_cohort/mcs3_dense/stimuli/stage01_tgn_b_mcs3_dense_snr13_b000/stimulus.txt",
+   "snr_db": 13.0
+  }
+ ]
+}

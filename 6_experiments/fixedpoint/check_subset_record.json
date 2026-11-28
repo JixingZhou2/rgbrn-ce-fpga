@@ -1,0 +1,44 @@
+{
+  "command": "python -B 6_experiments/fixedpoint/check_subset.py --float",
+  "cwd": "repository root",
+  "pairs": 288,
+  "per_snr": 32,
+  "sample_ids_equal_recorded": true,
+  "integer_seconds": 68.08831499982625,
+  "integer_seconds_per_pair": 0.23641776041606338,
+  "max_deviation_integer_h_lsb": 0.0,
+  "samples_bit_identical": 288,
+  "integer_scalar_mismatches": {
+    "noise": 0,
+    "snr_q4": 0,
+    "g_q15": 0,
+    "rms_q": 0
+  },
+  "max_abs_nmse_deviation_db": 0.0,
+  "subset_macro_nmse_db": {
+    "integer_recomputed": -22.29318994463238,
+    "integer_recorded": -22.29318994463238,
+    "float_fp32_recorded": -22.2818252755564
+  },
+  "mem_files": {
+    "bnn_weights.mem": 2688,
+    "bnn_rsign.mem": 896,
+    "bnn_rprelu.mem": 896,
+    "bnn_affine.mem": 960,
+    "bnn_fp_layers.mem": 2008,
+    "bnn_snr.mem": 128
+  },
+  "dataset_sha256": "e4d6aad4ec78b3dff8c7783bc07c520aaa0947b0a65e35af7ce432e51673fc05",
+  "python": "3.12.14",
+  "numpy": "2.5.2",
+  "float_fp32": {
+    "seconds": 1.7614803006872535,
+    "torch": "2.14.0+cu130",
+    "checkpoint": "2_training/checkpoints/paper_model/model.pt",
+    "checkpoint_sha256": "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d",
+    "max_abs_nmse_deviation_db": 0.0,
+    "subset_macro_float_recomputed_db": -22.2818252755564,
+    "subset_macro_integer_minus_float_db": -0.011364669075980771
+  },
+  "verdict": "PASS"
+}

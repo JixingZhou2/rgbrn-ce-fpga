@@ -1,0 +1,79 @@
+{
+ "schema": "tcas1_supp.mixed_ce/1",
+ "task": "E2: board H readback under the mixed A-F adapted weights is bit-identical to the mixed-weight RTL capture (same RTL, six MEMs replaced)",
+ "mixed_bitstream": "openwifi-hw-cf2r2/results/jtag_mixed_200/zcu102_jtag_full.bit",
+ "mixed_rtl_reference": "6_experiments/mixed_weights/rtl_mixed_run_20261124/cases",
+ "cases": [
+  {
+   "case": "m7_snr22_b000",
+   "mixed_board_words": 1280,
+   "mixed_ce_status": "PASS",
+   "mixed_payload_mismatches": 0,
+   "mixed_sample_index_mismatches": 0,
+   "mixed_board_stream_sha256": "70324c4faa6a5b21c5e4410572dcb18023979b057cf0e132f122a94ce50b8b2d",
+   "mixed_rtl_stream_sha256": "70324c4faa6a5b21c5e4410572dcb18023979b057cf0e132f122a94ce50b8b2d",
+   "mixed_streams_identical": true,
+   "mixed_rtl_reference": "6_experiments/mixed_weights/rtl_mixed_run_20261124/cases/m7_snr22_b000/new_lts.txt",
+   "mixed_rtl_reference_sha256": "6ea9d02d500ce6a7c08d12db9d733c5eb1c700f85872f7f8aa1f7c9fd8f38e3f",
+   "mixed_records_file": "6_experiments/mixed_weights/board_ce_mixed/m7_snr22_b000_records.txt",
+   "mixed_records_sha256": "7d5e90a93de957f2d50523f37e8ae0c5fc4fd9a13d096391314189d1abc600c2",
+   "v3_board_records": "<WS>/verification/p0_2_ce_bitexact_20261121/board/m7_snr22_b000_records.txt",
+   "v3_board_records_sha256": "61fc5ef8eddab748cda4f5180cbf794fb9b08ad93340dfeaf868f3b2902028d1",
+   "mixed_vs_v3_h_diff": {
+    "words": 1280,
+    "sample_index_identical": true,
+    "payload_words_differing": 509,
+    "payload_differing_fraction": 0.397656
+   }
+  },
+  {
+   "case": "m3_snr11_b000",
+   "mixed_board_words": 1280,
+   "mixed_ce_status": "PASS",
+   "mixed_payload_mismatches": 0,
+   "mixed_sample_index_mismatches": 0,
+   "mixed_board_stream_sha256": "655c054fa51f718f920b4941c44ba593e2a41595adcada19a92b4c3204178c5c",
+   "mixed_rtl_stream_sha256": "655c054fa51f718f920b4941c44ba593e2a41595adcada19a92b4c3204178c5c",
+   "mixed_streams_identical": true,
+   "mixed_rtl_reference": "6_experiments/mixed_weights/rtl_mixed_run_20261124/cases/m3_snr11_b000/new_lts.txt",
+   "mixed_rtl_reference_sha256": "c448ea60cdc08ae4fc3ac442f609b499d57ba0cef0d3aa3da6cb3267d4cb8a39",
+   "mixed_records_file": "6_experiments/mixed_weights/board_ce_mixed/m3_snr11_b000_records.txt",
+   "mixed_records_sha256": "24ba4c3cde416bb9585c1d45064579c49972837bde20f11922baa6b3477b5107",
+   "v3_board_records": null,
+   "v3_board_records_sha256": null,
+   "mixed_vs_v3_h_diff": null
+  },
+  {
+   "case": "m3_snr13_b000",
+   "mixed_board_words": 1280,
+   "mixed_ce_status": "PASS",
+   "mixed_payload_mismatches": 0,
+   "mixed_sample_index_mismatches": 0,
+   "mixed_board_stream_sha256": "bff4ae3627d2bafc04c76ead6eb97343dfabe965c1cfbeba130e6178c5e24668",
+   "mixed_rtl_stream_sha256": "bff4ae3627d2bafc04c76ead6eb97343dfabe965c1cfbeba130e6178c5e24668",
+   "mixed_streams_identical": true,
+   "mixed_rtl_reference": "6_experiments/mixed_weights/rtl_mixed_run_20261124/cases/m3_snr13_b000/new_lts.txt",
+   "mixed_rtl_reference_sha256": "c5db54b25782c6a0e3d09302af66dafd55bff071116889900a283094f01232e7",
+   "mixed_records_file": "6_experiments/mixed_weights/board_ce_mixed/m3_snr13_b000_records.txt",
+   "mixed_records_sha256": "633009383fa6da5728bdda187084b38b3b79bbd3726e924dd728774b632d57f5",
+   "v3_board_records": "6_experiments/mixed_weights/board_ce/m3_snr13_b000_records.txt",
+   "v3_board_records_sha256": "e9dd48b1015b8ee82c9eb667a3a37c96822f1e316407990e82558f113ea002a3",
+   "mixed_vs_v3_h_diff": {
+    "words": 1280,
+    "sample_index_identical": true,
+    "payload_words_differing": 517,
+    "payload_differing_fraction": 0.403906
+   }
+  }
+ ],
+ "summary": {
+  "cases": 3,
+  "words": 3840,
+  "payload_mismatches": 0,
+  "sample_index_mismatches": 0,
+  "streams_identical": 3
+ },
+ "status": "PASS",
+ "source_summary": "6_experiments/mixed_weights/ce_mixed_summary.json",
+ "source_summary_sha256": "4454f921c142dfbf0dcd5a54693dc6028e2d8cc47be9f15e00e808534e42c11b"
+}

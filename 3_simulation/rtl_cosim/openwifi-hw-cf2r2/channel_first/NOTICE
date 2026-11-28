@@ -1,0 +1,17 @@
+NOTICE - 3_simulation/rtl_cosim/openwifi-hw-cf2r2/channel_first
+===============================================================
+
+This directory is the self-contained subset of hardware/openwifi-hw-cf2r2/channel_first that the RTL
+co-simulation flow needs next to its testbench: the RTL (rtl/, byte-identical to the files of the hardware tree),
+the testbenches (sim/), the pruned build and checking scripts (scripts/), the BRAM IP customizations (ip/) and a
+reference parameter export (model/).  All of it is the authors' original work.  The RTL files carry no per-file
+SPDX line because they are kept unchanged; this NOTICE is the directory-level notice for them.
+
+Licences (the repository-level NOTICE.md is authoritative; see also hardware/openwifi-hw-cf2r2/channel_first/NOTICE):
+the code and the IP customization files (rtl/, sim/, tests/, scripts/, ip/) are Apache-2.0 (repository-level LICENSE);
+the reference parameter export in model/ (the checkpoint normalized_checkpoint.pt, the .mem weight images, the C weight
+headers and their JSON records) is CC-BY-4.0.
+
+The accelerator is instantiated by the openwifi-derived receiver (AGPL-3.0, hardware/openwifi-hw-cf2r2/ip/openofdm_rx);
+a bitstream or simulation snapshot of the combined design is conveyed under AGPL-3.0.  The .xci files are AMD IP
+customization inputs; the generated IP products are not distributed.

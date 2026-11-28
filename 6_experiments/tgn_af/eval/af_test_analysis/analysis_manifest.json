@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "tool": "analyze_multiprofile",
+  "tool_version": "1.0.0",
+  "tool_sha256": "9ccd79d2d55c6cc67b10629e5d3727c1951d6b82f76c8a4b1fdb6d0406b745a1",
+  "generated_utc": "2026-11-23T07:13:28.522780+00:00",
+  "command_line": [
+    "<PYTHON>",
+    "6_experiments/tgn_af/scripts/eval/analyze_multiprofile.py",
+    "--runs",
+    "6_experiments/tgn_af/eval/af_test",
+    "--methods",
+    "ls",
+    "RG-BRN-TGnB",
+    "RG-BRN-Bonly",
+    "RG-BRN-MixedAF",
+    "--reference-method",
+    "ls",
+    "--profile-map",
+    "6_experiments/tgn_af/scripts/eval/profile_map_tgn_af.json",
+    "--snr-bands",
+    "0-15,20-40",
+    "--bootstrap",
+    "1000",
+    "--out",
+    "6_experiments/tgn_af/eval/af_test_analysis"
+  ],
+  "metric_convention": "NMSE per sample is measured on the 52 active legacy L-LTF tones in natural FFT order: sum(|Hhat-Href|^2 over active tones) / sum(|Href|^2 over active tones), linear and dimensionless. A per-(profile, method, SNR) row reports the LINEAR MEAN of the per-sample NMSE converted to dB (10*log10); mean_sample_nmse_db is the mean of per-sample dB values; median_nmse_db and p95_nmse_db are 10*log10 of the linear median / 95th percentile. MACRO NMSE (dB) = 10*log10(mean over SNR levels of the per-SNR linear-mean NMSE), i.e. equal SNR weighting independent of sample count. Uncertainty is a percentile 95% confidence interval from a clustered bootstrap over physical channel_id with N repetitions: each resample averages channel-cluster error-ratio sums over the resampled counts, so the sample-mean NMSE and the channel grouping are preserved. This interval measures test-channel sampling uncertainty only; it is not a training-seed variance and not a cross-validation interval. Exact-zero ratios are floored at -300 dB for reporting only (the linear value stays zero).",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.2",
+    "matplotlib": "3.11.1"
+  },
+  "inputs": [
+    {
+      "run_dir": "6_experiments/tgn_af/eval/af_test",
+      "csv_path": "6_experiments/tgn_af/eval/af_test/per_sample_errors.csv",
+      "csv_sha256": "88e35436c797b2caf43dc7244e4196e66c64ecf225e41bfffe3f65f10db585a9",
+      "csv_bytes": 2972307,
+      "row_count": 13824,
+      "methods_available": [
+        "ls",
+        "RG-BRN-TGnB",
+        "RG-BRN-Bonly",
+        "RG-BRN-MixedAF"
+      ],
+      "methods_used": [
+        "ls",
+        "RG-BRN-TGnB",
+        "RG-BRN-Bonly",
+        "RG-BRN-MixedAF"
+      ],
+      "methods_absent": []
+    }
+  ],
+  "methods": [
+    {
+      "column": "ls",
+      "label": "ls"
+    },
+    {
+      "column": "RG-BRN-TGnB",
+      "label": "RG-BRN-TGnB"
+    },
+    {
+      "column": "RG-BRN-Bonly",
+      "label": "RG-BRN-Bonly"
+    },
+    {
+      "column": "RG-BRN-MixedAF",
+      "label": "RG-BRN-MixedAF"
+    }
+  ],
+  "reference_method": {
+    "column": "ls",
+    "label": "ls"
+  },
+  "profile_order": [
+    "tgn_a",
+    "tgn_b",
+    "tgn_c",
+    "tgn_d",
+    "tgn_e",
+    "tgn_f"
+  ],
+  "profile_mapping_used": {
+    "tgn_a": {
+      "model_letter": "A",
+      "rms_delay_spread_ns": 0.0,
+      "display_name": "TGn-A",
+      "source": "profile_map"
+    },
+    "tgn_b": {
+      "model_letter": "B",
+      "rms_delay_spread_ns": 15.6,
+      "display_name": "TGn-B",
+      "source": "profile_map"
+    },
+    "tgn_c": {
+      "model_letter": "C",
+      "rms_delay_spread_ns": 33.4,
+      "display_name": "TGn-C",
+      "source": "profile_map"
+    },
+    "tgn_d": {
+      "model_letter": "D",
+      "rms_delay_spread_ns": 50.0,
+      "display_name": "TGn-D",
+      "source": "profile_map"
+    },
+    "tgn_e": {
+      "model_letter": "E",
+      "rms_delay_spread_ns": 99.0,
+      "display_name": "TGn-E",
+      "source": "profile_map"
+    },
+    "tgn_f": {
+      "model_letter": "F",
+      "rms_delay_spread_ns": 148.9,
+      "display_name": "TGn-F",
+      "source": "profile_map"
+    }
+  },
+  "profile_map": {
+    "path": "6_experiments/tgn_af/scripts/eval/profile_map_tgn_af.json",
+    "sha256": "5bc5a85e3ee1fd1b75329d1b269f8acb27f172c1a1ce7168c8821c26c9f19878",
+    "entries": 6
+  },
+  "default_rms_delay_spread_ns": {
+    "A": 0.0,
+    "B": 15.6,
+    "C": 33.4,
+    "D": 50.0,
+    "E": 99.0,
+    "F": 148.9
+  },
+  "snr_levels": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    40.0
+  ],
+  "snr_bands": [
+    {
+      "low": 0.0,
+      "high": 15.0,
+      "label": "0.0-15.0 dB"
+    },
+    {
+      "low": 20.0,
+      "high": 40.0,
+      "label": "20.0-40.0 dB"
+    }
+  ],
+  "bootstrap": {
+    "unit": "physical_channel_id",
+    "repetitions": 1000,
+    "seed": 20261002,
+    "confidence_level": 0.95,
+    "reporting_db_floor": -300.0
+  },
+  "counts": {
+    "records_used": 55296,
+    "samples": 13824,
+    "profiles": 6,
+    "methods": 4,
+    "snr_rows": 216,
+    "macro_rows": 24,
+    "duplicates_ignored": 0,
+    "duplicate_conflicts": 0
+  },
+  "duplicate_conflicts": [],
+  "warnings": [],
+  "outputs": {
+    "table_model_snr.csv": {
+      "sha256": "101297e362d0cd121d5a2a3f7eec536f1392fae1e6cafc7484f407e81e183064",
+      "bytes": 38251
+    },
+    "table_model_macro.csv": {
+      "sha256": "51b372b82fff209cbacb5921c55aa20161db1747f0942870386b71b1ac35b345",
+      "bytes": 4296
+    },
+    "fig_nmse_vs_profile.png": {
+      "sha256": "691ee18c169016ffdda5ee91aaa17ec6a65ba7f9cdb8f22a86cb6eefe717eed9",
+      "bytes": 72073
+    },
+    "fig_nmse_vs_profile.pdf": {
+      "sha256": "f7b7a17fc457869df7a14c9d4f1336a03a8d0508bf65cfcd6b6eeef4ede399ad",
+      "bytes": 20841
+    },
+    "fig_nmse_vs_snr_panels.png": {
+      "sha256": "cddacf39e161c4780e9e6fa65212a67c2f90374109524c19d30a9e618d349d9a",
+      "bytes": 196679
+    },
+    "fig_nmse_vs_snr_panels.pdf": {
+      "sha256": "47af8014afac8331b48d90052d956dd690a25006871051fb7ca814d3d68b4921",
+      "bytes": 26351
+    }
+  },
+  "manifest_written_last": true,
+  "output_hashes_exclude_manifest": true
+}

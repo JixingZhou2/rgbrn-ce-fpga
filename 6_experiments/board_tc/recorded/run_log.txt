@@ -1,0 +1,12 @@
+2026-11-26T06:45:44 bit <WS>/openwifi-hw-cf2r2/results/jtag_mixed_200_r2/zcu102_jtag_full.bit sha256 8a27d850d17e4b309f205b759e4672ae90dad3624cfd4b9c9ab62dabb067fa93
+2026-11-26T06:46:23 sanity exit=0 wall=39.3s
+2026-11-26T06:46:23 sanity all_match=True
+2026-11-26T06:51:06 main exit=0 wall=282.7s
+2026-11-26T06:51:06 main: planned 4800 old=4800 new=4800 differences=0 errors old=1909 new=1909 v3=2207
+2026-11-26T06:51:34 ce_m7_snr22_b000 exit=0 wall=27.7s
+2026-11-26T06:51:34 CE m7_snr22_b000 status=PASS words=1280 mismatches=0
+2026-11-26T06:52:02 ce_m3_snr11_b000 exit=0 wall=28.0s
+2026-11-26T06:52:02 CE m3_snr11_b000 status=PASS words=1280 mismatches=0
+2026-11-26T06:52:30 ce_m3_snr13_b000 exit=0 wall=27.9s
+2026-11-26T06:52:30 CE m3_snr13_b000 status=PASS words=1280 mismatches=0
+2026-11-26T06:52:30 done -> analysis/tc_result.json

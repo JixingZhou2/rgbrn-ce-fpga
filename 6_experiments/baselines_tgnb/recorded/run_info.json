@@ -1,0 +1,20 @@
+{
+ "wall_seconds": 41.0,
+ "n_train": 54000,
+ "n_val": 6912,
+ "n_test": 13824,
+ "snr_levels": [
+  0.0,
+  5.0,
+  10.0,
+  15.0,
+  20.0,
+  25.0,
+  30.0,
+  35.0,
+  40.0
+ ],
+ "bootstrap": 1000,
+ "bootstrap_seed": 20261009,
+ "split_identity_note": "every observation is a distinct physical channel_id; bootstrap resamples observations within SNR"
+}

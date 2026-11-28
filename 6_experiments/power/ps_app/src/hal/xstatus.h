@@ -1,0 +1,8 @@
+#ifndef XSTATUS_H
+#define XSTATUS_H
+#define XST_SUCCESS 0L
+#define XST_FAILURE 1L
+#define XST_IIC_ARB_LOST 0x0BL
+#define XST_DEVICE_IS_STARTED 2L
+#define XST_DEVICE_IS_STOPPED 3L
+#endif

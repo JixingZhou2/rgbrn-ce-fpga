@@ -1,0 +1,360 @@
+{
+  "status": "PASS",
+  "architecture": "channel_first_spatial2_grouped",
+  "spatial_lanes": 2,
+  "banks_per_lane": true,
+  "engine_pe": [
+    32,
+    32
+  ],
+  "engine_owners": [
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      5,
+      6
+    ]
+  ],
+  "banks": [
+    64,
+    4,
+    64,
+    4,
+    64,
+    4,
+    64,
+    4,
+    64,
+    4,
+    64,
+    4,
+    64,
+    4,
+    64
+  ],
+  "frames": 12,
+  "traffic": "isolated",
+  "output": "<WS>/verification/tcas1_new_dse_20261125/iso_pe32x32_b64",
+  "source_architecture": {
+    "architecture": "channel_first_spatial2_grouped",
+    "spatial_lanes": 2,
+    "engine_pe_defaults": [
+      64,
+      64
+    ],
+    "engine_owners": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6
+      ]
+    ]
+  },
+  "checkpoint_sha256": "b329c62f521a059c60065477a66b6192636bebc4d69c220471132438f74876ca",
+  "spatial_coverage": {
+    "columns": 6144,
+    "committed": 6144,
+    "lane_columns": [
+      3072,
+      3072
+    ],
+    "unique_frame_map_bin": true
+  },
+  "overlap": {
+    "phase_reservation_peak": [
+      1,
+      1
+    ],
+    "queued_peak": [
+      0,
+      0
+    ],
+    "same_cycle_actual_launch": [
+      1,
+      1
+    ],
+    "actually_running_peak": [
+      1,
+      1
+    ],
+    "physical_block_engine_busy_peak": [
+      1,
+      1
+    ],
+    "both_engines_busy_with_queue_cycles": [
+      0,
+      0
+    ],
+    "simultaneous_map_writes": [
+      1,
+      1
+    ],
+    "logical_lifecycles": {
+      "frames": 12,
+      "admitted": 108,
+      "started": 108,
+      "completed": 108,
+      "unique_frame_participant": true
+    },
+    "reset_cancellation": {
+      "physical_engines_interrupted": 2,
+      "queued_jobs_cancelled": 1,
+      "stale_events": 0,
+      "reset_checked_cycles": 16
+    },
+    "definition": "Reservations include queued tasks; actual launch/running and physical block busy are separate measurements"
+  },
+  "cpp_bit_exact": true,
+  "python_integer_values": 344064,
+  "python_full_integer": {
+    "status": "PASS",
+    "reference": "independent_python_integer_complete_ce",
+    "scope": "Raw signed LTF -> fixed SNR/noise/gate, RMS/normalization, stem, seven blocks, BN/head and H reconstruction. No observed intermediate feeds the reference.",
+    "frames": 12,
+    "h_components": 1536,
+    "scalar_values": 36,
+    "scalar_record_checks": 2304,
+    "map_values": 393216,
+    "mismatches": 0,
+    "examples": [],
+    "sources": {
+      "<WS>/verification/tcas1_new_dse_20261125/iso_pe32x32_b64/inputs.npy": "02550e7f396e02b0e7c49981a5604ee1dddf4dc1235c82d570393e6508512ab3",
+      "<WS>/verification/tcas1_new_dse_20261125/iso_pe32x32_b64/outputs.csv": "886e08ba16d06d7ec497e5c89b5315c96e21061728843c340ea93668d728abf3",
+      "<WS>/verification/tcas1_new_dse_20261125/iso_pe32x32_b64/maps.txt": "903e982181495d9aa984bf0ea2ff92d0c5fb2064ba0df737a532c553a204610b",
+      "<WS>/verification/tcas1_new_dse_20261125/iso_pe32x32_b64/source/params/bnn_weights.mem": "2e85fb0f395f28e3e0224e4c9bdf86f612284505986188d6e480b41ca140c34b",
+      "<WS>/verification/tcas1_new_dse_20261125/iso_pe32x32_b64/source/params/bnn_rsign.mem": "74b5feff6f243d178e855553839b6fbef5bd60cb41b82b10f89c2cb33d99ccb1",
+      "<WS>/verification/tcas1_new_dse_20261125/iso_pe32x32_b64/source/params/bnn_rprelu.mem": "79ccc97f9f384c546074ac49213b729519aeb669aa94d9b9270006382cdc065e",
+      "<WS>/verification/tcas1_new_dse_20261125/iso_pe32x32_b64/source/params/bnn_affine.mem": "155a8b5a00a58c1f0fcb42af63227ac66c1eb04bc1044cb96e5089f38ddef2fc",
+      "<WS>/verification/tcas1_new_dse_20261125/iso_pe32x32_b64/source/params/bnn_fp_layers.mem": "7d871e3accd99a215c07246738c3bde71900f171ca11e1b6da8b163042f40ba1",
+      "<WS>/verification/tcas1_new_dse_20261125/iso_pe32x32_b64/source/params/bnn_snr.mem": "3d2d7fe9e84b4a22a626a5e18dad144af72f93ec3f34a62adc2f48a6c1609f0d",
+      "<WS>/openwifi-hw-cf2r2/channel_first/scripts/check_integer_model.py": "e5c61c46aa0334426d0c6a6a974ec847784dab6a5984e44480a1c767aca2fef4",
+      "<WS>/openwifi-hw-cf2r2/channel_first/scripts/check_integer_maps.py": "6b28a5f0c662fbb01f1be9a42dff5bbd23f6c96721245c551e8aa775991a5f49"
+    }
+  },
+  "python": {
+    "reference": "retained PyTorch model, fp64 inference; RTL fixed-point rounding remains intentional",
+    "frames": [
+      {
+        "frame": 0,
+        "nmse_db": -64.03777553865895,
+        "max_lsb_error": 0.42975406605754074,
+        "snr_difference_db": 0.0,
+        "g_difference": 1.4778962251882355e-05
+      },
+      {
+        "frame": 1,
+        "nmse_db": -42.645506774140564,
+        "max_lsb_error": 3.0520588961425403,
+        "snr_difference_db": 0.0036240106872043043,
+        "g_difference": 6.028579494499198e-07
+      },
+      {
+        "frame": 2,
+        "nmse_db": -43.97902416190697,
+        "max_lsb_error": 2.9113430188439793,
+        "snr_difference_db": 0.007557963884881502,
+        "g_difference": 1.1404993262575935e-05
+      },
+      {
+        "frame": 3,
+        "nmse_db": -43.3177373320198,
+        "max_lsb_error": 3.5256344007265454,
+        "snr_difference_db": 0.028631171638291875,
+        "g_difference": 4.3484530453108405e-06
+      },
+      {
+        "frame": 4,
+        "nmse_db": -42.436115472625616,
+        "max_lsb_error": 4.509091058882159,
+        "snr_difference_db": 0.005793198493215357,
+        "g_difference": 1.2742418046163273e-05
+      },
+      {
+        "frame": 5,
+        "nmse_db": -42.47417779260897,
+        "max_lsb_error": 4.796126897483731,
+        "snr_difference_db": 0.020019629705611663,
+        "g_difference": 1.1714379273941589e-05
+      },
+      {
+        "frame": 6,
+        "nmse_db": -36.3557319920342,
+        "max_lsb_error": 6.890709059821411,
+        "snr_difference_db": 0.017660695048675734,
+        "g_difference": 1.4490682531453913e-05
+      },
+      {
+        "frame": 7,
+        "nmse_db": -44.67003046814491,
+        "max_lsb_error": 2.65891680275573,
+        "snr_difference_db": 0.011843503468377037,
+        "g_difference": 3.8069272800811405e-07
+      },
+      {
+        "frame": 8,
+        "nmse_db": -42.54020441839038,
+        "max_lsb_error": 4.016139670376646,
+        "snr_difference_db": 0.002144928525638079,
+        "g_difference": 9.32326477254275e-06
+      },
+      {
+        "frame": 9,
+        "nmse_db": -44.53767844228044,
+        "max_lsb_error": 3.0855927738856224,
+        "snr_difference_db": 0.004813182460061682,
+        "g_difference": 7.666133129080599e-06
+      },
+      {
+        "frame": 10,
+        "nmse_db": -41.33732264409421,
+        "max_lsb_error": 4.839376745974391,
+        "snr_difference_db": 0.006800536591267559,
+        "g_difference": 1.4282289223177536e-05
+      },
+      {
+        "frame": 11,
+        "nmse_db": -37.6802129461961,
+        "max_lsb_error": 6.82798772481323,
+        "snr_difference_db": 0.006269158715202394,
+        "g_difference": 7.738735585904877e-06
+      }
+    ],
+    "worst_nmse_db": -36.3557319920342,
+    "max_snr_difference_db": 0.028631171638291875,
+    "max_g_difference": 1.4778962251882355e-05,
+    "passed": true
+  },
+  "timing_cycles": [
+    {
+      "frame": 0,
+      "accepted": 1,
+      "frontend_launch": 3,
+      "output_valid": 1868,
+      "output_handshake": 1871
+    },
+    {
+      "frame": 1,
+      "accepted": 1872,
+      "frontend_launch": 1874,
+      "output_valid": 3739,
+      "output_handshake": 3741
+    },
+    {
+      "frame": 2,
+      "accepted": 3742,
+      "frontend_launch": 3743,
+      "output_valid": 5608,
+      "output_handshake": 12742
+    },
+    {
+      "frame": 3,
+      "accepted": 12743,
+      "frontend_launch": 12744,
+      "output_valid": 14609,
+      "output_handshake": 14609
+    },
+    {
+      "frame": 4,
+      "accepted": 14610,
+      "frontend_launch": 14611,
+      "output_valid": 16476,
+      "output_handshake": 16476
+    },
+    {
+      "frame": 5,
+      "accepted": 16477,
+      "frontend_launch": 16478,
+      "output_valid": 18343,
+      "output_handshake": 18344
+    },
+    {
+      "frame": 6,
+      "accepted": 18345,
+      "frontend_launch": 18347,
+      "output_valid": 20212,
+      "output_handshake": 20214
+    },
+    {
+      "frame": 7,
+      "accepted": 20215,
+      "frontend_launch": 20216,
+      "output_valid": 22081,
+      "output_handshake": 22084
+    },
+    {
+      "frame": 8,
+      "accepted": 22085,
+      "frontend_launch": 22087,
+      "output_valid": 23952,
+      "output_handshake": 23954
+    },
+    {
+      "frame": 9,
+      "accepted": 23955,
+      "frontend_launch": 23956,
+      "output_valid": 25821,
+      "output_handshake": 25824
+    },
+    {
+      "frame": 10,
+      "accepted": 25825,
+      "frontend_launch": 25827,
+      "output_valid": 27692,
+      "output_handshake": 27694
+    },
+    {
+      "frame": 11,
+      "accepted": 27695,
+      "frontend_launch": 27696,
+      "output_valid": 29561,
+      "output_handshake": 29564
+    }
+  ],
+  "source_manifest_sha256": "1199114b26078838dca9728542c361cd7ae861c840a5a3205e926c4c22595afe",
+  "latency_definition": "core output_valid edge minus frontend job_go acceptance edge; input/output backpressure reported separately",
+  "frontend_to_output_cycles": [
+    1865,
+    1865,
+    1865,
+    1865,
+    1865,
+    1865,
+    1865,
+    1865,
+    1865,
+    1865,
+    1865,
+    1865
+  ],
+  "isolated_latency_cycles": [
+    1865,
+    1865,
+    1865,
+    1865,
+    1865,
+    1865,
+    1865,
+    1865,
+    1865,
+    1865,
+    1865,
+    1865
+  ],
+  "latency_target": {
+    "baseline_isolated_cycles": 3044,
+    "half_latency_target_cycles": 1522,
+    "same_clock_cycle_comparison": true,
+    "met_in_this_run": false
+  }
+}

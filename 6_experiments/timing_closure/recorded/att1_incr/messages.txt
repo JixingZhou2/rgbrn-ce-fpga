@@ -1,0 +1,1 @@
+ERROR: [Vivado 12-3769] -no_detailed_paths cannot be used with -max_paths or -nworst

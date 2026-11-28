@@ -1,0 +1,4 @@
+profile,model_letter,rms_delay_spread_ns,method,snr_count,snr_levels,sample_count,unique_channels,macro_linear_nmse,macro_linear_nmse_db,reference_method,delta_vs_ref_db,gain_vs_ref_db,method_column,profile_name
+tgn_b_nlos,B,15.6,ls,9,0.0;5.0;10.0;15.0;20.0;25.0;30.0;35.0;40.0,13824,13824,0.06447427844389725,-11.906135095170868,ls,0.0,0.0,ls,tgn_b_nlos
+tgn_b_nlos,B,15.6,RG-BRN,9,0.0;5.0;10.0;15.0;20.0;25.0;30.0;35.0;40.0,13824,13824,0.005538783426543781,-22.56585615986338,ls,-10.659721064692512,10.659721064692512,RG-BRN,tgn_b_nlos
+tgn_b_nlos,B,15.6,warm_start,9,0.0;5.0;10.0;15.0;20.0;25.0;30.0;35.0;40.0,13824,13824,0.009328100716221737,-20.302067734487828,ls,-8.39593263931696,8.39593263931696,warm_start,tgn_b_nlos

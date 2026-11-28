@@ -1,0 +1,175 @@
+{
+ "schema": "p0_2.ce_bitexact.summary/1",
+ "task": "CE bit-exact: board-read H vs RTL receiver H, word for word",
+ "generated_utc": "2026-11-22T04:11:57+00:00",
+ "what_is_compared": "board bridge CSI records (ofdm_rx_dma_bridge type 5, csi = {lts_i_out,lts_q_out} at csi_valid) vs the RTL receiver capture new_lts.txt written by dot11_tb.v under exactly the csi_valid condition (iq_count, lts_i_out, lts_q_out)",
+ "comparator": {
+  "path": "compare_ce_h.py",
+  "sha256": "b90579e6132610aa06b05026c677ac25ad7e377630a56fe37cb59414e3e12a07"
+ },
+ "board_bitstream": {
+  "path": "5_board/bitstreams/zcu102_jtag_full.bit",
+  "sha256": "b355228fce9f7c441d0b2adfa0916a6a5a4a85b7004b35d5e5bbfcc042aea8c1"
+ },
+ "ce_chain": {
+  "step1_board_h_equals_rtl_h": "PASS",
+  "step2_rtl_ce_equals_v3_golden": "PASS",
+  "step2_evidence": {
+   "path": "verification/v3_rtl_cf2r2_20261118/summary.json",
+   "sha256": "322fd849378e339efe8baab1f41912af64ad0b888b88321ed9941cbbd60f2080",
+   "frames": 12,
+   "traffic": "saturated",
+   "checkpoint_sha256": "b329c62f521a059c60065477a66b6192636bebc4d69c220471132438f74876ca"
+  },
+  "note": "the board bitstream carries byte-identical V3 MEM images (the build's injected cf_config/params directory equals the V3 export; see mapping_analysis.json bitstream_parameter_binding and verification/p0_1_v3_synth_20261120). The board-visible H interface is the bridge csi H read path: window A of every 128-word packet is the pre-CE early least-squares H (bit-identical to the CE input capture) and window B is the post-CE refined H memory for 60 of 64 bins (bit-identical to the CE-done snapshot); the 4 HT-LTF edge tones are written after the CE-done snapshot and are not in ce_shadow_h. The CE core's own 64-word output is covered by the per-packet cf_rx_xcheck C++ comparison and by identical RTL + identical weights."
+ },
+ "interface_mapping": {
+  "path": "5_board/ce_coverage/mapping_analysis.json",
+  "sha256": "1a5170aaa6cf5f77f345ca80e0c89f22b1dd36ef9532233f32bcbef716791129",
+  "present": true,
+  "schema": "p0_2.ce_mapping_analysis/1",
+  "summary": {
+   "cases": 3,
+   "all_pass": true,
+   "interfaces_bit_identical": {
+    "bridge_csi_vs_new_lts": "1280/1280 words and 1280/1280 sample indices, identical sha256 per case",
+    "window_a_vs_early_ls": "640/640 words per case (52 lit tones + unlit zeros)",
+    "window_b_vs_ce_refined_h": "600/600 words outside the HT-LTF edge tones; the remaining 40/640 words are the HT-LTF 3-tap edge tones"
+   },
+   "honest_scope": [
+    "Bit-identical is proven for the board-visible interface (bridge CSI = RTL {lts_i_out,lts_q_out} capture) word for word, including the 26-bit sample index.",
+    "Window A is bit-identical to the pre-CE early least-squares H derived from the CE core input capture ce_y_in.txt: the board readback therefore covers the CE input side exactly.",
+    "Window B is bit-identical to the post-CE refined H memory (ce_shadow_h) for 60 of 64 bins per packet; the 4 HT-LTF edge tones (bins 27,28,36,37) are written by chan_est after the CE-done snapshot and are not independently re-derivable from the campaign dumps (no HT-LTF dump), so those 40 words are source-verified, not dump-verified.",
+    "The CE core itself is verified against the C++ fixed-point reference per packet in cf_rx_xcheck.txt (CF-RX-PASS, h_words=64, ready_cycle=849, done_cycle=1775), and the board bitstream was built from byte-identical V3 MEM images: see bitstream_parameter_binding, which compares the build's injected cf_config/params directory (jtf3) with the V3 export and records the synthesis $readmemh lines that consumed that directory.",
+    "The 100 MHz receiver clock means done_cycle=1775 is 17.75 us; no 1417-cycle figure is used here (not present in any hashed campaign artifact)."
+   ]
+  },
+  "bitstream_parameter_binding": {
+   "bitstream": {
+    "path": "5_board/bitstreams/zcu102_jtag_full.bit",
+    "sha256": "b355228fce9f7c441d0b2adfa0916a6a5a4a85b7004b35d5e5bbfcc042aea8c1"
+   },
+   "weight_images": {
+    "path": "<WS>/openwifi-hw-cf2r2/results/jtag_full_200/weight_images.txt",
+    "sha256": "761e72cbac7062369a7a94a6548bc6a06d78386c1b1abee110881b701761b89c",
+    "text": "weights v3\nsource <WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params\nbnn_affine.mem 48190\nbnn_fp_layers.mem 16159\nbnn_rprelu.mem 60980\nbnn_rsign.mem 24986\nbnn_snr.mem 5761\nbnn_weights.mem 47477\n"
+   },
+   "injected_parameters_dir": "<WS>/openwifi-hw-cf2r2/channel_first/jtf3/cf_config/params",
+   "all_six_byte_identical_to_v3_export": true
+  },
+  "cases": {
+   "m7_snr20_b000": {
+    "status": "PASS",
+    "verdicts": {
+     "board_bridge_csi_stream_equals_rtl_rx_capture": "BIT_IDENTICAL",
+     "window_a_equals_pre_ce_early_ls_h": "BIT_IDENTICAL",
+     "window_b_equals_post_ce_refined_h": "BIT_IDENTICAL_EXCEPT_HT_LTF_EDGE_TONES",
+     "ce_core_rtl_equals_cpp_fixed_point_reference": "PASS"
+    },
+    "window_a_words": 640,
+    "window_a_mismatches": 0,
+    "window_b_nonedge_words": 600,
+    "window_b_nonedge_mismatches": 0,
+    "window_b_ht_ltf_edge_mismatch_bins": {
+     "27": 10,
+     "28": 10,
+     "36": 10,
+     "37": 10
+    }
+   },
+   "m7_snr22_b000": {
+    "status": "PASS",
+    "verdicts": {
+     "board_bridge_csi_stream_equals_rtl_rx_capture": "BIT_IDENTICAL",
+     "window_a_equals_pre_ce_early_ls_h": "BIT_IDENTICAL",
+     "window_b_equals_post_ce_refined_h": "BIT_IDENTICAL_EXCEPT_HT_LTF_EDGE_TONES",
+     "ce_core_rtl_equals_cpp_fixed_point_reference": "PASS"
+    },
+    "window_a_words": 640,
+    "window_a_mismatches": 0,
+    "window_b_nonedge_words": 600,
+    "window_b_nonedge_mismatches": 0,
+    "window_b_ht_ltf_edge_mismatch_bins": {
+     "27": 10,
+     "28": 10,
+     "36": 10,
+     "37": 10
+    }
+   },
+   "m7_snr25_b000": {
+    "status": "PASS",
+    "verdicts": {
+     "board_bridge_csi_stream_equals_rtl_rx_capture": "BIT_IDENTICAL",
+     "window_a_equals_pre_ce_early_ls_h": "BIT_IDENTICAL",
+     "window_b_equals_post_ce_refined_h": "BIT_IDENTICAL_EXCEPT_HT_LTF_EDGE_TONES",
+     "ce_core_rtl_equals_cpp_fixed_point_reference": "PASS"
+    },
+    "window_a_words": 640,
+    "window_a_mismatches": 0,
+    "window_b_nonedge_words": 600,
+    "window_b_nonedge_mismatches": 0,
+    "window_b_ht_ltf_edge_mismatch_bins": {
+     "27": 10,
+     "28": 10,
+     "36": 10,
+     "37": 10
+    }
+   }
+  }
+ },
+ "cases": {
+  "m7_snr20_b000": {
+   "comparison_json": "m7_snr20_b000_ce_h.json",
+   "comparison_json_sha256": "8ff97a727c45ec29e99547804b6505b3c43381d08dc1f959014b0dc1f83a0f2a",
+   "status": "PASS",
+   "board_csi_words": 1280,
+   "rtl_reference_words": 1280,
+   "payload_mismatches": 0,
+   "sample_index_mismatches": 0,
+   "full_stream_identical": true,
+   "board_stream_sha256": "0482eb1eb80a52dfb494b6273b8ee3c63620e40ecc4bc354d68726c5ca436d4f",
+   "rtl_stream_sha256": "0482eb1eb80a52dfb494b6273b8ee3c63620e40ecc4bc354d68726c5ca436d4f",
+   "board_records": "5_board/ce_coverage/board_records/m7_snr20_b000_records.txt",
+   "board_records_sha256": "eb44feca0bde2bd50719657caa3eff2171e2bf0eca1036057dc91f5c9adacd34",
+   "rtl_reference": "5_board/ce_coverage/rtl_reference/m7_snr20_b000/new_lts.txt",
+   "rtl_reference_sha256": "2a25ca7b7d708da6cfd5966e7f71f4eb9a805489be3a3093c4487885fefafb82"
+  },
+  "m7_snr22_b000": {
+   "comparison_json": "m7_snr22_b000_ce_h.json",
+   "comparison_json_sha256": "3bfe2c98441bcb709a2e98401e6abb47d08921ca5424d0d5bbab5acb37b72382",
+   "status": "PASS",
+   "board_csi_words": 1280,
+   "rtl_reference_words": 1280,
+   "payload_mismatches": 0,
+   "sample_index_mismatches": 0,
+   "full_stream_identical": true,
+   "board_stream_sha256": "c812a8a98af1536020244cec14e810ffd60f04751bc8f9cce083180e62296cc3",
+   "rtl_stream_sha256": "c812a8a98af1536020244cec14e810ffd60f04751bc8f9cce083180e62296cc3",
+   "board_records": "5_board/ce_coverage/board_records/m7_snr22_b000_records.txt",
+   "board_records_sha256": "61fc5ef8eddab748cda4f5180cbf794fb9b08ad93340dfeaf868f3b2902028d1",
+   "rtl_reference": "5_board/ce_coverage/rtl_reference/m7_snr22_b000/new_lts.txt",
+   "rtl_reference_sha256": "e0ff7397e0baf88aea1178e533bac7efab4f5f45d3ce2f2cd42782ed0898c2a9"
+  },
+  "m7_snr25_b000": {
+   "comparison_json": "m7_snr25_b000_ce_h.json",
+   "comparison_json_sha256": "682677b325277d93387e02cd64cbd5f43a4ad5bb2129a98a53ec544901791ab1",
+   "status": "PASS",
+   "board_csi_words": 1280,
+   "rtl_reference_words": 1280,
+   "payload_mismatches": 0,
+   "sample_index_mismatches": 0,
+   "full_stream_identical": true,
+   "board_stream_sha256": "9bb983cf71f898265d1242472d95fcc269b9ba3be9f92213174bd2c51cbaf2db",
+   "rtl_stream_sha256": "9bb983cf71f898265d1242472d95fcc269b9ba3be9f92213174bd2c51cbaf2db",
+   "board_records": "5_board/ce_coverage/board_records/m7_snr25_b000_records.txt",
+   "board_records_sha256": "96d3e5ed438bc1c6ac5a15deff75482acc556761270065ebc37593a28087377c",
+   "rtl_reference": "5_board/ce_coverage/rtl_reference/m7_snr25_b000/new_lts.txt",
+   "rtl_reference_sha256": "4f5237e86ed604db18bdd8f35b2c92bd43a4cc6fe841fa21a91cf1d2acf46d5b"
+  }
+ },
+ "status": "PASS",
+ "reproduce": [
+  "python -B verification/p0_2_ce_bitexact_20261121/compare_ce_h.py --case <case> --board <records.txt> --json <out>.json",
+  "python -B verification/p0_2_ce_bitexact_20261121/make_summary.py"
+ ]
+}

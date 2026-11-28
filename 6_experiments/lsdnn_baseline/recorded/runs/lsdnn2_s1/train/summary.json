@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "epochs": 80,
+  "best_linear_nmse": 0.00567056849178869,
+  "checkpoint": "<WS>/verification/tcas1_new_mlp_baseline_20261126/runs/lsdnn2_s1/train/best.pt",
+  "checkpoint_sha256": "d3cc4e309369f1187d981e7106e6aecd4c19804e07bc8cbd2ae3c14182887973",
+  "elapsed_seconds": 116.28529369831085,
+  "started_at": "2026-11-26T07:38:34.344720+00:00",
+  "finished_at": "2026-11-26T07:40:31.361385+00:00",
+  "timing_definition": "completed epoch training+validation wall seconds; excludes setup, checkpoint IO, offline time, and discarded partial epochs"
+}

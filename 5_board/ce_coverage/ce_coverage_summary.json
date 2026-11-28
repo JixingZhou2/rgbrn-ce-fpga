@@ -1,0 +1,235 @@
+{
+ "schema": "tcas1_supp.ce_coverage/1",
+ "task": "E8 CE bit-exact coverage expansion (MCS3 cases, board vs RTL)",
+ "started": "2026-11-24T13:14:23",
+ "bit": "5_board/bitstreams/zcu102_jtag_full.bit",
+ "bit_sha256": "b355228fce9f7c441d0b2adfa0916a6a5a4a85b7004b35d5e5bbfcc042aea8c1",
+ "rec_mask": "0x000000be",
+ "existing_coverage": {
+  "set": "verification/p0_2_ce_bitexact_20261121/summary.json",
+  "cases": [
+   "m7_snr20_b000",
+   "m7_snr22_b000",
+   "m7_snr25_b000"
+  ]
+ },
+ "new_cases": {
+  "m3_snr9_b000": {
+   "case": "m3_snr9_b000",
+   "run_exit": 0,
+   "run_wall_s": 38.4,
+   "board_result": "<WS>/verification/tcas1_supp_20261124/board_ce/m3_snr9_b000_board_result.json",
+   "board_status": "PASS",
+   "expect_checks": [
+    {
+     "id": "expect_samples",
+     "status": "PASS",
+     "detail": "samples presented expected 21000 got 21000"
+    },
+    {
+     "id": "expect_pkts",
+     "status": "PASS",
+     "detail": "bridge PKTS expected 10 got 0000000a"
+    },
+    {
+     "id": "expect_fcs_ok",
+     "status": "PASS",
+     "detail": "bridge FCS_OK expected 4 got 00000004"
+    },
+    {
+     "id": "expect_drops",
+     "status": "PASS",
+     "detail": "bridge DROPS expected 0 got 00000000"
+    },
+    {
+     "id": "expect_underflow",
+     "status": "PASS",
+     "detail": "bridge UNDERFLOW expected 0 got 00000000"
+    }
+   ],
+   "tcl_summary": {
+    "status": "PASS",
+    "records": 2701,
+    "reg_bridge_pkts": "0000000a",
+    "reg_bridge_fcs_ok": "00000004",
+    "reg_bridge_drops": "00000000",
+    "reg_bridge_underflow": "00000000",
+    "reg_bridge_samples": "00005208",
+    "s2mm_length": 21608,
+    "iq_verify_mismatches": 0
+   },
+   "records_file": "5_board/ce_coverage/board_records/m3_snr9_b000_records.txt",
+   "records_sha256": "1edf553f918cb6303672703596e36aff29863dcbecf679b3daff004abf414e6f",
+   "record_counts": {
+    "records": 2701,
+    "counts_by_type": {
+     "BYTE": 1370,
+     "FCS": 10,
+     "HDR": 10,
+     "PHYLEN": 10,
+     "CSI": 1280,
+     "SYNC": 20,
+     "END": 1
+    }
+   },
+   "compare_exit": 0,
+   "ce_h": {
+    "status": "PASS",
+    "board_csi_words": 1280,
+    "rtl_reference_words": 1280,
+    "payload_mismatches": 0,
+    "sample_index_mismatches": 0,
+    "full_stream_identical": true,
+    "board_stream_sha256": "943fbe797677e87cbcc1dfa5e8bf3a3586d57d566c81597ee5d2827b72393625",
+    "rtl_stream_sha256": "943fbe797677e87cbcc1dfa5e8bf3a3586d57d566c81597ee5d2827b72393625",
+    "rtl_reference_sha256": "be69394e2ff9c48d008b25d606169038f45d0bc9769c1eb0edd1770b915a39a4"
+   }
+  },
+  "m3_snr11_b001": {
+   "case": "m3_snr11_b001",
+   "run_exit": 0,
+   "run_wall_s": 27.3,
+   "board_result": "<WS>/verification/tcas1_supp_20261124/board_ce/m3_snr11_b001_board_result.json",
+   "board_status": "PASS",
+   "expect_checks": [
+    {
+     "id": "expect_samples",
+     "status": "PASS",
+     "detail": "samples presented expected 21000 got 21000"
+    },
+    {
+     "id": "expect_pkts",
+     "status": "PASS",
+     "detail": "bridge PKTS expected 10 got 0000000a"
+    },
+    {
+     "id": "expect_fcs_ok",
+     "status": "PASS",
+     "detail": "bridge FCS_OK expected 9 got 00000009"
+    },
+    {
+     "id": "expect_drops",
+     "status": "PASS",
+     "detail": "bridge DROPS expected 0 got 00000000"
+    },
+    {
+     "id": "expect_underflow",
+     "status": "PASS",
+     "detail": "bridge UNDERFLOW expected 0 got 00000000"
+    }
+   ],
+   "tcl_summary": {
+    "status": "PASS",
+    "records": 2701,
+    "reg_bridge_pkts": "0000000a",
+    "reg_bridge_fcs_ok": "00000009",
+    "reg_bridge_drops": "00000000",
+    "reg_bridge_underflow": "00000000",
+    "reg_bridge_samples": "00005208",
+    "s2mm_length": 21608,
+    "iq_verify_mismatches": 0
+   },
+   "records_file": "5_board/ce_coverage/board_records/m3_snr11_b001_records.txt",
+   "records_sha256": "c1c1336fa9d27c196728fa5c9f5cd59f6bedd29d3674007cec6cf9b971351240",
+   "record_counts": {
+    "records": 2701,
+    "counts_by_type": {
+     "BYTE": 1370,
+     "FCS": 10,
+     "HDR": 10,
+     "PHYLEN": 10,
+     "CSI": 1280,
+     "SYNC": 20,
+     "END": 1
+    }
+   },
+   "compare_exit": 0,
+   "ce_h": {
+    "status": "PASS",
+    "board_csi_words": 1280,
+    "rtl_reference_words": 1280,
+    "payload_mismatches": 0,
+    "sample_index_mismatches": 0,
+    "full_stream_identical": true,
+    "board_stream_sha256": "ce05d28d05cb3e2f3f2556f985a0d9e980c4dd553771a817e3bccaa324671eed",
+    "rtl_stream_sha256": "ce05d28d05cb3e2f3f2556f985a0d9e980c4dd553771a817e3bccaa324671eed",
+    "rtl_reference_sha256": "d7a3f569e7d5fa2acc52edb7e615e4893b075eea6e9e65a9f7422643f52977d5"
+   }
+  },
+  "m3_snr13_b000": {
+   "case": "m3_snr13_b000",
+   "run_exit": 0,
+   "run_wall_s": 27.3,
+   "board_result": "<WS>/verification/tcas1_supp_20261124/board_ce/m3_snr13_b000_board_result.json",
+   "board_status": "PASS",
+   "expect_checks": [
+    {
+     "id": "expect_samples",
+     "status": "PASS",
+     "detail": "samples presented expected 21000 got 21000"
+    },
+    {
+     "id": "expect_pkts",
+     "status": "PASS",
+     "detail": "bridge PKTS expected 10 got 0000000a"
+    },
+    {
+     "id": "expect_fcs_ok",
+     "status": "PASS",
+     "detail": "bridge FCS_OK expected 10 got 0000000a"
+    },
+    {
+     "id": "expect_drops",
+     "status": "PASS",
+     "detail": "bridge DROPS expected 0 got 00000000"
+    },
+    {
+     "id": "expect_underflow",
+     "status": "PASS",
+     "detail": "bridge UNDERFLOW expected 0 got 00000000"
+    }
+   ],
+   "tcl_summary": {
+    "status": "PASS",
+    "records": 2701,
+    "reg_bridge_pkts": "0000000a",
+    "reg_bridge_fcs_ok": "0000000a",
+    "reg_bridge_drops": "00000000",
+    "reg_bridge_underflow": "00000000",
+    "reg_bridge_samples": "00005208",
+    "s2mm_length": 21608,
+    "iq_verify_mismatches": 0
+   },
+   "records_file": "5_board/ce_coverage/board_records/m3_snr13_b000_records.txt",
+   "records_sha256": "e9dd48b1015b8ee82c9eb667a3a37c96822f1e316407990e82558f113ea002a3",
+   "record_counts": {
+    "records": 2701,
+    "counts_by_type": {
+     "BYTE": 1370,
+     "FCS": 10,
+     "HDR": 10,
+     "PHYLEN": 10,
+     "CSI": 1280,
+     "SYNC": 20,
+     "END": 1
+    }
+   },
+   "compare_exit": 0,
+   "ce_h": {
+    "status": "PASS",
+    "board_csi_words": 1280,
+    "rtl_reference_words": 1280,
+    "payload_mismatches": 0,
+    "sample_index_mismatches": 0,
+    "full_stream_identical": true,
+    "board_stream_sha256": "f812e1c0d175e082f8229421f0022287604de3e9c424a710f2d4a8bc1ed5cf0d",
+    "rtl_stream_sha256": "f812e1c0d175e082f8229421f0022287604de3e9c424a710f2d4a8bc1ed5cf0d",
+    "rtl_reference_sha256": "5634eb5fa4fc7ab0bc7c469e5e6702e9ebf474ed3ec62e95165e8cc17fbd1a93"
+   }
+  }
+ },
+ "status": "PASS",
+ "error": "",
+ "wall_s": 95.2,
+ "finished": "2026-11-24T13:15:58"
+}

@@ -1,0 +1,64 @@
+{
+ "name": "main2",
+ "set": "main",
+ "jobs": [
+  {
+   "id": "F_m3_snr12_p15-25",
+   "profile": "F",
+   "mcs": 3,
+   "segments": [
+    {
+     "snr": 12,
+     "start": 15,
+     "stop": 25
+    }
+   ],
+   "methods": [
+    "ls",
+    "v3",
+    "mixed",
+    "original"
+   ],
+   "priority": 0,
+   "stage": 0
+  },
+  {
+   "id": "F_m3_snr15_p15-25",
+   "profile": "F",
+   "mcs": 3,
+   "segments": [
+    {
+     "snr": 15,
+     "start": 15,
+     "stop": 25
+    }
+   ],
+   "methods": [
+    "ls",
+    "v3",
+    "mixed"
+   ],
+   "priority": 1,
+   "stage": 0
+  },
+  {
+   "id": "D_m3_snr12_p15-25",
+   "profile": "D",
+   "mcs": 3,
+   "segments": [
+    {
+     "snr": 12,
+     "start": 15,
+     "stop": 25
+    }
+   ],
+   "methods": [
+    "ls",
+    "v3",
+    "mixed"
+   ],
+   "priority": 2,
+   "stage": 0
+  }
+ ]
+}

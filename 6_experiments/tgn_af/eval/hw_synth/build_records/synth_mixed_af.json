@@ -1,0 +1,127 @@
+﻿{
+    "label":  "synth_mixed_af",
+    "status":  "PASS",
+    "started_utc":  "2026-11-23T07:24:23Z",
+    "finished_utc":  "2026-11-23T08:02:24Z",
+    "elapsed_seconds":  2281.4,
+    "vivado_exit_code":  0,
+    "completion_marker_present":  true,
+    "marker":  "CF-BUILD-COMPLETED",
+    "failure":  null,
+    "vivado":  "<VIVADO_ROOT>/bin/vivado.bat",
+    "cf_python":  "<PYTHON>",
+    "tcl_source":  "<ABS>/build.tcl",
+    "params_directory":  "6_experiments/tgn_af/eval/hw_synth/params_mixed_af",
+    "staging_directory_name":  "synth_mixed_af_staging__________",
+    "staging_out_directory":  "<ABS>/synth_mixed_af_staging__________",
+    "final_out_directory":  "6_experiments/tgn_af/eval/hw_synth/synth_mixed_af",
+    "output_relocated_after_build":  true,
+    "log":  "6_experiments/tgn_af/eval/hw_synth/logs/synth_mixed_af.log",
+    "params_mem_sha256":  {
+                              "bnn_fp_layers.mem":  "abad9b82236c514f27ebcf55dc9f292eaca30523e25654dc0595f7284dbda304",
+                              "bnn_affine.mem":  "5029fbcff8f12dac7f4aa190ef4b143418754ef63d65e5431d8303ce35789b10",
+                              "bnn_snr.mem":  "342a50cfbea254c3b43e78d682fd9d06e55387e842c510aad4dc4fc4ff986336",
+                              "bnn_weights.mem":  "65f06dc330e795e07aa25444fbb68a2642a2b7fb37571f92af4dc823a71422ce",
+                              "bnn_rprelu.mem":  "6f81d47cd8512b55a82333b9e769fb38a316a80aa816da2e91fc54459b34ce83",
+                              "bnn_rsign.mem":  "5a73afce94038a0a1dc1f164f4c8110f3241ad2a14c4398b6018b2036b0e8316"
+                          },
+    "source_manifest_parameters_directory":  "6_experiments/tgn_af/eval/hw_synth/params_mixed_af",
+    "evidence_sha256":  {
+                            "relocation.json":  "089958e3d198ac83c3563f20de3c2c8514c8da5688c592dc3195c173f053d5af",
+                            "map_bram_inventory_synth.json":  "24d70b46c298c372b259b309b246e4dfaf4540edc8333b0fdd45feb5ee3ed234",
+                            "source_manifest.json":  "78516946a9450b0ddb7682a80b4aeb9deab943dca7b005a18bea4a53586cdd79",
+                            "synthesized.dcp":  "3dbebf1842d10204d596d4d837c5d03cd3888290589af67fe00d0702dafbb7fc",
+                            "build_result.json":  "11e5a6f3418edd76a6bf9a948a7bb835fc04489dafdaab1842ab01e25eb65b60",
+                            "build_config.json":  "9a16edb06950852c81127d0bc844e26d178dfb3955609e3f5984699848e9f96e"
+                        },
+    "build_result":  {
+                         "architecture":  "channel_first_spatial2_grouped",
+                         "spatial_lanes":  2,
+                         "banks_per_lane":  true,
+                         "engine_pe":  [
+                                           64,
+                                           64
+                                       ],
+                         "engine_owners":  [
+                                               [
+                                                   0,
+                                                   1,
+                                                   2,
+                                                   3
+                                               ],
+                                               [
+                                                   4,
+                                                   5,
+                                                   6
+                                               ]
+                                           ],
+                         "status":  "COMPLETED",
+                         "stage":  "synth",
+                         "period_ns":  5.0,
+                         "setup_slack_ns":  1.417,
+                         "hold_slack_ns":  -0.047,
+                         "RAMB18E2":  1080,
+                         "RAMB36E2":  0,
+                         "map_RAM18_equivalents":  1080,
+                         "DSP48E2":  1639,
+                         "blackbox_count":  0,
+                         "LUT_primitives":  235657,
+                         "FF_primitives":  176195,
+                         "timing_reports_require_review":  true,
+                         "synthesis_threads":  1
+                     },
+    "build_config":  {
+                         "architecture":  "channel_first_spatial2_grouped",
+                         "spatial_lanes":  2,
+                         "banks_per_lane":  true,
+                         "engine_pe":  [
+                                           64,
+                                           64
+                                       ],
+                         "engine_owners":  [
+                                               [
+                                                   0,
+                                                   1,
+                                                   2,
+                                                   3
+                                               ],
+                                               [
+                                                   4,
+                                                   5,
+                                                   6
+                                               ]
+                                           ],
+                         "default_map_RAM18_equivalents":  1080,
+                         "top":  "ce_cf_stream",
+                         "interface":  "stream",
+                         "synthesis_top":  "cf_profile_top",
+                         "period_ns":  5.0,
+                         "banks":  [
+                                       64,
+                                       4,
+                                       64,
+                                       4,
+                                       64,
+                                       4,
+                                       64,
+                                       4,
+                                       64,
+                                       4,
+                                       64,
+                                       4,
+                                       64,
+                                       4,
+                                       64
+                                   ],
+                         "stage":  "synth",
+                         "mode":  "out_of_context",
+                         "clock_site":  "BUFGCE_X0Y48",
+                         "io_delay_fraction":  0.10,
+                         "clock_uncertainty_fraction":  0.02,
+                         "clock_uncertainty_scope":  "setup_only",
+                         "hold_uncertainty_model":  "vivado_default",
+                         "false_paths":  false,
+                         "multicycle_paths":  false,
+                         "synthesis_threads":  1
+                     }
+}

@@ -1,0 +1,14 @@
+{
+  "status": "completed",
+  "current_epoch": 40,
+  "completed_epochs": 40,
+  "total_epochs": 40,
+  "elapsed_seconds": 1207.9554576994851,
+  "eta_seconds": 0.0,
+  "epoch_started_at": "2026-11-23T07:12:08.851992+00:00",
+  "started_at": "2026-11-23T06:52:27.565745+00:00",
+  "updated_at": "2026-11-23T07:12:37.775649+00:00",
+  "batches_completed": 422,
+  "total_batches": 422,
+  "finished_at": "2026-11-23T07:12:37.775649+00:00"
+}

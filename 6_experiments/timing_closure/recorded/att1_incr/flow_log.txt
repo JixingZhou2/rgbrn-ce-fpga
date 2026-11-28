@@ -1,0 +1,6 @@
+2026-11-25 23:46:40 (+0s) attempt att1_incr vivado 2025.2 args: -place_dir default -physopt_dir default -post2_dir AggressiveFanoutOpt -name att1_incr -incr_dir TimingClosure -threads 4 -incr 1 -post_dir AggressiveExplore -from place -refdcp <WS>/openwifi-hw-cf2r2/channel_first/jtf3/zcu102_jtag.runs/impl_1/system_wrapper_routed.dcp -route_dir Explore -startdcp {} -seed {} -final 1
+2026-11-25 23:46:40 (+0s) open_checkpoint <WS>/openwifi-hw-cf2r2/channel_first/jtm1/zcu102_jtag.runs/impl_1/system_wrapper_opt.dcp
+2026-11-25 23:49:06 (+146s) opened in 146 s
+2026-11-25 23:49:06 (+146s) read_checkpoint -incremental <WS>/openwifi-hw-cf2r2/channel_first/jtf3/zcu102_jtag.runs/impl_1/system_wrapper_routed.dcp
+2026-11-25 23:55:06 (+506s) place_design 
+2026-11-26 01:01:52 (+4512s) place_design done in 4006 s

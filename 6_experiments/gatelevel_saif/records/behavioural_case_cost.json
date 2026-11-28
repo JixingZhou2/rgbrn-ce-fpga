@@ -1,0 +1,102 @@
+{
+ "source": "verification/rtl_per_tgnb_20261119_0157/cases/*/simulate.log",
+ "note": "xsim self-reported per-case totals; each case is 10 transmitted packets",
+ "cases": [
+  {
+   "case": "m3_snr10_b000",
+   "peak_kb": 270864,
+   "cpu_ms": 2246484,
+   "tb_done": "TB-FULL-DONE reason=EOF input_samples=21000 flush_samples=300 iq_count=21300 received_fcs=10"
+  },
+  {
+   "case": "m3_snr10_b001",
+   "peak_kb": 269824,
+   "cpu_ms": 1261671,
+   "tb_done": "TB-FULL-DONE reason=EOF input_samples=21000 flush_samples=300 iq_count=21300 received_fcs=10"
+  },
+  {
+   "case": "m3_snr11_b000",
+   "peak_kb": 269684,
+   "cpu_ms": 2067155,
+   "tb_done": "TB-FULL-DONE reason=EOF input_samples=21000 flush_samples=300 iq_count=21300 received_fcs=10"
+  },
+  {
+   "case": "m3_snr11_b001",
+   "peak_kb": 269972,
+   "cpu_ms": 1499671,
+   "tb_done": "TB-FULL-DONE reason=EOF input_samples=21000 flush_samples=300 iq_count=21300 received_fcs=10"
+  },
+  {
+   "case": "m3_snr13_b000",
+   "peak_kb": 269900,
+   "cpu_ms": 2033249,
+   "tb_done": "TB-FULL-DONE reason=EOF input_samples=21000 flush_samples=300 iq_count=21300 received_fcs=10"
+  },
+  {
+   "case": "m3_snr13_b001",
+   "peak_kb": 269892,
+   "cpu_ms": 1516812,
+   "tb_done": "TB-FULL-DONE reason=EOF input_samples=21000 flush_samples=300 iq_count=21300 received_fcs=10"
+  },
+  {
+   "case": "m3_snr9_b000",
+   "peak_kb": 271040,
+   "cpu_ms": 2250687,
+   "tb_done": "TB-FULL-DONE reason=EOF input_samples=21000 flush_samples=300 iq_count=21300 received_fcs=10"
+  },
+  {
+   "case": "m3_snr9_b001",
+   "peak_kb": 270236,
+   "cpu_ms": 1266421,
+   "tb_done": "TB-FULL-DONE reason=EOF input_samples=21000 flush_samples=300 iq_count=21300 received_fcs=10"
+  },
+  {
+   "case": "m7_snr18_b000",
+   "peak_kb": 271160,
+   "cpu_ms": 1771702,
+   "tb_done": "TB-FULL-DONE reason=EOF input_samples=16200 flush_samples=300 iq_count=16500 received_fcs=10"
+  },
+  {
+   "case": "m7_snr18_b001",
+   "peak_kb": 270072,
+   "cpu_ms": 1588374,
+   "tb_done": "TB-FULL-DONE reason=EOF input_samples=16200 flush_samples=300 iq_count=16500 received_fcs=10"
+  },
+  {
+   "case": "m7_snr20_b000",
+   "peak_kb": 271008,
+   "cpu_ms": 1797125,
+   "tb_done": "TB-FULL-DONE reason=EOF input_samples=16200 flush_samples=300 iq_count=16500 received_fcs=10"
+  },
+  {
+   "case": "m7_snr20_b001",
+   "peak_kb": 270184,
+   "cpu_ms": 1562874,
+   "tb_done": "TB-FULL-DONE reason=EOF input_samples=16200 flush_samples=300 iq_count=16500 received_fcs=10"
+  },
+  {
+   "case": "m7_snr22_b000",
+   "peak_kb": 270876,
+   "cpu_ms": 1792218,
+   "tb_done": "TB-FULL-DONE reason=EOF input_samples=16200 flush_samples=300 iq_count=16500 received_fcs=10"
+  },
+  {
+   "case": "m7_snr22_b001",
+   "peak_kb": 270000,
+   "cpu_ms": 1561639,
+   "tb_done": "TB-FULL-DONE reason=EOF input_samples=16200 flush_samples=300 iq_count=16500 received_fcs=10"
+  },
+  {
+   "case": "m7_snr25_b000",
+   "peak_kb": 270792,
+   "cpu_ms": 1779358,
+   "tb_done": "TB-FULL-DONE reason=EOF input_samples=16200 flush_samples=300 iq_count=16500 received_fcs=10"
+  },
+  {
+   "case": "m7_snr25_b001",
+   "peak_kb": 269896,
+   "cpu_ms": 1584093,
+   "tb_done": "TB-FULL-DONE reason=EOF input_samples=16200 flush_samples=300 iq_count=16500 received_fcs=10"
+  }
+ ]
+}

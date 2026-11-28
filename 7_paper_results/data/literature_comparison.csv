@@ -1,0 +1,36 @@
+cite_key,publication,quantity,value,unit,printed_as,location_in_publication,note
+havinga2023hls,"Havinga et al., FCCM 2023 (arXiv 2305.13351)",device,Z-7020,,Z-7020,not recorded,ZedBoard
+havinga2023hls,"Havinga et al., FCCM 2023 (arXiv 2305.13351)",clock,100,MHz,100,not recorded,
+havinga2023hls,"Havinga et al., FCCM 2023 (arXiv 2305.13351)",latency_legacy,1.62,us,1.62,not recorded,worst case incl. smoothing; datapath latency as reported
+havinga2023hls,"Havinga et al., FCCM 2023 (arXiv 2305.13351)",latency_ht,1.66,us,1.66,not recorded,worst case incl. smoothing; datapath latency as reported
+havinga2023hls,"Havinga et al., FCCM 2023 (arXiv 2305.13351)",latency_budget,3.6,us per symbol,3.6,not recorded,budget as reported
+havinga2023hls,"Havinga et al., FCCM 2023 (arXiv 2305.13351)",luts,5417,LUT,"5,417 LUT",not recorded,HDL build: channel estimator plus equalizer
+havinga2023hls,"Havinga et al., FCCM 2023 (arXiv 2305.13351)",ffs,10073,FF,"10,073 FF",not recorded,HDL build: channel estimator plus equalizer
+havinga2023hls,"Havinga et al., FCCM 2023 (arXiv 2305.13351)",bram,1,BRAM,1 BRAM,not recorded,HDL build: channel estimator plus equalizer
+havinga2023hls,"Havinga et al., FCCM 2023 (arXiv 2305.13351)",dsp,19,DSP,19 DSP,not recorded,HDL build: channel estimator plus equalizer
+havinga2023hls,"Havinga et al., FCCM 2023 (arXiv 2305.13351)",power,,,--,not recorded,
+havinga2023hls,"Havinga et al., FCCM 2023 (arXiv 2305.13351)",board_per_packets,10000,HT packets,"10,000 HT packets",not recorded,board PER against a reference
+haq2024lclsdnn,"Haq et al., VLSID 2024 (arXiv version)",device,ZC706,,ZC706,not recorded,XC7Z045
+haq2024lclsdnn,"Haq et al., VLSID 2024 (arXiv version)",clock,200,MHz,200,Table V,
+haq2024lclsdnn,"Haq et al., VLSID 2024 (arXiv version)",precision,"fixed <24,8> / <18,2>",,"$\langle24,8\rangle$/$\langle18,2\rangle$",not recorded,
+haq2024lclsdnn,"Haq et al., VLSID 2024 (arXiv version)",latency,2.52,us,2.52,Table V,estimator execution
+haq2024lclsdnn,"Haq et al., VLSID 2024 (arXiv version)",luts,86165,LUT,"86,165 LUT",not recorded,estimator
+haq2024lclsdnn,"Haq et al., VLSID 2024 (arXiv version)",ffs,89244,FF,"89,244 FF",not recorded,estimator
+haq2024lclsdnn,"Haq et al., VLSID 2024 (arXiv version)",bram,9,BRAM,9 BRAM,not recorded,estimator
+haq2024lclsdnn,"Haq et al., VLSID 2024 (arXiv version)",dsp,172,DSP,172 DSP,not recorded,estimator
+haq2024lclsdnn,"Haq et al., VLSID 2024 (arXiv version)",power_total,5.764,W,5.76,not recorded,
+haq2024lclsdnn,"Haq et al., VLSID 2024 (arXiv version)",power_pl,4.228,W,4.23,not recorded,
+sharma2024lsidnn,"Sharma et al., IEEE TCAS-I 2024 (arXiv v1)",device,ZC706,,ZC706,not recorded,
+sharma2024lsidnn,"Sharma et al., IEEE TCAS-I 2024 (arXiv v1)",precision,"fixed (26,8)",,"fixed (26,8)",not recorded,
+sharma2024lsidnn,"Sharma et al., IEEE TCAS-I 2024 (arXiv v1)",latency,,,--,not recorded,
+sharma2024lsidnn,"Sharma et al., IEEE TCAS-I 2024 (arXiv v1)",luts,2554,LUT,"2,554 LUT",not recorded,estimator
+sharma2024lsidnn,"Sharma et al., IEEE TCAS-I 2024 (arXiv v1)",ffs,3021,FF,"3,021 FF",not recorded,estimator
+sharma2024lsidnn,"Sharma et al., IEEE TCAS-I 2024 (arXiv v1)",bram,8,BRAM,8 BRAM,not recorded,estimator
+sharma2024lsidnn,"Sharma et al., IEEE TCAS-I 2024 (arXiv v1)",dsp,6,DSP,6 DSP,not recorded,estimator
+sharma2024lsidnn,"Sharma et al., IEEE TCAS-I 2024 (arXiv v1)",power_total,2.048,W,2.05,not recorded,
+soltani2022receiver,"Soltani et al., IEEE Internet of Things Magazine 2022",device,Kintex-7 410T (Ettus X310),,Kintex-7 T410 (X310),not recorded,Ettus X310
+soltani2022receiver,"Soltani et al., IEEE Internet of Things Magazine 2022",clock,100,MHz,100,not recorded,
+soltani2022receiver,"Soltani et al., IEEE Internet of Things Magazine 2022",precision,8/4/8-bit weights,,8-bit weights,not recorded,
+soltani2022receiver,"Soltani et al., IEEE Internet of Things Magazine 2022",latency,0.33,ms,0.33,not recorded,channel-estimation network after compression; latency measured on the Ettus X310 (arXiv 2205.06159 Sec. IV-C)
+soltani2022receiver,"Soltani et al., IEEE Internet of Things Magazine 2022",resources,,,--,not recorded,
+soltani2022receiver,"Soltani et al., IEEE Internet of Things Magazine 2022",power,,,--,not recorded,

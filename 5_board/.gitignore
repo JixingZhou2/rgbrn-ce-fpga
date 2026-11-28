@@ -1,0 +1,24 @@
+# Run products of the board harness are written below <repo>/work/ (ignored at the repository root).
+# These patterns keep stray outputs of manual runs out of the tree.
+runs/
+logs/
+harness/runs/
+harness/logs/
+harness/iq_words/
+harness/*_job.json
+harness/*_launch.bat
+harness/*.log
+harness/summary.json
+harness/board_per_batches.csv
+harness/board_per_runs.jsonl
+ce_coverage/board/
+ce_coverage/board_ce/
+ce_coverage/logs/
+
+# release assets (see bitstreams/ASSETS.md and per_campaign/README.md)
+bitstreams/*
+!bitstreams/ASSETS.md
+per_campaign/iq_cohort/
+
+__pycache__/
+*.pyc

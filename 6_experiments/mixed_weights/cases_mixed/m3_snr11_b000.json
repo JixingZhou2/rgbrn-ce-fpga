@@ -1,0 +1,24 @@
+{
+ "schema": "board.case/1",
+ "name": "m3_snr11_b000",
+ "description": "E2 mixed A-F weights: CE bit-exact H export (REC_MASK=0xBE), full IQ readback; compared with the mixed-weight RTL reference.",
+ "stimulus": "5_board/per_campaign/iq_cohort/mcs3_dense/stimuli/stage01_tgn_b_mcs3_dense_snr11_b000/stimulus.txt",
+ "max_samples": 21000,
+ "timeout_s": 900,
+ "rec_bytes": 262144,
+ "settle_ms": 5,
+ "end_timeout_ms": 120000,
+ "dma_timeout_ms": 120000,
+ "poll_interval_ms": 20,
+ "verify_iq_full": 1,
+ "verify_iq_words": 16,
+ "end_record_check": 1,
+ "expect": {
+  "samples": 21000,
+  "pkts": 10,
+  "drops": 0,
+  "underflow": 0
+ },
+ "stimulus_sha256": "d8b328f5b344333389367b02ad4d2bc33b4afd48731d3dd7577e699aefe96a82",
+ "note": "bitstream is passed by run_ce_mixed.py (--bit/--ltx, see mw_paths.py); the stimulus is part of the IQ cohort release asset restored to 5_board/per_campaign/iq_cohort"
+}

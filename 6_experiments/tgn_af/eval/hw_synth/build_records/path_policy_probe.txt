@@ -1,0 +1,29 @@
+CF2 build.tcl output-path policy probe
+======================================
+
+Purpose: determine whether a synthesis build can be directed into the campaign
+evidence tree (results/tgn_generalization_20261123/eval/hw_synth) through an
+NTFS directory junction, without modifying the packaged sources.
+
+Setup: junction <ABS>/_ext_hw_synth
+       -> 6_experiments/tgn_af/eval/hw_synth
+Command (Vivado 2025.2 batch Tcl), see scripts/hw/path_policy_probe.tcl:
+  vivado -mode batch -notrace -source .../path_policy_probe.tcl
+
+Observed console output (2026-11-23T01:39:32 local):
+  PROBE_IN:        <ABS>/synth_probe
+  PROBE_NORMALIZE: 6_experiments/tgn_af/eval/hw_synth/synth_probe
+  PROBE_EXISTS:    0
+
+Conclusion: Tcl [file normalize] resolves the junction to its target. build.tcl
+normalizes its -out value before the path-policy check, so a junction path is
+seen as the external campaign path and rejected:
+  "Build output must be in the new project, the repository 4_fpga directory, or
+   workspace verification"
+(directly observed in eval/hw_synth/logs/synth_v3_tgnb.log from the first,
+aborted launch attempt).
+
+Therefore the only supported way to get a build whose output lives under
+eval/hw_synth without editing packaged sources is to build into the packaged
+git-ignored 4_fpga/build/<leaf>_staging directory and rename the finished build
+directory into eval/hw_synth/<leaf> (see scripts/hw/run_synth_build.ps1).

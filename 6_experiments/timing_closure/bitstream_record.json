@@ -1,0 +1,15 @@
+{
+ "schema": "rgbrn.timing_closure.bitstream/1",
+ "attempt": "att2_from_placed",
+ "bitstream": {
+  "path": "<WS>/openwifi-hw-cf2r2/results/jtag_mixed_200_r2/zcu102_jtag_full.bit",
+  "bytes": 26510915,
+  "sha256": "8a27d850d17e4b309f205b759e4672ae90dad3624cfd4b9c9ab62dabb067fa93"
+ },
+ "ltx": {
+  "path": "<WS>/openwifi-hw-cf2r2/results/jtag_mixed_200_r2/zcu102_jtag_full.ltx",
+  "bytes": 1053,
+  "sha256": "94e904718aaf44b4b1b26af2e4844bb0f5d2d3acc40e6a9d3a8a89b8619837df"
+ },
+ "note": "size and SHA-256 computed from the two files written by the attempt (recorded/att2_from_placed/flow_log.txt); the files are not shipped (the bitstream contains AMD IP)"
+}

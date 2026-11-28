@@ -1,0 +1,129 @@
+NOTICE - hardware/openwifi-hw-cf2r2/ip/openofdm_rx
+==================================================
+
+This directory is the openwifi-hw receiver tree (openofdm_rx) into which the authors integrated the
+channel-first channel estimator of the RG-BRN paper.  It combines code of different origin.  This
+file classifies every RTL file; `LICENSE.txt` (Apache-2.0, the OpenOFDM licence) stays in place and
+the full licence texts are in the repository-level LICENSES/ directory
+(openwifi-AGPL-3.0.txt, openofdm-Apache-2.0.txt).
+
+LICENCES
+  authors' original code   Apache-2.0   (class A below)
+  authors' weight images   CC-BY-4.0    (verilog/bnn_params/*.mem)
+  openwifi-hw files        AGPL-3.0     (class U with an openwifi header)
+  OpenOFDM-derived files   Apache-2.0   (class U without an openwifi header; LICENSE.txt)
+  third-party snippets     their own notices (class T)
+  AMD / Xilinx IP          not distributed as generated products (see below)
+The same assignment is stated in the repository-level NOTICE.md.
+
+Classes
+  A  authors' original file of this work.  Carries `SPDX-License-Identifier: Apache-2.0` in the file.
+     SPDX comment lines were added to these files for the public release; they change no code.
+  U  upstream-derived file (openwifi-hw receiver or OpenOFDM).  It has no per-file SPDX line and is
+     covered by this directory-level NOTICE and by LICENSE.txt.  The packaging changed no code in it.
+     "modified: references the CE core" marks files whose content refers to the channel-first
+     estimator (chan_est, ce_core, ce_clk, ce_reset), i.e. files the authors changed for the
+     integration; each of them carries a modification notice (authors, year, purpose) as a comment
+     appended to line 1.  Hashes of these files recorded by earlier runs (for example in
+     5_board/golden/) refer to the bytes without that comment.  The table below is derived from the file headers only; where a header gives no
+     licence text the licence of the directory applies.  The authors should check the attribution
+     against the upstream repositories (open-sdr/openwifi-hw, open-sdr/openofdm) before release.
+  T  third-party snippet with its own notice, which must stay with the file.
+
+`verilog/chan_est.v` integrates the paper's channel-first estimator and adapts the
+receiver's `complex_to_mag` noise-magnitude instantiation. The matching source is
+`verilog/equalizer.v` at the OpenOFDM revision pinned by the openwifi-hw receiver
+submodule. The upstream revision carries the Apache-2.0 license copied in this
+directory. The matching instantiation changes the reset, squared-sum inputs, and
+strobe names in the channel-first integration.
+
+Source: https://github.com/open-sdr/openofdm/blob/2bb3ad1a1f0023bfd15168db4e196ebf0d56d76c/verilog/equalizer.v#L253-L263
+License: https://github.com/open-sdr/openofdm/blob/2bb3ad1a1f0023bfd15168db4e196ebf0d56d76c/LICENSE.txt
+
+Combined work.  The receiver and the CE core are instantiated together (equalizer.v instantiates
+chan_est.v, which instantiates ce_core_cf_adapter.sv).  A bitstream built from this tree
+is therefore a work based on AGPL-3.0 code: whoever conveys such a bitstream (none is distributed
+with this repository) must offer the corresponding source, i.e. this repository
+at the tagged commit together with the build recipe in 4_fpga/.  Apache-2.0 files may be
+combined into an AGPL-3.0 work; the combination is conveyed under AGPL-3.0.
+
+Files of ip/openofdm_rx/verilog (RTL, headers, testbenches)
+
+| file | class | licence | evidence in the file |
+|---|---|---|---|
+| `bits_to_bytes.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `calc_mean.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `ce_bnn_layers.v` | A | Apache-2.0 (SPDX line in file) | authors' channel-first CE core / adapter / configuration |
+| `ce_bnn_pe.v` | A | Apache-2.0 (SPDX line in file) | authors' channel-first CE core / adapter / configuration |
+| `ce_bnn_prepost.v` | A | Apache-2.0 (SPDX line in file) | authors' channel-first CE core / adapter / configuration |
+| `ce_core_bhv.sv` | A | Apache-2.0 (SPDX line in file) | authors' channel-first CE core / adapter / configuration |
+| `ce_core_cf_adapter.sv` | A | Apache-2.0 (SPDX line in file) | authors' channel-first CE core / adapter / configuration |
+| `ce_core_dpi.sv` | A | Apache-2.0 (SPDX line in file) | authors' channel-first CE core / adapter / configuration |
+| `ce_core_rtl.v` | A | Apache-2.0 (SPDX line in file) | authors' channel-first CE core / adapter / configuration |
+| `ce_core_rtl_defs.vh` | A | Apache-2.0 (SPDX line in file) | authors' channel-first CE core / adapter / configuration |
+| `ce_core_trace.vh` | A | Apache-2.0 (SPDX line in file) | authors' channel-first CE core / adapter / configuration |
+| `ce_core_xcheck.svh` | A | Apache-2.0 (SPDX line in file) | authors' channel-first CE core / adapter / configuration |
+| `ce_snr_pc.v` | A | Apache-2.0 (SPDX line in file) | authors' channel-first CE core / adapter / configuration |
+| `chan_est.v` | A/U | Apache-2.0 (SPDX line in file) | channel-first integration with adapted OpenOFDM noise-magnitude instance; source noted above |
+| `common_defs.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `common_params.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header; a header comment records a patch script of the authors |
+| `complex_mult.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `complex_to_mag.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `complex_to_mag_sq.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `cosim_defs.v` | A | Apache-2.0 (SPDX line in file) | authors' channel-first CE core / adapter / configuration |
+| `crc32.v` | T | OutputLogic.com notice: free use if the copyright statement stays | header: Copyright OutputLogic.com |
+| `deinterleave.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `delayT.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `demodulate.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `descramble.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `divider.v` | U | AGPL-3.0 (openwifi-hw project licence) | header names the openwifi-hw authors |
+| `dot11.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header; modified: references the CE core |
+| `dot11_setting_agent.v` | U | AGPL-3.0 (openwifi-hw project licence) | header names the openwifi-hw authors |
+| `dot11_side_ch_tb.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `dot11_tb.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header; a header comment records a patch script of the authors; testbench; modified: references the CE core |
+| `dpram.v` | T | ISC (Kenneth Wilke), file header links the licence text | header names Kenneth Wilke; adapted to Verilog by the openwifi authors |
+| `equalizer.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header; modified: references the CE core |
+| `fifo_sample_delay.v` | U | AGPL-3.0 (openwifi-hw project licence) | header names the openwifi-hw authors |
+| `ht_sig_crc.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `intf_64bit.v` | U | no licence text in file; inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | header names 'Wei Liu' as author |
+| `mv_avg.v` | U | AGPL-3.0 (openwifi-hw project licence) | header names the openwifi-hw authors |
+| `mv_avg_dual_ch.v` | U | AGPL-3.0 (openwifi-hw project licence) | header names the openwifi-hw authors |
+| `ofdm_decoder.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `openofdm_rx.v` | U | AGPL-3.0 (openwifi-hw project licence) | header names the openwifi-hw authors; modified: references the CE core |
+| `openofdm_rx_git_rev.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `openofdm_rx_pre_def.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `openofdm_rx_s_axi.v` | U | AGPL-3.0 (openwifi-hw project licence) | header names the openwifi-hw authors; based on an AMD module template |
+| `phase.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `phy_len_calculation.v` | U | AGPL-3.0 (openwifi-hw project licence) | header names the openwifi-hw authors |
+| `power_trigger.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `rand_gen.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `rand_gen_tb.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `rate_to_idx.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `rot_after_fft.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `rotate.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `running_sum.v` | U | AGPL-3.0 (openwifi-hw project licence) | header names the openwifi-hw authors |
+| `running_sum_dual_ch.v` | U | AGPL-3.0 (openwifi-hw project licence) | header names the openwifi-hw authors |
+| `signal_watchdog.v` | U | AGPL-3.0 (openwifi-hw project licence) | header names the openwifi-hw authors |
+| `stage_mult.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `sync_long.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `sync_short.v` | U | inherited from ip/openofdm_rx/LICENSE.txt (Apache-2.0) | no licence header |
+| `viterbi.v` | U | wrapper of an AMD IP; no licence text in file; inherited from ip/openofdm_rx/LICENSE.txt | header: wrapper of the AMD Viterbi IP |
+
+Other content of this directory
+  verilog/bnn_params/*.mem          authors' model parameters (default v6 set), CC-BY-4.0; see bnn_params/README.md
+  ip_repo/                          AMD IP customization inputs (.xci, .coe) written by Vivado 2025.2 and
+                                    ip_repo/div_gen_new/src/div_gen.v (header: Copyright Xilinx, Inc.; AMD
+                                    generated wrapper).  They are provided so that users regenerate the
+                                    products with their own licensed Vivado; AMD-generated libraries,
+                                    netlists, checkpoints and functional-simulation models are not
+                                    distributed here and remain under the applicable AMD terms.  The
+                                    Viterbi decoder IP needs a licence from AMD for any flow that
+                                    synthesizes the receiver.
+  board_zcu102/                     board harness of the authors (see board_zcu102/NOTICE)
+  LICENSE.txt, Readme.rst           upstream OpenOFDM licence text and readme
+
+Upstream notices that must be kept when redistributing individual files: verilog/crc32.v
+(OutputLogic.com), verilog/dpram.v (ISC notice, Kenneth Wilke), the openwifi-hw author lines in the
+file headers, the AMD copyright line in ip_repo/div_gen_new/src/div_gen.v.
+
+No warranty.  See the licence texts.

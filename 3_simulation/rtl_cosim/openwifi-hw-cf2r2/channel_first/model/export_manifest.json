@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "format": "rtl_checkpoint_export_v1",
+  "status": "PASS",
+  "checkpoint": "<DEVELOPMENT_WORKSPACE>/claude_work/cnn_v6/bnn1d_tcn_s16mr_pc_best.pt",
+  "checkpoint_sha256": "4239eb32480a39790718c5d6a11301945cd04a7281f194065b85da7c315c3479",
+  "source_format": "legacy_cfg_sd",
+  "parameters_dir": "params",
+  "float_header": "ce_core_weights_s16mr_pc.h",
+  "fixed_header": "params/ce_core_params_fx.h",
+  "normalized_checkpoint": "normalized_checkpoint.pt",
+  "manifest": "export_manifest.json",
+  "normalized_checkpoint_sha256": "a16815eff8f5f23641aa68c14d0a2b680cdcbfd214e829923dead6ba58339c05",
+  "model_config": {
+    "model": "binary",
+    "gate": "pc",
+    "channels": 64,
+    "blocks": 7,
+    "dilation": "mixed",
+    "uniform_dilation": 1,
+    "padding": "circular",
+    "fixed_gate": 0.5,
+    "mlp_width": 128,
+    "mlp_depth": 2
+  },
+  "batchnorm_epsilon": 1e-05,
+  "state_tensor_count": 249,
+  "parameter_word_count": 7576,
+  "saturation_count": 0,
+  "matches_canonical_parameters": true,
+  "canonical_parameters_dir": "<DEVELOPMENT_WORKSPACE>/openwifi-hw-rtlbnn/ip/openofdm_rx/verilog/bnn_params",
+  "parameter_comparison": {
+    "bnn_weights.mem": {
+      "words": 2688,
+      "width": 64,
+      "mismatched_words": 0,
+      "first_mismatched_addresses": [],
+      "words_sha256": "d0e53d78cae09afebb0d62bc171b517d1f4f01a496752f8eae203c14fce635b8",
+      "canonical_file_sha256": "d7b55bb9585f61aa09bef8ab0c933dd9e242ccad146376ad6d0ea9ba12ad91e8"
+    },
+    "bnn_rsign.mem": {
+      "words": 896,
+      "width": 16,
+      "mismatched_words": 0,
+      "first_mismatched_addresses": [],
+      "words_sha256": "66a542d67f49a3c703e6d25f24b4b7313061db282c8c3e700f99c3eab13ab742",
+      "canonical_file_sha256": "aaa4f6e3e687ff76eb9c78fe71cb3bc8da884cb7f88a5ad853f9cfb32d939c50"
+    },
+    "bnn_rprelu.mem": {
+      "words": 896,
+      "width": 48,
+      "mismatched_words": 0,
+      "first_mismatched_addresses": [],
+      "words_sha256": "637162ae4212894418c07b6ca20f14e781a69347b6368c3e0c85aacfed0b1471",
+      "canonical_file_sha256": "bc555620d91d553b946282b658598dfea19f219c197006b581728b40393410bd"
+    },
+    "bnn_affine.mem": {
+      "words": 960,
+      "width": 36,
+      "mismatched_words": 0,
+      "first_mismatched_addresses": [],
+      "words_sha256": "771a0ba33cc8113db409a7b7cddb1846bf1879a34689396c72dc904efbde58ec",
+      "canonical_file_sha256": "52014b1076e3e893fb4ac05186a9d35deb84a3f63d01b9fcec8962a1bc0162fc"
+    },
+    "bnn_fp_layers.mem": {
+      "words": 2008,
+      "width": 16,
+      "mismatched_words": 0,
+      "first_mismatched_addresses": [],
+      "words_sha256": "a8931429dcae4bd7c7a0f914f544b4798e27d0e04b63da0d98198865a78ab611",
+      "canonical_file_sha256": "376e1d018e70b17435d3c4dc6e84b988072736f3b0569b8ef884125eacd0b5cc"
+    },
+    "bnn_snr.mem": {
+      "words": 128,
+      "width": 60,
+      "mismatched_words": 0,
+      "first_mismatched_addresses": [],
+      "words_sha256": "c9194aa7b05e22d14662b1ecb5d0c8707b86823cbbe9adc0275e762693d1d2ff",
+      "canonical_file_sha256": "8464466926b7630c2952683a2c3ec680c5ea0a5b3250e2b2d91e216cfbb20235"
+    }
+  },
+  "source_sha256": {
+    "scripts/rtl_checkpoint_export.py": "a3df5b19038906d181cab79c39821726a6b4382a77368a76270c964a21e133b3",
+    "paper_experiments/export_cpp.py": "dcdca8091a3d2fa21e019e3d26a28a9ff674397638d67b59acb0dfe83ca6f704",
+    "paper_experiments/models.py": "0475eb4b3b4b52f38ca702e1998c81b89f858c6b2419effebe5012ec6d16e2fb",
+    "paper_experiments/data.py": "322cb3fb8756a55f87f3075591d9d435eac628ecfb1cfde43d6fad86ac479fa0",
+    "claude_work/rtlce/params/hdrparse.py": "b16f8a4372cd5e106d1fe8011a56299d71973b4e54872c9e10729c36c2598672",
+    "claude_work/rtlce/params/export_rtl_params.py": "7843de103bf3f16956363727fa10115559be7543c80b8d56407fb256fea0be99",
+    "claude_work/rtlce/params/export_snr_params.py": "5f1e1bd01c597ffab4ef5c4c4326345a3432cee3b86f5752378ab093490871b2",
+    "claude_work/rtlbnn/params/mem2hdr.py": "7ddc672bb0a0d5f41ef677cddf30927c1a24bb2022965dac7c2133e0df84d5d9"
+  },
+  "artifact_sha256": {
+    "ce_core_weights_s16mr_pc.h": "70b463e815adca64cb072d285a0f73a86a9fa7af6eea7e8eadde27ff07c56a64",
+    "ce_core_weights_s16mr_pc.manifest.json": "e4ac540677801d39e6d4ed4718f71f8e33e51beae4f993a6fd9d4ff75bbe1ebb",
+    "normalized_checkpoint.pt": "a16815eff8f5f23641aa68c14d0a2b680cdcbfd214e829923dead6ba58339c05",
+    "params/ce_core_params_fx.h": "80ddb74958df38bba6bfb55e9be5329c29682ad935d4166e710888a942e9a18b",
+    "params/bnn_params.json": "4a9da36d7a6487e1cdf8c41584c99f9eb64eba48d6d124d359afefaa94115946",
+    "params/bnn_weights.mem": "9d2d8e88c6d38a1c50fc702126d47e8a782351afe005ccf8b9a67d6170b9243f",
+    "params/bnn_rsign.mem": "5edaf885898170ce8b2abca26c5d083b0aac9e1514d68c87e85520f4ace20b67",
+    "params/bnn_rprelu.mem": "806c58b1a622dc61094a42c27ec5b388b0f583b5c0b26c5a63351b23aac6c0e8",
+    "params/bnn_affine.mem": "4c97f62882c828ae6f5873c8547cf59de62ff1d715a7f72e80bd06b7728681fc",
+    "params/bnn_fp_layers.mem": "491698dfd1ae2978fb9bd7117ff234659cc870504e022df926995be61d387893",
+    "params/bnn_snr.mem": "259b43c4740c94e6db391b7ddf510d1c08bd79bce536ef1fd20f1306e2169eff"
+  },
+  "normalization": "Stored float32/int64 tensors copied exactly; cfg records the validated RTL architecture. No training dataset used.",
+  "float_header_binding": "Adjacent export_cpp manifest binds normalized_checkpoint.pt; this manifest binds original input and every artifact."
+}

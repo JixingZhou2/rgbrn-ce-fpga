@@ -1,0 +1,13 @@
+{
+ "schema": "tcas1_psboard.af_analysis_provenance/1",
+ "stage": "M",
+ "v3_run": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/af_followup_20261127_093301/v3_M/campaign",
+ "mixed_run": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/af_followup_20261127_093301/mixed_M/campaign",
+ "plan": "<WS>/verification/tcas1_new_board_af2_20261125/plans/stageM_cases.json",
+ "plan_sha256": "6c598be3b1edbcf8e885b8817571c365e02ca722d27b08a24c09a1790e6be1e1",
+ "script_sha256": "3d6b371d62711616cc2647620b03dd38f15971d42cc3235a11fb7d1705c714e7",
+ "v3_csv_sha256": "0f6b574411e441513f52d6cba8baa2591877625597c1e911edd7dd7177604a3d",
+ "v3_flags_sha256": "924b8c8e6a71669e0e7a8155e26fc25dfbf95e53228ff5b2b95764f79f8da13e",
+ "mixed_csv_sha256": "fa73c13e29dd9cc6f1650fe35aef1a3f43540f3aa744e6eef074c262ee2d1fb6",
+ "mixed_flags_sha256": "414e113570c264a9a36b2f0336e364af96c2c06ec1e30b41a81c7cbdf5d1b86f"
+}

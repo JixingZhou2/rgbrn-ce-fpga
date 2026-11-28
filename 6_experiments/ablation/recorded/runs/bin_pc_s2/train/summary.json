@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "epochs": 80,
+  "best_linear_nmse": 0.005336210267329104,
+  "checkpoint": "<WS>/verification/tcas1_new_ablation_20261125/runs/bin_pc_s2/train/best.pt",
+  "checkpoint_sha256": "e8a0926decd3f98aa61a96d2cefb6be1c4ad7825c17633007b3f63f96c3e8ca7",
+  "elapsed_seconds": 7323.358893297613,
+  "started_at": "2026-11-26T00:54:17.990700+00:00",
+  "finished_at": "2026-11-26T02:56:28.131411+00:00",
+  "timing_definition": "completed epoch training+validation wall seconds; excludes setup, checkpoint IO, offline time, and discarded partial epochs"
+}

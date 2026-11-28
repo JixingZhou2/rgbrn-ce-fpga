@@ -1,0 +1,15 @@
+NOTICE - hardware/openwifi-hw-cf2r2/channel_first
+=================================================
+
+Authors' original work: the grouped, spatial-2 channel-first CE accelerator (rtl/), the BRAM IP
+customizations (ip/, written by Vivado 2025.2 from the free blk_mem_gen IP), the build and checking
+scripts (scripts/) and the model parameter images (model/).  Licences, as in the repository-level
+NOTICE.md: the code and the IP customization files (rtl/, ip/, scripts/) are Apache-2.0; the trained
+parameter images (model/) are CC-BY-4.0, like all weights and checkpoints of the repository.
+
+The RTL files of this directory carry no per-file SPDX line because byte-identical copies of them are
+used by the co-simulation flow under 3_simulation/rtl_cosim and are kept unchanged; this NOTICE is the
+directory-level notice for them.
+
+The accelerator is instantiated by the openwifi-derived receiver (../ip/openofdm_rx, AGPL-3.0, see
+../ip/openofdm_rx/NOTICE); a bitstream of the combined design is conveyed under AGPL-3.0.

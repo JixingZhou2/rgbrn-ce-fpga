@@ -1,0 +1,3394 @@
+{
+  "schema_version": 1,
+  "analysis": "weight_content_invariance_synthesis_comparison",
+  "generated_utc": "2026-11-23T08:02:33Z",
+  "labels": [
+    "v3_tgnb",
+    "mixed_af"
+  ],
+  "builds": {
+    "a": {
+      "label": "v3_tgnb",
+      "path": "6_experiments/tgn_af/eval/hw_synth/synth_v3_tgnb",
+      "exists": true,
+      "build_result.json": {
+        "exists": true,
+        "bytes": 444,
+        "sha256": "87d87f64d31c1da8514eafc867ca7e7168f8204908cf640e47fa493c437f2c8f"
+      },
+      "build_config.json": {
+        "exists": true,
+        "bytes": 598,
+        "sha256": "9a16edb06950852c81127d0bc844e26d178dfb3955609e3f5984699848e9f96e"
+      },
+      "source_manifest.json": {
+        "exists": true,
+        "bytes": 24255,
+        "sha256": "f82ad9fe6d34c6755a14c2422594e039057c4292ffed0cba4ff6c0e54e17b45c"
+      },
+      "map_bram_inventory_synth.json": {
+        "exists": true,
+        "bytes": 1878,
+        "sha256": "24d70b46c298c372b259b309b246e4dfaf4540edc8333b0fdd45feb5ee3ed234"
+      },
+      "map_bram_primitives_synth.tsv": {
+        "exists": true,
+        "bytes": 268177,
+        "sha256": "6fd5b5311d4108c51a01d88bf18ff1c1123ea862468fa84c0c4f5f6b5b687bfd"
+      },
+      "relocation.json": {
+        "exists": true,
+        "bytes": 1129,
+        "sha256": "d89538783fb580b9991c9b21186c77abcfca600b3fc97d1ec9330b2f09ed031c"
+      },
+      "reports/utilization_synth_flat.rpt": {
+        "exists": true,
+        "bytes": 9886,
+        "sha256": "18544ca9a299cf6024e73078940462ed1dea1c2fcff49eb11e152ba11c96f8f0"
+      },
+      "reports/utilization_synth.rpt": {
+        "exists": true,
+        "bytes": 84207,
+        "sha256": "a21c0ba6655cd4bdcfcc547723858eb18259b5bca14acb345b775b0c296adaf3"
+      },
+      "reports/timing_synth.rpt": {
+        "exists": true,
+        "bytes": 415498,
+        "sha256": "8dcd434b5c0bb87b6f072f8976a158b36ec16e36a8e15864f35777ef221f0fb1"
+      },
+      "reports/check_timing_synth.rpt": {
+        "exists": true,
+        "bytes": 3451,
+        "sha256": "077d9014aa7defb6e3bf80ac87d27fef0627b09dd500f98b01406b1c4d3d475b"
+      },
+      "synthesized.dcp": {
+        "exists": true,
+        "bytes": 95802585,
+        "sha256": "b6957f35e758b063afcc099d1aa31001b47971afb54c95010d0992f83eda0cd4"
+      },
+      "console_log": {
+        "path": "6_experiments/tgn_af/eval/hw_synth/logs/v3_tgnb.log",
+        "exists": false,
+        "bytes": null
+      },
+      "relocation": {
+        "label": "synth_v3_tgnb",
+        "relocated_utc": "2026-11-23T07:24:14Z",
+        "staging_out_directory": "<ABS>/synth_v3_tgnb_staging___________",
+        "final_out_directory": "6_experiments/tgn_af/eval/hw_synth/synth_v3_tgnb",
+        "reason": "build.tcl output-path policy (Tcl file normalize resolves junctions; external -out rejected)",
+        "evidence_sha256": {
+          "map_bram_inventory_synth.json": "24d70b46c298c372b259b309b246e4dfaf4540edc8333b0fdd45feb5ee3ed234",
+          "synthesized.dcp": "b6957f35e758b063afcc099d1aa31001b47971afb54c95010d0992f83eda0cd4",
+          "build_config.json": "9a16edb06950852c81127d0bc844e26d178dfb3955609e3f5984699848e9f96e",
+          "source_manifest.json": "f82ad9fe6d34c6755a14c2422594e039057c4292ffed0cba4ff6c0e54e17b45c",
+          "build_result.json": "87d87f64d31c1da8514eafc867ca7e7168f8204908cf640e47fa493c437f2c8f"
+        }
+      },
+      "run_record": {
+        "path": "6_experiments/tgn_af/eval/hw_synth/build_records/v3_tgnb.json",
+        "exists": false
+      }
+    },
+    "b": {
+      "label": "mixed_af",
+      "path": "6_experiments/tgn_af/eval/hw_synth/synth_mixed_af",
+      "exists": true,
+      "build_result.json": {
+        "exists": true,
+        "bytes": 444,
+        "sha256": "11e5a6f3418edd76a6bf9a948a7bb835fc04489dafdaab1842ab01e25eb65b60"
+      },
+      "build_config.json": {
+        "exists": true,
+        "bytes": 598,
+        "sha256": "9a16edb06950852c81127d0bc844e26d178dfb3955609e3f5984699848e9f96e"
+      },
+      "source_manifest.json": {
+        "exists": true,
+        "bytes": 23751,
+        "sha256": "78516946a9450b0ddb7682a80b4aeb9deab943dca7b005a18bea4a53586cdd79"
+      },
+      "map_bram_inventory_synth.json": {
+        "exists": true,
+        "bytes": 1878,
+        "sha256": "24d70b46c298c372b259b309b246e4dfaf4540edc8333b0fdd45feb5ee3ed234"
+      },
+      "map_bram_primitives_synth.tsv": {
+        "exists": true,
+        "bytes": 268177,
+        "sha256": "6fd5b5311d4108c51a01d88bf18ff1c1123ea862468fa84c0c4f5f6b5b687bfd"
+      },
+      "relocation.json": {
+        "exists": true,
+        "bytes": 1131,
+        "sha256": "089958e3d198ac83c3563f20de3c2c8514c8da5688c592dc3195c173f053d5af"
+      },
+      "reports/utilization_synth_flat.rpt": {
+        "exists": true,
+        "bytes": 9886,
+        "sha256": "6e9c7d82d0c7c15dd21ce59860502616a9843f714c286334e6c5683e42182cf7"
+      },
+      "reports/utilization_synth.rpt": {
+        "exists": true,
+        "bytes": 84379,
+        "sha256": "f512161a316af1ef102963a9888a263b4e8e35a74e04324450c5ad6b1fde93a2"
+      },
+      "reports/timing_synth.rpt": {
+        "exists": true,
+        "bytes": 416692,
+        "sha256": "6c91148589f2f32f55f6c043c51e4ca29ce76de096a5da1d7b4340eb4885bff0"
+      },
+      "reports/check_timing_synth.rpt": {
+        "exists": true,
+        "bytes": 3451,
+        "sha256": "b9d4bd06b436c4198770f819a4f8c06041d801e18e202da2452964aa182adab7"
+      },
+      "synthesized.dcp": {
+        "exists": true,
+        "bytes": 96057572,
+        "sha256": "3dbebf1842d10204d596d4d837c5d03cd3888290589af67fe00d0702dafbb7fc"
+      },
+      "console_log": {
+        "path": "6_experiments/tgn_af/eval/hw_synth/logs/mixed_af.log",
+        "exists": false,
+        "bytes": null
+      },
+      "relocation": {
+        "label": "synth_mixed_af",
+        "relocated_utc": "2026-11-23T08:02:24Z",
+        "staging_out_directory": "<ABS>/synth_mixed_af_staging__________",
+        "final_out_directory": "6_experiments/tgn_af/eval/hw_synth/synth_mixed_af",
+        "reason": "build.tcl output-path policy (Tcl file normalize resolves junctions; external -out rejected)",
+        "evidence_sha256": {
+          "map_bram_inventory_synth.json": "24d70b46c298c372b259b309b246e4dfaf4540edc8333b0fdd45feb5ee3ed234",
+          "synthesized.dcp": "3dbebf1842d10204d596d4d837c5d03cd3888290589af67fe00d0702dafbb7fc",
+          "build_config.json": "9a16edb06950852c81127d0bc844e26d178dfb3955609e3f5984699848e9f96e",
+          "source_manifest.json": "78516946a9450b0ddb7682a80b4aeb9deab943dca7b005a18bea4a53586cdd79",
+          "build_result.json": "11e5a6f3418edd76a6bf9a948a7bb835fc04489dafdaab1842ab01e25eb65b60"
+        }
+      },
+      "run_record": {
+        "path": "6_experiments/tgn_af/eval/hw_synth/build_records/mixed_af.json",
+        "exists": false
+      }
+    }
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "python": "3.12.14",
+    "cpu_count": 20,
+    "hostname": "<HOST>"
+  },
+  "structural_comparison": {
+    "match": true,
+    "failures": [],
+    "build_result": {
+      "architecture": "channel_first_spatial2_grouped",
+      "spatial_lanes": 2,
+      "banks_per_lane": true,
+      "engine_pe": [
+        64,
+        64
+      ],
+      "engine_owners": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "status": "COMPLETED",
+      "stage": "synth",
+      "period_ns": 5.0,
+      "setup_slack_ns": 1.417,
+      "hold_slack_ns": -0.047,
+      "RAMB18E2": 1080,
+      "RAMB36E2": 0,
+      "map_RAM18_equivalents": 1080,
+      "DSP48E2": 1622,
+      "blackbox_count": 0,
+      "LUT_primitives": 235767,
+      "FF_primitives": 176072,
+      "timing_reports_require_review": true,
+      "synthesis_threads": 1
+    },
+    "build_result_b": {
+      "architecture": "channel_first_spatial2_grouped",
+      "spatial_lanes": 2,
+      "banks_per_lane": true,
+      "engine_pe": [
+        64,
+        64
+      ],
+      "engine_owners": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "status": "COMPLETED",
+      "stage": "synth",
+      "period_ns": 5.0,
+      "setup_slack_ns": 1.417,
+      "hold_slack_ns": -0.047,
+      "RAMB18E2": 1080,
+      "RAMB36E2": 0,
+      "map_RAM18_equivalents": 1080,
+      "DSP48E2": 1639,
+      "blackbox_count": 0,
+      "LUT_primitives": 235657,
+      "FF_primitives": 176195,
+      "timing_reports_require_review": true,
+      "synthesis_threads": 1
+    },
+    "build_config_differences": []
+  },
+  "source_manifest_comparison": {
+    "structural_ok": true,
+    "only_mem_contents_differ": true,
+    "file_sets_equal": true,
+    "only_in_a": [],
+    "only_in_b": [],
+    "common_file_count": 41,
+    "differing_source_sha256": [
+      "bnn_affine.mem",
+      "bnn_fp_layers.mem",
+      "bnn_rprelu.mem",
+      "bnn_rsign.mem",
+      "bnn_snr.mem",
+      "bnn_weights.mem"
+    ],
+    "differing_snapshot_sha256": [
+      "ce_core_rtl_defs.vh",
+      "bnn_affine.mem",
+      "bnn_fp_layers.mem",
+      "bnn_rprelu.mem",
+      "bnn_rsign.mem",
+      "bnn_snr.mem",
+      "bnn_weights.mem"
+    ],
+    "unexpected_source_differences": [],
+    "unexpected_snapshot_differences": [],
+    "differing_bytes": [
+      "bnn_snr.mem"
+    ],
+    "unexpected_bytes_differences": [],
+    "differing_adapted": [],
+    "mem_source_hashes_differing": [
+      "bnn_affine.mem",
+      "bnn_fp_layers.mem",
+      "bnn_rprelu.mem",
+      "bnn_rsign.mem",
+      "bnn_snr.mem",
+      "bnn_weights.mem"
+    ],
+    "mem_source_hashes_identical": [],
+    "parameters_directory": {
+      "a": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_standin_paper_model_vs_warm_start/exports/paper_model/params",
+      "b": "6_experiments/tgn_af/eval/hw_synth/params_mixed_af",
+      "equal": false
+    },
+    "source_file_reverification": {
+      "a": {
+        "files_checked": 41,
+        "missing": [],
+        "mismatches": [],
+        "all_sources_verified": true
+      },
+      "b": {
+        "files_checked": 41,
+        "missing": [],
+        "mismatches": [],
+        "all_sources_verified": true
+      }
+    },
+    "a": {
+      "captured_at": "2026-11-23T06:40:39.797233+00:00",
+      "output": "<ABS>/synth_v3_tgnb_staging___________",
+      "parameters_directory": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_standin_paper_model_vs_warm_start/exports/paper_model/params"
+    },
+    "b": {
+      "captured_at": "2026-11-23T07:24:26.276339+00:00",
+      "output": "<ABS>/synth_mixed_af_staging__________",
+      "parameters_directory": "6_experiments/tgn_af/eval/hw_synth/params_mixed_af"
+    }
+  },
+  "parameters_comparison": {
+    "structural_ok": true,
+    "all_mems_differ": true,
+    "files_equal": true,
+    "files_a": [
+      "bnn_affine.mem",
+      "bnn_fp_layers.mem",
+      "bnn_params.json",
+      "bnn_rprelu.mem",
+      "bnn_rsign.mem",
+      "bnn_snr.mem",
+      "bnn_weights.mem",
+      "ce_core_params_fx.h"
+    ],
+    "files_b": [
+      "bnn_affine.mem",
+      "bnn_fp_layers.mem",
+      "bnn_params.json",
+      "bnn_rprelu.mem",
+      "bnn_rsign.mem",
+      "bnn_snr.mem",
+      "bnn_weights.mem",
+      "ce_core_params_fx.h"
+    ],
+    "memories": {
+      "bnn_weights.mem": {
+        "depth": 2688,
+        "width": 64,
+        "bytes": [
+          47477,
+          47477
+        ],
+        "line_count": [
+          2707,
+          2707
+        ],
+        "tokens": [
+          2688,
+          2688
+        ],
+        "max_address": [
+          2687,
+          2687
+        ],
+        "word_sha256": [
+          "e1f6c5a1289d718d8f3ff6dc1b4adf39c54f08b659e0ffb95cb2fba1d91d713a",
+          "6799bf2ac96c4432cac1ddbcabf290dd4b46daa7960fa613ac98ce2dfc48c6d3"
+        ],
+        "differing_words": 2671,
+        "total_words": 2688,
+        "differing_word_fraction": 0.993676,
+        "words_identical": false,
+        "layout_identical": true,
+        "bytes_identical": true
+      },
+      "bnn_rsign.mem": {
+        "depth": 896,
+        "width": 16,
+        "bytes": [
+          24986,
+          24986
+        ],
+        "line_count": [
+          913,
+          913
+        ],
+        "tokens": [
+          896,
+          896
+        ],
+        "max_address": [
+          895,
+          895
+        ],
+        "word_sha256": [
+          "a7e2ab64a45584748828c14c984db78d1d048989a5f6fb59145da7248ee72a93",
+          "e9cd4ab81bab26512be39a588d98cb1fe6de12683c0e968ac2a3dc0c9dfc7e8a"
+        ],
+        "differing_words": 876,
+        "total_words": 896,
+        "differing_word_fraction": 0.977679,
+        "words_identical": false,
+        "layout_identical": true,
+        "bytes_identical": true
+      },
+      "bnn_rprelu.mem": {
+        "depth": 896,
+        "width": 48,
+        "bytes": [
+          60980,
+          60980
+        ],
+        "line_count": [
+          914,
+          914
+        ],
+        "tokens": [
+          896,
+          896
+        ],
+        "max_address": [
+          895,
+          895
+        ],
+        "word_sha256": [
+          "38410bc99d99aa01cccb44591628d14655ae6e8002dceb3a1fe9a06d71467aa4",
+          "4569d99060842309274cb9551f80c67b53c7d5ceacb092e6168aef4700af63ac"
+        ],
+        "differing_words": 895,
+        "total_words": 896,
+        "differing_word_fraction": 0.998884,
+        "words_identical": false,
+        "layout_identical": true,
+        "bytes_identical": true
+      },
+      "bnn_affine.mem": {
+        "depth": 960,
+        "width": 36,
+        "bytes": [
+          48190,
+          48190
+        ],
+        "line_count": [
+          980,
+          980
+        ],
+        "tokens": [
+          960,
+          960
+        ],
+        "max_address": [
+          959,
+          959
+        ],
+        "word_sha256": [
+          "86f548d0057f24eddaecacfbeec23da95745480f41050b5ea2aebddb91710ed4",
+          "ffacbf0d5e0e149e7ff3b9b8e959661fe240a8fb3dbf7bd67a290378a5cdeed7"
+        ],
+        "differing_words": 960,
+        "total_words": 960,
+        "differing_word_fraction": 1.0,
+        "words_identical": false,
+        "layout_identical": true,
+        "bytes_identical": true
+      },
+      "bnn_fp_layers.mem": {
+        "depth": 2008,
+        "width": 16,
+        "bytes": [
+          16159,
+          16159
+        ],
+        "line_count": [
+          472,
+          472
+        ],
+        "tokens": [
+          2008,
+          2008
+        ],
+        "max_address": [
+          2007,
+          2007
+        ],
+        "word_sha256": [
+          "24a32f2bec192a6f63954ce2b305ddc493ab9fbc14421757b529f7be8a44544f",
+          "2a8041caa8e352b51fda737ac2c5dc2c5597378f84c91630f328b3811af76915"
+        ],
+        "differing_words": 1973,
+        "total_words": 2008,
+        "differing_word_fraction": 0.98257,
+        "words_identical": false,
+        "layout_identical": true,
+        "bytes_identical": true
+      },
+      "bnn_snr.mem": {
+        "depth": 128,
+        "width": 60,
+        "bytes": [
+          5761,
+          5759
+        ],
+        "line_count": [
+          133,
+          133
+        ],
+        "tokens": [
+          128,
+          128
+        ],
+        "max_address": [
+          127,
+          127
+        ],
+        "word_sha256": [
+          "789511ce25131382b3fc61e60969e7dbd4d9b28f1667d82e340d1216de43babb",
+          "a28ef8a9a31bbb15ec5e2e345c70e9e952b46626cb273acb5a933bbe85b1e03a"
+        ],
+        "differing_words": 45,
+        "total_words": 128,
+        "differing_word_fraction": 0.351562,
+        "words_identical": false,
+        "layout_identical": true,
+        "bytes_identical": false
+      }
+    },
+    "bytes_value_dependent_mems": [
+      "bnn_snr.mem"
+    ],
+    "bnn_params_json": {
+      "structural_ok": true,
+      "top_level_keys_equal": true,
+      "architecture_fields_equal": {
+        "NB": true,
+        "NL": true,
+        "CH": true,
+        "NFFT": true,
+        "K": true,
+        "KIO": true,
+        "formats": true,
+        "dilations": true,
+        "tone_mask": true,
+        "lts_sign": true
+      },
+      "shape_sections_equal": {
+        "bn_out": true,
+        "stem": true,
+        "head": true,
+        "gate": true,
+        "layers": true
+      },
+      "layer_count": [
+        14,
+        14
+      ],
+      "layer_key_sets_equal": true,
+      "layer_geometry_equal": true,
+      "saturated": [
+        {},
+        {}
+      ],
+      "differing_value_fields": [
+        "bn_out",
+        "gate",
+        "generated",
+        "head",
+        "layers",
+        "stem",
+        "tag",
+        "weights_hex"
+      ],
+      "expected_differing_value_fields": [
+        "tag",
+        "generated",
+        "weights_hex"
+      ],
+      "tags": [
+        "checkpoint_3d531722c673",
+        "checkpoint_127248e1db40"
+      ]
+    },
+    "params_dir_sha256": {
+      "a": {
+        "bnn_affine.mem": "2767613482a26a8b772f6f63885fa7799e3f9e7e1a21125f964188e08af84cd9",
+        "bnn_fp_layers.mem": "32eb65ca75e7ae0df1b1b2aa8fb5e10ff8b5fef9e21a3d5af3aeca5e637e7b4c",
+        "bnn_params.json": "2709ce16ca4d238368b7f09c4a9e42c97be1cb4fa9e1406eef8fe9930afb2a43",
+        "bnn_rprelu.mem": "d66cf9a1f41a77f7e98e5feb8781ea2052baae768ee3dd9c2e56d1fccf6357e9",
+        "bnn_rsign.mem": "c78049c0cdb0b4a5a9533b2d71abf3698f5ad32b9c1fc606fe83017e08f5a562",
+        "bnn_snr.mem": "d6d7e2198548eb45797c19fa6e7c10618ca09a4b502adb7d754aa8b5dcd3f795",
+        "bnn_weights.mem": "035346666dac6370093f6c8fb9fdeff7671d9a10bfb72c0f0e2fb7733082a689",
+        "ce_core_params_fx.h": "ea0794a1340d6799e9b6f76a15d0449718bf71c85ef23f64efe5e32f46d5e886"
+      },
+      "b": {
+        "bnn_affine.mem": "5029fbcff8f12dac7f4aa190ef4b143418754ef63d65e5431d8303ce35789b10",
+        "bnn_fp_layers.mem": "abad9b82236c514f27ebcf55dc9f292eaca30523e25654dc0595f7284dbda304",
+        "bnn_params.json": "d2f5a469361d8f1c76f2d5bf4512c755b93fb61107096762c5a598dd5e1d3d81",
+        "bnn_rprelu.mem": "6f81d47cd8512b55a82333b9e769fb38a316a80aa816da2e91fc54459b34ce83",
+        "bnn_rsign.mem": "5a73afce94038a0a1dc1f164f4c8110f3241ad2a14c4398b6018b2036b0e8316",
+        "bnn_snr.mem": "342a50cfbea254c3b43e78d682fd9d06e55387e842c510aad4dc4fc4ff986336",
+        "bnn_weights.mem": "65f06dc330e795e07aa25444fbb68a2642a2b7fb37571f92af4dc823a71422ce",
+        "ce_core_params_fx.h": "a2f1bfa74272a941a25415812f4aa97477b246bc1c41cdc8587d73c61296a79b"
+      }
+    }
+  },
+  "resource_comparison": {
+    "identical": false,
+    "differences": [
+      "build_result_resource.DSP48E2",
+      "build_result_resource.LUT_primitives",
+      "build_result_resource.FF_primitives",
+      "utilization_flat.CARRY8",
+      "utilization_flat.CLB LUTs*",
+      "utilization_flat.CLB Registers",
+      "utilization_flat.DSP48E2",
+      "utilization_flat.DSP48E2 only",
+      "utilization_flat.DSPs",
+      "utilization_flat.F7 Muxes",
+      "utilization_flat.F8 Muxes",
+      "utilization_flat.FDRE",
+      "utilization_flat.FDSE",
+      "utilization_flat.LUT as Logic",
+      "utilization_flat.LUT as Memory",
+      "utilization_flat.LUT as Shift Register",
+      "utilization_flat.LUT1",
+      "utilization_flat.LUT2",
+      "utilization_flat.LUT3",
+      "utilization_flat.LUT4",
+      "utilization_flat.LUT5",
+      "utilization_flat.LUT6",
+      "utilization_flat.MUXF7",
+      "utilization_flat.MUXF8",
+      "utilization_flat.RAMD32",
+      "utilization_flat.RAMS32",
+      "utilization_flat.Register as Flip Flop",
+      "utilization_flat.SRL16E",
+      "utilization_flat.Unique Control Sets"
+    ],
+    "fields": {
+      "RAMB18E2": {
+        "a": 1080,
+        "b": 1080,
+        "delta": 0,
+        "identical": true
+      },
+      "RAMB36E2": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "map_RAM18_equivalents": {
+        "a": 1080,
+        "b": 1080,
+        "delta": 0,
+        "identical": true
+      },
+      "DSP48E2": {
+        "a": 1622,
+        "b": 1639,
+        "delta": 17,
+        "identical": false
+      },
+      "blackbox_count": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "LUT_primitives": {
+        "a": 235767,
+        "b": 235657,
+        "delta": -110,
+        "identical": false
+      },
+      "FF_primitives": {
+        "a": 176072,
+        "b": 176195,
+        "delta": 123,
+        "identical": false
+      },
+      "BITSLICE_CONTROL": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "BITSLICE_RX_TX": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "BITSLICE_TX": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "BSCANE2": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "BUFGCE": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "BUFGCE_DIV": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "BUFGCTRL*": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "BUFG_GT": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "BUFG_PS": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "Block RAM Tile": {
+        "a": 540,
+        "b": 540,
+        "delta": 0,
+        "identical": true
+      },
+      "Bonded IOB": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "CARRY8": {
+        "a": 9282,
+        "b": 9087,
+        "delta": -195,
+        "identical": false
+      },
+      "CLB LUTs*": {
+        "a": 185093,
+        "b": 184912,
+        "delta": -181,
+        "identical": false
+      },
+      "CLB Registers": {
+        "a": 176072,
+        "b": 176195,
+        "delta": 123,
+        "identical": false
+      },
+      "DNA_PORTE2": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "DSP48E2 only": {
+        "a": 1622,
+        "b": 1639,
+        "delta": 17,
+        "identical": false
+      },
+      "DSPs": {
+        "a": 1622,
+        "b": 1639,
+        "delta": 17,
+        "identical": false
+      },
+      "EFUSE_USR": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "F7 Muxes": {
+        "a": 1714,
+        "b": 1749,
+        "delta": 35,
+        "identical": false
+      },
+      "F8 Muxes": {
+        "a": 560,
+        "b": 688,
+        "delta": 128,
+        "identical": false
+      },
+      "F9 Muxes": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "FDRE": {
+        "a": 160624,
+        "b": 160912,
+        "delta": 288,
+        "identical": false
+      },
+      "FDSE": {
+        "a": 15448,
+        "b": 15283,
+        "delta": -165,
+        "identical": false
+      },
+      "FRAME_ECCE4": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "GTHE4_CHANNEL": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "GTHE4_COMMON": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "HDIOBDIFFINBUF": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "HDIOB_M": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "HDIOB_S": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "HPIOBDIFFINBUF": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "HPIOBDIFFOUTBUF": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "HPIOB_M": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "HPIOB_S": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "HPIOB_SNGL": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "ICAPE3": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "LUT as Distributed RAM": {
+        "a": 4404,
+        "b": 4404,
+        "delta": 0,
+        "identical": true
+      },
+      "LUT as Logic": {
+        "a": 174179,
+        "b": 174001,
+        "delta": -178,
+        "identical": false
+      },
+      "LUT as Memory": {
+        "a": 10914,
+        "b": 10911,
+        "delta": -3,
+        "identical": false
+      },
+      "LUT as Shift Register": {
+        "a": 6510,
+        "b": 6507,
+        "delta": -3,
+        "identical": false
+      },
+      "LUT1": {
+        "a": 5538,
+        "b": 5427,
+        "delta": -111,
+        "identical": false
+      },
+      "LUT2": {
+        "a": 60946,
+        "b": 59855,
+        "delta": -1091,
+        "identical": false
+      },
+      "LUT3": {
+        "a": 69387,
+        "b": 66898,
+        "delta": -2489,
+        "identical": false
+      },
+      "LUT4": {
+        "a": 15782,
+        "b": 20889,
+        "delta": 5107,
+        "identical": false
+      },
+      "LUT5": {
+        "a": 24703,
+        "b": 22486,
+        "delta": -2217,
+        "identical": false
+      },
+      "LUT6": {
+        "a": 59411,
+        "b": 60102,
+        "delta": 691,
+        "identical": false
+      },
+      "MASTER_JTAG": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "MMCM": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "MUXF7": {
+        "a": 1714,
+        "b": 1749,
+        "delta": 35,
+        "identical": false
+      },
+      "MUXF8": {
+        "a": 560,
+        "b": 688,
+        "delta": 128,
+        "identical": false
+      },
+      "OBUFDS_GTE4": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "OBUFDS_GTE4_ADV": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "PLL": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "PS8": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "RAMB18": {
+        "a": 1080,
+        "b": 1080,
+        "delta": 0,
+        "identical": true
+      },
+      "RAMB18E2 only": {
+        "a": 1080,
+        "b": 1080,
+        "delta": 0,
+        "identical": true
+      },
+      "RAMB36/FIFO*": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "RAMD32": {
+        "a": 7702,
+        "b": 7704,
+        "delta": 2,
+        "identical": false
+      },
+      "RAMS32": {
+        "a": 1106,
+        "b": 1104,
+        "delta": -2,
+        "identical": false
+      },
+      "RIU_OR": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "Register as Flip Flop": {
+        "a": 176072,
+        "b": 176195,
+        "delta": 123,
+        "identical": false
+      },
+      "Register as Latch": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "SRL16E": {
+        "a": 6510,
+        "b": 6507,
+        "delta": -3,
+        "identical": false
+      },
+      "STARTUPE3": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "SYSMONE4": {
+        "a": 0,
+        "b": 0,
+        "delta": 0,
+        "identical": true
+      },
+      "Unique Control Sets": {
+        "a": 1387,
+        "b": 1373,
+        "delta": -14,
+        "identical": false
+      }
+    }
+  },
+  "timing_comparison": {
+    "identical": false,
+    "differences": [
+      "timing_metrics.THS_failing_endpoints",
+      "timing_metrics.THS_ns",
+      "timing_metrics.THS_total_endpoints",
+      "timing_metrics.TNS_total_endpoints",
+      "timing_metrics.TPWS_total_endpoints"
+    ],
+    "fields": {
+      "setup_slack_ns": {
+        "a": 1.417,
+        "b": 1.417,
+        "delta": 0.0,
+        "identical": true
+      },
+      "hold_slack_ns": {
+        "a": -0.047,
+        "b": -0.047,
+        "delta": 0.0,
+        "identical": true
+      },
+      "THS_failing_endpoints": {
+        "a": 4132.0,
+        "b": 4131.0,
+        "delta": -1.0,
+        "identical": false
+      },
+      "THS_ns": {
+        "a": -67.065,
+        "b": -67.057,
+        "delta": 0.007999999999995566,
+        "identical": false
+      },
+      "THS_total_endpoints": {
+        "a": 693857.0,
+        "b": 699009.0,
+        "delta": 5152.0,
+        "identical": false
+      },
+      "TNS_failing_endpoints": {
+        "a": 0.0,
+        "b": 0.0,
+        "delta": 0.0,
+        "identical": true
+      },
+      "TNS_ns": {
+        "a": 0.0,
+        "b": 0.0,
+        "delta": 0.0,
+        "identical": true
+      },
+      "TNS_total_endpoints": {
+        "a": 693857.0,
+        "b": 699009.0,
+        "delta": 5152.0,
+        "identical": false
+      },
+      "TPWS_failing_endpoints": {
+        "a": 0.0,
+        "b": 0.0,
+        "delta": 0.0,
+        "identical": true
+      },
+      "TPWS_ns": {
+        "a": 0.0,
+        "b": 0.0,
+        "delta": 0.0,
+        "identical": true
+      },
+      "TPWS_total_endpoints": {
+        "a": 194719.0,
+        "b": 194857.0,
+        "delta": 138.0,
+        "identical": false
+      },
+      "WHS_ns": {
+        "a": -0.047,
+        "b": -0.047,
+        "delta": 0.0,
+        "identical": true
+      },
+      "WNS_ns": {
+        "a": 1.417,
+        "b": 1.417,
+        "delta": 0.0,
+        "identical": true
+      },
+      "WPWS_ns": {
+        "a": 1.958,
+        "b": 1.958,
+        "delta": 0.0,
+        "identical": true
+      }
+    },
+    "worst_paths": {
+      "max": {
+        "a": {
+          "slack_ns": 1.417,
+          "status": "MET",
+          "delay_type": "max",
+          "source": "u_core/u_accelerator/u_front/u_snr/xs_reg[2]/C",
+          "destination": "u_core/u_accelerator/u_front/u_snr/noise_est_reg[10]/R",
+          "path_group": "clk",
+          "logic_levels": "13  (CARRY8=3 LUT4=2 LUT5=1 LUT6=7)",
+          "path_type": "Setup (Max at Slow Process Corner)"
+        },
+        "b": {
+          "slack_ns": 1.417,
+          "status": "MET",
+          "delay_type": "max",
+          "source": "u_core/u_accelerator/u_front/u_snr/xs_reg[2]/C",
+          "destination": "u_core/u_accelerator/u_front/u_snr/noise_est_reg[10]/R",
+          "path_group": "clk",
+          "logic_levels": "13  (CARRY8=3 LUT4=2 LUT5=1 LUT6=7)",
+          "path_type": "Setup (Max at Slow Process Corner)"
+        },
+        "identical": true
+      },
+      "min": {
+        "a": {
+          "slack_ns": -0.047,
+          "status": "VIOLATED",
+          "delay_type": "min",
+          "source": "in_tag[0]",
+          "destination": "u_core/input_tag_reg[0]/D",
+          "path_group": "clk",
+          "logic_levels": "0",
+          "path_type": "Hold (Min at Slow Process Corner)"
+        },
+        "b": {
+          "slack_ns": -0.047,
+          "status": "VIOLATED",
+          "delay_type": "min",
+          "source": "in_tag[0]",
+          "destination": "u_core/input_tag_reg[0]/D",
+          "path_group": "clk",
+          "logic_levels": "0",
+          "path_type": "Hold (Min at Slow Process Corner)"
+        },
+        "identical": true
+      }
+    }
+  },
+  "reports": {
+    "utilization_flat": {
+      "a": {
+        "CLB LUTs*": 185093,
+        "LUT as Logic": 174179,
+        "LUT as Memory": 10914,
+        "LUT as Distributed RAM": 4404,
+        "LUT as Shift Register": 6510,
+        "CLB Registers": 176072,
+        "Register as Flip Flop": 176072,
+        "Register as Latch": 0,
+        "CARRY8": 9282,
+        "F7 Muxes": 1714,
+        "F8 Muxes": 560,
+        "F9 Muxes": 0,
+        "Unique Control Sets": 1387,
+        "Block RAM Tile": 540,
+        "RAMB36/FIFO*": 0,
+        "RAMB18": 1080,
+        "RAMB18E2 only": 1080,
+        "DSPs": 1622,
+        "DSP48E2 only": 1622,
+        "Bonded IOB": 0,
+        "HPIOB_M": 0,
+        "HPIOB_S": 0,
+        "HDIOB_M": 0,
+        "HDIOB_S": 0,
+        "HPIOB_SNGL": 0,
+        "HPIOBDIFFINBUF": 0,
+        "HPIOBDIFFOUTBUF": 0,
+        "HDIOBDIFFINBUF": 0,
+        "BITSLICE_CONTROL": 0,
+        "BITSLICE_RX_TX": 0,
+        "BITSLICE_TX": 0,
+        "RIU_OR": 0,
+        "BUFGCE": 0,
+        "BUFGCE_DIV": 0,
+        "BUFG_GT": 0,
+        "BUFG_PS": 0,
+        "BUFGCTRL*": 0,
+        "PLL": 0,
+        "MMCM": 0,
+        "GTHE4_CHANNEL": 0,
+        "GTHE4_COMMON": 0,
+        "OBUFDS_GTE4": 0,
+        "OBUFDS_GTE4_ADV": 0,
+        "PS8": 0,
+        "SYSMONE4": 0,
+        "BSCANE2": 0,
+        "DNA_PORTE2": 0,
+        "EFUSE_USR": 0,
+        "FRAME_ECCE4": 0,
+        "ICAPE3": 0,
+        "MASTER_JTAG": 0,
+        "STARTUPE3": 0,
+        "FDRE": 160624,
+        "LUT3": 69387,
+        "LUT2": 60946,
+        "LUT6": 59411,
+        "LUT5": 24703,
+        "LUT4": 15782,
+        "FDSE": 15448,
+        "RAMD32": 7702,
+        "SRL16E": 6510,
+        "LUT1": 5538,
+        "MUXF7": 1714,
+        "DSP48E2": 1622,
+        "RAMS32": 1106,
+        "RAMB18E2": 1080,
+        "MUXF8": 560
+      },
+      "b": {
+        "CLB LUTs*": 184912,
+        "LUT as Logic": 174001,
+        "LUT as Memory": 10911,
+        "LUT as Distributed RAM": 4404,
+        "LUT as Shift Register": 6507,
+        "CLB Registers": 176195,
+        "Register as Flip Flop": 176195,
+        "Register as Latch": 0,
+        "CARRY8": 9087,
+        "F7 Muxes": 1749,
+        "F8 Muxes": 688,
+        "F9 Muxes": 0,
+        "Unique Control Sets": 1373,
+        "Block RAM Tile": 540,
+        "RAMB36/FIFO*": 0,
+        "RAMB18": 1080,
+        "RAMB18E2 only": 1080,
+        "DSPs": 1639,
+        "DSP48E2 only": 1639,
+        "Bonded IOB": 0,
+        "HPIOB_M": 0,
+        "HPIOB_S": 0,
+        "HDIOB_M": 0,
+        "HDIOB_S": 0,
+        "HPIOB_SNGL": 0,
+        "HPIOBDIFFINBUF": 0,
+        "HPIOBDIFFOUTBUF": 0,
+        "HDIOBDIFFINBUF": 0,
+        "BITSLICE_CONTROL": 0,
+        "BITSLICE_RX_TX": 0,
+        "BITSLICE_TX": 0,
+        "RIU_OR": 0,
+        "BUFGCE": 0,
+        "BUFGCE_DIV": 0,
+        "BUFG_GT": 0,
+        "BUFG_PS": 0,
+        "BUFGCTRL*": 0,
+        "PLL": 0,
+        "MMCM": 0,
+        "GTHE4_CHANNEL": 0,
+        "GTHE4_COMMON": 0,
+        "OBUFDS_GTE4": 0,
+        "OBUFDS_GTE4_ADV": 0,
+        "PS8": 0,
+        "SYSMONE4": 0,
+        "BSCANE2": 0,
+        "DNA_PORTE2": 0,
+        "EFUSE_USR": 0,
+        "FRAME_ECCE4": 0,
+        "ICAPE3": 0,
+        "MASTER_JTAG": 0,
+        "STARTUPE3": 0,
+        "FDRE": 160912,
+        "LUT3": 66898,
+        "LUT6": 60102,
+        "LUT2": 59855,
+        "LUT5": 22486,
+        "LUT4": 20889,
+        "FDSE": 15283,
+        "RAMD32": 7704,
+        "SRL16E": 6507,
+        "LUT1": 5427,
+        "MUXF7": 1749,
+        "DSP48E2": 1639,
+        "RAMS32": 1104,
+        "RAMB18E2": 1080,
+        "MUXF8": 688
+      }
+    },
+    "timing_summary": {
+      "a": {
+        "design_state": "Synthesized",
+        "main_clock": "clk    {0.000 2.500}        5.000           200.000",
+        "metrics": {
+          "WNS_ns": 1.417,
+          "TNS_ns": 0.0,
+          "TNS_failing_endpoints": 0.0,
+          "TNS_total_endpoints": 693857.0,
+          "WHS_ns": -0.047,
+          "THS_ns": -67.065,
+          "THS_failing_endpoints": 4132.0,
+          "THS_total_endpoints": 693857.0,
+          "WPWS_ns": 1.958,
+          "TPWS_ns": 0.0,
+          "TPWS_failing_endpoints": 0.0,
+          "TPWS_total_endpoints": 194719.0
+        }
+      },
+      "b": {
+        "design_state": "Synthesized",
+        "main_clock": "clk    {0.000 2.500}        5.000           200.000",
+        "metrics": {
+          "WNS_ns": 1.417,
+          "TNS_ns": 0.0,
+          "TNS_failing_endpoints": 0.0,
+          "TNS_total_endpoints": 699009.0,
+          "WHS_ns": -0.047,
+          "THS_ns": -67.057,
+          "THS_failing_endpoints": 4131.0,
+          "THS_total_endpoints": 699009.0,
+          "WPWS_ns": 1.958,
+          "TPWS_ns": 0.0,
+          "TPWS_failing_endpoints": 0.0,
+          "TPWS_total_endpoints": 194857.0
+        }
+      }
+    }
+  },
+  "evidence_sha256": {
+    "v3_tgnb": {
+      "build_result.json": "87d87f64d31c1da8514eafc867ca7e7168f8204908cf640e47fa493c437f2c8f",
+      "build_config.json": "9a16edb06950852c81127d0bc844e26d178dfb3955609e3f5984699848e9f96e",
+      "source_manifest.json": "f82ad9fe6d34c6755a14c2422594e039057c4292ffed0cba4ff6c0e54e17b45c",
+      "map_bram_inventory_synth.json": "24d70b46c298c372b259b309b246e4dfaf4540edc8333b0fdd45feb5ee3ed234"
+    },
+    "mixed_af": {
+      "build_result.json": "11e5a6f3418edd76a6bf9a948a7bb835fc04489dafdaab1842ab01e25eb65b60",
+      "build_config.json": "9a16edb06950852c81127d0bc844e26d178dfb3955609e3f5984699848e9f96e",
+      "source_manifest.json": "78516946a9450b0ddb7682a80b4aeb9deab943dca7b005a18bea4a53586cdd79",
+      "map_bram_inventory_synth.json": "24d70b46c298c372b259b309b246e4dfaf4540edc8333b0fdd45feb5ee3ed234"
+    }
+  },
+  "verdict": {
+    "structural_match": true,
+    "only_six_mem_contents_differ": true,
+    "all_six_mem_contents_differ": true,
+    "resource_counts_identical": false,
+    "post_synthesis_timing_identical": false,
+    "expected_exactly": "identical RTL/XCI/script source hashes, identical build configuration, identical ROM layout and architecture/shape, exactly the six MEM source hashes differing; resource counts and post-synthesis timing identical (deliverable claim)"
+  },
+  "rows": [
+    {
+      "section": "build_result_structural",
+      "item": "architecture",
+      "value_a": "channel_first_spatial2_grouped",
+      "value_b": "channel_first_spatial2_grouped",
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "must be identical"
+    },
+    {
+      "section": "build_result_structural",
+      "item": "spatial_lanes",
+      "value_a": 2,
+      "value_b": 2,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "must be identical"
+    },
+    {
+      "section": "build_result_structural",
+      "item": "banks_per_lane",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "must be identical"
+    },
+    {
+      "section": "build_result_structural",
+      "item": "engine_pe",
+      "value_a": [
+        64,
+        64
+      ],
+      "value_b": [
+        64,
+        64
+      ],
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "must be identical"
+    },
+    {
+      "section": "build_result_structural",
+      "item": "engine_owners",
+      "value_a": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "value_b": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "must be identical"
+    },
+    {
+      "section": "build_result_structural",
+      "item": "status",
+      "value_a": "COMPLETED",
+      "value_b": "COMPLETED",
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "must be identical"
+    },
+    {
+      "section": "build_result_structural",
+      "item": "stage",
+      "value_a": "synth",
+      "value_b": "synth",
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "must be identical"
+    },
+    {
+      "section": "build_result_structural",
+      "item": "period_ns",
+      "value_a": 5.0,
+      "value_b": 5.0,
+      "delta": 0.0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "must be identical"
+    },
+    {
+      "section": "build_result_structural",
+      "item": "synthesis_threads",
+      "value_a": 1,
+      "value_b": 1,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "must be identical"
+    },
+    {
+      "section": "build_result_timing",
+      "item": "setup_slack_ns",
+      "value_a": 1.417,
+      "value_b": 1.417,
+      "delta": 0.0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "post-synthesis OOC slack (ns)"
+    },
+    {
+      "section": "build_result_timing",
+      "item": "hold_slack_ns",
+      "value_a": -0.047,
+      "value_b": -0.047,
+      "delta": 0.0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "post-synthesis OOC slack (ns)"
+    },
+    {
+      "section": "build_result_resource",
+      "item": "RAMB18E2",
+      "value_a": 1080,
+      "value_b": 1080,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "build_result_resource",
+      "item": "RAMB36E2",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "build_result_resource",
+      "item": "map_RAM18_equivalents",
+      "value_a": 1080,
+      "value_b": 1080,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "build_result_resource",
+      "item": "DSP48E2",
+      "value_a": 1622,
+      "value_b": 1639,
+      "delta": 17,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "build_result_resource",
+      "item": "blackbox_count",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "build_result_resource",
+      "item": "LUT_primitives",
+      "value_a": 235767,
+      "value_b": 235657,
+      "delta": -110,
+      "identical": false,
+      "close": true,
+      "classification": "close",
+      "note": ""
+    },
+    {
+      "section": "build_result_resource",
+      "item": "FF_primitives",
+      "value_a": 176072,
+      "value_b": 176195,
+      "delta": 123,
+      "identical": false,
+      "close": true,
+      "classification": "close",
+      "note": ""
+    },
+    {
+      "section": "build_config",
+      "item": "architecture",
+      "value_a": "channel_first_spatial2_grouped",
+      "value_b": "channel_first_spatial2_grouped",
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "spatial_lanes",
+      "value_a": 2,
+      "value_b": 2,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "banks_per_lane",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "engine_pe",
+      "value_a": [
+        64,
+        64
+      ],
+      "value_b": [
+        64,
+        64
+      ],
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "engine_owners",
+      "value_a": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "value_b": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "default_map_RAM18_equivalents",
+      "value_a": 1080,
+      "value_b": 1080,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "top",
+      "value_a": "ce_cf_stream",
+      "value_b": "ce_cf_stream",
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "interface",
+      "value_a": "stream",
+      "value_b": "stream",
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "synthesis_top",
+      "value_a": "cf_profile_top",
+      "value_b": "cf_profile_top",
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "period_ns",
+      "value_a": 5.0,
+      "value_b": 5.0,
+      "delta": 0.0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "banks",
+      "value_a": [
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64
+      ],
+      "value_b": [
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64
+      ],
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "stage",
+      "value_a": "synth",
+      "value_b": "synth",
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "mode",
+      "value_a": "out_of_context",
+      "value_b": "out_of_context",
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "clock_site",
+      "value_a": "BUFGCE_X0Y48",
+      "value_b": "BUFGCE_X0Y48",
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "io_delay_fraction",
+      "value_a": 0.1,
+      "value_b": 0.1,
+      "delta": 0.0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "clock_uncertainty_fraction",
+      "value_a": 0.02,
+      "value_b": 0.02,
+      "delta": 0.0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "clock_uncertainty_scope",
+      "value_a": "setup_only",
+      "value_b": "setup_only",
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "hold_uncertainty_model",
+      "value_a": "vivado_default",
+      "value_b": "vivado_default",
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "false_paths",
+      "value_a": false,
+      "value_b": false,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "multicycle_paths",
+      "value_a": false,
+      "value_b": false,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "build_config",
+      "item": "synthesis_threads",
+      "value_a": 1,
+      "value_b": 1,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "frozen build binding; must be identical"
+    },
+    {
+      "section": "source_manifest",
+      "item": "input_file_count",
+      "value_a": 41,
+      "value_b": 41,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "source_manifest",
+      "item": "rtl_input_count",
+      "value_a": 14,
+      "value_b": 14,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "source_manifest",
+      "item": "xci_input_count",
+      "value_a": 18,
+      "value_b": 18,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "source_manifest",
+      "item": "mem_input_count",
+      "value_a": 6,
+      "value_b": 6,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "source_manifest",
+      "item": "workflow_script_count",
+      "value_a": 3,
+      "value_b": 3,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "source_manifest",
+      "item": "file_sets_equal",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "source path sets compared"
+    },
+    {
+      "section": "source_manifest",
+      "item": "differing_source_sha256_count",
+      "value_a": 6,
+      "value_b": 6,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "source hashes that differ: bnn_affine.mem, bnn_fp_layers.mem, bnn_rprelu.mem, bnn_rsign.mem, bnn_snr.mem, bnn_weights.mem; snapshot hashes that differ: bnn_affine.mem, bnn_fp_layers.mem, bnn_rprelu.mem, bnn_rsign.mem, bnn_snr.mem, bnn_weights.mem, ce_core_rtl_defs.vh"
+    },
+    {
+      "section": "source_manifest_mem",
+      "item": "bnn_weights.mem",
+      "value_a": "035346666dac6370093f6c8fb9fdeff7671d9a10bfb72c0f0e2fb7733082a689",
+      "value_b": "65f06dc330e795e07aa25444fbb68a2642a2b7fb37571f92af4dc823a71422ce",
+      "delta": null,
+      "identical": false,
+      "close": false,
+      "classification": "expected_value_difference",
+      "note": "bytes 47477/47477"
+    },
+    {
+      "section": "source_manifest_mem",
+      "item": "bnn_rsign.mem",
+      "value_a": "c78049c0cdb0b4a5a9533b2d71abf3698f5ad32b9c1fc606fe83017e08f5a562",
+      "value_b": "5a73afce94038a0a1dc1f164f4c8110f3241ad2a14c4398b6018b2036b0e8316",
+      "delta": null,
+      "identical": false,
+      "close": false,
+      "classification": "expected_value_difference",
+      "note": "bytes 24986/24986"
+    },
+    {
+      "section": "source_manifest_mem",
+      "item": "bnn_rprelu.mem",
+      "value_a": "d66cf9a1f41a77f7e98e5feb8781ea2052baae768ee3dd9c2e56d1fccf6357e9",
+      "value_b": "6f81d47cd8512b55a82333b9e769fb38a316a80aa816da2e91fc54459b34ce83",
+      "delta": null,
+      "identical": false,
+      "close": false,
+      "classification": "expected_value_difference",
+      "note": "bytes 60980/60980"
+    },
+    {
+      "section": "source_manifest_mem",
+      "item": "bnn_affine.mem",
+      "value_a": "2767613482a26a8b772f6f63885fa7799e3f9e7e1a21125f964188e08af84cd9",
+      "value_b": "5029fbcff8f12dac7f4aa190ef4b143418754ef63d65e5431d8303ce35789b10",
+      "delta": null,
+      "identical": false,
+      "close": false,
+      "classification": "expected_value_difference",
+      "note": "bytes 48190/48190"
+    },
+    {
+      "section": "source_manifest_mem",
+      "item": "bnn_fp_layers.mem",
+      "value_a": "32eb65ca75e7ae0df1b1b2aa8fb5e10ff8b5fef9e21a3d5af3aeca5e637e7b4c",
+      "value_b": "abad9b82236c514f27ebcf55dc9f292eaca30523e25654dc0595f7284dbda304",
+      "delta": null,
+      "identical": false,
+      "close": false,
+      "classification": "expected_value_difference",
+      "note": "bytes 16159/16159"
+    },
+    {
+      "section": "source_manifest_mem",
+      "item": "bnn_snr.mem",
+      "value_a": "d6d7e2198548eb45797c19fa6e7c10618ca09a4b502adb7d754aa8b5dcd3f795",
+      "value_b": "342a50cfbea254c3b43e78d682fd9d06e55387e842c510aad4dc4fc4ff986336",
+      "delta": null,
+      "identical": false,
+      "close": false,
+      "classification": "expected_value_difference",
+      "note": "bytes 5761/5759"
+    },
+    {
+      "section": "params",
+      "item": "file_list_equal",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "bnn_affine.mem;bnn_fp_layers.mem;bnn_params.json;bnn_rprelu.mem;bnn_rsign.mem;bnn_snr.mem;bnn_weights.mem;ce_core_params_fx.h"
+    },
+    {
+      "section": "params_mem",
+      "item": "bnn_weights.mem",
+      "value_a": 47477,
+      "value_b": 47477,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "bytes; lines 2707/2707; tokens 2688/2688; max_addr 2687/2687"
+    },
+    {
+      "section": "params_mem_words",
+      "item": "bnn_weights.mem.differing_words",
+      "value_a": 0,
+      "value_b": 2671,
+      "delta": 2671,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": "word values differing 2671/2688 (99.3676%); layout bytes/lines/tokens/max-address identical: True"
+    },
+    {
+      "section": "params_mem",
+      "item": "bnn_rsign.mem",
+      "value_a": 24986,
+      "value_b": 24986,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "bytes; lines 913/913; tokens 896/896; max_addr 895/895"
+    },
+    {
+      "section": "params_mem_words",
+      "item": "bnn_rsign.mem.differing_words",
+      "value_a": 0,
+      "value_b": 876,
+      "delta": 876,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": "word values differing 876/896 (97.7679%); layout bytes/lines/tokens/max-address identical: True"
+    },
+    {
+      "section": "params_mem",
+      "item": "bnn_rprelu.mem",
+      "value_a": 60980,
+      "value_b": 60980,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "bytes; lines 914/914; tokens 896/896; max_addr 895/895"
+    },
+    {
+      "section": "params_mem_words",
+      "item": "bnn_rprelu.mem.differing_words",
+      "value_a": 0,
+      "value_b": 895,
+      "delta": 895,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": "word values differing 895/896 (99.8884%); layout bytes/lines/tokens/max-address identical: True"
+    },
+    {
+      "section": "params_mem",
+      "item": "bnn_affine.mem",
+      "value_a": 48190,
+      "value_b": 48190,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "bytes; lines 980/980; tokens 960/960; max_addr 959/959"
+    },
+    {
+      "section": "params_mem_words",
+      "item": "bnn_affine.mem.differing_words",
+      "value_a": 0,
+      "value_b": 960,
+      "delta": 960,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": "word values differing 960/960 (100.0000%); layout bytes/lines/tokens/max-address identical: True"
+    },
+    {
+      "section": "params_mem",
+      "item": "bnn_fp_layers.mem",
+      "value_a": 16159,
+      "value_b": 16159,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "bytes; lines 472/472; tokens 2008/2008; max_addr 2007/2007"
+    },
+    {
+      "section": "params_mem_words",
+      "item": "bnn_fp_layers.mem.differing_words",
+      "value_a": 0,
+      "value_b": 1973,
+      "delta": 1973,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": "word values differing 1973/2008 (98.2570%); layout bytes/lines/tokens/max-address identical: True"
+    },
+    {
+      "section": "params_mem",
+      "item": "bnn_snr.mem",
+      "value_a": 5761,
+      "value_b": 5759,
+      "delta": -2,
+      "identical": false,
+      "close": true,
+      "classification": "close",
+      "note": "bytes; lines 133/133; tokens 128/128; max_addr 127/127"
+    },
+    {
+      "section": "params_mem_words",
+      "item": "bnn_snr.mem.differing_words",
+      "value_a": 0,
+      "value_b": 45,
+      "delta": 45,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": "word values differing 45/128 (35.1562%); layout bytes/lines/tokens/max-address identical: True"
+    },
+    {
+      "section": "bnn_params",
+      "item": "top_level_key_sets_equal",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "bnn_params_arch",
+      "item": "NB",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "architecture/shape field must be identical"
+    },
+    {
+      "section": "bnn_params_arch",
+      "item": "NL",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "architecture/shape field must be identical"
+    },
+    {
+      "section": "bnn_params_arch",
+      "item": "CH",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "architecture/shape field must be identical"
+    },
+    {
+      "section": "bnn_params_arch",
+      "item": "NFFT",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "architecture/shape field must be identical"
+    },
+    {
+      "section": "bnn_params_arch",
+      "item": "K",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "architecture/shape field must be identical"
+    },
+    {
+      "section": "bnn_params_arch",
+      "item": "KIO",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "architecture/shape field must be identical"
+    },
+    {
+      "section": "bnn_params_arch",
+      "item": "formats",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "architecture/shape field must be identical"
+    },
+    {
+      "section": "bnn_params_arch",
+      "item": "dilations",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "architecture/shape field must be identical"
+    },
+    {
+      "section": "bnn_params_arch",
+      "item": "tone_mask",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "architecture/shape field must be identical"
+    },
+    {
+      "section": "bnn_params_arch",
+      "item": "lts_sign",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "architecture/shape field must be identical"
+    },
+    {
+      "section": "bnn_params_shape",
+      "item": "bn_out",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "container keys/lengths only; numeric values expected to differ"
+    },
+    {
+      "section": "bnn_params_shape",
+      "item": "stem",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "container keys/lengths only; numeric values expected to differ"
+    },
+    {
+      "section": "bnn_params_shape",
+      "item": "head",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "container keys/lengths only; numeric values expected to differ"
+    },
+    {
+      "section": "bnn_params_shape",
+      "item": "gate",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "container keys/lengths only; numeric values expected to differ"
+    },
+    {
+      "section": "bnn_params_shape",
+      "item": "layers",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": "container keys/lengths only; numeric values expected to differ"
+    },
+    {
+      "section": "bnn_params",
+      "item": "layer_count",
+      "value_a": 14,
+      "value_b": 14,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "bnn_params",
+      "item": "layer_key_sets_equal",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "bnn_params",
+      "item": "layer_geometry_equal",
+      "value_a": true,
+      "value_b": true,
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "bnn_params",
+      "item": "saturated",
+      "value_a": {},
+      "value_b": {},
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "BITSLICE_CONTROL",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "BITSLICE_RX_TX",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "BITSLICE_TX",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "BSCANE2",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "BUFGCE",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "BUFGCE_DIV",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "BUFGCTRL*",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "BUFG_GT",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "BUFG_PS",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "Block RAM Tile",
+      "value_a": 540,
+      "value_b": 540,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "Bonded IOB",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "CARRY8",
+      "value_a": 9282,
+      "value_b": 9087,
+      "delta": -195,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "CLB LUTs*",
+      "value_a": 185093,
+      "value_b": 184912,
+      "delta": -181,
+      "identical": false,
+      "close": true,
+      "classification": "close",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "CLB Registers",
+      "value_a": 176072,
+      "value_b": 176195,
+      "delta": 123,
+      "identical": false,
+      "close": true,
+      "classification": "close",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "DNA_PORTE2",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "DSP48E2",
+      "value_a": 1622,
+      "value_b": 1639,
+      "delta": 17,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "DSP48E2 only",
+      "value_a": 1622,
+      "value_b": 1639,
+      "delta": 17,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "DSPs",
+      "value_a": 1622,
+      "value_b": 1639,
+      "delta": 17,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "EFUSE_USR",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "F7 Muxes",
+      "value_a": 1714,
+      "value_b": 1749,
+      "delta": 35,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "F8 Muxes",
+      "value_a": 560,
+      "value_b": 688,
+      "delta": 128,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "F9 Muxes",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "FDRE",
+      "value_a": 160624,
+      "value_b": 160912,
+      "delta": 288,
+      "identical": false,
+      "close": true,
+      "classification": "close",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "FDSE",
+      "value_a": 15448,
+      "value_b": 15283,
+      "delta": -165,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "FRAME_ECCE4",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "GTHE4_CHANNEL",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "GTHE4_COMMON",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "HDIOBDIFFINBUF",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "HDIOB_M",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "HDIOB_S",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "HPIOBDIFFINBUF",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "HPIOBDIFFOUTBUF",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "HPIOB_M",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "HPIOB_S",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "HPIOB_SNGL",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "ICAPE3",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "LUT as Distributed RAM",
+      "value_a": 4404,
+      "value_b": 4404,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "LUT as Logic",
+      "value_a": 174179,
+      "value_b": 174001,
+      "delta": -178,
+      "identical": false,
+      "close": true,
+      "classification": "close",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "LUT as Memory",
+      "value_a": 10914,
+      "value_b": 10911,
+      "delta": -3,
+      "identical": false,
+      "close": true,
+      "classification": "close",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "LUT as Shift Register",
+      "value_a": 6510,
+      "value_b": 6507,
+      "delta": -3,
+      "identical": false,
+      "close": true,
+      "classification": "close",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "LUT1",
+      "value_a": 5538,
+      "value_b": 5427,
+      "delta": -111,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "LUT2",
+      "value_a": 60946,
+      "value_b": 59855,
+      "delta": -1091,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "LUT3",
+      "value_a": 69387,
+      "value_b": 66898,
+      "delta": -2489,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "LUT4",
+      "value_a": 15782,
+      "value_b": 20889,
+      "delta": 5107,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "LUT5",
+      "value_a": 24703,
+      "value_b": 22486,
+      "delta": -2217,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "LUT6",
+      "value_a": 59411,
+      "value_b": 60102,
+      "delta": 691,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "MASTER_JTAG",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "MMCM",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "MUXF7",
+      "value_a": 1714,
+      "value_b": 1749,
+      "delta": 35,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "MUXF8",
+      "value_a": 560,
+      "value_b": 688,
+      "delta": 128,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "OBUFDS_GTE4",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "OBUFDS_GTE4_ADV",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "PLL",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "PS8",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "RAMB18",
+      "value_a": 1080,
+      "value_b": 1080,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "RAMB18E2",
+      "value_a": 1080,
+      "value_b": 1080,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "RAMB18E2 only",
+      "value_a": 1080,
+      "value_b": 1080,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "RAMB36/FIFO*",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "RAMD32",
+      "value_a": 7702,
+      "value_b": 7704,
+      "delta": 2,
+      "identical": false,
+      "close": true,
+      "classification": "close",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "RAMS32",
+      "value_a": 1106,
+      "value_b": 1104,
+      "delta": -2,
+      "identical": false,
+      "close": true,
+      "classification": "close",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "RIU_OR",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "Register as Flip Flop",
+      "value_a": 176072,
+      "value_b": 176195,
+      "delta": 123,
+      "identical": false,
+      "close": true,
+      "classification": "close",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "Register as Latch",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "SRL16E",
+      "value_a": 6510,
+      "value_b": 6507,
+      "delta": -3,
+      "identical": false,
+      "close": true,
+      "classification": "close",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "STARTUPE3",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "SYSMONE4",
+      "value_a": 0,
+      "value_b": 0,
+      "delta": 0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "utilization_flat",
+      "item": "Unique Control Sets",
+      "value_a": 1387,
+      "value_b": 1373,
+      "delta": -14,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "timing_metrics",
+      "item": "THS_failing_endpoints",
+      "value_a": 4132.0,
+      "value_b": 4131.0,
+      "delta": -1.0,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "timing_metrics",
+      "item": "THS_ns",
+      "value_a": -67.065,
+      "value_b": -67.057,
+      "delta": 0.007999999999995566,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "timing_metrics",
+      "item": "THS_total_endpoints",
+      "value_a": 693857.0,
+      "value_b": 699009.0,
+      "delta": 5152.0,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "timing_metrics",
+      "item": "TNS_failing_endpoints",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "delta": 0.0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "timing_metrics",
+      "item": "TNS_ns",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "delta": 0.0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "timing_metrics",
+      "item": "TNS_total_endpoints",
+      "value_a": 693857.0,
+      "value_b": 699009.0,
+      "delta": 5152.0,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "timing_metrics",
+      "item": "TPWS_failing_endpoints",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "delta": 0.0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "timing_metrics",
+      "item": "TPWS_ns",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "delta": 0.0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "timing_metrics",
+      "item": "TPWS_total_endpoints",
+      "value_a": 194719.0,
+      "value_b": 194857.0,
+      "delta": 138.0,
+      "identical": false,
+      "close": false,
+      "classification": "differs",
+      "note": ""
+    },
+    {
+      "section": "timing_metrics",
+      "item": "WHS_ns",
+      "value_a": -0.047,
+      "value_b": -0.047,
+      "delta": 0.0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "timing_metrics",
+      "item": "WNS_ns",
+      "value_a": 1.417,
+      "value_b": 1.417,
+      "delta": 0.0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "timing_metrics",
+      "item": "WPWS_ns",
+      "value_a": 1.958,
+      "value_b": 1.958,
+      "delta": 0.0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "worst_path_max",
+      "item": "source",
+      "value_a": "u_core/u_accelerator/u_front/u_snr/xs_reg[2]/C",
+      "value_b": "u_core/u_accelerator/u_front/u_snr/xs_reg[2]/C",
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "worst_path_max",
+      "item": "destination",
+      "value_a": "u_core/u_accelerator/u_front/u_snr/noise_est_reg[10]/R",
+      "value_b": "u_core/u_accelerator/u_front/u_snr/noise_est_reg[10]/R",
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "worst_path_max",
+      "item": "slack_ns",
+      "value_a": 1.417,
+      "value_b": 1.417,
+      "delta": 0.0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "worst_path_min",
+      "item": "source",
+      "value_a": "in_tag[0]",
+      "value_b": "in_tag[0]",
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "worst_path_min",
+      "item": "destination",
+      "value_a": "u_core/input_tag_reg[0]/D",
+      "value_b": "u_core/input_tag_reg[0]/D",
+      "delta": null,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    },
+    {
+      "section": "worst_path_min",
+      "item": "slack_ns",
+      "value_a": -0.047,
+      "value_b": -0.047,
+      "delta": 0.0,
+      "identical": true,
+      "close": true,
+      "classification": "identical",
+      "note": ""
+    }
+  ],
+  "scope": "Synthesis-only out-of-context comparison of the standalone CF2 CE core. No routed/full-board build, no bitstream and no board measurement is compared or claimed. Weight values are BRAM ROM initialization, not RTL logic."
+}

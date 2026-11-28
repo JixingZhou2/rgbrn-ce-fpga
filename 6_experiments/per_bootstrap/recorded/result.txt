@@ -1,0 +1,2 @@
+waterfall 5 points | clusters 400 | errors rg/ow/ls [387 485 627] | reduction vs openwifi 20.2% [15.2, 25.2] | vs LS 38.3% [34.3, 42.3]
+all measured points shared by C++ campaign (rg,ow,ls present) | clusters 400 | errors rg/ow/ls [428 519 686] | reduction vs openwifi 17.5% [12.4, 22.6] | vs LS 37.6% [33.8, 41.5]

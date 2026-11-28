@@ -1,0 +1,1183 @@
+{
+  "schema_version": 1,
+  "campaign": "tgn_multi_profile_generalization",
+  "status": "PASS",
+  "created_at": "2026-11-23T08:05:19.019849+00:00",
+  "failures": [],
+  "checks": [
+    {
+      "check": "bank/TGn-A:exists",
+      "path": "6_experiments/tgn_af/banks/TGn-A/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "bank/TGn-A/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-A/model",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-A/delay_profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-A/validation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-A/filter_shape",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-A/path_count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-A/probe_delays",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-A/data_binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-B:exists",
+      "path": "6_experiments/tgn_af/banks/TGn-B/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "bank/TGn-B/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-B/model",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-B/delay_profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-B/validation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-B/filter_shape",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-B/path_count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-B/probe_delays",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-B/data_binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-C:exists",
+      "path": "6_experiments/tgn_af/banks/TGn-C/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "bank/TGn-C/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-C/model",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-C/delay_profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-C/validation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-C/filter_shape",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-C/path_count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-C/probe_delays",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-C/data_binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-D:exists",
+      "path": "6_experiments/tgn_af/banks/TGn-D/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "bank/TGn-D/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-D/model",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-D/delay_profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-D/validation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-D/filter_shape",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-D/path_count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-D/probe_delays",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-D/data_binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-E:exists",
+      "path": "6_experiments/tgn_af/banks/TGn-E/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "bank/TGn-E/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-E/model",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-E/delay_profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-E/validation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-E/filter_shape",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-E/path_count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-E/probe_delays",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-E/data_binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-F:exists",
+      "path": "6_experiments/tgn_af/banks/TGn-F/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "bank/TGn-F/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-F/model",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-F/delay_profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-F/validation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-F/filter_shape",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-F/path_count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-F/probe_delays",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bank/TGn-F/data_binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-A/train:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-A/train/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-A/train/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-A/train/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-A/train/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-A/train/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-A/val:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-A/val/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-A/val/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-A/val/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-A/val/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-A/val/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-A/test:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-A/test/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-A/test/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-A/test/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-A/test/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-A/test/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-B/train:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-B/train/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-B/train/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-B/train/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-B/train/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-B/train/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-B/val:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-B/val/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-B/val/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-B/val/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-B/val/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-B/val/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-B/test:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-B/test/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-B/test/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-B/test/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-B/test/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-B/test/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-C/train:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-C/train/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-C/train/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-C/train/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-C/train/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-C/train/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-C/val:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-C/val/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-C/val/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-C/val/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-C/val/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-C/val/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-C/test:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-C/test/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-C/test/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-C/test/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-C/test/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-C/test/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-D/train:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-D/train/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-D/train/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-D/train/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-D/train/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-D/train/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-D/val:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-D/val/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-D/val/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-D/val/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-D/val/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-D/val/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-D/test:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-D/test/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-D/test/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-D/test/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-D/test/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-D/test/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-E/train:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-E/train/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-E/train/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-E/train/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-E/train/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-E/train/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-E/val:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-E/val/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-E/val/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-E/val/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-E/val/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-E/val/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-E/test:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-E/test/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-E/test/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-E/test/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-E/test/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-E/test/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-F/train:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-F/train/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-F/train/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-F/train/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-F/train/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-F/train/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-F/val:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-F/val/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-F/val/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-F/val/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-F/val/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-F/val/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-F/test:exists",
+      "path": "6_experiments/tgn_af/data/per_profile/TGn-F/test/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dataset/TGn-F/test/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-F/test/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-F/test/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset/TGn-F/test/profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mixed/manifest:exists",
+      "path": "6_experiments/tgn_af/data/mixed/combined_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "mixed/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mixed/disjointness",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mixed/train/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mixed/train/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mixed/train/profiles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mixed/val/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mixed/val/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mixed/val/profiles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mixed/test/samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mixed/test/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mixed/test/profiles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mixed/source_hashes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "train/b_only_control/summary:exists",
+      "path": "6_experiments/tgn_af/runs/b_only_control/summary.json",
+      "passed": true
+    },
+    {
+      "check": "train/b_only_control/best:exists",
+      "path": "6_experiments/tgn_af/runs/b_only_control/best.pt",
+      "passed": true
+    },
+    {
+      "check": "train/b_only_control/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "train/b_only_control/epochs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "train/b_only_control/budget",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "train/b_only_control/pretrained",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "train/b_only_control/selection",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "train/b_only_control/best_binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "train/mixed_af/summary:exists",
+      "path": "6_experiments/tgn_af/runs/mixed_af/summary.json",
+      "passed": true
+    },
+    {
+      "check": "train/mixed_af/best:exists",
+      "path": "6_experiments/tgn_af/runs/mixed_af/best.pt",
+      "passed": true
+    },
+    {
+      "check": "train/mixed_af/status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "train/mixed_af/epochs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "train/mixed_af/budget",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "train/mixed_af/pretrained",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "train/mixed_af/selection",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "train/mixed_af/best_binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "eval/per_sample_errors:exists",
+      "path": "6_experiments/tgn_af/eval/af_test/per_sample_errors.csv",
+      "passed": true
+    },
+    {
+      "check": "eval/campaign_manifest:exists",
+      "path": "6_experiments/tgn_af/eval/af_test/campaign_eval_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "eval/data_binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "eval/data_samples",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "eval/profiles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "eval/methods",
+      "passed": true,
+      "detail": "['RG-BRN-Bonly', 'RG-BRN-MixedAF', 'RG-BRN-TGnB', 'ls']"
+    },
+    {
+      "check": "eval/checkpoint/RG-BRN-TGnB/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "eval/checkpoint/RG-BRN-Bonly/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "eval/checkpoint/RG-BRN-MixedAF/binding",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "eval/checkpoint/sets",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "eval/audit/RG-BRN-TGnB/identity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "eval/audit/RG-BRN-TGnB/domain",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "eval/audit/RG-BRN-Bonly/identity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "eval/audit/RG-BRN-Bonly/domain",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "eval/audit/RG-BRN-MixedAF/identity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "eval/audit/RG-BRN-MixedAF/domain",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "claim/zero_shot_degradation",
+      "passed": true,
+      "detail": "B-trained macro delta B->F = 8.39 dB"
+    },
+    {
+      "check": "claim/zero_shot_monotone_tail",
+      "passed": true,
+      "detail": "profile macro order = A:-23.17, B:-22.56, C:-19.61, D:-17.66, E:-15.53, F:-14.17"
+    },
+    {
+      "check": "claim/mixed_beats_btrained_long_delays",
+      "passed": true,
+      "detail": "improvements = A:+1.38 dB, B:-0.98 dB, C:+1.03 dB, D:+2.14 dB, E:+3.15 dB, F:+3.45 dB"
+    },
+    {
+      "check": "claim/mixed_reduces_delay_spread_sensitivity",
+      "passed": true,
+      "detail": "A-F spread: B-trained 9.00 dB -> mixed 6.93 dB (23 % reduction)"
+    },
+    {
+      "check": "claim/mixed_reduces_B_to_F_loss",
+      "passed": true,
+      "detail": "B->F loss: B-trained 8.39 dB -> mixed 3.96 dB"
+    },
+    {
+      "check": "claim/mixed_restores_high_snr_behaviour",
+      "passed": true,
+      "detail": "high-SNR (>=25 dB) spread: B-trained 9.34 dB -> mixed 2.52 dB"
+    },
+    {
+      "check": "claim/mixed_matches_ls_at_high_snr",
+      "passed": true,
+      "detail": "mixed vs LS high-SNR delta: A:-1.47, B:-1.75, C:-1.32, D:-0.90, E:-0.49, F:+0.98"
+    },
+    {
+      "check": "claim/b_control_reproduces_published",
+      "passed": true,
+      "detail": "B-only control vs published on profile B: -22.558 vs -22.558 dB"
+    },
+    {
+      "check": "paper/table1_macro_nmse.csv:exists",
+      "path": "6_experiments/tgn_af/eval/af_test_analysis/paper/table1_macro_nmse.csv",
+      "passed": true
+    },
+    {
+      "check": "paper/table2_gains.csv:exists",
+      "path": "6_experiments/tgn_af/eval/af_test_analysis/paper/table2_gains.csv",
+      "passed": true
+    },
+    {
+      "check": "paper/regression.json:exists",
+      "path": "6_experiments/tgn_af/eval/af_test_analysis/paper/regression.json",
+      "passed": true
+    },
+    {
+      "check": "paper/fig_headline_nmse_vs_delay.png:exists",
+      "path": "6_experiments/tgn_af/eval/af_test_analysis/paper/fig_headline_nmse_vs_delay.png",
+      "passed": true
+    },
+    {
+      "check": "paper/fig_headline_nmse_vs_delay.pdf:exists",
+      "path": "6_experiments/tgn_af/eval/af_test_analysis/paper/fig_headline_nmse_vs_delay.pdf",
+      "passed": true
+    },
+    {
+      "check": "paper/fig_profile_delta.png:exists",
+      "path": "6_experiments/tgn_af/eval/af_test_analysis/paper/fig_profile_delta.png",
+      "passed": true
+    },
+    {
+      "check": "analysis/table_model_macro.csv:exists",
+      "path": "6_experiments/tgn_af/eval/af_test_analysis/table_model_macro.csv",
+      "passed": true
+    },
+    {
+      "check": "analysis/table_model_snr.csv:exists",
+      "path": "6_experiments/tgn_af/eval/af_test_analysis/table_model_snr.csv",
+      "passed": true
+    },
+    {
+      "check": "analysis/fig_nmse_vs_profile.png:exists",
+      "path": "6_experiments/tgn_af/eval/af_test_analysis/fig_nmse_vs_profile.png",
+      "passed": true
+    },
+    {
+      "check": "analysis/fig_nmse_vs_snr_panels.png:exists",
+      "path": "6_experiments/tgn_af/eval/af_test_analysis/fig_nmse_vs_snr_panels.png",
+      "passed": true
+    },
+    {
+      "check": "docs/design:exists",
+      "path": "6_experiments/tgn_af/docs/CAMPAIGN_DESIGN.md",
+      "passed": true
+    },
+    {
+      "check": "docs/eval_method:exists",
+      "path": "6_experiments/tgn_af/docs/EVAL_METHOD.md",
+      "passed": true
+    },
+    {
+      "check": "docs/arch_independence:exists",
+      "path": "6_experiments/tgn_af/docs/ARCH_INDEPENDENCE.md",
+      "passed": true
+    },
+    {
+      "check": "docs/synth_weight_invariance:exists",
+      "path": "6_experiments/tgn_af/docs/SYNTH_WEIGHT_INVARIANCE.md",
+      "passed": true
+    }
+  ],
+  "headline": {
+    "macro_linear_nmse_db": {
+      "RG-BRN-TGnB": {
+        "A": -23.172563209558618,
+        "B": -22.557788585838875,
+        "C": -19.61257715773309,
+        "D": -17.656229728650096,
+        "E": -15.527129803129938,
+        "F": -14.171850645027412
+      },
+      "RG-BRN-MixedAF": {
+        "A": -24.55237792798588,
+        "B": -21.580627582515582,
+        "C": -20.644613590020988,
+        "D": -19.79385134227165,
+        "E": -18.67412685356003,
+        "F": -17.62434990993171
+      },
+      "ls": {
+        "A": -11.852887934178657,
+        "B": -11.862883416450805,
+        "C": -11.896105345831707,
+        "D": -11.939233285910829,
+        "E": -11.988806025305722,
+        "F": -11.988561947879353
+      },
+      "RG-BRN-Bonly": {
+        "A": -23.172563209558618,
+        "B": -22.557788585838875,
+        "C": -19.61257715773309,
+        "D": -17.656229728650096,
+        "E": -15.527129803129938,
+        "F": -14.171850645027412
+      }
+    },
+    "high_snr_linear_mean_nmse_db": {
+      "RG-BRN-TGnB": {
+        "A": -34.00729263108961,
+        "B": -35.27396054443943,
+        "C": -33.29527002745791,
+        "D": -31.10465061281105,
+        "E": -28.135481506767487,
+        "F": -25.932633685919996
+      },
+      "RG-BRN-MixedAF": {
+        "A": -33.89675125527076,
+        "B": -34.9193635925974,
+        "C": -34.53899107502253,
+        "D": -34.220271215024255,
+        "E": -33.901218242512364,
+        "F": -32.39942480050018
+      },
+      "ls": {
+        "A": -32.4262462939027,
+        "B": -33.17380863099798,
+        "C": -33.22045077311004,
+        "D": -33.325065827457706,
+        "E": -33.406399725799076,
+        "F": -33.38210288204999
+      },
+      "RG-BRN-Bonly": {
+        "A": -34.00729263108961,
+        "B": -35.27396054443943,
+        "C": -33.29527002745791,
+        "D": -31.10465061281105,
+        "E": -28.135481506767487,
+        "F": -25.932633685919996
+      }
+    },
+    "improvement_mixed_minus_btrained_db": {
+      "A": 1.3798147184272622,
+      "B": -0.9771610033232925,
+      "C": 1.0320364322878994,
+      "D": 2.1376216136215547,
+      "E": 3.146997050430091,
+      "F": 3.452499264904297
+    }
+  },
+  "training_runs": {
+    "b_only_control": {
+      "summary": "6_experiments/tgn_af/runs/b_only_control/summary.json",
+      "sha256": "da6b607e261d241c0326f0a7c3b9cb9d39c0ed3059ac0826c35a5aacbc04c990",
+      "checkpoint": "6_experiments/tgn_af/runs/b_only_control/best.pt",
+      "checkpoint_sha256": "fe9398ab66b7e8da51b8eeb75298133807574962b23b285e58295e0c430692e1",
+      "best_epoch": 40,
+      "best_linear_nmse": 0.005615778587287543,
+      "best_validation_db": -22.505900234236268,
+      "baseline_validation_db": -20.244403453584106
+    },
+    "mixed_af": {
+      "summary": "6_experiments/tgn_af/runs/mixed_af/summary.json",
+      "sha256": "41a8f42664d8ba3a1b39f87f23dcce171430ac122eb07dfa9fd499cfd54df5cc",
+      "checkpoint": "6_experiments/tgn_af/runs/mixed_af/best.pt",
+      "checkpoint_sha256": "127248e1db405153bf32ee5fbc33af6286f8822d70d6a8423181cdf758463480",
+      "best_epoch": 36,
+      "best_linear_nmse": 0.00977119495494838,
+      "best_validation_db": -20.10052321582556,
+      "baseline_validation_db": -19.53373346307059
+    }
+  },
+  "provenance": {
+    "python": "3.12.14",
+    "numpy": "2.5.2",
+    "campaign": "6_experiments/tgn_af",
+    "frozen_repo": "<WS>/rgbrn_tcas2_github_20261119",
+    "campaign_design_sha256": "ea7ce80a616dcbfd431d69c89e2574a79124f1986d0f8d3011a5c354a0e07f40",
+    "probe_sha256": "0cd7a8234a881ceaac284c3d2a06d57b9b86a421ead67d58c5465c5d35ae16d8",
+    "tgn_profiles_sha256": "bb53ad73510583136d7c961f960b8c8216451cafc07ca2cd532ce894ed549bc8",
+    "generator_sha256": {
+      "bank_matlab": "36d4629ad49694397cfbd317a826c1bac4a946c41392bb08d8734f9d22ca3597",
+      "bank_python": "3e2c8ec1d09768f577a4e2f3e05ae02009edcfe7b3cd27487a71accb9b395b5e",
+      "dataset_module": "615498d0890dcfc03d1de48d5a829daeee2078662eb32862c439dbfaf788ba41",
+      "dataset_cli": "5faceb448c2e25aebffd7be58f08871b00a788f3c8e7be280452403be5bc93b0",
+      "mixed_builder": "6548e7ee5586cf9a7c55b1efe0c496259cce80972ab4f177c816dcbd6116c7b0",
+      "train_launcher": "9637c9cd0a900d5f6bd3c78f77fa57078033ba065a2faf92e44eef71829e7db0",
+      "eval_launcher": "9b7535a417862a4a8f2be02617bd7e9def02acbc79340fc7638aaa2bbb0ba45d",
+      "analyzer": "9ccd79d2d55c6cc67b10629e5d3727c1951d6b82f76c8a4b1fdb6d0406b745a1"
+    }
+  }
+}

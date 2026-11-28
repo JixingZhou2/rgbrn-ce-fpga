@@ -1,0 +1,289 @@
+{
+  "model": "s16mr_pc export schema, unfused numerical representation",
+  "header": "3_simulation/cpp/receiver_checkpoint_weights.h",
+  "header_sha256": "56777ed3801b8ab8344e6535c9843f96e769484ca3ca7f7419a75cca46b1844d",
+  "parameters": {
+    "trainable": 179544,
+    "binary_latent_trainable": 172032,
+    "nonbinary_trainable": 7512,
+    "derived_binary_alpha_scales": 896,
+    "bn_running_mean_variance_elements": 1920,
+    "bn_training_counters": 15
+  },
+  "storage_bytes": {
+    "packed_binary_signs_only": 21504,
+    "nonbinary_trainable_fp32": 30048,
+    "bn_running_mean_variance_fp32": 7680,
+    "derived_binary_alpha_fp32": 3584,
+    "complete_unfused_packed_inference_fp32": 62816,
+    "training_counters_int64_optional": 120,
+    "complete_packed_with_training_counters": 62936,
+    "fp32_latent_training_state_excluding_optimizer": 725976,
+    "exported_header_file": 282661
+  },
+  "operations_per_64_tone_estimate": {
+    "logical_binary_products": 11010048,
+    "packed_64bit_word_dot_products": 172032,
+    "stem_head_real_MACs": 124160
+  },
+  "operation_count_scope": "Convolution dot products only. Excludes alpha scaling, normalization, BN, residual adds, activations, gate, exp/log/sqrt, masking, packing and memory traffic.",
+  "storage_scope": "Theoretical parameter representation, not executable size or peak runtime RAM. Keeps unfused BN parameters and running statistics; includes inference alpha scales. Does not include optimizer state.",
+  "claims_scope": "No hardware power, cycles, area, latency or throughput inference.",
+  "artifacts": [],
+  "parameter_arrays": {
+    "CE_DILS_C1": {
+      "declared_type": "int",
+      "shape": [
+        8
+      ],
+      "elements": 8
+    },
+    "CE_DILS_C2": {
+      "declared_type": "int",
+      "shape": [
+        8
+      ],
+      "elements": 8
+    },
+    "CE_TONE_MASK": {
+      "declared_type": "int",
+      "shape": [
+        64
+      ],
+      "elements": 64
+    },
+    "CE_LTS_SIGN": {
+      "declared_type": "int",
+      "shape": [
+        64
+      ],
+      "elements": 64
+    },
+    "CE_STEM_W": {
+      "declared_type": "double",
+      "shape": [
+        64,
+        4,
+        5
+      ],
+      "elements": 1280
+    },
+    "CE_STEM_B": {
+      "declared_type": "double",
+      "shape": [
+        64
+      ],
+      "elements": 64
+    },
+    "CE_RS1_BETA": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        64
+      ],
+      "elements": 448
+    },
+    "CE_RS2_BETA": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        64
+      ],
+      "elements": 448
+    },
+    "CE_C1_W": {
+      "declared_type": "uint64_t",
+      "shape": [
+        7,
+        8,
+        8,
+        3
+      ],
+      "elements": 1344
+    },
+    "CE_C1_ALPHA": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        8,
+        8
+      ],
+      "elements": 448
+    },
+    "CE_C2_W": {
+      "declared_type": "uint64_t",
+      "shape": [
+        7,
+        8,
+        8,
+        3
+      ],
+      "elements": 1344
+    },
+    "CE_C2_ALPHA": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        8,
+        8
+      ],
+      "elements": 448
+    },
+    "CE_BN1_WEIGHT": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        64
+      ],
+      "elements": 448
+    },
+    "CE_BN1_BIAS": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        64
+      ],
+      "elements": 448
+    },
+    "CE_BN1_RUNNING_MEAN": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        64
+      ],
+      "elements": 448
+    },
+    "CE_BN1_RUNNING_VAR": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        64
+      ],
+      "elements": 448
+    },
+    "CE_BN2_WEIGHT": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        64
+      ],
+      "elements": 448
+    },
+    "CE_BN2_BIAS": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        64
+      ],
+      "elements": 448
+    },
+    "CE_BN2_RUNNING_MEAN": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        64
+      ],
+      "elements": 448
+    },
+    "CE_BN2_RUNNING_VAR": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        64
+      ],
+      "elements": 448
+    },
+    "CE_ACT1_GAMMA": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        64
+      ],
+      "elements": 448
+    },
+    "CE_ACT1_ZETA": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        64
+      ],
+      "elements": 448
+    },
+    "CE_ACT1_SLOPE": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        64
+      ],
+      "elements": 448
+    },
+    "CE_ACTO_GAMMA": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        64
+      ],
+      "elements": 448
+    },
+    "CE_ACTO_ZETA": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        64
+      ],
+      "elements": 448
+    },
+    "CE_ACTO_SLOPE": {
+      "declared_type": "double",
+      "shape": [
+        7,
+        64
+      ],
+      "elements": 448
+    },
+    "CE_BNOUT_WEIGHT": {
+      "declared_type": "double",
+      "shape": [
+        64
+      ],
+      "elements": 64
+    },
+    "CE_BNOUT_BIAS": {
+      "declared_type": "double",
+      "shape": [
+        64
+      ],
+      "elements": 64
+    },
+    "CE_BNOUT_RUNNING_MEAN": {
+      "declared_type": "double",
+      "shape": [
+        64
+      ],
+      "elements": 64
+    },
+    "CE_BNOUT_RUNNING_VAR": {
+      "declared_type": "double",
+      "shape": [
+        64
+      ],
+      "elements": 64
+    },
+    "CE_HEAD_W": {
+      "declared_type": "double",
+      "shape": [
+        2,
+        66,
+        5
+      ],
+      "elements": 660
+    },
+    "CE_HEAD_B": {
+      "declared_type": "double",
+      "shape": [
+        2
+      ],
+      "elements": 2
+    }
+  }
+}

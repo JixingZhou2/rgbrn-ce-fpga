@@ -1,0 +1,95 @@
+{
+  "started_utc": "2026-11-26T07:51:02.945567+00:00",
+  "finished_utc": "2026-11-26T07:52:27.323724+00:00",
+  "seconds": 84.37815618515015,
+  "v3_check_seconds": 38.270796060562134,
+  "eval_seconds_per_run": {
+    "lsdnn1_s1": 7.296517610549927,
+    "lsdnn2_s1": 7.4721643924713135,
+    "lsdnn1_s2": 7.375160217285156,
+    "lsdnn2_s2": 7.355216979980469,
+    "lsdnn1_s3": 7.143426418304443,
+    "lsdnn2_s3": 7.3236424922943115
+  },
+  "input_sha256": {
+    "results/receiver_tgnb_v3_20261008/data/train/dataset.npz": "e5f87c1e143fdae25dcc45b976aecd875643b0864ef65af227dd0fe31ccfff17",
+    "results/receiver_tgnb_v3_20261008/data/val/dataset.npz": "a71ce914841036c4d5a7df6974fb43e99604b135407cb8f3cb7bc6cfde6f5657",
+    "paper_experiments/data.py": "322cb3fb8756a55f87f3075591d9d435eac628ecfb1cfde43d6fad86ac479fa0",
+    "paper_experiments/models.py": "0475eb4b3b4b52f38ca702e1998c81b89f858c6b2419effebe5012ec6d16e2fb",
+    "paper_experiments/training.py": "8c86038a0ec325a810a01e70e762c5ed259d14bd1e71871749ca1fe46416789d",
+    "paper_experiments/metrics.py": "4baee067f63db39d4cbb6db2862c7b241e1ff9951d0a679bec6a084772653a68",
+    "results/receiver_tgnb_v3_20261008/data/test/dataset.npz": "ff2680797d7157ee9603b30d48908e32428888e4a0a92c7ef4feae800e173e5d",
+    "results/tgn_generalization_20261123/data/mixed/test/dataset.npz": "642b973a7949c915f4cfb8352851920fea9ab73cc811e69d9e91686fb5ed943e",
+    "results/tgn_generalization_20261123/eval/af_test/per_sample_errors.csv": "88e35436c797b2caf43dc7244e4196e66c64ecf225e41bfffe3f65f10db585a9",
+    "results/receiver_tgnb_v3_20261008/model/best.pt": "b329c62f521a059c60065477a66b6192636bebc4d69c220471132438f74876ca",
+    "scripts/evaluate_tgnb_receiver_model.py": "54212922ada4151511ce4da55d370d32cb82eb2cb2d9dff7759e48be25a9d300",
+    "verification/tcas1_new_ablation_20261125/scripts/run_job.py": "309c81d664d4a8b635526273448dfe4741d827b9bf9976c9a343b3c522312f3a",
+    "verification/tcas1_new_ablation_20261125/scripts/evaluate_ckpt.py": "87622f5d270a187f16a070f4cd92627340f0fbdf7f5de0ce30ad725d484db8f1",
+    "verification/tcas1_new_ablation_20261125/scripts/stress_phase.py": "cd8f9c4e839daa02454d6911dd9d9c884eb23b66c62b43c730a3fad82c96f3c2",
+    "verification/tcas1_new_ablation_af_20261126/eval_af_zero_shot.py": "42162a8dba80af85020f14359c180cc0087562312ef81027ff33ae1fbc04cf16"
+  },
+  "comparator_source_sha256": {
+    "verification/tcas1_new_ablation_af_20261126/results/af_zero_shot_summary.csv": "d051ffb93d25fbf7293be520a6ad507fa19ba7bf36865708020e85b3fd24ea9c",
+    "verification/tcas1_new_ablation_af_20261126/results/af_zero_shot_per_profile.csv": "182339a8c4d7d13ea53707ecea279b80cb47353a2072b2e5262c8e68be0c41f2",
+    "verification/tcas1_new_ablation_20261125/runs/_harness_check_v3/phase_stress.csv": "4d871a83f980e7898c8fcf1aebecc9d4294e727c7216d90ad5f664c68c865d26",
+    "verification/tcas1_new_ablation_20261125/runs/bin_pc_s1/result.json": "0efdcff1a9cd0fa63f0c848e3cccb83e534be378726e57229d7096f8974d4590",
+    "verification/tcas1_new_ablation_20261125/runs/bin_pc_s1/phase_stress.csv": "aae85bddfb4c06e1b228854ae7bc1f1b95c9d46ec3ab0b5511cf5458505b4fe3",
+    "verification/tcas1_new_ablation_20261125/runs/bin_pc_s2/result.json": "7855efd728461d6201d41e591dab8559fc0b98bdc6cd3b850083e86930d4b27b",
+    "verification/tcas1_new_ablation_20261125/runs/bin_pc_s2/phase_stress.csv": "375426e2321efff8b49ae81097aa47606e95e57a16ded85a382cd23d7f3ae20d",
+    "verification/tcas1_new_ablation_20261125/runs/bin_pc_s3/result.json": "9e4d1698d87d8cdb364b1caedd37db5d1d85c4c2214515328ac3fe0db79689a4",
+    "verification/tcas1_new_ablation_20261125/runs/bin_pc_s3/phase_stress.csv": "b2c239ffdebcd5fa4adb0bf9d8ed56e2b287ec568bb99aa23a9d32bc30ca873b",
+    "verification/tcas1_new_ablation_20261125/runs/fp32_pc_s1/result.json": "f54cce4f4535b12a4a35289727bdc488f42de959e13910613ef77445efbc2797",
+    "verification/tcas1_new_ablation_20261125/runs/fp32_pc_s1/phase_stress.csv": "f33b274a35206c2bb1dd2abffb8fd11de006cb5833c09b97be95395fba62c37e",
+    "verification/tcas1_new_ablation_20261125/runs/fp32_pc_s2/result.json": "97cbd8860f510560f4cc5698ce74d833ea1336882c37a341f61782d78efed309",
+    "verification/tcas1_new_ablation_20261125/runs/fp32_pc_s2/phase_stress.csv": "646bbbdde259e976851677850208737ac9e53583224e21e149c2c03d1c95e045",
+    "verification/tcas1_new_ablation_20261125/runs/bin_nogate_s1/result.json": "03422e9aa3a904516bbc9ca1deb710bedfea8b0a5852bb034c0ca966d50ce75c",
+    "verification/tcas1_new_ablation_20261125/runs/bin_nogate_s1/phase_stress.csv": "92733f9e0532838e1a7f498ffd90725973025a500b09f4bbfad992fc0568e5ac",
+    "verification/tcas1_new_ablation_20261125/runs/bin_nogate_s2/result.json": "41d30dc3b274e2b1f6f26e585f100700895a5bf6a812c1127fc85628a426905f",
+    "verification/tcas1_new_ablation_20261125/runs/bin_nogate_s2/phase_stress.csv": "df9ff9864e021e45c88e385aa264824c1cdc33df26cc8fcf18142c6e292cff45"
+  },
+  "own_source_sha256": {
+    "mlp_model.py": "269ed3643d592516a9fd143eae2bf659286dfc11fc9ed52d924c6c72bce31e55",
+    "train_mlp.py": "44880cec213acd92337c9a8204bb238b820bebfe7332e130b65146f8c71c8c4b",
+    "eval_mlp.py": "eb3802278d4f134edc7031b045d4ccfc817d6eecb6f3bfe41f61d4ceddd72adc"
+  },
+  "protocol_sha256": "ece4ae7509060d376b2c0e2b8589201a4b3e7e54758f057820d5cb9ea6faac90",
+  "tgnb_protocol_check": "checked",
+  "v3_config": {
+    "model": "binary",
+    "gate": "pc",
+    "channels": 64,
+    "blocks": 7,
+    "dilation": "mixed",
+    "uniform_dilation": 1,
+    "padding": "circular",
+    "fixed_gate": 0.5,
+    "mlp_width": 128,
+    "mlp_depth": 2
+  },
+  "recomputed_ls_v3_vs_retained_max_abs_diff_db": {
+    "_v3": 7.105427357601002e-15,
+    "_ls": 1.7763568394002505e-15
+  },
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.14.0+cu130",
+    "numpy": "2.5.2",
+    "cuda_runtime": "13.0",
+    "gpu": "Quadro RTX 8000"
+  },
+  "peak_host_ram_bytes": 1479815168,
+  "results_sha256": {
+    "af_zero_shot_per_profile.csv": "7e38e0e38ca11f93f30150e592b4ca96becd5ad98b454bb4f89037cdb49b4cb1",
+    "af_zero_shot_summary.csv": "8e74813e8c8cdcfa5db9c90ff28566232b0cec25e62f25f38ca83d3a6ac6edf9",
+    "all_runs_values.csv": "4a93f5544199cffcaae4103a5e4348b4c99bdac864c83f8cb9f8af7ffcfc8e87",
+    "differences_vs_comparators.csv": "41df24015bf1400b5ff0e5a46cbc31e3337defff0e5b98075baa62c155e116b1",
+    "mlp_baseline_results.csv": "305f7a2dfbd77ce518d3b4b561aecc25ae7976c54e301c9321fe9261660aa1db",
+    "phase_stress.csv": "bf24c2c3372c05b3df24b15b16bcfd6f04290ec4b8ed20f87a510899717e6e9a",
+    "pipeline_check.csv": "20295477a1ffecf13c59d03e6b8ebfea6991345df09637f5a5561965584decb3",
+    "tgnb_macro_summary.csv": "147c8d927aa73dacbc56e2d8f40bb4c5ee18b290fd00cfb8fbdc4c9ba0d7a5c6",
+    "tgnb_per_snr.csv": "210216b2b83777a38f8fafa85f39f2d4fc22e0f749cb4db42fef66ac7dcaa54e",
+    "tgnb_summary_rows.csv": "8d038cc16a456bad633770d0fc516a5e06ef82d38e6c8fcdd986a6b5a91cb654",
+    "training_curves.csv": "7029557490f09a4affa9a8aa121ac440d2b8d0a80fd7558255c4e39934d52549",
+    "variant_aggregate.csv": "80ef7021629663135f461aa5e4e00104314973139df1b5fb8672628630213ac8"
+  }
+}

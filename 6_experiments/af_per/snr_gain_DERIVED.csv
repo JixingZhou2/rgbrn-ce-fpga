@@ -1,0 +1,15 @@
+profile,mcs,target_per,method,snr_at_target_db,gain_vs_ls_db,gain_mixed_vs_v3_db,label
+D,3,0.5,ls,,,,DERIVED: log10-PER linear interpolation between bracketing measured points
+D,3,0.5,v3,,,,DERIVED: log10-PER linear interpolation between bracketing measured points
+D,3,0.5,mixed,,,,DERIVED: log10-PER linear interpolation between bracketing measured points
+D,3,0.1,ls,,,,DERIVED: log10-PER linear interpolation between bracketing measured points
+D,3,0.1,v3,14.15,,,DERIVED: log10-PER linear interpolation between bracketing measured points
+D,3,0.1,mixed,14.15,,0.00,DERIVED: log10-PER linear interpolation between bracketing measured points
+F,3,0.5,original,,,,DERIVED: log10-PER linear interpolation between bracketing measured points
+F,3,0.5,ls,12.06,0.00,,DERIVED: log10-PER linear interpolation between bracketing measured points
+F,3,0.5,v3,,,,DERIVED: log10-PER linear interpolation between bracketing measured points
+F,3,0.5,mixed,,,,DERIVED: log10-PER linear interpolation between bracketing measured points
+F,3,0.1,original,,,,DERIVED: log10-PER linear interpolation between bracketing measured points
+F,3,0.1,ls,14.64,0.00,,DERIVED: log10-PER linear interpolation between bracketing measured points
+F,3,0.1,v3,15.93,-1.29,,DERIVED: log10-PER linear interpolation between bracketing measured points
+F,3,0.1,mixed,13.81,0.84,2.12,DERIVED: log10-PER linear interpolation between bracketing measured points

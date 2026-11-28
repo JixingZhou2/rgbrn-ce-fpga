@@ -1,0 +1,328 @@
+{
+  "task": "task-6 P0-2B reduced-scale gate-level/SAIF power",
+  "owner": "gatelevel-saif",
+  "generated_at": "2026-11-22T04:40:09.220395+00:00",
+  "status": "COMPLETED_NEEDS_TIMING_REVIEW",
+  "status_meaning": "SAIF activity artifact produced and vectorless baseline reproduced; gate-level (post-route+SDF) cost measured but not run end-to-end; the SAIF->routed-design annotation coverage is reported explicitly rather than claimed as a full-coverage activity power number",
+  "deliverable_a_gate_level_cost": {
+    "status": "PREPARED",
+    "measured": {
+      "design_cells": 542087,
+      "design_nets": 3602897,
+      "rx_ce_subtree_cells": 523976,
+      "rx_ce_cell": "system_i/openofdm_rx_0/inst/dot11_i",
+      "timings_s": {
+        "open_checkpoint": 152,
+        "write_funcsim_netlist": 23,
+        "write_sdf": 249,
+        "write_timesim_netlist": 31,
+        "total_extraction": 455
+      },
+      "vivado_peak_memory_MB": 9855.75,
+      "netlists": {
+        "funcsim": {
+          "path": "<WS>/verification/p0_2b_gatelevel_saif_20261121/artifacts/netlist_g3/dot11_cell_funcsim.v",
+          "bytes": 203667201,
+          "sha256": "ec800b74ead9d3da514697af2030047963f81b2cc60448df2dd6bd35fd44cce2"
+        },
+        "timesim": {
+          "path": "<WS>/verification/p0_2b_gatelevel_saif_20261121/artifacts/netlist_g3/dot11_cell_timesim.v",
+          "bytes": 354218242,
+          "sha256": "fda9aaceab2a881e10dc54ed55016662ef68a0c3f1e271ea54a246565c06016e"
+        },
+        "sdf": {
+          "path": "<WS>/verification/p0_2b_gatelevel_saif_20261121/artifacts/netlist_g3/dot11_cell_timesim.sdf",
+          "bytes": 1440275618,
+          "sha256": "2d0a9b87231f5cd3558a8fafcf9bb0a56ec48384cce7b9df94b802604e0e771b"
+        }
+      },
+      "dcp": {
+        "path": "<WS>/openwifi-hw-cf2r2/channel_first/g3/zcu102_channel_first.runs/impl_1/system_wrapper_routed.dcp",
+        "bytes": 208929488,
+        "sha256": "76ff03f47b3579d9afd5a3e611754517ef30a9bf1f635c495511cd0e55c4bd43"
+      }
+    },
+    "compile_elaboration": {
+      "xvlog": {
+        "exit": "",
+        "wall_s": 40.62,
+        "peak_memory_MB": 1321.6,
+        "killed_over_limit": null
+      },
+      "xelab_attempt1": {
+        "exit": "",
+        "wall_s": 46.69,
+        "peak_memory_MB": 2426.7,
+        "killed_over_limit": "False"
+      },
+      "xelab_attempt2": {
+        "command": "xelab --relax --mt 2 -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot gls_funcsim_idle tb_gls_idle glbl",
+        "glbl_error_attempt1": "ERROR: [VRFC 10-2989] 'glbl' is not declared ... Static elaboration ... failed",
+        "static_elaboration": "completed",
+        "data_flow_analysis": "started",
+        "outcome": "aborted by operator under system memory pressure (6.57 GB working set, 3.8 GB free RAM while the power-analysis Vivado held 10.9 GB); no wall-time/memory figure for a completed elaboration"
+      },
+      "static_memory_guard_note": "<WS>/verification/p0_2b_gatelevel_saif_20261121/logs/xelab_attempt1_memory_pressure.txt"
+    },
+    "projection": {
+      "behavioural_reference": "1 packet = 120.095 us sim time (MCS3 SNR13 stimulus); measured 98.4 s gate-runtime in this run; 126-225 s/packet in the retained campaign logs",
+      "plan_scale": "8 SNR points x 20 packets = 160 packets (P0-2B as written)",
+      "behavioural_full_scale_h": [
+        5.6,
+        10.0
+      ],
+      "gate_level_multiplier_assumption": "post-route+SDF 4-state simulation of the 523,976-cell RX+CE subtree is >=1x the RTL cost per event; typical SDF gate sims run 3-30x slower than RTL",
+      "gate_level_full_scale_h_1x": 5.6,
+      "gate_level_full_scale_h_3x": 16.8,
+      "gate_level_full_scale_h_10x": 56.1,
+      "setup_cost_per_session": {
+        "netlist_extraction_s": 455,
+        "xvlog_compile_s": 40.62,
+        "sdf_size": "1440275618 B",
+        "sdf_parse_at_sim_start": "not measured (elaboration did not complete); 1.44 GB SDF must be parsed by the simulator before the first time step"
+      },
+      "verdict": "NO-GO for the plan's 8x20 post-route+SDF gate-level PER on this workstation/time budget",
+      "verdict_reasons": [
+        "the extracted post-route RX+CE subtree is 523,976 cells (96.6% of the 542,087-cell routed design) and a 1.44 GB slow-corner SDF",
+        "xelab elaboration of that netlist did not complete under concurrent-load memory (reached data-flow analysis at 6.57 GB working set with 3.8 GB free RAM and was aborted); a dedicated >=10-16 GB free-memory window is required before any throughput number exists",
+        "even a 1x-RTL-speed gate-level run would already need ~6 h for 160 packets (behavioural reference), so the 3-30x SDF penalty makes the original 6-8 h estimate infeasible by 1-2 orders of magnitude"
+      ],
+      "recommended_reduced_scope": [
+        "keep the behavioural RTL PER (rtl_per_tgnb_20261119_0157) as the paper's PER evidence",
+        "if a gate-level datapoint is required, extract a smaller RTL-boundary subtree (CE core only) from the OOC synthesis checkpoint rather than the flattened implemented cell, and run 1-2 packets at 2 SNR points after a dedicated memory window",
+        "report activity-based power with a stated annotation coverage (see power_g3.saif_* entries) instead of a full-scale gate-level power simulation"
+      ]
+    }
+  },
+  "deliverable_b_saif_power": {
+    "status": "PASS",
+    "saif_generation": {
+      "scopes_enumerated": 156309,
+      "scope_enumeration_ms": 8,
+      "objects_logged": 285244,
+      "log_saif_calls": 525,
+      "log_errors": 0,
+      "log_setup_ms": 44323,
+      "sim_time_ns": 120.095,
+      "run_ms": 98361,
+      "close_saif_ms": 2264,
+      "received_fcs": 1,
+      "sim_peak_memory_MB": 481.2,
+      "sim_cpu_ms": 100108,
+      "xsim_wall_s": 149.15,
+      "xsim_peak_ws_MB": 576.6,
+      "raw_saif": {
+        "path": "<WS>/verification/p0_2b_gatelevel_saif_20261121/saif_activity/behav_run/dot11_rx_1pkt_flat.saif",
+        "bytes": 112452093,
+        "sha256": "3f31d7a2d307e3a53da9cb85ca814baf6a1737c9f9db4232f8315514fdd97493"
+      },
+      "routed_path_saif": {
+        "path": "<WS>/verification/p0_2b_gatelevel_saif_20261121/saif_activity/dot11_rx_1pkt_routed_paths.saif",
+        "bytes": 118152896,
+        "sha256": "64135636f2cf23490161e57108b983b3a8af6fb8d46996a1b9ec49d9bbd53783"
+      },
+      "stimulus": {
+        "path": "<WS>/verification/p0_2b_gatelevel_saif_20261121/saif_activity/behav_run/board_stim.txt",
+        "bytes": 209123,
+        "sha256": "52379412d21bb6579b5c95023b030d6cd896505ce5d58ade4a43e8faedd3aab5"
+      },
+      "snapshot": {
+        "path": "<WS>/verification/rtl_per_tgnb_20261119_0157/fullchain/run/xsim.dir",
+        "copied_to": "<WS>/verification/p0_2b_gatelevel_saif_20261121/saif_activity/behav_run/xsim.dir",
+        "files": 810
+      },
+      "method": "native Vivado Simulator SAIF: xsim Tcl 'open_saif <file>' + 'log_saif [get_objects <scope>/*]' per scope + 'run all' + 'close_saif'; hierarchy rewritten offline (scripts/rewrite_saif_hierarchy.py) from dot11_tb/dot11_inst to system_i/openofdm_rx_0/inst/dot11_i; consumed by 'read_saif -no_strip'"
+    },
+    "matching": {
+      "default_strip": {
+        "matched": "8 of 653406 (from Vivado log INFO [Power 33-26])",
+        "unmatched_report": "<WS>/verification/p0_2b_gatelevel_saif_20261121/power/g3/g3_saif_read_saif_default_unmatched.log",
+        "unmatched_report_bytes": 221388585,
+        "reason": "read_saif strips the first two SAIF hierarchy levels by default; SAIF from dot11_tb/dot11_inst then yields paths relative to dot11_inst, which do not exist at the routed design root"
+      },
+      "nostrip_rewritten": {
+        "unmatched_report": "<WS>/verification/p0_2b_gatelevel_saif_20261121/power/g3/g3_nostrip_read_saif_nostrip_unmatched.log",
+        "unmatched_report_bytes": 242801212,
+        "note": "matched count is in the g3_nostrip power report header (Design Nets Matched)",
+        "matched": "3%   (18655/653406)"
+      }
+    },
+    "power": {
+      "vectorless_recomputed": {
+        "report": "<WS>/verification/p0_2b_gatelevel_saif_20261121/power/g3/g3_saif_power_vectorless.rpt",
+        "bytes": 12810,
+        "sha256": "57fee4e1218d09e37e9519f0a3507e4e2cd06ef8562956bdb8d092e3aa513c85",
+        "total_on_chip_W": "8.035",
+        "dynamic_W": "7.250",
+        "device_static_W": "0.785",
+        "junction_C": "32.8",
+        "confidence": "Medium",
+        "simulation_activity_file": "---",
+        "design_nets_matched": "NA",
+        "components_W": {
+          "Clocks": "0.774",
+          "CLB Logic": "1.264",
+          "LUT as Logic": "1.057",
+          "Register": "0.083",
+          "Signals": "1.331",
+          "Block RAM": "0.337",
+          "DSPs": "0.704",
+          "PS8": "2.736",
+          "Static Power": "0.785",
+          "MMCM": "0.099",
+          "I/O": "0.005"
+        },
+        "hierarchy_W": {
+          "system_i": "7.248",
+          "openofdm_rx_0": "4.348"
+        }
+      },
+      "vectorless_original_impl_rpt": {
+        "report": "<WS>/openwifi-hw-cf2r2/channel_first/g3/zcu102_channel_first.runs/impl_1/system_wrapper_power_routed.rpt",
+        "bytes": 12795,
+        "sha256": "026aba706fe3dbecd364866f563290f48fcf9106850cca18751280d4777ea6ef",
+        "total_on_chip_W": "8.035",
+        "dynamic_W": "7.250",
+        "device_static_W": "0.785",
+        "junction_C": "32.8",
+        "confidence": "Medium",
+        "simulation_activity_file": "---",
+        "design_nets_matched": "NA",
+        "components_W": {
+          "Clocks": "0.774",
+          "CLB Logic": "1.264",
+          "LUT as Logic": "1.057",
+          "Register": "0.083",
+          "Signals": "1.331",
+          "Block RAM": "0.337",
+          "DSPs": "0.704",
+          "PS8": "2.736",
+          "Static Power": "0.785",
+          "MMCM": "0.099",
+          "I/O": "0.005"
+        },
+        "hierarchy_W": {
+          "system_i": "7.248",
+          "openofdm_rx_0": "4.348"
+        }
+      },
+      "saif_default_strip": {
+        "report": "<WS>/verification/p0_2b_gatelevel_saif_20261121/power/g3/g3_saif_power_saif_default.rpt",
+        "bytes": 14356,
+        "sha256": "8e2d6a8894b24fd8f8d365a2b000332bdf0ee0fa1c758e2052331fe3241f17e7",
+        "total_on_chip_W": "8.035",
+        "dynamic_W": "7.250",
+        "device_static_W": "0.785",
+        "junction_C": "32.8",
+        "confidence": "Medium",
+        "simulation_activity_file": "<WS>/verification/p0_2b_gatelevel_saif_20261121/saif_activity/dot11_rx_1pkt_routed_paths.saif",
+        "design_nets_matched": "0%   (8/653406)",
+        "components_W": {
+          "Clocks": "0.774",
+          "CLB Logic": "1.264",
+          "LUT as Logic": "1.057",
+          "Register": "0.083",
+          "Signals": "1.331",
+          "Block RAM": "0.337",
+          "DSPs": "0.704",
+          "PS8": "2.736",
+          "Static Power": "0.785",
+          "MMCM": "0.099",
+          "I/O": "0.005"
+        },
+        "hierarchy_W": {
+          "system_i": "7.248",
+          "openofdm_rx_0": "4.348"
+        }
+      },
+      "saif_nostrip": {
+        "report": "<WS>/verification/p0_2b_gatelevel_saif_20261121/power/g3/g3_nostrip_power_saif_nostrip.rpt",
+        "bytes": 14365,
+        "sha256": "a3e4553652d2f2df06b3cbfacd9e5b80b1e59547321aa78b127fc606cfa06f8e",
+        "total_on_chip_W": "10.678",
+        "dynamic_W": "9.870",
+        "device_static_W": "0.809",
+        "junction_C": "35.4",
+        "confidence": "Medium",
+        "simulation_activity_file": "<WS>/verification/p0_2b_gatelevel_saif_20261121/saif_activity/dot11_rx_1pkt_routed_paths.saif",
+        "design_nets_matched": "3%   (18655/653406)",
+        "components_W": {
+          "Clocks": "0.789",
+          "CLB Logic": "2.164",
+          "LUT as Logic": "1.853",
+          "Register": "0.111",
+          "Signals": "2.470",
+          "Block RAM": "0.435",
+          "DSPs": "1.172",
+          "PS8": "2.736",
+          "Static Power": "0.809",
+          "MMCM": "0.099",
+          "I/O": "0.005"
+        },
+        "hierarchy_W": {
+          "system_i": "9.867",
+          "openofdm_rx_0": "6.968"
+        }
+      },
+      "psfree_vectorless_original_impl_rpt": {
+        "report": "<WS>/openwifi-hw-cf2r2/channel_first/jtf3/zcu102_jtag.runs/impl_1/system_wrapper_power_routed.rpt",
+        "bytes": 13641,
+        "sha256": "33890c72e09a7791ff1e1b30d54f7cf032f5d54fa60e7f6e49a1de311770ee2c",
+        "total_on_chip_W": "4.894",
+        "dynamic_W": "4.219",
+        "device_static_W": "0.675",
+        "junction_C": "29.8",
+        "confidence": "Medium",
+        "simulation_activity_file": "---",
+        "design_nets_matched": "NA",
+        "components_W": {
+          "Clocks": "0.779",
+          "CLB Logic": "1.186",
+          "LUT as Logic": "0.975",
+          "Register": "0.077",
+          "Signals": "1.102",
+          "Block RAM": "0.378",
+          "DSPs": "0.672",
+          "Static Power": "0.675",
+          "MMCM": "0.099",
+          "I/O": "0.004"
+        },
+        "hierarchy_W": {
+          "system_i": "4.216",
+          "openofdm_rx_0": "3.936"
+        }
+      }
+    }
+  },
+  "deliverable_c_reduced_gate_level_per": {
+    "status": "PREPARED",
+    "reason": "full-scale gate-level runtime not affordable in the timebox and elaboration did not complete under concurrent memory load; scripts and exact commands are included",
+    "scripts": [
+      "scripts/extract_netlist_g3_quiet.tcl",
+      "scripts/gen_gls_tb.py",
+      "gls_funcsim/launch_xvlog.ps1",
+      "gls_funcsim/launch_xelab.ps1",
+      "gls_funcsim/launch_xsim_idle.ps1"
+    ]
+  },
+  "what_is_proven": [
+    "Vivado 2025.2 xsim can emit SAIF natively via open_saif/log_saif/close_saif (verified smoke + full receiver run, 285,244 objects, no errors)",
+    "one MCS3 SNR13 packet was simulated end-to-end at RTL with SAIF recording; 1 FCS-good packet, 120.095 us sim time, 149.15 s wall, 576.6 MB peak xsim",
+    "the post-route g3 checkpoint can be turned into a sim netlist + SDF and the RX+CE subtree is 523,976 cells / 1.44 GB slow-corner SDF (measured write times in the JSON)",
+    "the g3 vectorless power report reproduces exactly (8.035 W total / 7.250 dynamic / 0.785 static) from the routed checkpoint in this session",
+    "default read_saif hierarchy stripping matches only 8/653,406 nets; the offline hierarchy rewrite makes the paths exact and is required (-no_strip)"
+  ],
+  "what_is_not_proven": [
+    "no completed gate-level (post-route+SDF) simulation run exists, therefore no gate-level PER at any scale",
+    "no full-coverage SAIF power number: the SAIF covers the behavioural RX+CE snapshot hierarchy and is applied to the routed design; the matched-net count from the -no_strip run is the coverage statement",
+    "no PS-free (jtf3) SAIF-annotated comparison was executed (only its original vectorless 4.894 W report is cited)"
+  ],
+  "provenance": {
+    "manifest": "<WS>/verification/p0_2b_gatelevel_saif_20261121/MANIFEST.sha256.json",
+    "factory_reports": {
+      "g3": "<WS>/openwifi-hw-cf2r2/channel_first/g3/zcu102_channel_first.runs/impl_1/system_wrapper_power_routed.rpt",
+      "jtf3": "<WS>/openwifi-hw-cf2r2/channel_first/jtf3/zcu102_jtag.runs/impl_1/system_wrapper_power_routed.rpt"
+    },
+    "note": "every numeral in this file is backed by a report/log copied or referenced here with sha256 in MANIFEST.sha256.json"
+  }
+}

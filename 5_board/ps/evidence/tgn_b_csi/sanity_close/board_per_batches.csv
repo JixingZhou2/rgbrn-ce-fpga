@@ -1,0 +1,6 @@
+point,snr_db,mcs,batch,packets,fcs_ok,underflow,drops,samples,elapsed_ms,status,case_id,records,s2mm_length
+m3_snr11,11.0,3,0,10,10,0,0,21000,1458,PASS,m3_snr11_b000,11,88
+m3_snr11,11.0,3,1,10,9,0,0,21000,629,PASS,m3_snr11_b001,11,88
+m3_snr11,11.0,3,2,10,8,0,0,21000,638,PASS,m3_snr11_b002,11,88
+m7_snr22,22.0,7,0,10,8,0,0,16200,1120,PASS,m7_snr22_b000,11,88
+m7_snr22,22.0,7,1,10,9,0,0,16200,522,PASS,m7_snr22_b001,11,88

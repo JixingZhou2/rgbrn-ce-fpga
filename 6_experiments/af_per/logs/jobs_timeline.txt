@@ -1,0 +1,19 @@
+pid 11220 started 2026-11-25T17:18:31.4777691-05:00
+pilot master pid 39508 started 2026-11-25T17:26:03.1696220-05:00
+pilot master (restart, 6 workers, compile semaphore) pid 11536 started 2026-11-25T17:28:46.6854448-05:00
+2026-11-25T17:33:52.4395702-05:00 pilot master killed (free RAM fell to 0.7 GB due to concurrent Vivado campaign)
+2026-11-25T17:35:58.6110318-05:00 pilot master pid 45776 restarted with memory gate 5.5 GB + watchdog 3.2 GB
+2026-11-25T17:38:09.1385224-05:00 pilot master pid 29984 restarted with 10 workers (Vivado batch ended, 15 GB free)
+2026-11-25T18:02:01.8703039-05:00 speedtest (old stimulus) pid 16184; 5 pilot sims suspended for calibration
+2026-11-25T18:09:56.3837737-05:00 xelab --O3 speedtest pid 29248
+2026-11-25T18:10:04.9802177-05:00 resumed 5 suspended pilot sims
+2026-11-25T18:19:36.9861763-05:00 --O3 elaboration gives no speed-up (killed)
+2026-11-25T18:20:38.7298393-05:00 PILOT ABORTED: all 10 pilot sims killed (about 45 min, 40-50% progress, results only flush at job end; machine ~3.4x slower than Oct-2026 calibration: ~95 s/packet/method)
+2026-11-25T18:21:01.3939732-05:00 MAIN1 master pid 1928 started: F{12,15,18,21} D{11,14,17,20} B{10,12}, MCS3, 15 pkts/SNR, 4 methods
+2026-11-25T18:42:59.5522978-05:00 memguard (suspend+trim instead of kill) pid 23972 for master 1928
+2026-11-25T18:44:40.5872847-05:00 MAIN1 master + memguard killed (memory ~1.7 GB avail, ~47 GB committed on machine: other agents' ablation/seeds/vivado jobs). Restarting with soft-memory policy and reduced scope
+2026-11-25T18:45:02.6816992-05:00 MAIN1 v2 master pid 34492 + soft-memory guard pid 27184: F{12,15 | 18,21} D{14,17} MCS3, 15 pkt/SNR, methods per plan
+2026-11-25T18:45:18.8377662-05:00 MAIN1 (final plan) master pid 44664 + soft-memory guard pid 33080: F{12,15 | 18,21} D{12,15} MCS3, 15 pkt/SNR
+2026-11-25T18:54:22.7422503-05:00 cpp_check_mixed pid 41284
+2026-11-25T19:12:55.8075610-05:00 memguard restarted: simulators back to NORMAL CPU priority (below-normal made them ~2x slower)
+2026-11-25T20:05:40.2620588-05:00 MAIN2 extension (packets 15-24 at F12 [4 methods], F15 [3], D12 [3]) master pid 37172, guard 38828; hard stop 20:45

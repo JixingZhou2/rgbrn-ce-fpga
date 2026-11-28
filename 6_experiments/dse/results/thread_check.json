@@ -1,0 +1,52 @@
+{
+  "run_A": "<WS>/verification/p0_1_v3_synth_20261120",
+  "run_B": "<WS>/results/tgn_generalization_20261123/eval/hw_synth/synth_v3_tgnb",
+  "threads_A": 4,
+  "threads_B": 1,
+  "vivado_A": "Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025",
+  "vivado_B": "Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025",
+  "config_keys_differing": [
+    "synthesis_threads"
+  ],
+  "captured_files_compared": 41,
+  "captured_files_identical": 34,
+  "captured_files_with_different_hash": [
+    "bnn_affine.mem",
+    "bnn_fp_layers.mem",
+    "bnn_rprelu.mem",
+    "bnn_rsign.mem",
+    "bnn_snr.mem",
+    "bnn_weights.mem",
+    "build.tcl"
+  ],
+  "mem_files_numerically_identical_except_first_comment_line": {
+    "bnn_affine.mem": true,
+    "bnn_fp_layers.mem": true,
+    "bnn_rprelu.mem": true,
+    "bnn_rsign.mem": true,
+    "bnn_snr.mem": true,
+    "bnn_weights.mem": true
+  },
+  "flat_utilization_report_identical_ignoring_header_and_separators": true,
+  "flat_utilization_lines_compared": 201,
+  "timing_summary_block_identical": true,
+  "build_result_A": {
+    "setup_slack_ns": 1.417,
+    "hold_slack_ns": -0.047,
+    "RAMB18E2": 1080,
+    "RAMB36E2": 0,
+    "DSP48E2": 1622,
+    "LUT_primitives": 235767,
+    "FF_primitives": 176072
+  },
+  "build_result_B": {
+    "setup_slack_ns": 1.417,
+    "hold_slack_ns": -0.047,
+    "RAMB18E2": 1080,
+    "RAMB36E2": 0,
+    "DSP48E2": 1622,
+    "LUT_primitives": 235767,
+    "FF_primitives": 176072
+  },
+  "note": "B was built from the portable-release copy of build.tcl (TCAS1_2026/github/.../channel_first/scripts/build.tcl), whose differences from the CF2 build.tcl are the output-path policy, the CF_PYTHON policy and an added generate_target synthesis step; the constraint block, synth_design call and report set are unchanged. The only manifest files with a different hash are build.tcl and the six MEMs (first comment line: checkpoint label and export time)."
+}

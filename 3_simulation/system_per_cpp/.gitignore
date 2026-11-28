@@ -1,0 +1,13 @@
+# Run products and downloaded inputs of the C++-in-RTL PER campaigns (never tracked)
+/results/
+/work/
+# Vivado-generated files of cesim_min (see cesim_min/README.md)
+cesim_min/ip/openofdm_rx/ip_repo/*/sim/
+cesim_min/ip/openofdm_rx/ip_repo/div_gen_new/src/*/sim/
+cesim_min/ip/openofdm_rx/ip_repo/*/hdl/
+cesim_min/ip/openofdm_rx/ip_repo/**/*.dcp
+cesim_min/viterbi_v7_0_funcsim.v
+cesim_min/ip_sim_generated.json
+cesim_min/ce_dpi/dpi.a
+cesim_min/ce_dpi/xsc.*
+__pycache__/

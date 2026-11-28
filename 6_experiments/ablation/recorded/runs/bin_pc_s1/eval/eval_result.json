@@ -1,0 +1,97 @@
+{
+  "checkpoint": "<WS>/verification/tcas1_new_ablation_20261125/runs/bin_pc_s1/train/best.pt",
+  "checkpoint_sha256": "463517557f4e2c041a5044697e9554f592e465838ce5e6134dbc21dff1e49fbc",
+  "model_config": {
+    "model": "binary",
+    "gate": "pc",
+    "channels": 64,
+    "blocks": 7,
+    "dilation": "mixed",
+    "uniform_dilation": 1,
+    "padding": "circular",
+    "fixed_gate": 0.5,
+    "mlp_width": 128,
+    "mlp_depth": 2
+  },
+  "checkpoint_epoch": 74,
+  "test_macro_nmse_db": -22.893378286444023,
+  "val_macro_nmse_db": -22.814511242430086,
+  "test_macro_ls_db": -11.906135095170868,
+  "test_macro_v2_db": -20.302067734487828,
+  "test_high_snr_ge25_db": -35.83315909985114,
+  "test_equalization_proxy_macro": -21.955263851394985,
+  "per_snr_test": {
+    "0": -15.461663643251528,
+    "5": -19.876498174731847,
+    "10": -24.05568006035548,
+    "15": -27.772243367569203,
+    "20": -30.64949880016203,
+    "25": -32.9594397495513,
+    "30": -35.47871883046063,
+    "35": -38.06935728793063,
+    "40": -40.043043375541856
+  },
+  "per_snr_test_ci": {
+    "0": [
+      -15.585937811629792,
+      -15.348533148859492
+    ],
+    "5": [
+      -19.988532869018172,
+      -19.757808116888842
+    ],
+    "10": [
+      -24.155792347631827,
+      -23.950419769615742
+    ],
+    "15": [
+      -27.87555996139684,
+      -27.648138895263614
+    ],
+    "20": [
+      -30.76644084492171,
+      -30.516780329066243
+    ],
+    "25": [
+      -33.07315641478015,
+      -32.81842812898044
+    ],
+    "30": [
+      -35.56498242700762,
+      -35.39246748050966
+    ],
+    "35": [
+      -38.21632325134076,
+      -37.91565633881545
+    ],
+    "40": [
+      -40.35851875528527,
+      -39.70040976446849
+    ]
+  },
+  "datasets": {
+    "train": {
+      "path": "<WS>/results/receiver_tgnb_v3_20261008/data/train/dataset.npz",
+      "sha256": "e5f87c1e143fdae25dcc45b976aecd875643b0864ef65af227dd0fe31ccfff17",
+      "samples": 54000
+    },
+    "val": {
+      "path": "<WS>/results/receiver_tgnb_v3_20261008/data/val/dataset.npz",
+      "sha256": "a71ce914841036c4d5a7df6974fb43e99604b135407cb8f3cb7bc6cfde6f5657",
+      "samples": 6912
+    },
+    "test": {
+      "path": "<WS>/results/receiver_tgnb_v3_20261008/data/test/dataset.npz",
+      "sha256": "ff2680797d7157ee9603b30d48908e32428888e4a0a92c7ef4feae800e173e5d",
+      "samples": 13824
+    }
+  },
+  "protocol_check": "checked",
+  "bootstrap": 1000,
+  "seed": 20261009,
+  "evaluator_source_sha256": "54212922ada4151511ce4da55d370d32cb82eb2cb2d9dff7759e48be25a9d300",
+  "metric": "equal-SNR mean of per-SNR linear mean NMSE, then 10log10 (frozen evaluator, test split, 13,824 pairs)",
+  "eval_seconds": 44.88880968093872,
+  "torch": "2.14.0+cu130",
+  "device": "cuda"
+}

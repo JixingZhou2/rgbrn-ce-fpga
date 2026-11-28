@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "scope": "TGn-B receiver-domain test split (13,824 samples: 9 SNR levels from 0 to 40 dB in 5 dB steps x 1,536), NMSE over the 52 active tones",
+  "metric": "equal-SNR linear mean of the per-sample NMSE, then dB (macro_weighting: equal_SNR_linear_means_then_dB)",
+  "tolerance_db": 0.0005,
+  "macro_nmse_db": {
+    "ls": -11.906135095170868,
+    "openwifi_lltf": -16.336391920187346,
+    "tgnb_adapted": -22.56585615986338
+  },
+  "labels": {
+    "ls": "dual-L-LTF least squares",
+    "openwifi_lltf": "openwifi L-LTF smoothing (pair mean, 3-tone equal smoothing per band)",
+    "tgnb_adapted": "RG-BRN V3 (TGn-B-adapted)"
+  },
+  "paper_rounding_db": {"ls": -11.91, "openwifi_lltf": -16.34, "tgnb_adapted": -22.57},
+  "values_read_from": {
+    "ls": "results/openwifi_tgnb_nmse_20261009/macro_summary.csv (method ls); same value in results/receiver_tgnb_v3_20261008/evaluation/macro_summary.csv (split test, metric nmse)",
+    "openwifi_lltf": "results/openwifi_tgnb_nmse_20261009/macro_summary.csv (method openwifi_lltf)",
+    "tgnb_adapted": "results/openwifi_tgnb_nmse_20261009/macro_summary.csv (method tgnb_adapted); same value in results/receiver_tgnb_v3_20261008/evaluation/macro_summary.csv"
+  },
+  "note": "The three values were copied from the finished evaluation outputs of the research workspace (read-only); nothing was re-run to obtain them."
+}

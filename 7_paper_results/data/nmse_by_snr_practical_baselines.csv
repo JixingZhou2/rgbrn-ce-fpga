@@ -1,0 +1,91 @@
+method,label,snr_db,count,nmse_db,ci_low_db,ci_high_db
+ls,LS (dual-L-LTF average),0.0,1536,-4.012586815008671,-4.043306705732602,-3.983898152252249
+ls,LS (dual-L-LTF average),5.0,1536,-9.009668005604754,-9.042396476042573,-8.978466081161072
+ls,LS (dual-L-LTF average),10.0,1536,-14.048800004506873,-14.07823011190503,-14.017304489016944
+ls,LS (dual-L-LTF average),15.0,1536,-19.036929255216393,-19.066749835471683,-19.00791195697382
+ls,LS (dual-L-LTF average),20.0,1536,-24.056708736608584,-24.08632552495429,-24.025731250071136
+ls,LS (dual-L-LTF average),25.0,1536,-28.95210464803884,-28.986143435258597,-28.91619971974124
+ls,LS (dual-L-LTF average),30.0,1536,-33.70849092308243,-33.745630828661945,-33.669970204805004
+ls,LS (dual-L-LTF average),35.0,1536,-38.08046584847614,-38.15279670894358,-37.99188759156799
+ls,LS (dual-L-LTF average),40.0,1536,-41.63108498125232,-41.74841619337978,-41.518929424973656
+ws_smooth,Smoothing (span chosen on val),0.0,1536,-11.724540904001765,-11.788793779085992,-11.659464127778689
+ws_smooth,Smoothing (span chosen on val),5.0,1536,-16.692773758134997,-16.75663245529487,-16.63148136340225
+ws_smooth,Smoothing (span chosen on val),10.0,1536,-21.362435840909612,-21.423046709584526,-21.29908627921455
+ws_smooth,Smoothing (span chosen on val),15.0,1536,-25.517691362464593,-25.618115391499686,-25.433807753489933
+ws_smooth,Smoothing (span chosen on val),20.0,1536,-28.54459724693811,-28.703568442930944,-28.38129046671841
+ws_smooth,Smoothing (span chosen on val),25.0,1536,-30.011075497593175,-30.20280167202449,-29.819675826921003
+ws_smooth,Smoothing (span chosen on val),30.0,1536,-30.47354601512798,-30.660493540110096,-30.285252428258467
+ws_smooth,Smoothing (span chosen on val),35.0,1536,-30.888333047346,-31.082481727885646,-30.68153508922316
+ws_smooth,Smoothing (span chosen on val),40.0,1536,-30.60997476043081,-30.881705877796666,-30.312032387396957
+ws_dft_taps0,"Partial DFT, taps 0..L-1 (workspace baseline)",0.0,1536,-8.299794166796202,-8.389848152647183,-8.211411221248364
+ws_dft_taps0,"Partial DFT, taps 0..L-1 (workspace baseline)",5.0,1536,-12.284339830137137,-12.457486749259282,-12.11779364551208
+ws_dft_taps0,"Partial DFT, taps 0..L-1 (workspace baseline)",10.0,1536,-15.021500859564622,-15.340450707551907,-14.710329218303967
+ws_dft_taps0,"Partial DFT, taps 0..L-1 (workspace baseline)",15.0,1536,-16.519817572932528,-16.982176807934216,-16.074148194487414
+ws_dft_taps0,"Partial DFT, taps 0..L-1 (workspace baseline)",20.0,1536,-17.661823201882843,-18.226765944565628,-17.162324020313076
+ws_dft_taps0,"Partial DFT, taps 0..L-1 (workspace baseline)",25.0,1536,-17.250571109684547,-17.816763552906057,-16.725921408664018
+ws_dft_taps0,"Partial DFT, taps 0..L-1 (workspace baseline)",30.0,1536,-16.9499765231848,-17.528685615670717,-16.450757691617138
+ws_dft_taps0,"Partial DFT, taps 0..L-1 (workspace baseline)",35.0,1536,-17.414587770658148,-17.930963507529317,-16.879347810407005
+ws_dft_taps0,"Partial DFT, taps 0..L-1 (workspace baseline)",40.0,1536,-17.195653220181047,-17.75281010123857,-16.67868099820211
+dft_window,"DFT denoising, fixed tap window (val-selected)",0.0,1536,-12.86368115019,-12.966011306082429,-12.741723956847927
+dft_window,"DFT denoising, fixed tap window (val-selected)",5.0,1536,-17.499384391513356,-17.5863249763029,-17.403848339445787
+dft_window,"DFT denoising, fixed tap window (val-selected)",10.0,1536,-21.261406602791308,-21.39073263109226,-21.11124737952401
+dft_window,"DFT denoising, fixed tap window (val-selected)",15.0,1536,-23.7906385077915,-23.976235505881174,-23.58548871223975
+dft_window,"DFT denoising, fixed tap window (val-selected)",20.0,1536,-25.070857125054214,-25.302570691023583,-24.835903708276156
+dft_window,"DFT denoising, fixed tap window (val-selected)",25.0,1536,-25.36733812866423,-25.61940428715595,-25.125189250824697
+dft_window,"DFT denoising, fixed tap window (val-selected)",30.0,1536,-25.40220477592738,-25.654553669933414,-25.16011940860041
+dft_window,"DFT denoising, fixed tap window (val-selected)",35.0,1536,-25.520873770793713,-25.749351036197574,-25.29862991186877
+dft_window,"DFT denoising, fixed tap window (val-selected)",40.0,1536,-25.171458809789144,-25.488040683949652,-24.814345210189373
+lowrank_pca,"Low-rank (PCA) denoising, rank from val",0.0,1536,-14.414719694492135,-14.569387063228435,-14.215538947037958
+lowrank_pca,"Low-rank (PCA) denoising, rank from val",5.0,1536,-19.27934085545526,-19.444929053836013,-19.047974092044036
+lowrank_pca,"Low-rank (PCA) denoising, rank from val",10.0,1536,-23.54344169005511,-23.67463835686557,-23.39477406952094
+lowrank_pca,"Low-rank (PCA) denoising, rank from val",15.0,1536,-26.314483219574335,-26.884337436699965,-25.64778736908902
+lowrank_pca,"Low-rank (PCA) denoising, rank from val",20.0,1536,-27.513811220447547,-28.853584480699574,-26.184297365310783
+lowrank_pca,"Low-rank (PCA) denoising, rank from val",25.0,1536,-27.975637145984287,-29.30613538421959,-26.640601085738357
+lowrank_pca,"Low-rank (PCA) denoising, rank from val",30.0,1536,-29.121966294089155,-29.526064191122057,-28.746640484053284
+lowrank_pca,"Low-rank (PCA) denoising, rank from val",35.0,1536,-29.52530836489141,-29.92356929210394,-29.11618822186828
+lowrank_pca,"Low-rank (PCA) denoising, rank from val",40.0,1536,-27.471765782326184,-28.975131646749457,-25.945065053146024
+linear_wiener,"Learned linear map h1,h2 -> href (workspace linear LMMSE)",0.0,1536,-14.830558461879068,-14.980245411426475,-14.615586371526442
+linear_wiener,"Learned linear map h1,h2 -> href (workspace linear LMMSE)",5.0,1536,-19.67240840516019,-19.83636148869068,-19.462974523447013
+linear_wiener,"Learned linear map h1,h2 -> href (workspace linear LMMSE)",10.0,1536,-23.912502307968353,-24.036079147653947,-23.77005852510416
+linear_wiener,"Learned linear map h1,h2 -> href (workspace linear LMMSE)",15.0,1536,-26.82840656401431,-27.322899701480775,-26.21940140003201
+linear_wiener,"Learned linear map h1,h2 -> href (workspace linear LMMSE)",20.0,1536,-28.150299026160447,-29.350099294575703,-26.980429187017027
+linear_wiener,"Learned linear map h1,h2 -> href (workspace linear LMMSE)",25.0,1536,-28.775345311381407,-29.935044791538257,-27.627816194826863
+linear_wiener,"Learned linear map h1,h2 -> href (workspace linear LMMSE)",30.0,1536,-29.75927814803581,-30.116991932161767,-29.421571658500586
+linear_wiener,"Learned linear map h1,h2 -> href (workspace linear LMMSE)",35.0,1536,-30.177267564354835,-30.518461109188447,-29.827242912958397
+linear_wiener,"Learned linear map h1,h2 -> href (workspace linear LMMSE)",40.0,1536,-28.318988682675624,-29.662648377986372,-26.911144777748298
+lmmse_est_cov_est_noise,"LMMSE, train covariance + noise estimated from L-LTF pair",0.0,1536,-15.087084349451224,-15.262543273909664,-14.862883072337034
+lmmse_est_cov_est_noise,"LMMSE, train covariance + noise estimated from L-LTF pair",5.0,1536,-19.773615917120097,-19.881810799160913,-19.658056653885833
+lmmse_est_cov_est_noise,"LMMSE, train covariance + noise estimated from L-LTF pair",10.0,1536,-24.1806960037404,-24.27455986505187,-24.07354339657799
+lmmse_est_cov_est_noise,"LMMSE, train covariance + noise estimated from L-LTF pair",15.0,1536,-28.53200287744196,-28.686066903546916,-28.3530119559369
+lmmse_est_cov_est_noise,"LMMSE, train covariance + noise estimated from L-LTF pair",20.0,1536,-32.45881533974526,-32.80456695097034,-32.057237909991116
+lmmse_est_cov_est_noise,"LMMSE, train covariance + noise estimated from L-LTF pair",25.0,1536,-36.525556216945155,-36.7177812824479,-36.27927132836313
+lmmse_est_cov_est_noise,"LMMSE, train covariance + noise estimated from L-LTF pair",30.0,1536,-39.93607496290511,-40.05112775636951,-39.82903267941526
+lmmse_est_cov_est_noise,"LMMSE, train covariance + noise estimated from L-LTF pair",35.0,1536,-42.747137400001236,-42.936367503877065,-42.53372854667224
+lmmse_est_cov_est_noise,"LMMSE, train covariance + noise estimated from L-LTF pair",40.0,1536,-44.50978042740539,-44.74507632784119,-44.27394789684847
+lmmse_est_cov_est_noise_lowrank,"LMMSE as above, only r dominant eigen-directions (r from val)",0.0,1536,-15.087084704861253,-15.262543703580894,-14.862883432863082
+lmmse_est_cov_est_noise_lowrank,"LMMSE as above, only r dominant eigen-directions (r from val)",5.0,1536,-19.773615295439054,-19.881809119934733,-19.65805065458673
+lmmse_est_cov_est_noise_lowrank,"LMMSE as above, only r dominant eigen-directions (r from val)",10.0,1536,-24.18071038623285,-24.274576265169785,-24.073550599417675
+lmmse_est_cov_est_noise_lowrank,"LMMSE as above, only r dominant eigen-directions (r from val)",15.0,1536,-28.53271638784595,-28.686309250091426,-28.353174910711047
+lmmse_est_cov_est_noise_lowrank,"LMMSE as above, only r dominant eigen-directions (r from val)",20.0,1536,-32.45935402054591,-32.80495868405136,-32.057687847668916
+lmmse_est_cov_est_noise_lowrank,"LMMSE as above, only r dominant eigen-directions (r from val)",25.0,1536,-36.52960012911025,-36.72206100118429,-36.28371930108274
+lmmse_est_cov_est_noise_lowrank,"LMMSE as above, only r dominant eigen-directions (r from val)",30.0,1536,-39.96237512821973,-40.076944144264075,-39.85690361472476
+lmmse_est_cov_est_noise_lowrank,"LMMSE as above, only r dominant eigen-directions (r from val)",35.0,1536,-42.82249899830604,-43.016065137110495,-42.60747654777143
+lmmse_est_cov_est_noise_lowrank,"LMMSE as above, only r dominant eigen-directions (r from val)",40.0,1536,-44.565485050488775,-44.82042587052799,-44.29614672247296
+gate_dft_phasepc,DFT blended with LS by estimated-SNR gate,0.0,1536,-8.349414548318006,-8.433614600537695,-8.268488948243395
+gate_dft_phasepc,DFT blended with LS by estimated-SNR gate,5.0,1536,-12.552668645318928,-12.692313801071819,-12.422581560947071
+gate_dft_phasepc,DFT blended with LS by estimated-SNR gate,10.0,1536,-16.19812176038246,-16.39255380109278,-16.00004311512155
+gate_dft_phasepc,DFT blended with LS by estimated-SNR gate,15.0,1536,-19.89011464282296,-20.097173839736183,-19.67805970501805
+gate_dft_phasepc,DFT blended with LS by estimated-SNR gate,20.0,1536,-24.318885714887823,-24.463036456476264,-24.170464125436478
+gate_dft_phasepc,DFT blended with LS by estimated-SNR gate,25.0,1536,-28.862309621475028,-28.95100293602414,-28.768397505703888
+gate_dft_phasepc,DFT blended with LS by estimated-SNR gate,30.0,1536,-33.57211011947834,-33.63911595690883,-33.50461765259302
+gate_dft_phasepc,DFT blended with LS by estimated-SNR gate,35.0,1536,-37.999429271600384,-38.08911917074233,-37.89760552695013
+gate_dft_phasepc,DFT blended with LS by estimated-SNR gate,40.0,1536,-41.55879107948955,-41.67720025787742,-41.44070884232586
+rgbrn_v3,"RG-BRN (V3, deployed checkpoint)",0.0,1536,-15.268584896055446,-15.401010717339476,-15.13875929623357
+rgbrn_v3,"RG-BRN (V3, deployed checkpoint)",5.0,1536,-19.536627490816404,-19.63952395781685,-19.42655616671122
+rgbrn_v3,"RG-BRN (V3, deployed checkpoint)",10.0,1536,-23.454791612297278,-23.5499879790955,-23.36557688939213
+rgbrn_v3,"RG-BRN (V3, deployed checkpoint)",15.0,1536,-26.716601527922805,-26.80887836625759,-26.623993979150736
+rgbrn_v3,"RG-BRN (V3, deployed checkpoint)",20.0,1536,-29.34179450334087,-29.41269732544644,-29.268015017777067
+rgbrn_v3,"RG-BRN (V3, deployed checkpoint)",25.0,1536,-32.04871393309711,-32.115056513907476,-31.981349004979098
+rgbrn_v3,"RG-BRN (V3, deployed checkpoint)",30.0,1536,-34.936665367249596,-35.01135696740873,-34.86179489828669
+rgbrn_v3,"RG-BRN (V3, deployed checkpoint)",35.0,1536,-38.041773459862036,-38.153839653579446,-37.92330315999561
+rgbrn_v3,"RG-BRN (V3, deployed checkpoint)",40.0,1536,-40.557128018540695,-40.75058140755522,-40.319260144582366

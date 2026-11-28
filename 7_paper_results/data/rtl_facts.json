@@ -1,0 +1,101 @@
+{
+  "schema": "rgbrn.rtl_facts/1",
+  "note": "Cycle, resource and operation counts of the RG-BRN engine that the manuscript states in words, each with the statement it backs. make_tables.py compares the values with the tables it generates (machine checks of Tables III-V); tools/check_numbers.py reads them through paper_numbers.json. A value with tracked_backing is also recomputed from the named tracked file; a value without one is a transcription of a research-workspace record (evidence says which) that this repository cannot recompute.",
+  "device_xczu9eg": {
+    "clb_luts": 274080,
+    "clb_registers": 548160,
+    "dsp48e2": 2520,
+    "block_ram_tiles": 912,
+    "manuscript": "Table III rows 'of device' (percent of the XCZU9EG)",
+    "tracked_backing": "g3/g3_utilization_flat.rpt.txt (the Available column)"
+  },
+  "table_iii_scope_rows": {
+    "accelerator": {
+      "lut": 179189,
+      "ff": 172363,
+      "dsp": 1622,
+      "ramb18": 1080,
+      "ramb36": 0
+    },
+    "adapter": {
+      "lut": 182469,
+      "ff": 178794,
+      "dsp": 1622,
+      "ramb18": 1081,
+      "ramb36": 3
+    },
+    "receiver_estimator": {
+      "lut": 202416,
+      "ff": 202901,
+      "dsp": 1731,
+      "ramb18": 1086,
+      "ramb36": 10
+    },
+    "full_design": {
+      "lut": 208403,
+      "ff": 210068,
+      "dsp": 1731,
+      "ramb18": 1087,
+      "ramb36": 12
+    },
+    "manuscript": "Table III scope rows and full-design totals from g3",
+    "tracked_backing": "g3/g3_scopes.json; g3/g3_utilization_hier_d10.rpt.txt"
+  },
+  "engine_cycles": {
+    "frontend": 410,
+    "block": 129,
+    "handover": 2,
+    "handovers": 8,
+    "backend": 87,
+    "output": 1,
+    "phase1_saturated": 412,
+    "phase0_saturated": 261,
+    "manuscript": "Sec. IV and Fig. 5: an isolated frame takes 1,417 cycles: frontend 410, seven blocks of 129, eight hand-overs of 2, backend 87, one output cycle; Fig. 5 caption: phase 1: 412, phase 0: 261",
+    "tracked_backing": "7_paper_results/data/fig04_iso_pipeline_overlap.csv and fig04_sat_pipeline_overlap.csv (the cycle counts are asserted against the traces by plots/plot_fig04_schedule.py)"
+  },
+  "receiver_slot": {
+    "readiness_bound_rx_cycles": 1708,
+    "write_back_done_rx_cycles": 1775,
+    "ready_rx_cycles_logged": 849,
+    "handshake_overhead_rx_cycles": 141,
+    "rx_cycle_ns": 10,
+    "ce_cycle_ns": 5,
+    "manuscript": "Sec. I, Sec. IV, Sec. V-E, Fig. 1: ready at cycle 849 (8.49 us), readiness bound at 1,708 (17.08 us), write-back done at 1,775 (17.75 us); 1,417 core cycles (708.5 receive cycles) plus about 141 cycles",
+    "evidence": "The handshake overhead of about 141 receive cycles is an empirical constant of the receiver RTL record (1,417 / 2 + 141 = 849.5 against 849 logged).",
+    "tracked_backing": "hardware/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_cf_adapter.sv: age==1708 && !result_ready raises protocol_error (line 175), check_cycle-check_start must equal 1775 (line 232); 7_paper_results/data/board_claims.csv row P07 (ready_cycle=849, done_cycle=1775)"
+  },
+  "engine_structure": {
+    "engines": 2,
+    "pes_per_engine": 64,
+    "spatial_lanes": 2,
+    "binary_conv_layers": 14,
+    "residual_blocks": 7,
+    "channels": 64,
+    "bins": 64,
+    "taps": 3,
+    "weight_word_bits": 192,
+    "boundary_maps": 8,
+    "binary_maps": 7,
+    "boundary_map_bits_per_channel": 24,
+    "bram_bits_per_ramb18": 18432,
+    "manuscript": "Sec. IV: eight 24-bit boundary maps (64 channels x 64 bins) and seven 1-bit maps; the 64-way column read, not capacity, sets the 1,080 RAMB18; 24,576 binary products per cycle; Sec. III: 11,010,048 binary products",
+    "tracked_backing": "hardware/openwifi-hw-cf2r2/channel_first/rtl/ce_cf_accelerator.sv (SPATIAL_LANES = 2, ENGINE_PE = {64,64}); 7_paper_results/data/complexity.json (11,010,048 binary products per estimate)"
+  },
+  "cdc_adapter": {
+    "input_fifo_width_bits": 97,
+    "output_fifo_width_bits": 129,
+    "fifo_depth": 128,
+    "l_ltf_beats": 64,
+    "job_tag_bits": 32,
+    "manuscript": "Sec. IV: the 64 L-LTF beats pass a 97-bit asynchronous FIFO; the refined estimate returns through a 128 x 129-bit FIFO that also carries SNR proxy, gate, noise estimate and a 32-bit job tag",
+    "tracked_backing": "hardware/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_cf_adapter.sv lines 88-89 (WRITE_DATA_WIDTH(97)), 124-125 (FIFO_WRITE_DEPTH(128), WRITE_DATA_WIDTH(129))"
+  },
+  "platform": {
+    "iq_rate_msps": 20,
+    "axi_buffer_kib": 256,
+    "rx_clock_mhz_nominal": 100,
+    "ce_clock_mhz_nominal": 200,
+    "manuscript": "Sec. V: IQ samples replay at 20 Msps from a 256-KiB AXI buffer; 100 MHz receiver and 200 MHz estimator clocks",
+    "tracked_backing": "g3/g3_scopes.json (clock summary 100.01 / 200.02 MHz)"
+  }
+}

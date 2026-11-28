@@ -1,0 +1,141 @@
+{
+ "schema": "tcas1_supp.mixed_build/1",
+ "task": "E2: proof that the rebuilt PS-free bitstream carries the mixed A-F MEM images (RTL/BD unchanged)",
+ "project": "<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params",
+ "outdir": "<WS>/openwifi-hw-cf2r2/results/jtag_mixed_200",
+ "mems": {
+  "bnn_affine.mem": {
+   "built": "<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_affine.mem",
+   "built_sha256": "5029fbcff8f12dac7f4aa190ef4b143418754ef63d65e5431d8303ce35789b10",
+   "built_bytes": 48190,
+   "mixed_export": "<WS>/results/tgn_generalization_20261123/eval/hw_synth/exports/mixed_af/params/bnn_affine.mem",
+   "mixed_sha256": "5029fbcff8f12dac7f4aa190ef4b143418754ef63d65e5431d8303ce35789b10",
+   "mixed_bytes": 48190,
+   "v3_export": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_affine.mem",
+   "v3_sha256": "627ab98644b41e70d40b1b21f878a2c6599f0038d372a611b9456ea5e980b0c5",
+   "v3_bytes": 48190,
+   "byte_equal_mixed": true,
+   "byte_equal_v3": false
+  },
+  "bnn_fp_layers.mem": {
+   "built": "<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_fp_layers.mem",
+   "built_sha256": "abad9b82236c514f27ebcf55dc9f292eaca30523e25654dc0595f7284dbda304",
+   "built_bytes": 16159,
+   "mixed_export": "<WS>/results/tgn_generalization_20261123/eval/hw_synth/exports/mixed_af/params/bnn_fp_layers.mem",
+   "mixed_sha256": "abad9b82236c514f27ebcf55dc9f292eaca30523e25654dc0595f7284dbda304",
+   "mixed_bytes": 16159,
+   "v3_export": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_fp_layers.mem",
+   "v3_sha256": "20615523e43656bbd78e14cce5d48c5269ba1861b8c7f75f385d7c4b6d0041d0",
+   "v3_bytes": 16159,
+   "byte_equal_mixed": true,
+   "byte_equal_v3": false
+  },
+  "bnn_rprelu.mem": {
+   "built": "<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_rprelu.mem",
+   "built_sha256": "6f81d47cd8512b55a82333b9e769fb38a316a80aa816da2e91fc54459b34ce83",
+   "built_bytes": 60980,
+   "mixed_export": "<WS>/results/tgn_generalization_20261123/eval/hw_synth/exports/mixed_af/params/bnn_rprelu.mem",
+   "mixed_sha256": "6f81d47cd8512b55a82333b9e769fb38a316a80aa816da2e91fc54459b34ce83",
+   "mixed_bytes": 60980,
+   "v3_export": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_rprelu.mem",
+   "v3_sha256": "c5166117f01fcb4c8d83e7df8c5c149dfabf49613f7b7e0abd211fb68013af21",
+   "v3_bytes": 60980,
+   "byte_equal_mixed": true,
+   "byte_equal_v3": false
+  },
+  "bnn_rsign.mem": {
+   "built": "<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_rsign.mem",
+   "built_sha256": "5a73afce94038a0a1dc1f164f4c8110f3241ad2a14c4398b6018b2036b0e8316",
+   "built_bytes": 24986,
+   "mixed_export": "<WS>/results/tgn_generalization_20261123/eval/hw_synth/exports/mixed_af/params/bnn_rsign.mem",
+   "mixed_sha256": "5a73afce94038a0a1dc1f164f4c8110f3241ad2a14c4398b6018b2036b0e8316",
+   "mixed_bytes": 24986,
+   "v3_export": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_rsign.mem",
+   "v3_sha256": "de4b2fd14d7e297f2e5063dd8eb47c56939c09c7af06750510c6eb937e58f229",
+   "v3_bytes": 24986,
+   "byte_equal_mixed": true,
+   "byte_equal_v3": false
+  },
+  "bnn_snr.mem": {
+   "built": "<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_snr.mem",
+   "built_sha256": "342a50cfbea254c3b43e78d682fd9d06e55387e842c510aad4dc4fc4ff986336",
+   "built_bytes": 5759,
+   "mixed_export": "<WS>/results/tgn_generalization_20261123/eval/hw_synth/exports/mixed_af/params/bnn_snr.mem",
+   "mixed_sha256": "342a50cfbea254c3b43e78d682fd9d06e55387e842c510aad4dc4fc4ff986336",
+   "mixed_bytes": 5759,
+   "v3_export": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_snr.mem",
+   "v3_sha256": "dc93e46b4809c32f96a8231d3b8b8d850846f2f211f062d08d2424dc0f198e9f",
+   "v3_bytes": 5761,
+   "byte_equal_mixed": true,
+   "byte_equal_v3": false
+  },
+  "bnn_weights.mem": {
+   "built": "<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_weights.mem",
+   "built_sha256": "65f06dc330e795e07aa25444fbb68a2642a2b7fb37571f92af4dc823a71422ce",
+   "built_bytes": 47477,
+   "mixed_export": "<WS>/results/tgn_generalization_20261123/eval/hw_synth/exports/mixed_af/params/bnn_weights.mem",
+   "mixed_sha256": "65f06dc330e795e07aa25444fbb68a2642a2b7fb37571f92af4dc823a71422ce",
+   "mixed_bytes": 47477,
+   "v3_export": "<WS>/verification/v3_rtl_cf2r2_20261118/simulation/model/params/bnn_weights.mem",
+   "v3_sha256": "7d33cfdf768f80b541020d4eccb3bb4d5460a887b10d22e0e438ecde033c94ff",
+   "v3_bytes": 47477,
+   "byte_equal_mixed": true,
+   "byte_equal_v3": false
+  }
+ },
+ "all_mems_byte_equal_mixed": true,
+ "mems_differing_from_v3": [
+  "bnn_affine.mem",
+  "bnn_fp_layers.mem",
+  "bnn_rprelu.mem",
+  "bnn_rsign.mem",
+  "bnn_snr.mem",
+  "bnn_weights.mem"
+ ],
+ "bitstream": {
+  "path": "<WS>/openwifi-hw-cf2r2/results/jtag_mixed_200/zcu102_jtag_full.bit",
+  "bytes": 26510915,
+  "sha256": "7bd2762d0aa2fc540fb31db0fd65acdbbfae4084a8d859043eaf5d41ab845e44"
+ },
+ "ltx": {
+  "path": "<WS>/openwifi-hw-cf2r2/results/jtag_mixed_200/zcu102_jtag_full.ltx",
+  "bytes": 1053,
+  "sha256": "94e904718aaf44b4b1b26af2e4844bb0f5d2d3acc40e6a9d3a8a89b8619837df"
+ },
+ "reports": {
+  "utilization": "<WS>/openwifi-hw-cf2r2/results/jtag_mixed_200/utilization_impl.rpt",
+  "timing": "<WS>/openwifi-hw-cf2r2/results/jtag_mixed_200/timing_summary_impl.rpt",
+  "power": "<WS>/openwifi-hw-cf2r2/results/jtag_mixed_200/power_impl.rpt"
+ },
+ "parsed": {
+  "clb_luts": "218012",
+  "clb_registers": "219186",
+  "dsp48e2": "1748",
+  "ramb18": "1087",
+  "ramb36": "146",
+  "wns_ns": "-0.172",
+  "whs_ns": "0.010",
+  "all_constraints_met": false,
+  "timing_constraints_met": false,
+  "power_total_w": "4.880",
+  "power_dynamic_w": "4.205",
+  "power_static_w": "0.675"
+ },
+ "readmem_lines": [
+  "2026-11-24 13:17:17   weight bnn_rprelu.mem 60980 B",
+  "2026-11-24 13:17:17   weight bnn_rsign.mem 24986 B",
+  "2026-11-24 13:17:17   weight bnn_snr.mem 5759 B",
+  "2026-11-24 13:17:17   weight bnn_weights.mem 47477 B",
+  "2026-11-24 14:06:38 readmem in system_openofdm_rx_0_0_synth_1: 12 messages, 0 failures",
+  "2026-11-24 14:06:38     INFO: [Synth 8-3876] $readmem data file '<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_weights.mem' is read successfully [<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_block_shared.sv:83]",
+  "2026-11-24 14:06:38     INFO: [Synth 8-3876] $readmem data file '<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_rsign.mem' is read successfully [<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_block_shared.sv:84]",
+  "2026-11-24 14:06:38     INFO: [Synth 8-3876] $readmem data file '<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_rprelu.mem' is read successfully [<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_block_shared.sv:85]",
+  "2026-11-24 14:06:38     INFO: [Synth 8-3876] $readmem data file '<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_affine.mem' is read successfully [<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_block_shared.sv:86]",
+  "2026-11-24 14:06:38     INFO: [Synth 8-3876] $readmem data file '<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_weights.mem' is read successfully [<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_block_shared.sv:83]",
+  "2026-11-24 14:06:38     INFO: [Synth 8-3876] $readmem data file '<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_rsign.mem' is read successfully [<WS>/openwifi-hw-cf2r2/channel_first/rtl/cf_block_shared.sv:84]",
+  "2026-11-24 14:06:38 readmem messages total: 12"
+ ],
+ "weight_images_txt": "<WS>/openwifi-hw-cf2r2/results/jtag_mixed_200/weight_images.txt",
+ "weight_images_txt_note": "the first launch of the build-script copy wrote the V3 dir on the 'source' line because that patch landed after the sources step; the MEM sizes/hashes above are the authoritative proof that the mixed export was used (script fixed for future runs)",
+ "status": "PASS"
+}

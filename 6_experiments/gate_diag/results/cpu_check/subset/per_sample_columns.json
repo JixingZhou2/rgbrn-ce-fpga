@@ -1,0 +1,17 @@
+{
+ "nmse_deployed": "RG-BRN V3, deployed gate",
+ "nmse_ls": "LS (pair average)",
+ "nmse_v00": "actual blind PC-proxy gate (deployed)",
+ "nmse_v01": "true packet SNR in the gate (same mu,width)",
+ "nmse_v02": "L2 proxy instead of PC proxy",
+ "nmse_v03": "g fixed to the per-SNR-level mean of the deployed gate",
+ "nmse_v04": "g shuffled across samples within the SNR level",
+ "nmse_v05": "proxy shifted by -6 dB",
+ "nmse_v06": "proxy shifted by -3 dB",
+ "nmse_v07": "proxy shifted by +3 dB",
+ "nmse_v08": "proxy shifted by +6 dB",
+ "nmse_v09": "g = 0 (full correction)",
+ "nmse_v10": "g = 0.5",
+ "nmse_v11": "g = 1 (pure LS)",
+ "nmse_phi<deg>_<key>": "common-phase test; key = ls | v3 | l2gate | aligned (see phase_stress.csv methods)"
+}

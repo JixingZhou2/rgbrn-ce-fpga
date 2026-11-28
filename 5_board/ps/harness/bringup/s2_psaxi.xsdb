@@ -1,0 +1,67 @@
+# s2_psaxi.xsdb -- stage 2: PS-to-PL path test with the psaxi design (PS + AXI BRAM at 0xA0010000).
+#
+#   xsdb.bat s2_psaxi.xsdb [-live] [-check-only] [-prior psfree|none|psaxi] [-set-pl0]
+#                          [-atb on|off] [-atb-prescale N] [-iso-restore on|off]
+#   (or run_stage.ps1 -Stage s2 [-Live]).   Without -live this is a DRY RUN. Needs s1 on this power-up.
+#
+# psaxi (verification/board_20261120/psaxi, system.bd): M_AXI_HPM0_FPD 32 bit -> AXI BRAM controller,
+# clock pl_clk0, s_axi_aresetn tied high. No psaxi psu_init is used (plan: g3 psu_init only; its isolation
+# and reset data are the same operations).
+# Order: PS preconditions (read only) -> PS-PL isolation restore (PMU request, as AMD's PL loaders do before
+# programming; -iso-restore off skips it) -> program psaxi (SHA-256 checked) -> isolation removal and fabric
+# reset (g3 psu_init procedures) -> PS checks (isolation, AXI isolation block, GPIO, HPM0 width, pl_clk0)
+# and configuration status -> AXI timeout block armed -> ONE read of 0xA0010000, then one write and
+# read-back.
+# Any PL access error, or a debug-port error after a PL access: STOP, lockout file written, no further PL
+# access by any stage.
+
+set bu_here [file dirname [file normalize [info script]]]
+foreach bu_f {bu_regs bu_common bu_hw bu_checks bu_bscan bu_run} { source [file join $bu_here lib $bu_f.tcl] }
+set bu_args [expr {[info exists argv] ? $argv : ""}]
+if {[llength $bu_args] && [file normalize [lindex $bu_args 0]] eq [file normalize [info script]]} {
+    set bu_args [lrange $bu_args 1 end]
+}
+
+::bu::main s2 $bu_here $bu_args {
+    if {!$::bu::o(check_only)} {
+        ::bu::require [expr {[::bu::state_read s1_pass] ne ""}] "s1 PS width and DDR check passed in this board session"
+    }
+    ::bu::begin_session
+    set bit [expr {$::bu::o(bit) ne "" ? [file normalize $::bu::o(bit)] : [file join $::bu::ws $::bu::art::psaxi_bit]}]
+    ::bu::verify_sha $bit $::bu::art::psaxi_sha "psaxi bitstream"
+    ::bu::load_psu_init
+    set prior [::bu::resolve_prior {none psfree psaxi}]
+    ::bu::log "---- PS preconditions (read only) ----"
+    ::bu::check_boot_mode
+    ::bu::check_ddr
+    ::bu::check_widths 0
+    ::bu::check_gpio_block
+    ::bu::check_pl0
+    ::bu::ps_rd $::bu::reg::AIB_REQ
+    ::bu::ps_rd $::bu::reg::AIB_ACK
+
+    if {$::bu::o(check_only)} {
+        ::bu::log "check-only: nothing programmed or written"
+    } else {
+        ::bu::state_delete s2_pass
+        ::bu::iso_restore
+        ::bu::program $bit psaxi
+        ::bu::log "---- PS-PL isolation removal and fabric reset (g3 psu_init procedures) ----"
+        ::bu::psu_run psu_ps_pl_isolation_removal psu_ps_pl_isolation_removal_data $::bu::reg::iso_ops
+        ::bu::psu_run psu_ps_pl_reset_config psu_ps_pl_reset_config_data $::bu::reg::rst_ops
+        ::bu::nsleep 100
+        ::bu::log "---- checks before the first PL access ----"
+        ::bu::ps_checks_after_program psaxi
+        ::bu::check_config "before the first PL access"
+        ::bu::atb_arm
+        ::bu::pl_open psaxi
+        set v [::bu::pl_rd 0xA0010000 "FIRST PL ACCESS: psaxi BRAM word 0"]
+        ::bu::atb_check "first read"
+        ::bu::require [expr {$v == 0}] "BRAM word 0 reads its initial value 0 after programming"
+        ::bu::pl_wr 0xA0010000 0xC0DE5A5A "psaxi BRAM write"
+        set r [::bu::pl_rd 0xA0010000 "psaxi BRAM read-back"]
+        ::bu::atb_check "write and read-back"
+        ::bu::require [expr {$r == 0xC0DE5A5A}] "read-back equals the written word"
+        ::bu::state_write s2_pass "[::bu::ts] PS-to-PL path through M_AXI_HPM0_FPD works"
+    }
+}

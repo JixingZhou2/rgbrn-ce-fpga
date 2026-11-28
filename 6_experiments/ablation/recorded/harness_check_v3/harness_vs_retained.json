@@ -1,0 +1,14 @@
+{
+  "retained_dir": "<WS>/results/receiver_tgnb_v3_20261008/evaluation",
+  "compared_macro_rows": 12,
+  "worst_abs_diff_macro_db": 0.0,
+  "compared_summary_rows": 252,
+  "compared_numbers": 2268,
+  "worst_abs_diff_summary": 0.0,
+  "retained_test_macro_db": -22.56585615986338,
+  "rescored_test_macro_db": -22.56585615986338,
+  "retained_ls_macro_db": -11.906135095170868,
+  "rescored_ls_macro_db": -11.906135095170868,
+  "retained_v2_macro_db": -20.302067734487828,
+  "rescored_v2_macro_db": -20.302067734487828
+}

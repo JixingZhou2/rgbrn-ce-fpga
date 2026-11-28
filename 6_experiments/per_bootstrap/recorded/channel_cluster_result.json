@@ -1,0 +1,52 @@
+{
+ "resamples": 20000,
+ "seed": 1,
+ "waterfall_5_points": {
+  "clusters": 200,
+  "errors_rg_ow_ls": [
+   387,
+   485,
+   627
+  ],
+  "reduction_vs_openwifi_pct": 20.21,
+  "ci95_vs_openwifi_pct": [
+   14.81,
+   25.55
+  ],
+  "reduction_vs_ls_pct": 38.28,
+  "ci95_vs_ls_pct": [
+   33.71,
+   43.0
+  ],
+  "channels_rg_fewer_vs_openwifi": 91,
+  "channels_rg_more_vs_openwifi": 22,
+  "sign_test_p_vs_openwifi": 3.69703787625371e-11,
+  "channels_rg_fewer_vs_ls": 144,
+  "channels_rg_more_vs_ls": 2,
+  "sign_test_p_vs_ls": 2.40619761906143e-40
+ },
+ "eight_board_points": {
+  "clusters": 200,
+  "errors_rg_ow_ls": [
+   415,
+   507,
+   673
+  ],
+  "reduction_vs_openwifi_pct": 18.15,
+  "ci95_vs_openwifi_pct": [
+   12.77,
+   23.57
+  ],
+  "reduction_vs_ls_pct": 38.34,
+  "ci95_vs_ls_pct": [
+   33.95,
+   42.92
+  ],
+  "channels_rg_fewer_vs_openwifi": 91,
+  "channels_rg_more_vs_openwifi": 26,
+  "sign_test_p_vs_openwifi": 1.2129874896305885e-09,
+  "channels_rg_fewer_vs_ls": 154,
+  "channels_rg_more_vs_ls": 2,
+  "sign_test_p_vs_ls": 2.681515983216568e-43
+ }
+}

@@ -1,0 +1,795 @@
+{
+  "schema": "p0_2.board_per_summary/1",
+  "status": "PASS",
+  "generated": "2026-11-21T23:01:41",
+  "case_list": "5_board/per_campaign/cases_p0_2_per_200.json",
+  "case_list_sha256": "59f34ab3117e92c1cd1d323874f02064a0bea79df35a4d771e0af784fa20a260",
+  "bitstream": "5_board/bitstreams/zcu102_jtag_full.bit",
+  "bitstream_sha256": "b355228fce9f7c441d0b2adfa0916a6a5a4a85b7004b35d5e5bbfcc042aea8c1",
+  "ltx": "5_board/bitstreams/zcu102_jtag_full.ltx",
+  "outdir": "5_board/per_campaign",
+  "command": "<PYTHON> 5_board/harness/run_per_campaign.py --timeout-s 1800",
+  "error": "",
+  "points": [
+    {
+      "point": "m3_snr9",
+      "mcs": 3,
+      "snr_db": 9,
+      "batches": 20,
+      "batches_pass": 20,
+      "packets": 200,
+      "packets_expected": 200,
+      "fcs_ok": 62,
+      "underflow": 0,
+      "drops": 0,
+      "samples": 420000,
+      "records": 20,
+      "status": "PASS",
+      "failing_batches": [],
+      "per": 0.69
+    },
+    {
+      "point": "m3_snr10",
+      "mcs": 3,
+      "snr_db": 10,
+      "batches": 20,
+      "batches_pass": 20,
+      "packets": 200,
+      "packets_expected": 200,
+      "fcs_ok": 122,
+      "underflow": 0,
+      "drops": 0,
+      "samples": 420000,
+      "records": 20,
+      "status": "PASS",
+      "failing_batches": [],
+      "per": 0.39
+    },
+    {
+      "point": "m3_snr11",
+      "mcs": 3,
+      "snr_db": 11,
+      "batches": 20,
+      "batches_pass": 20,
+      "packets": 200,
+      "packets_expected": 200,
+      "fcs_ok": 165,
+      "underflow": 0,
+      "drops": 0,
+      "samples": 420000,
+      "records": 20,
+      "status": "PASS",
+      "failing_batches": [],
+      "per": 0.175
+    },
+    {
+      "point": "m3_snr13",
+      "mcs": 3,
+      "snr_db": 13,
+      "batches": 20,
+      "batches_pass": 20,
+      "packets": 200,
+      "packets_expected": 200,
+      "fcs_ok": 190,
+      "underflow": 0,
+      "drops": 0,
+      "samples": 420000,
+      "records": 20,
+      "status": "PASS",
+      "failing_batches": [],
+      "per": 0.05
+    },
+    {
+      "point": "m7_snr18",
+      "mcs": 7,
+      "snr_db": 18,
+      "batches": 20,
+      "batches_pass": 20,
+      "packets": 200,
+      "packets_expected": 200,
+      "fcs_ok": 4,
+      "underflow": 0,
+      "drops": 0,
+      "samples": 324000,
+      "records": 20,
+      "status": "PASS",
+      "failing_batches": [],
+      "per": 0.98
+    },
+    {
+      "point": "m7_snr20",
+      "mcs": 7,
+      "snr_db": 20,
+      "batches": 20,
+      "batches_pass": 20,
+      "packets": 200,
+      "packets_expected": 200,
+      "fcs_ok": 98,
+      "underflow": 0,
+      "drops": 0,
+      "samples": 324000,
+      "records": 20,
+      "status": "PASS",
+      "failing_batches": [],
+      "per": 0.51
+    },
+    {
+      "point": "m7_snr22",
+      "mcs": 7,
+      "snr_db": 22,
+      "batches": 20,
+      "batches_pass": 20,
+      "packets": 200,
+      "packets_expected": 200,
+      "fcs_ok": 159,
+      "underflow": 0,
+      "drops": 0,
+      "samples": 324000,
+      "records": 20,
+      "status": "PASS",
+      "failing_batches": [],
+      "per": 0.205
+    },
+    {
+      "point": "m7_snr25",
+      "mcs": 7,
+      "snr_db": 25,
+      "batches": 20,
+      "batches_pass": 20,
+      "packets": 200,
+      "packets_expected": 200,
+      "fcs_ok": 181,
+      "underflow": 0,
+      "drops": 0,
+      "samples": 324000,
+      "records": 20,
+      "status": "PASS",
+      "failing_batches": [],
+      "per": 0.095
+    }
+  ],
+  "batches_total": 160,
+  "batches_planned": 160,
+  "job_file": "5_board/harness/per_campaign_job.json",
+  "csv_file": "5_board/per_campaign/board_per_batches.csv",
+  "jsonl_file": "5_board/per_campaign/board_per_runs.jsonl",
+  "reg_writes": 21,
+  "cases_json_sample_mismatches": [
+    {
+      "case_id": "m3_snr9_b000",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b001",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b002",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b003",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b004",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b005",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b006",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b007",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b008",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b009",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b010",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b011",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b012",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b013",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b014",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b015",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b016",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b017",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b018",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr9_b019",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b000",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b001",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b002",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b003",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b004",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b005",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b006",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b007",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b008",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b009",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b010",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b011",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b012",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b013",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b014",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b015",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b016",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b017",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b018",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr10_b019",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b000",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b001",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b002",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b003",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b004",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b005",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b006",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b007",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b008",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b009",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b010",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b011",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b012",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b013",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b014",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b015",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b016",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b017",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b018",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr11_b019",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b000",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b001",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b002",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b003",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b004",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b005",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b006",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b007",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b008",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b009",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b010",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b011",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b012",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b013",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b014",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b015",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b016",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b017",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b018",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    },
+    {
+      "case_id": "m3_snr13_b019",
+      "cases_json_samples": 16200,
+      "actual_samples": 21000,
+      "cases_json_iq_bytes": 64800,
+      "actual_iq_bytes": 84000
+    }
+  ],
+  "launcher": "5_board/harness/per_campaign_launch.bat",
+  "vivado_log": "5_board/harness/per_campaign_vivado.log",
+  "hw_server_started_by_driver": true,
+  "vivado": {
+    "launcher": "5_board/harness/per_campaign_launch.bat",
+    "log": "5_board/harness/per_campaign_vivado.log",
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 164.23,
+    "timeout_s": 1800
+  },
+  "tcl_result": {
+    "schema": "hwaxi.result/1",
+    "script": "board_per_batch",
+    "name": "per_campaign",
+    "vivado": "2025.2",
+    "tcl": "8.6.13",
+    "started": "2026-11-21T23:01:51",
+    "dry": 0,
+    "url": "localhost:3121",
+    "max_burst_beats": 256,
+    "bitstream": "5_board/bitstreams/zcu102_jtag_full.bit",
+    "bitstream_sha256": "b355228fce9f7c441d0b2adfa0916a6a5a4a85b7004b35d5e5bbfcc042aea8c1",
+    "csv_file": "5_board/per_campaign/board_per_batches.csv",
+    "jsonl_file": "5_board/per_campaign/board_per_runs.jsonl",
+    "rec_bytes": 4096,
+    "rec_mask": "00000000",
+    "batches_total": 160,
+    "bit": "5_board/bitstreams/zcu102_jtag_full.bit",
+    "ltx": "5_board/bitstreams/zcu102_jtag_full.ltx",
+    "target": "localhost:3121/xilinx_tcf/Digilent/<JTAG_SERIAL>",
+    "device": "xczu9_0",
+    "device_part": "xczu9",
+    "device_idcode": 24738093,
+    "hw_axi": "hw_axi_1",
+    "hw_axi_protocol": "AXI4_Full",
+    "program_ms": 23511,
+    "burst_len_words": 256,
+    "batches_run": 160,
+    "batches_passed": 160,
+    "batches_failed": 0,
+    "full_verifies": 8,
+    "ax_wall_ms": 136840,
+    "batch_total_ms": 136568,
+    "failures": [],
+    "checks_total": 160,
+    "checks_failed": 0,
+    "status": "PASS",
+    "error": "",
+    "elapsed_s": 160.702,
+    "checks": []
+  },
+  "wall_s": 170.5,
+  "finished": "2026-11-21T23:04:32",
+  "totals": {
+    "points": 8,
+    "batches": 160,
+    "batches_passed": 160,
+    "batches_failed": 0,
+    "packets": 1600,
+    "packets_expected": 1600,
+    "underflow_total": 0,
+    "drops_total": 0,
+    "records_total": 160
+  },
+  "failing_batches": [],
+  "csv_rows": 160,
+  "jsonl_rows": 160,
+  "csv_sha256": "5d76cf264f79ef8dfe1631bc5400410ed2398ef82137fea84d7948a5adef9434",
+  "jsonl_sha256": "995885a2321c2454f7b945d5c4bfdcba229154f4ab418b1dd3616a0503854b28",
+  "hwaxi_log": "5_board/per_campaign/per_campaign_hwaxi.log",
+  "tcl_result_file": "5_board/per_campaign/per_campaign_result.json",
+  "resolved_case_list": "5_board/per_campaign/cases_p0_2_per_200_resolved.json",
+  "resolved_case_list_sha256": "86398b1b4b352fbd11b427a642802f768fe2c0aa039bae8c38d48493ffff7130",
+  "sample_size_policy": "per batch from the retained stimulus (16200 samples for MCS7 points, 21000 for MCS3 points), cross-checked against each asset's packet_manifest.json (packets x stride); the original cases JSON samples/iq_bytes fields were advisory and wrong for the MCS3 points",
+  "note": "summary.json describes the run whose job JSON is harness/per_campaign_job.json; cases_p0_2_per_200.json (sha256 59f34ab3117e92c1cd1d323874f02064a0bea79df35a4d771e0af784fa20a260) was the input, but per-batch samples were derived from the stimuli. cases_p0_2_per_200_resolved.json is the machine-readable record of the actual per-batch sizes (80 batches x 21000 samples, 80 x 16200)."
+}

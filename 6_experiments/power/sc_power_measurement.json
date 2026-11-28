@@ -1,0 +1,440 @@
+{
+ "schema": "tcas1_supp.sc_power_campaign/2",
+ "generated": "2026-11-25T15:57:32-05:00",
+ "method": "PS System Controller app in OCM (MMU off), PS I2C0+U60 TCA9544 -> INA226; DDR log read over JTAG PA",
+ "steps": {
+  "boot": {
+   "magic": 1347376978,
+   "version": 1,
+   "count": 1013,
+   "errors": 0,
+   "nrails": 8,
+   "status": 2
+  },
+  "program": {
+   "rc": 0,
+   "wall_s": 25.937037467956543
+  },
+  "programmed_idle_start": {
+   "magic": 1347376978,
+   "version": 1,
+   "count": 1322,
+   "errors": 0,
+   "nrails": 8,
+   "status": 2
+  },
+  "programmed_idle_end": {
+   "magic": 1347376978,
+   "version": 1,
+   "count": 1572,
+   "errors": 0,
+   "nrails": 8,
+   "status": 2
+  },
+  "campaign": {
+   "rc": 0,
+   "wall_s": 83.38771486282349
+  },
+  "campaign_end": {
+   "magic": 1347376978,
+   "version": 1,
+   "count": 2549,
+   "errors": 0,
+   "nrails": 8,
+   "status": 2
+  }
+ },
+ "app_log": {
+  "file": "6_experiments/power/sc_run2/power_log.bin",
+  "count": 2602,
+  "header_count": 2602,
+  "errors": 0,
+  "status": 2,
+  "bytes": 93704
+ },
+ "phases": {
+  "pl_unprogrammed_idle": {
+   "samples": 1013,
+   "idx_lo": 0,
+   "idx_hi": 1012,
+   "rails": {
+    "VCCINT": {
+     "category": "PL",
+     "mean_w": 1.0989244987043436,
+     "std_w": 1.1041556977824512,
+     "min_w": 0.20975625,
+     "max_w": 2.511778125,
+     "mean_v": 0.8470298617966436
+    },
+    "VCCBRAM": {
+     "category": "PL",
+     "mean_w": 0.023608302690029614,
+     "std_w": 0.0005872874006022693,
+     "min_w": 0.022458750000000003,
+     "max_w": 0.025038125,
+     "mean_v": 0.8481688055281343
+    },
+    "VCCAUX": {
+     "category": "PL",
+     "mean_w": 0.3578603195952616,
+     "std_w": 0.02686641816487073,
+     "min_w": 0.2952775,
+     "max_w": 0.37695,
+     "mean_v": 1.7952085389930896
+    },
+    "VCC1V2": {
+     "category": "PL",
+     "mean_w": 0.026212618460019745,
+     "std_w": 0.0005129053612397576,
+     "min_w": 0.025773125,
+     "max_w": 0.027000000000000003,
+     "mean_v": 1.1989301579466929
+    },
+    "VCC3V3": {
+     "category": "PL",
+     "mean_w": 0.11324776838598224,
+     "std_w": 0.008346201301768223,
+     "min_w": 0.10536,
+     "max_w": 0.13010312500000001,
+     "mean_v": 3.29356614017769
+    },
+    "VCCPSINTFP": {
+     "category": "PS",
+     "mean_w": 1.1762200555281344,
+     "std_w": 0.004263896929950836,
+     "min_w": 1.13647625,
+     "max_w": 1.18575,
+     "mean_v": 0.8488437808489634
+    },
+    "VCCPSINTLP": {
+     "category": "PS",
+     "mean_w": 0.23739454960513331,
+     "std_w": 0.0005833920642403914,
+     "min_w": 0.23324250000000005,
+     "max_w": 0.23877562500000005,
+     "mean_v": 0.8512500000000001
+    },
+    "VCCPSAUX": {
+     "category": "PS",
+     "mean_w": 0.01866372902270484,
+     "std_w": 0.000453528719418283,
+     "min_w": 0.018175,
+     "max_w": 0.019096875000000003,
+     "mean_v": 1.8175691016781839
+    }
+   },
+   "pl_power_w": 1.6198535078356369,
+   "ps_power_w": 1.4322783341559726
+  },
+  "bitstream_programming": {
+   "samples": 309,
+   "idx_lo": 1013,
+   "idx_hi": 1321,
+   "rails": {
+    "VCCINT": {
+     "category": "PL",
+     "mean_w": 1.2194233313106797,
+     "std_w": 1.128867208037933,
+     "min_w": 0.22848750000000004,
+     "max_w": 2.516015625,
+     "mean_v": 0.8469700647249191
+    },
+    "VCCBRAM": {
+     "category": "PL",
+     "mean_w": 0.024167904530744338,
+     "std_w": 0.0005020880943947737,
+     "min_w": 0.02330625,
+     "max_w": 0.025038125,
+     "mean_v": 0.8481351132686085
+    },
+    "VCCAUX": {
+     "category": "PL",
+     "mean_w": 0.32609167880258905,
+     "std_w": 0.0319344648630103,
+     "min_w": 0.292585,
+     "max_w": 0.36463875000000007,
+     "mean_v": 1.7952629449838189
+    },
+    "VCC1V2": {
+     "category": "PL",
+     "mean_w": 0.026278284789644012,
+     "std_w": 0.000534927977730464,
+     "min_w": 0.025773125,
+     "max_w": 0.027000000000000003,
+     "mean_v": 1.198960355987055
+    },
+    "VCC3V3": {
+     "category": "PL",
+     "mean_w": 0.11479137742718448,
+     "std_w": 0.007735235952192667,
+     "min_w": 0.1086525,
+     "max_w": 0.13010312500000001,
+     "mean_v": 3.2932928802588997
+    },
+    "VCCPSINTFP": {
+     "category": "PS",
+     "mean_w": 1.1809946480582525,
+     "std_w": 0.0031861664171426124,
+     "min_w": 1.147934375,
+     "max_w": 1.186175,
+     "mean_v": 0.8488349514563107
+    },
+    "VCCPSINTLP": {
+     "category": "PS",
+     "mean_w": 0.2378435052588997,
+     "std_w": 0.0004366266091088715,
+     "min_w": 0.23707312500000005,
+     "max_w": 0.23877562500000005,
+     "mean_v": 0.8512661812297735
+    },
+    "VCCPSAUX": {
+     "category": "PS",
+     "mean_w": 0.018749482200647254,
+     "std_w": 0.00043913622299754753,
+     "min_w": 0.018175,
+     "max_w": 0.019096875000000003,
+     "mean_v": 1.817597087378641
+    }
+   },
+   "pl_power_w": 1.7107525768608416,
+   "ps_power_w": 1.4375876355177994
+  },
+  "programmed_idle": {
+   "samples": 250,
+   "idx_lo": 1322,
+   "idx_hi": 1571,
+   "rails": {
+    "VCCINT": {
+     "category": "PL",
+     "mean_w": 2.5069971625000003,
+     "std_w": 0.0056321955068106945,
+     "min_w": 2.4890328125,
+     "max_w": 2.51495625,
+     "mean_v": 0.8473849999999999
+    },
+    "VCCBRAM": {
+     "category": "PL",
+     "mean_w": 0.024562557500000002,
+     "std_w": 0.0002521959930428653,
+     "min_w": 0.023765000000000005,
+     "max_w": 0.025038125,
+     "mean_v": 0.848565
+    },
+    "VCCAUX": {
+     "category": "PL",
+     "mean_w": 0.3629716525000001,
+     "std_w": 0.0005059787489696602,
+     "min_w": 0.36169250000000003,
+     "max_w": 0.36463875000000007,
+     "mean_v": 1.795645
+    },
+    "VCC1V2": {
+     "category": "PL",
+     "mean_w": 0.0268169525,
+     "std_w": 0.0002684057965427021,
+     "min_w": 0.026372499999999997,
+     "max_w": 0.027000000000000003,
+     "mean_v": 1.19922
+    },
+    "VCC3V3": {
+     "category": "PL",
+     "mean_w": 0.121593375,
+     "std_w": 0.007733886196979585,
+     "min_w": 0.111945,
+     "max_w": 0.13010312500000001,
+     "mean_v": 3.2927150000000003
+    },
+    "VCCPSINTFP": {
+     "category": "PS",
+     "mean_w": 1.1828268225,
+     "std_w": 0.0018068457762612073,
+     "min_w": 1.165758125,
+     "max_w": 1.1866,
+     "mean_v": 0.8489500000000001
+    },
+    "VCCPSINTLP": {
+     "category": "PS",
+     "mean_w": 0.23831353250000004,
+     "std_w": 0.00023703079551683196,
+     "min_w": 0.23622187500000003,
+     "max_w": 0.23912625000000004,
+     "mean_v": 0.8512900000000001
+    },
+    "VCCPSAUX": {
+     "category": "PS",
+     "mean_w": 0.018746515000000002,
+     "std_w": 0.0004399291980788391,
+     "min_w": 0.018175,
+     "max_w": 0.019096875000000003,
+     "mean_v": 1.8175800000000002
+    }
+   },
+   "pl_power_w": 3.0429417000000005,
+   "ps_power_w": 1.43988687
+  },
+  "load_campaign": {
+   "samples": 977,
+   "idx_lo": 1572,
+   "idx_hi": 2548,
+   "rails": {
+    "VCCINT": {
+     "category": "PL",
+     "mean_w": 2.206286809109519,
+     "std_w": 0.1249346128106814,
+     "min_w": 2.147359375,
+     "max_w": 2.5191937500000003,
+     "mean_v": 0.8473349539406346
+    },
+    "VCCBRAM": {
+     "category": "PL",
+     "mean_w": 0.024820300665301942,
+     "std_w": 0.00021855199973093786,
+     "min_w": 0.024189375000000003,
+     "max_w": 0.025462500000000002,
+     "mean_v": 0.8485350562947799
+    },
+    "VCCAUX": {
+     "category": "PL",
+     "mean_w": 0.3620033245905835,
+     "std_w": 0.00046743184641575105,
+     "min_w": 0.36079500000000003,
+     "max_w": 0.36284250000000007,
+     "mean_v": 1.7955028147389969
+    },
+    "VCC1V2": {
+     "category": "PL",
+     "mean_w": 0.026821260875127942,
+     "std_w": 0.0002642684265197095,
+     "min_w": 0.026372499999999997,
+     "max_w": 0.027000000000000003,
+     "mean_v": 1.1990928863868988
+    },
+    "VCC3V3": {
+     "category": "PL",
+     "mean_w": 0.14778957842886387,
+     "std_w": 0.02364909331103652,
+     "min_w": 0.11359125,
+     "max_w": 0.19268437500000002,
+     "mean_v": 3.292739252814739
+    },
+    "VCCPSINTFP": {
+     "category": "PS",
+     "mean_w": 1.1851290033265098,
+     "std_w": 0.0013707935309673494,
+     "min_w": 1.15175375,
+     "max_w": 1.18745,
+     "mean_v": 0.8490110030706244
+    },
+    "VCCPSINTLP": {
+     "category": "PS",
+     "mean_w": 0.23844550473387927,
+     "std_w": 0.0002127560571408857,
+     "min_w": 0.23494500000000004,
+     "max_w": 0.23912625000000004,
+     "mean_v": 0.8512627942681679
+    },
+    "VCCPSAUX": {
+     "category": "PS",
+     "mean_w": 0.01871916517400205,
+     "std_w": 0.0004458546365071236,
+     "min_w": 0.018175,
+     "max_w": 0.019096875000000003,
+     "mean_v": 1.8175933981576256
+    }
+   },
+   "pl_power_w": 2.7677212736693964,
+   "ps_power_w": 1.4422936732343912
+  },
+  "post_campaign_idle": {
+   "samples": 53,
+   "idx_lo": 2549,
+   "idx_hi": 2601,
+   "rails": {
+    "VCCINT": {
+     "category": "PL",
+     "mean_w": 2.1551884433962263,
+     "std_w": 0.0011444521516880233,
+     "min_w": 2.1515906250000003,
+     "max_w": 2.1568875000000003,
+     "mean_v": 0.8474056603773585
+    },
+    "VCCBRAM": {
+     "category": "PL",
+     "mean_w": 0.024871037735849057,
+     "std_w": 0.00020411816899533163,
+     "min_w": 0.0245775,
+     "max_w": 0.025038125,
+     "mean_v": 0.8485141509433962
+    },
+    "VCCAUX": {
+     "category": "PL",
+     "mean_w": 0.3615720990566038,
+     "std_w": 0.00041088537243121314,
+     "min_w": 0.36079500000000003,
+     "max_w": 0.36194437500000004,
+     "mean_v": 1.7954952830188677
+    },
+    "VCC1V2": {
+     "category": "PL",
+     "mean_w": 0.02684091981132076,
+     "std_w": 0.00025355974073973874,
+     "min_w": 0.026372499999999997,
+     "max_w": 0.027000000000000003,
+     "mean_v": 1.1989622641509434
+    },
+    "VCC3V3": {
+     "category": "PL",
+     "mean_w": 0.13754915094339623,
+     "std_w": 0.007882151809236175,
+     "min_w": 0.12840750000000004,
+     "max_w": 0.14651625000000001,
+     "mean_v": 3.292735849056604
+    },
+    "VCCPSINTFP": {
+     "category": "PS",
+     "mean_w": 1.1849769811320756,
+     "std_w": 0.0024236834647902504,
+     "min_w": 1.16872875,
+     "max_w": 1.18745,
+     "mean_v": 0.8490094339622642
+    },
+    "VCCPSINTLP": {
+     "category": "PS",
+     "mean_w": 0.23844636792452834,
+     "std_w": 0.0003699370978683632,
+     "min_w": 0.23622187500000003,
+     "max_w": 0.23877562500000005,
+     "mean_v": 0.8512500000000001
+    },
+    "VCCPSAUX": {
+     "category": "PS",
+     "mean_w": 0.018861332547169814,
+     "std_w": 0.00039446824825865726,
+     "min_w": 0.018175,
+     "max_w": 0.019096875000000003,
+     "mean_v": 1.817547169811321
+    }
+   },
+   "pl_power_w": 2.7060216509433963,
+   "ps_power_w": 1.4422846816037738
+  }
+ },
+ "status": "PASS",
+ "summary": {
+  "measured_pl_unprogrammed_w": 1.6198535078356369,
+  "measured_pl_programmed_idle_w": 3.0429417000000005,
+  "measured_pl_load_w": 2.7677212736693964,
+  "measured_pl_post_idle_w": 2.7060216509433963,
+  "measured_ps_idle_w": 1.43988687,
+  "measured_ps_load_w": 1.4422936732343912,
+  "measured_total_rails_idle_w": 4.482828570000001,
+  "measured_total_rails_load_w": 4.2100149469037875,
+  "vectorless_jtf3_w": 4.894,
+  "campaign_batches": 160,
+  "campaign_status": "PASS",
+  "bitstream_sha256": "b355228fce9f7c441d0b2adfa0916a6a5a4a85b7004b35d5e5bbfcc042aea8c1",
+  "method": "PS System Controller bare-metal app in OCM (MMU off) read PS I2C0 -> PCA9544 U60 mux -> INA226 (PL rails: VCCINT 2 mOhm, VCCBRAM/VCCAUX/VCC1V2/VCC3V3 5 mOhm; PS rails: VCCPSINTFP/LP/AUX 5 mOhm) at ~12 Hz; DDR log read over JTAG DAP physical address space",
+  "note": "the programmed-idle state draws slightly more PL power than the packet campaign (2.72 W vs 3.04 W); the design's free-running idle state is the higher-power state, so the measured PL design power is 2.72-3.04 W",
+  "measured_at": "2026-11-25T16:00:49-05:00"
+ }
+}

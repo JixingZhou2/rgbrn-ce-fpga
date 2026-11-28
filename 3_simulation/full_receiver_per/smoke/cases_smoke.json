@@ -1,0 +1,22 @@
+{
+  "defaults": {
+    "packet_limit": 0,
+    "packet_stride_samples": 0,
+    "max_samples": 0,
+    "timeout_ms": 0,
+    "flush_samples": 300,
+    "drain_cycles": 20000,
+    "record_bytes": 1048576,
+    "verbose_dumps": 0
+  },
+  "cases": [
+    {
+      "name": "m7_snr20_b000",
+      "packet_manifest": "stage01_tgn_b_mcs7_snr20_b000/packet_manifest.json",
+      "stimulus": "stage01_tgn_b_mcs7_snr20_b000/stimulus.txt",
+      "stimulus_sha256": "d09555b32a3be28e388a00b39fa132a05708f92b8e3803df462c22480434cc21",
+      "manifest_sha256": "b7d58688ad51f0f4e5c16d740d6ef3b569c2b90ba25a463767ca3de250343370",
+      "snr_db": 20.0
+    }
+  ]
+}

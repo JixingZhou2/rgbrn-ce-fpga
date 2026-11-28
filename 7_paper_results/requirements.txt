@@ -1,0 +1,6 @@
+# Needed by 7_paper_results/make_figures.py (the tables and the number checker use only the standard library).
+# Reference versions of the author's environment (Python 3.12): numpy 2.5.2, pandas 3.0.5, matplotlib 3.11.1.
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+# Optional: PyMuPDF (pymupdf) renders PNG previews of the compiled TikZ diagrams (diagrams/render_pdf.py).

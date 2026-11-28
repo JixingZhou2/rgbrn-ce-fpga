@@ -1,0 +1,316 @@
+{
+ "schema": "tcas1_supp.ce_all_cases/1",
+ "task": "CE bit-exact board readback vs RTL on the PS-containing design, 6 cases",
+ "bitstream_v3": "<WS>/openwifi-hw-cf2r2/channel_first/g3/zcu102_channel_first.runs/impl_1/system_wrapper.bit",
+ "bitstream_v3_sha256": "2a391aa714f60d0362e14f2b771c4e3747e0f8e1808ce1ba338fefc0c66095e2",
+ "cases": [
+  {
+   "case": "m3_snr11_b001",
+   "mcs": 3,
+   "batch": "b001",
+   "weights": "V3 TGn-B",
+   "board_words": 1280,
+   "payload_mismatches": 0,
+   "sample_index_mismatches": 0,
+   "board_stream_sha256": "ce05d28d05cb3e2f3f2556f985a0d9e980c4dd553771a817e3bccaa324671eed",
+   "rtl_stream_sha256": "ce05d28d05cb3e2f3f2556f985a0d9e980c4dd553771a817e3bccaa324671eed",
+   "rtl_reference_file_sha256": "d7a3f569e7d5fa2acc52edb7e615e4893b075eea6e9e65a9f7422643f52977d5",
+   "board_records_sha256": "c1c1336fa9d27c196728fa5c9f5cd59f6bedd29d3674007cec6cf9b971351240",
+   "source": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/phase8/csi/analysis/m3_snr11_b001_ce_h.json",
+   "mapping": {
+    "interface_0_bridge_csi_vs_rtl_capture": {
+     "compared_words": 1280,
+     "mismatches": 0,
+     "bit_identical": true
+    }
+   },
+   "mapping_sha256": "0397abe726a748e25c06d6a0011dadfa71a51c8e4c6bf724e54f61674e29bfeb",
+   "ce_h_status": "PASS"
+  },
+  {
+   "case": "m3_snr13_b000",
+   "mcs": 3,
+   "batch": "b000",
+   "weights": "V3 TGn-B",
+   "board_words": 1280,
+   "payload_mismatches": 0,
+   "sample_index_mismatches": 0,
+   "board_stream_sha256": "f812e1c0d175e082f8229421f0022287604de3e9c424a710f2d4a8bc1ed5cf0d",
+   "rtl_stream_sha256": "f812e1c0d175e082f8229421f0022287604de3e9c424a710f2d4a8bc1ed5cf0d",
+   "rtl_reference_file_sha256": "5634eb5fa4fc7ab0bc7c469e5e6702e9ebf474ed3ec62e95165e8cc17fbd1a93",
+   "board_records_sha256": "e9dd48b1015b8ee82c9eb667a3a37c96822f1e316407990e82558f113ea002a3",
+   "source": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/phase8/csi/analysis/m3_snr13_b000_ce_h.json",
+   "mapping": {
+    "interface_0_bridge_csi_vs_rtl_capture": {
+     "compared_words": 1280,
+     "mismatches": 0,
+     "bit_identical": true
+    }
+   },
+   "mapping_sha256": "0397abe726a748e25c06d6a0011dadfa71a51c8e4c6bf724e54f61674e29bfeb",
+   "ce_h_status": "PASS"
+  },
+  {
+   "case": "m3_snr9_b000",
+   "mcs": 3,
+   "batch": "b000",
+   "weights": "V3 TGn-B",
+   "board_words": 1280,
+   "payload_mismatches": 0,
+   "sample_index_mismatches": 0,
+   "board_stream_sha256": "943fbe797677e87cbcc1dfa5e8bf3a3586d57d566c81597ee5d2827b72393625",
+   "rtl_stream_sha256": "943fbe797677e87cbcc1dfa5e8bf3a3586d57d566c81597ee5d2827b72393625",
+   "rtl_reference_file_sha256": "be69394e2ff9c48d008b25d606169038f45d0bc9769c1eb0edd1770b915a39a4",
+   "board_records_sha256": "1edf553f918cb6303672703596e36aff29863dcbecf679b3daff004abf414e6f",
+   "source": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/phase8/csi/analysis/m3_snr9_b000_ce_h.json",
+   "mapping": {
+    "interface_0_bridge_csi_vs_rtl_capture": {
+     "compared_words": 1280,
+     "mismatches": 0,
+     "bit_identical": true
+    }
+   },
+   "mapping_sha256": "0397abe726a748e25c06d6a0011dadfa71a51c8e4c6bf724e54f61674e29bfeb",
+   "ce_h_status": "PASS"
+  },
+  {
+   "case": "m7_snr20_b000",
+   "mcs": 7,
+   "batch": "b000",
+   "weights": "V3 TGn-B",
+   "board_words": 1280,
+   "payload_mismatches": 0,
+   "sample_index_mismatches": 0,
+   "board_stream_sha256": "0482eb1eb80a52dfb494b6273b8ee3c63620e40ecc4bc354d68726c5ca436d4f",
+   "rtl_stream_sha256": "0482eb1eb80a52dfb494b6273b8ee3c63620e40ecc4bc354d68726c5ca436d4f",
+   "rtl_reference_file_sha256": "2a25ca7b7d708da6cfd5966e7f71f4eb9a805489be3a3093c4487885fefafb82",
+   "board_records_sha256": "eb44feca0bde2bd50719657caa3eff2171e2bf0eca1036057dc91f5c9adacd34",
+   "source": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/phase8/csi/analysis/m7_snr20_b000_ce_h.json",
+   "mapping": {
+    "interface_0_bridge_csi_vs_rtl_capture": {
+     "compared_words": 1280,
+     "mismatches": 0,
+     "bit_identical": true
+    }
+   },
+   "mapping_sha256": "0397abe726a748e25c06d6a0011dadfa71a51c8e4c6bf724e54f61674e29bfeb",
+   "ce_h_status": "PASS"
+  },
+  {
+   "case": "m7_snr22_b000",
+   "mcs": 7,
+   "batch": "b000",
+   "weights": "V3 TGn-B",
+   "board_words": 1280,
+   "payload_mismatches": 0,
+   "sample_index_mismatches": 0,
+   "board_stream_sha256": "c812a8a98af1536020244cec14e810ffd60f04751bc8f9cce083180e62296cc3",
+   "rtl_stream_sha256": "c812a8a98af1536020244cec14e810ffd60f04751bc8f9cce083180e62296cc3",
+   "rtl_reference_file_sha256": "e0ff7397e0baf88aea1178e533bac7efab4f5f45d3ce2f2cd42782ed0898c2a9",
+   "board_records_sha256": "61fc5ef8eddab748cda4f5180cbf794fb9b08ad93340dfeaf868f3b2902028d1",
+   "source": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/phase8/csi/analysis/m7_snr22_b000_ce_h.json",
+   "mapping": {
+    "interface_0_bridge_csi_vs_rtl_capture": {
+     "compared_words": 1280,
+     "mismatches": 0,
+     "bit_identical": true
+    }
+   },
+   "mapping_sha256": "0397abe726a748e25c06d6a0011dadfa71a51c8e4c6bf724e54f61674e29bfeb",
+   "ce_h_status": "PASS"
+  },
+  {
+   "case": "m7_snr25_b000",
+   "mcs": 7,
+   "batch": "b000",
+   "weights": "V3 TGn-B",
+   "board_words": 1280,
+   "payload_mismatches": 0,
+   "sample_index_mismatches": 0,
+   "board_stream_sha256": "9bb983cf71f898265d1242472d95fcc269b9ba3be9f92213174bd2c51cbaf2db",
+   "rtl_stream_sha256": "9bb983cf71f898265d1242472d95fcc269b9ba3be9f92213174bd2c51cbaf2db",
+   "rtl_reference_file_sha256": "4f5237e86ed604db18bdd8f35b2c92bd43a4cc6fe841fa21a91cf1d2acf46d5b",
+   "board_records_sha256": "96d3e5ed438bc1c6ac5a15deff75482acc556761270065ebc37593a28087377c",
+   "source": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/phase8/csi/analysis/m7_snr25_b000_ce_h.json",
+   "mapping": {
+    "interface_0_bridge_csi_vs_rtl_capture": {
+     "compared_words": 1280,
+     "mismatches": 0,
+     "bit_identical": true
+    }
+   },
+   "mapping_sha256": "0397abe726a748e25c06d6a0011dadfa71a51c8e4c6bf724e54f61674e29bfeb",
+   "ce_h_status": "PASS"
+  }
+ ],
+ "totals": {
+  "cases": 6,
+  "csi_words": 7680,
+  "payload_mismatches": 0,
+  "sample_index_mismatches": 0,
+  "streams_identical": 6
+ },
+ "composition": {
+  "early_ls": 3840,
+  "refined": 3120,
+  "edge_tones": 240,
+  "dc_guard_zero": 480,
+  "dc_guard_nonzero": 0
+ },
+ "record_streams": {
+  "m7_snr20_b000": {
+   "records_board": 2701,
+   "records_rtl": 2701,
+   "byte_identical_to_model_records": true,
+   "per_type_sequences_identical": true,
+   "per_type": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "7": true,
+    "15": true
+   },
+   "board_records_sha256": "eb44feca0bde2bd50719657caa3eff2171e2bf0eca1036057dc91f5c9adacd34",
+   "model_records_sha256": "eb44feca0bde2bd50719657caa3eff2171e2bf0eca1036057dc91f5c9adacd34",
+   "composition_of_rtl_capture": {
+    "early_ls": 640,
+    "refined": 520,
+    "edge_tones": 40,
+    "dc_guard_zero": 80,
+    "dc_guard_nonzero": 0
+   }
+  },
+  "m7_snr22_b000": {
+   "records_board": 2701,
+   "records_rtl": 2701,
+   "byte_identical_to_model_records": true,
+   "per_type_sequences_identical": true,
+   "per_type": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "7": true,
+    "15": true
+   },
+   "board_records_sha256": "61fc5ef8eddab748cda4f5180cbf794fb9b08ad93340dfeaf868f3b2902028d1",
+   "model_records_sha256": "61fc5ef8eddab748cda4f5180cbf794fb9b08ad93340dfeaf868f3b2902028d1",
+   "composition_of_rtl_capture": {
+    "early_ls": 640,
+    "refined": 520,
+    "edge_tones": 40,
+    "dc_guard_zero": 80,
+    "dc_guard_nonzero": 0
+   }
+  },
+  "m7_snr25_b000": {
+   "records_board": 2701,
+   "records_rtl": 2701,
+   "byte_identical_to_model_records": true,
+   "per_type_sequences_identical": true,
+   "per_type": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "7": true,
+    "15": true
+   },
+   "board_records_sha256": "96d3e5ed438bc1c6ac5a15deff75482acc556761270065ebc37593a28087377c",
+   "model_records_sha256": "96d3e5ed438bc1c6ac5a15deff75482acc556761270065ebc37593a28087377c",
+   "composition_of_rtl_capture": {
+    "early_ls": 640,
+    "refined": 520,
+    "edge_tones": 40,
+    "dc_guard_zero": 80,
+    "dc_guard_nonzero": 0
+   }
+  },
+  "m3_snr9_b000": {
+   "records_board": 2701,
+   "records_rtl": 2701,
+   "byte_identical_to_model_records": true,
+   "per_type_sequences_identical": true,
+   "per_type": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "7": true,
+    "15": true
+   },
+   "board_records_sha256": "1edf553f918cb6303672703596e36aff29863dcbecf679b3daff004abf414e6f",
+   "model_records_sha256": "1edf553f918cb6303672703596e36aff29863dcbecf679b3daff004abf414e6f",
+   "composition_of_rtl_capture": {
+    "early_ls": 640,
+    "refined": 520,
+    "edge_tones": 40,
+    "dc_guard_zero": 80,
+    "dc_guard_nonzero": 0
+   }
+  },
+  "m3_snr11_b001": {
+   "records_board": 2701,
+   "records_rtl": 2701,
+   "byte_identical_to_model_records": true,
+   "per_type_sequences_identical": true,
+   "per_type": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "7": true,
+    "15": true
+   },
+   "board_records_sha256": "c1c1336fa9d27c196728fa5c9f5cd59f6bedd29d3674007cec6cf9b971351240",
+   "model_records_sha256": "c1c1336fa9d27c196728fa5c9f5cd59f6bedd29d3674007cec6cf9b971351240",
+   "composition_of_rtl_capture": {
+    "early_ls": 640,
+    "refined": 520,
+    "edge_tones": 40,
+    "dc_guard_zero": 80,
+    "dc_guard_nonzero": 0
+   }
+  },
+  "m3_snr13_b000": {
+   "records_board": 2701,
+   "records_rtl": 2701,
+   "byte_identical_to_model_records": true,
+   "per_type_sequences_identical": true,
+   "per_type": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "7": true,
+    "15": true
+   },
+   "board_records_sha256": "e9dd48b1015b8ee82c9eb667a3a37c96822f1e316407990e82558f113ea002a3",
+   "model_records_sha256": "e9dd48b1015b8ee82c9eb667a3a37c96822f1e316407990e82558f113ea002a3",
+   "composition_of_rtl_capture": {
+    "early_ls": 640,
+    "refined": 520,
+    "edge_tones": 40,
+    "dc_guard_zero": 80,
+    "dc_guard_nonzero": 0
+   }
+  }
+ },
+ "record_streams_identical": 6,
+ "paper_wording": "complete read-back streams byte-identical to their RTL-simulation counterparts",
+ "sources": {
+  "run_dir": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/phase8/csi",
+  "campaign": "<WS>/verification/rtl_per_tgnb_20261119_0157/cases",
+  "mapping": "<WS>/verification/tcas1_new_psboard_20261126/live_20261126_235818/phase8/csi/analysis/mapping_analysis_v3.json",
+  "comparator_sha256": "b90579e6132610aa06b05026c677ac25ad7e377630a56fe37cb59414e3e12a07"
+ },
+ "mapping_analysis_exit": 0,
+ "status": "PASS"
+}

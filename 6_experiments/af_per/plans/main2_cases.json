@@ -1,0 +1,87 @@
+[
+ {
+  "case_id": "main2_F_m3_snr12_p15-25",
+  "plan": "main2",
+  "set": "main",
+  "profile": "F",
+  "mcs": 3,
+  "segments": [
+   {
+    "snr": 12,
+    "start": 15,
+    "stop": 25
+   }
+  ],
+  "packet_count": 10,
+  "methods": [
+   "ls",
+   "v3",
+   "mixed",
+   "original"
+  ],
+  "priority": 0,
+  "stage": 0,
+  "stimulus": "work/af_per/stimuli/main2/main2_F_m3_snr12_p15-25/stimulus.txt",
+  "stimulus_sha256": "73deefeffa1ec24f2ff5a52c2630c3a1277a15d7f5b31b12ace53044ba43b305",
+  "manifest": "work/af_per/stimuli/main2/main2_F_m3_snr12_p15-25/packet_manifest.json",
+  "manifest_sha256": "07681d7354f4185944555816ec2d13b2f391f9858c4b64f23498c8ffbb9d9a89",
+  "stride_samples": 2100,
+  "waveform_manifest_sha256": "39df697ef210765be4ee6415f211722d5a10c1a0b81eeb27be768e0fa7ec05ff"
+ },
+ {
+  "case_id": "main2_F_m3_snr15_p15-25",
+  "plan": "main2",
+  "set": "main",
+  "profile": "F",
+  "mcs": 3,
+  "segments": [
+   {
+    "snr": 15,
+    "start": 15,
+    "stop": 25
+   }
+  ],
+  "packet_count": 10,
+  "methods": [
+   "ls",
+   "v3",
+   "mixed"
+  ],
+  "priority": 1,
+  "stage": 0,
+  "stimulus": "work/af_per/stimuli/main2/main2_F_m3_snr15_p15-25/stimulus.txt",
+  "stimulus_sha256": "aa4e0a5a64bfa5fa4c876cea6d7ff1e1a8121122d9b1a5f5e85970336aea206b",
+  "manifest": "work/af_per/stimuli/main2/main2_F_m3_snr15_p15-25/packet_manifest.json",
+  "manifest_sha256": "381f0757647cd129d54d2e93e0a9993eb8fb8d87e6f789a54811084dbea817ef",
+  "stride_samples": 2100,
+  "waveform_manifest_sha256": "39df697ef210765be4ee6415f211722d5a10c1a0b81eeb27be768e0fa7ec05ff"
+ },
+ {
+  "case_id": "main2_D_m3_snr12_p15-25",
+  "plan": "main2",
+  "set": "main",
+  "profile": "D",
+  "mcs": 3,
+  "segments": [
+   {
+    "snr": 12,
+    "start": 15,
+    "stop": 25
+   }
+  ],
+  "packet_count": 10,
+  "methods": [
+   "ls",
+   "v3",
+   "mixed"
+  ],
+  "priority": 2,
+  "stage": 0,
+  "stimulus": "work/af_per/stimuli/main2/main2_D_m3_snr12_p15-25/stimulus.txt",
+  "stimulus_sha256": "af6eabc9384ab4e23f48b51a6bf87ac2fd17657aeae597110024335e2eacf758",
+  "manifest": "work/af_per/stimuli/main2/main2_D_m3_snr12_p15-25/packet_manifest.json",
+  "manifest_sha256": "b1183eaa6a6a6a84f31bf7871cc429dac576523e51f8c8d871d0d7462ca09b1e",
+  "stride_samples": 2100,
+  "waveform_manifest_sha256": "39df697ef210765be4ee6415f211722d5a10c1a0b81eeb27be768e0fa7ec05ff"
+ }
+]

@@ -1,0 +1,1765 @@
+{
+ "generated": "2026-11-27 09:31:54",
+ "build_wrapper": [
+  "start ?? 2026/11/26 22:03:40.35 job build script \"<WS>/verification/tcas1_new_psmix_build_20261126/scripts/build_psmix.tcl\" args"
+ ],
+ "build_start": "2026-11-26 22:03:43",
+ "build_script_lines": [
+  "PSMIX 2026-11-26 22:03:53 (+10 s) cf_board_config.vh: `define CE_PARAM_DIR \"<ABS>/params/\"",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) IPs checked: 108, none locked",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) IP cache disabled; project ip_cache_permissions = 'disable'",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) synth_1 after: AUTO_INCREMENTAL_CHECKPOINT=0 INCREMENTAL_CHECKPOINT=",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: atan_lut_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: atan_lut_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram16_d128_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram16_d128_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram16_d256_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram16_d256_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram16_d64_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram16_d64_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram1_d1024_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram1_d1024_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram1_d128_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram1_d128_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram1_d2048_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram1_d2048_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram1_d256_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram1_d256_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram1_d4096_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram1_d4096_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram1_d512_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram1_d512_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram1_d64_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram1_d64_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram24_d1024_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram24_d1024_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram24_d128_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram24_d128_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram24_d2048_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram24_d2048_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram24_d256_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram24_d256_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram24_d4096_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram24_d4096_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram24_d512_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram24_d512_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram24_d64_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram24_d64_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram64_d64_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: cf_bram64_d64_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: complex_multiplier_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: complex_multiplier_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: deinter_lut_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: deinter_lut_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: div_for_rotafft_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: div_for_rotafft_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: div_gen_csi_over_nova_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: div_gen_csi_over_nova_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: div_gen_div_gen_0_0_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: div_gen_div_gen_0_0_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: rot_lut_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: rot_lut_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_axi_dma_0_0_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_axi_dma_0_0_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_clk_wiz_0_0_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_clk_wiz_0_0_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_ofdm_rx_dma_bridge_0_0_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_ofdm_rx_dma_bridge_0_0_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_openofdm_rx_0_0_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_openofdm_rx_0_0_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_rst_100_0_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_rst_100_0_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_rst_200_0_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_rst_200_0_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_sc_ctrl_0_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_sc_ctrl_0_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_sc_mem_0_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_sc_mem_0_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_zynq_ultra_ps_e_0_0_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: system_zynq_ultra_ps_e_0_0_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: viterbi_v7_0_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: viterbi_v7_0_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: xfft_v9_impl_1 : Not started",
+  "PSMIX 2026-11-26 22:03:53 (+10 s) before reset: xfft_v9_synth_1 : Not started",
+  "PSMIX 2026-11-26 22:03:54 (+11 s) reset 37 synthesis runs and impl_1",
+  "PSMIX 2026-11-26 22:03:54 (+11 s) checkpoint files left in the project after reset: 0",
+  "PSMIX 2026-11-26 22:03:54 (+11 s) impl_1 STEPS.OPT_DESIGN.ARGS.DIRECTIVE = Explore (expected Explore)",
+  "PSMIX 2026-11-26 22:03:54 (+11 s) impl_1 STEPS.PLACE_DESIGN.ARGS.DIRECTIVE = Auto_1 (expected Auto_1)",
+  "PSMIX 2026-11-26 22:03:54 (+11 s) impl_1 STEPS.PHYS_OPT_DESIGN.IS_ENABLED = 1 (expected 1)",
+  "PSMIX 2026-11-26 22:03:54 (+11 s) impl_1 STEPS.PHYS_OPT_DESIGN.ARGS.DIRECTIVE = AggressiveExplore (expected AggressiveExplore)",
+  "PSMIX 2026-11-26 22:03:54 (+11 s) impl_1 STEPS.ROUTE_DESIGN.ARGS.DIRECTIVE = NoTimingRelaxation (expected NoTimingRelaxation)",
+  "PSMIX 2026-11-26 22:03:54 (+11 s) impl_1 STEPS.POWER_OPT_DESIGN.IS_ENABLED = 0 (expected 0)",
+  "PSMIX 2026-11-26 22:03:54 (+11 s) impl_1 STEPS.POST_PLACE_POWER_OPT_DESIGN.IS_ENABLED = 0 (expected 0)",
+  "PSMIX 2026-11-26 22:03:54 (+11 s) impl_1 STEPS.POST_ROUTE_PHYS_OPT_DESIGN.IS_ENABLED = 0 (expected 0)",
+  "PSMIX 2026-11-26 22:03:54 (+11 s) general.maxThreads = 2",
+  "PSMIX 2026-11-26 22:04:05 (+22 s) launched impl_1 (to write_bitstream), -jobs 1",
+  "PSMIX 2026-11-26 22:04:05 (+22 s) run scripts generated: 37; scripts naming a path under <ABS>/<WS_PARENT>: 0"
+ ],
+ "implementation_resumptions": [
+  {
+   "wrapper": [
+    "start ?? 2026/11/26 23:55:03.73 job resume_impl script \"<WS>/verification/tcas1_new_psmix_build_20261126/scripts/resume_impl.tcl\" args          ",
+    "exit=0 end ?? 2026/11/26 23:56:38.52"
+   ],
+   "log": "<ABS>/resume_impl.vivado.log",
+   "status_lines": [
+    "synth run synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram16_d128_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram16_d256_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram16_d64_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram1_d1024_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram1_d128_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram1_d2048_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram1_d256_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram1_d4096_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram1_d512_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram1_d64_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram24_d1024_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram24_d128_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram24_d2048_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram24_d256_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram24_d4096_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram24_d512_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram24_d64_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram64_d64_synth_1 : status 'Not started' progress 0% needs_refresh 0",
+    "ABORT: synthesis run cf_bram64_d64_synth_1 is not complete and current"
+   ]
+  },
+  {
+   "wrapper": [
+    "start ?? 2026/11/26 23:57:48.25 job resume_impl_checked script \"<WS>/verification/tcas1_new_psmix_build_20261126/scripts/resume_impl.tcl\" args          ",
+    "exit=0 end ?? 2026/11/27  5:08:31.51"
+   ],
+   "log": "<ABS>/resume_impl_checked.vivado.log",
+   "status_lines": [
+    "synth run synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram16_d128_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram16_d256_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram16_d64_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram1_d1024_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram1_d128_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram1_d2048_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram1_d256_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram1_d4096_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram1_d512_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram1_d64_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram24_d1024_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram24_d128_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram24_d2048_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram24_d256_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram24_d4096_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram24_d512_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram24_d64_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run cf_bram64_d64_synth_1 : status 'Not started' progress 0% needs_refresh 0",
+    "synth run cf_bram64_d64_synth_1 is unused by this implementation",
+    "synth run complex_multiplier_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run atan_lut_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run rot_lut_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run deinter_lut_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run div_for_rotafft_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run div_gen_csi_over_nova_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run xfft_v9_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run viterbi_v7_0_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run div_gen_div_gen_0_0_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run system_zynq_ultra_ps_e_0_0_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run system_clk_wiz_0_0_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run system_rst_100_0_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run system_rst_200_0_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run system_axi_dma_0_0_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run system_sc_ctrl_0_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run system_sc_mem_0_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run system_openofdm_rx_0_0_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "synth run system_ofdm_rx_dma_bridge_0_0_synth_1 : status 'synth_design Complete!' progress 100% needs_refresh 0",
+    "ERROR: [Route 35-2] Design is not legally routed. There are 1774 node overlaps.",
+    "ERROR: [Common 17-39] 'route_design' failed due to earlier errors.",
+    "ERROR: [Vivado 12-13638] Failed runs(s) : 'impl_1'",
+    "ERROR: [Common 17-39] 'wait_on_runs' failed due to earlier errors."
+   ]
+  }
+ ],
+ "synthesis": {
+  "readmem": [
+   {
+    "run": "system_openofdm_rx_0_0_synth_1",
+    "data_file": "<ABS>/bnn_weights.mem",
+    "source": "<ABS>/cf_block_shared.sv",
+    "line": 83
+   },
+   {
+    "run": "system_openofdm_rx_0_0_synth_1",
+    "data_file": "<ABS>/bnn_rsign.mem",
+    "source": "<ABS>/cf_block_shared.sv",
+    "line": 84
+   },
+   {
+    "run": "system_openofdm_rx_0_0_synth_1",
+    "data_file": "<ABS>/bnn_rprelu.mem",
+    "source": "<ABS>/cf_block_shared.sv",
+    "line": 85
+   },
+   {
+    "run": "system_openofdm_rx_0_0_synth_1",
+    "data_file": "<ABS>/bnn_affine.mem",
+    "source": "<ABS>/cf_block_shared.sv",
+    "line": 86
+   },
+   {
+    "run": "system_openofdm_rx_0_0_synth_1",
+    "data_file": "<ABS>/bnn_weights.mem",
+    "source": "<ABS>/cf_block_shared.sv",
+    "line": 83
+   },
+   {
+    "run": "system_openofdm_rx_0_0_synth_1",
+    "data_file": "<ABS>/bnn_rsign.mem",
+    "source": "<ABS>/cf_block_shared.sv",
+    "line": 84
+   },
+   {
+    "run": "system_openofdm_rx_0_0_synth_1",
+    "data_file": "<ABS>/bnn_rprelu.mem",
+    "source": "<ABS>/cf_block_shared.sv",
+    "line": 85
+   },
+   {
+    "run": "system_openofdm_rx_0_0_synth_1",
+    "data_file": "<ABS>/bnn_affine.mem",
+    "source": "<ABS>/cf_block_shared.sv",
+    "line": 86
+   },
+   {
+    "run": "system_openofdm_rx_0_0_synth_1",
+    "data_file": "<ABS>/bnn_fp_layers.mem",
+    "source": "<ABS>/cf_frontend.sv",
+    "line": 61
+   },
+   {
+    "run": "system_openofdm_rx_0_0_synth_1",
+    "data_file": "<ABS>/bnn_snr.mem",
+    "source": "<ABS>/ce_snr_pc.sv",
+    "line": 55
+   },
+   {
+    "run": "system_openofdm_rx_0_0_synth_1",
+    "data_file": "<ABS>/bnn_fp_layers.mem",
+    "source": "<ABS>/cf_backend.sv",
+    "line": 31
+   },
+   {
+    "run": "system_openofdm_rx_0_0_synth_1",
+    "data_file": "<ABS>/bnn_affine.mem",
+    "source": "<ABS>/cf_backend.sv",
+    "line": 32
+   }
+  ],
+  "readmem_other_lines": [],
+  "runs": {
+   "atan_lut_synth_1": {
+    "session_start": "Thu Nov 26 22:18:04 2026",
+    "completed": true,
+    "checksum": "df80713",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "cf_bram16_d128_synth_1": {
+    "session_start": "Thu Nov 26 22:04:06 2026",
+    "completed": true,
+    "checksum": "9b7d8e19",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "cf_bram16_d256_synth_1": {
+    "session_start": "Thu Nov 26 22:04:54 2026",
+    "completed": true,
+    "checksum": "3afac670",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "cf_bram16_d64_synth_1": {
+    "session_start": "Thu Nov 26 22:05:40 2026",
+    "completed": true,
+    "checksum": "7696522f",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "cf_bram1_d1024_synth_1": {
+    "session_start": "Thu Nov 26 22:06:27 2026",
+    "completed": true,
+    "checksum": "9821b8d9",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "cf_bram1_d128_synth_1": {
+    "session_start": "Thu Nov 26 22:07:13 2026",
+    "completed": true,
+    "checksum": "d8e3d3bf",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "cf_bram1_d2048_synth_1": {
+    "session_start": "Thu Nov 26 22:07:58 2026",
+    "completed": true,
+    "checksum": "a4d6bc00",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "cf_bram1_d256_synth_1": {
+    "session_start": "Thu Nov 26 22:08:44 2026",
+    "completed": true,
+    "checksum": "d3f8bd8e",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "cf_bram1_d4096_synth_1": {
+    "session_start": "Thu Nov 26 22:09:31 2026",
+    "completed": true,
+    "checksum": "7b104847",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "cf_bram1_d512_synth_1": {
+    "session_start": "Thu Nov 26 22:10:19 2026",
+    "completed": true,
+    "checksum": "7a805929",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "cf_bram1_d64_synth_1": {
+    "session_start": "Thu Nov 26 22:11:04 2026",
+    "completed": true,
+    "checksum": "6078d5d1",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "cf_bram24_d1024_synth_1": {
+    "session_start": "Thu Nov 26 22:11:50 2026",
+    "completed": true,
+    "checksum": "4da47460",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "cf_bram24_d128_synth_1": {
+    "session_start": "Thu Nov 26 22:12:36 2026",
+    "completed": true,
+    "checksum": "1b46b8a0",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "cf_bram24_d2048_synth_1": {
+    "session_start": "Thu Nov 26 22:13:23 2026",
+    "completed": true,
+    "checksum": "9218deae",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "cf_bram24_d256_synth_1": {
+    "session_start": "Thu Nov 26 22:14:12 2026",
+    "completed": true,
+    "checksum": "9e778fdf",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "cf_bram24_d4096_synth_1": {
+    "session_start": "Thu Nov 26 22:14:59 2026",
+    "completed": true,
+    "checksum": "5a81606d",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "cf_bram24_d512_synth_1": {
+    "session_start": "Thu Nov 26 22:15:45 2026",
+    "completed": true,
+    "checksum": "4254f482",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "cf_bram24_d64_synth_1": {
+    "session_start": "Thu Nov 26 22:16:31 2026",
+    "completed": true,
+    "checksum": "97e05383",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "complex_multiplier_synth_1": {
+    "session_start": "Thu Nov 26 22:17:17 2026",
+    "completed": true,
+    "checksum": "64051ee7",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "deinter_lut_synth_1": {
+    "session_start": "Thu Nov 26 22:19:53 2026",
+    "completed": true,
+    "checksum": "5425f6f2",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "div_for_rotafft_synth_1": {
+    "session_start": "Thu Nov 26 22:20:39 2026",
+    "completed": true,
+    "checksum": "60459ebc",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "div_gen_csi_over_nova_synth_1": {
+    "session_start": "Thu Nov 26 22:21:47 2026",
+    "completed": true,
+    "checksum": "4c0a5449",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "div_gen_div_gen_0_0_synth_1": {
+    "session_start": "Thu Nov 26 22:25:43 2026",
+    "completed": true,
+    "checksum": "434c8af5",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "rot_lut_synth_1": {
+    "session_start": "Thu Nov 26 22:18:54 2026",
+    "completed": true,
+    "checksum": "19af2bac",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "synth_1": {
+    "session_start": "Thu Nov 26 22:55:43 2026",
+    "completed": true,
+    "checksum": "25380643",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "system_axi_dma_0_0_synth_1": {
+    "session_start": "Thu Nov 26 22:29:29 2026",
+    "completed": true,
+    "checksum": "2b60f2bb",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "system_clk_wiz_0_0_synth_1": {
+    "session_start": "Thu Nov 26 22:27:26 2026",
+    "completed": true,
+    "checksum": "c1cb922d",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "system_ofdm_rx_dma_bridge_0_0_synth_1": {
+    "session_start": "Thu Nov 26 22:55:04 2026",
+    "completed": true,
+    "checksum": "585546a",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "system_openofdm_rx_0_0_synth_1": {
+    "session_start": "Thu Nov 26 22:33:18 2026",
+    "completed": true,
+    "checksum": "8fcbc370",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "system_rst_100_0_synth_1": {
+    "session_start": "Thu Nov 26 22:28:06 2026",
+    "completed": true,
+    "checksum": "135d7cb1",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "system_rst_200_0_synth_1": {
+    "session_start": "Thu Nov 26 22:28:47 2026",
+    "completed": true,
+    "checksum": "e45a7fe0",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "system_sc_ctrl_0_synth_1": {
+    "session_start": "Thu Nov 26 22:30:25 2026",
+    "completed": true,
+    "checksum": "c292864e",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "system_sc_mem_0_synth_1": {
+    "session_start": "Thu Nov 26 22:31:41 2026",
+    "completed": true,
+    "checksum": "cfba306f",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "system_zynq_ultra_ps_e_0_0_synth_1": {
+    "session_start": "Thu Nov 26 22:26:42 2026",
+    "completed": true,
+    "checksum": "1c04eae",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "viterbi_v7_0_synth_1": {
+    "session_start": "Thu Nov 26 22:24:20 2026",
+    "completed": true,
+    "checksum": "b467dc60",
+    "errors": 0,
+    "critical_warnings": 0
+   },
+   "xfft_v9_synth_1": {
+    "session_start": "Thu Nov 26 22:22:42 2026",
+    "completed": true,
+    "checksum": "579fa35d",
+    "errors": 0,
+    "critical_warnings": 0
+   }
+  },
+  "cache_lines": [],
+  "readmem_files": [
+   {
+    "file": "<ABS>/bnn_affine.mem",
+    "messages": 3,
+    "inside_copy_params": true,
+    "sha256": "5029FBCFF8F12DAC7F4AA190EF4B143418754EF63D65E5431D8303CE35789B10",
+    "equals_mixture_export": true
+   },
+   {
+    "file": "<ABS>/bnn_fp_layers.mem",
+    "messages": 2,
+    "inside_copy_params": true,
+    "sha256": "ABAD9B82236C514F27EBCF55DC9F292EACA30523E25654DC0595F7284DBDA304",
+    "equals_mixture_export": true
+   },
+   {
+    "file": "<ABS>/bnn_rprelu.mem",
+    "messages": 2,
+    "inside_copy_params": true,
+    "sha256": "6F81D47CD8512B55A82333B9E769FB38A316A80AA816DA2E91FC54459B34CE83",
+    "equals_mixture_export": true
+   },
+   {
+    "file": "<ABS>/bnn_rsign.mem",
+    "messages": 2,
+    "inside_copy_params": true,
+    "sha256": "5A73AFCE94038A0A1DC1F164F4C8110F3241AD2A14C4398B6018B2036B0E8316",
+    "equals_mixture_export": true
+   },
+   {
+    "file": "<ABS>/bnn_snr.mem",
+    "messages": 1,
+    "inside_copy_params": true,
+    "sha256": "342A50CFBEA254C3B43E78D682FD9D06E55387E842C510AAD4DC4FC4FF986336",
+    "equals_mixture_export": true
+   },
+   {
+    "file": "<ABS>/bnn_weights.mem",
+    "messages": 2,
+    "inside_copy_params": true,
+    "sha256": "65F06DC330E795E07AA25444FBB68A2642A2B7FB37571F92AF4DC823A71422CE",
+    "equals_mixture_export": true
+   }
+  ],
+  "readmem_message_count": 12,
+  "readmem_runs": [
+   "system_openofdm_rx_0_0_synth_1"
+  ],
+  "readmem_ok": true,
+  "checkpoints_in_project": 75,
+  "checkpoints_older_than_build": [],
+  "synth_runs_completed": 36
+ },
+ "core": {
+  "psmix": {
+   "log": "<ABS>/runme.log",
+   "checksum": "8fcbc370",
+   "synth_utilization": {
+    "LUT": 195399,
+    "LUT_logic": 183770,
+    "LUT_memory": 11629,
+    "FF": 184126,
+    "CARRY8": 9838,
+    "BRAM_tiles": 4,
+    "RAMB36": 3,
+    "RAMB18": 2,
+    "DSP": 1676,
+    "BUFGCE": 0,
+    "MMCM": 0
+   },
+   "dcp": {
+    "path": "<ABS>/system_openofdm_rx_0_0.dcp",
+    "bytes": 49300208,
+    "mtime": "2026-11-26 22:54:19",
+    "sha256": "F7F123C79405D7BBB7F95FCC2E1EB680C94C22CD579D78C4387C5CBA3F140625"
+   }
+  },
+  "jtm1": {
+   "log": "<WS>/openwifi-hw-cf2r2/channel_first/jtm1/zcu102_jtag.runs/system_openofdm_rx_0_0_synth_1/runme.log",
+   "checksum": "8fcbc370",
+   "synth_utilization": {
+    "LUT": 195399,
+    "LUT_logic": 183770,
+    "LUT_memory": 11629,
+    "FF": 184126,
+    "CARRY8": 9838,
+    "BRAM_tiles": 4,
+    "RAMB36": 3,
+    "RAMB18": 2,
+    "DSP": 1676,
+    "BUFGCE": 0,
+    "MMCM": 0
+   },
+   "dcp": {
+    "path": "<WS>/openwifi-hw-cf2r2/channel_first/jtm1/zcu102_jtag.runs/system_openofdm_rx_0_0_synth_1/system_openofdm_rx_0_0.dcp",
+    "bytes": 49275888,
+    "mtime": "2026-11-24 14:03:25",
+    "sha256": "4BAA984C8402E05957B948AD1C49B1D43D9247BE1594EB6AE67160BE3E0EB0A5"
+   }
+  },
+  "g3": {
+   "log": "<WS>/openwifi-hw-cf2r2/channel_first/g3/zcu102_channel_first.runs/system_openofdm_rx_0_0_synth_1/runme.log",
+   "checksum": "f00dd3d1",
+   "synth_utilization": {
+    "LUT": 195283,
+    "LUT_logic": 183650,
+    "LUT_memory": 11633,
+    "FF": 183852,
+    "CARRY8": 10033,
+    "BRAM_tiles": 4,
+    "RAMB36": 3,
+    "RAMB18": 2,
+    "DSP": 1659,
+    "BUFGCE": 0,
+    "MMCM": 0
+   },
+   "dcp": {
+    "path": "<WS>/openwifi-hw-cf2r2/channel_first/g3/zcu102_channel_first.runs/system_openofdm_rx_0_0_synth_1/system_openofdm_rx_0_0.dcp",
+    "bytes": 49135247,
+    "mtime": "2026-11-20 16:42:09",
+    "sha256": "211118B40C3BF810F47EA1D56C610A9B152E4C750A7397D757EE8CE9CEFC668B"
+   }
+  },
+  "checksum_equals_jtm1": true,
+  "utilization_equals_jtm1": true
+ },
+ "attempt1": {
+  "tag": "attempt1 (project impl_1, g3 directives)",
+  "dir": "<ABS>/impl_1",
+  "log_facts": {
+   "log": "<ABS>/runme.log",
+   "sessions": 2,
+   "commands": [
+    "link_design -top system_wrapper -part xczu9eg-ffvb1156-2-e",
+    "opt_design -directive Explore",
+    "place_design -directive Auto_1",
+    "phys_opt_design -directive AggressiveExplore",
+    "route_design -directive NoTimingRelaxation"
+   ],
+   "checkpoints_read": [
+    [
+     "<ABS>/system_axi_dma_0_0.dcp",
+     "system_i/axi_dma_0"
+    ],
+    [
+     "<ABS>/system_clk_wiz_0_0.dcp",
+     "system_i/clk_wiz_0"
+    ],
+    [
+     "<ABS>/system_ofdm_rx_dma_bridge_0_0.dcp",
+     "system_i/ofdm_rx_dma_bridge_0"
+    ],
+    [
+     "<ABS>/system_openofdm_rx_0_0.dcp",
+     "system_i/openofdm_rx_0"
+    ],
+    [
+     "<ABS>/system_rst_100_0.dcp",
+     "system_i/rst_100"
+    ],
+    [
+     "<ABS>/system_rst_200_0.dcp",
+     "system_i/rst_200"
+    ],
+    [
+     "<ABS>/system_sc_ctrl_0.dcp",
+     "system_i/sc_ctrl"
+    ],
+    [
+     "<ABS>/system_sc_mem_0.dcp",
+     "system_i/sc_mem"
+    ],
+    [
+     "<ABS>/system_zynq_ultra_ps_e_0_0.dcp",
+     "system_i/zynq_ultra_ps_e_0"
+    ],
+    [
+     "<ABS>/rot_lut.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/rot_lut_inst"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[0].u_mid/g_space[0].u_map/g_bank[0].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[0].u_mid/g_space[0].u_map/g_bank[1].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[0].u_mid/g_space[0].u_map/g_bank[2].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[0].u_mid/g_space[0].u_map/g_bank[3].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[0].u_mid/g_space[1].u_map/g_bank[0].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[0].u_mid/g_space[1].u_map/g_bank[1].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[0].u_mid/g_space[1].u_map/g_bank[2].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[0].u_mid/g_space[1].u_map/g_bank[3].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[1].u_mid/g_space[0].u_map/g_bank[0].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[1].u_mid/g_space[0].u_map/g_bank[1].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[1].u_mid/g_space[0].u_map/g_bank[2].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[1].u_mid/g_space[0].u_map/g_bank[3].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[1].u_mid/g_space[1].u_map/g_bank[0].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[1].u_mid/g_space[1].u_map/g_bank[1].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[1].u_mid/g_space[1].u_map/g_bank[2].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[1].u_mid/g_space[1].u_map/g_bank[3].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[2].u_mid/g_space[0].u_map/g_bank[0].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[2].u_mid/g_space[0].u_map/g_bank[1].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[2].u_mid/g_space[0].u_map/g_bank[2].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[2].u_mid/g_space[0].u_map/g_bank[3].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[2].u_mid/g_space[1].u_map/g_bank[0].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[2].u_mid/g_space[1].u_map/g_bank[1].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[2].u_mid/g_space[1].u_map/g_bank[2].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[2].u_mid/g_space[1].u_map/g_bank[3].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[3].u_mid/g_space[0].u_map/g_bank[0].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[3].u_mid/g_space[0].u_map/g_bank[1].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[3].u_mid/g_space[0].u_map/g_bank[2].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[3].u_mid/g_space[0].u_map/g_bank[3].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[3].u_mid/g_space[1].u_map/g_bank[0].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[3].u_mid/g_space[1].u_map/g_bank[1].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[3].u_mid/g_space[1].u_map/g_bank[2].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[0].u_engine/g_mid[3].u_mid/g_space[1].u_map/g_bank[3].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[0].u_mid/g_space[0].u_map/g_bank[0].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[0].u_mid/g_space[0].u_map/g_bank[1].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[0].u_mid/g_space[0].u_map/g_bank[2].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[0].u_mid/g_space[0].u_map/g_bank[3].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[0].u_mid/g_space[1].u_map/g_bank[0].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[0].u_mid/g_space[1].u_map/g_bank[1].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[0].u_mid/g_space[1].u_map/g_bank[2].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[0].u_mid/g_space[1].u_map/g_bank[3].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[1].u_mid/g_space[0].u_map/g_bank[0].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[1].u_mid/g_space[0].u_map/g_bank[1].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[1].u_mid/g_space[0].u_map/g_bank[2].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[1].u_mid/g_space[0].u_map/g_bank[3].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[1].u_mid/g_space[1].u_map/g_bank[0].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[1].u_mid/g_space[1].u_map/g_bank[1].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[1].u_mid/g_space[1].u_map/g_bank[2].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[1].u_mid/g_space[1].u_map/g_bank[3].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[2].u_mid/g_space[0].u_map/g_bank[0].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[2].u_mid/g_space[0].u_map/g_bank[1].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[2].u_mid/g_space[0].u_map/g_bank[2].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[2].u_mid/g_space[0].u_map/g_bank[3].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[2].u_mid/g_space[1].u_map/g_bank[0].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[2].u_mid/g_space[1].u_map/g_bank[1].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[2].u_mid/g_space[1].u_map/g_bank[2].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram16_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_engine[1].u_engine/g_mid[2].u_mid/g_space[1].u_map/g_bank[3].u_mem/g16.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[0].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[10].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[11].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[12].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[13].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[14].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[15].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[16].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[17].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[18].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[19].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[1].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[20].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[21].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[22].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[23].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[24].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[25].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[26].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[27].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[28].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[29].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[2].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[30].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[31].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[32].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[33].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[34].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[35].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[36].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[37].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[38].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[39].u_mem/g24.d64.u_ip"
+    ],
+    [
+     "<ABS>/cf_bram24_d64.dcp",
+     "system_i/openofdm_rx_0/inst/dot11_i/equalizer_inst/chan_est_inst/u_core/u_stream/u_accelerator/g_map[0].u_map/g_space[0].u_map/g_bank[3].u_mem/g24.d64.u_ip"
+    ]
+   ],
+   "errors": [
+    "ERROR: [Route 35-2] Design is not legally routed. There are 1774 node overlaps.",
+    "ERROR: [Common 17-39] 'route_design' failed due to earlier errors."
+   ],
+   "critical_warnings": [
+    "CRITICAL WARNING: [Route 35-162]"
+   ],
+   "evaluation_license_warning": false,
+   "timing_lines": [
+    "INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.025 | TNS=-0.406 |",
+    "INFO: [Place 30-746] Post Placement Timing Summary WNS=0.107. For the most accurate timing information please run report_timing.",
+    "INFO: [Vivado_Tcl 4-2280] Estimated Timing Summary | WNS= 0.167 | TNS= 0.000 | WHS= -0.629 |",
+    "INFO: [Physopt 32-619] Estimated Timing Summary | WNS=0.167 | TNS=0.000 |",
+    "INFO: [Physopt 32-668] Estimated Timing Summary | WNS=0.167 | TNS=0.000 | WHS=-0.629 | THS=-269.641 |",
+    "INFO: [Physopt 32-668] Estimated Timing Summary | WNS=0.167 | TNS=0.000 | WHS=-0.173 | THS=-267.755 |",
+    "INFO: [Physopt 32-669] Post Physical Optimization Timing Summary | WNS=0.167 | TNS=0.000 | WHS=-0.173 | THS=-267.755 |",
+    "INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.447  | TNS=0.000  | WHS=-0.085 | THS=-71.181|",
+    "INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.447  | TNS=0.000  | WHS=-0.143 | THS=-119.780|",
+    "INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.193 | TNS=-4.999 | WHS=N/A    | THS=N/A    |"
+   ],
+   "step_times": [
+    "link_design: Time (s): cpu = 00:06:03 ; elapsed = 00:05:29",
+    "opt_design: Time (s): cpu = 00:03:33 ; elapsed = 00:02:24",
+    "place_design: Time (s): cpu = 01:08:41 ; elapsed = 00:46:03",
+    "phys_opt_design: Time (s): cpu = 00:05:06 ; elapsed = 00:03:02",
+    "route_design: Time (s): cpu = 06:47:58 ; elapsed = 04:09:50"
+   ]
+  },
+  "routed_dcp": null,
+  "bitstream": null,
+  "write_bitstream_step_complete": false,
+  "placed_checkpoint": {
+   "path": "<ABS>/system_wrapper_placed.dcp",
+   "bytes": 164516594,
+   "mtime": "2026-11-27 00:54:06",
+   "sha256": "73F7122F00BD6C0E7C5CDD3DA1C468A0CF282A332051006344963A1F85DA556E"
+  },
+  "optimized_checkpoint": {
+   "path": "<ABS>/system_wrapper_opt.dcp",
+   "bytes": 61853556,
+   "mtime": "2026-11-27 00:07:22",
+   "sha256": "33FD874B3CB51CB2F03BBD15E384DF3C126FBF31A5E0467245896E1947F4603B"
+  }
+ },
+ "core_checkpoint_used": {
+  "read_by_impl_1": [
+   "<ABS>/system_openofdm_rx_0_0.dcp"
+  ],
+  "all_checkpoint_paths_inside_copy": true,
+  "gen_copy": {
+   "path": "<ABS>/system_openofdm_rx_0_0.dcp",
+   "bytes": 49300208,
+   "mtime": "2026-11-26 22:54:19",
+   "sha256": "F7F123C79405D7BBB7F95FCC2E1EB680C94C22CD579D78C4387C5CBA3F140625"
+  },
+  "run_copy_sha256": "F7F123C79405D7BBB7F95FCC2E1EB680C94C22CD579D78C4387C5CBA3F140625"
+ },
+ "attempt2": {
+  "tag": "attempt2",
+  "dir": "<ABS>/attempt2_from_placed",
+  "log_facts": {
+   "log": "<ABS>/vivado.log",
+   "sessions": 0,
+   "commands": [
+    "phys_opt_design -directive AggressiveExplore",
+    "route_design -directive Explore"
+   ],
+   "checkpoints_read": [],
+   "errors": [
+    "ERROR: [Route 35-2] Design is not legally routed. There are 989 node overlaps.",
+    "ERROR: [Common 17-39] 'route_design' failed due to earlier errors."
+   ],
+   "critical_warnings": [
+    "CRITICAL WARNING: [Route 35-162]"
+   ],
+   "evaluation_license_warning": false,
+   "timing_lines": [
+    "INFO: [Vivado_Tcl 4-2280] Estimated Timing Summary | WNS= 0.167 | TNS= 0.000 | WHS= -0.629 |",
+    "INFO: [Physopt 32-619] Estimated Timing Summary | WNS=0.167 | TNS=0.000 |",
+    "INFO: [Physopt 32-668] Estimated Timing Summary | WNS=0.167 | TNS=0.000 | WHS=-0.629 | THS=-269.641 |",
+    "INFO: [Physopt 32-668] Estimated Timing Summary | WNS=0.167 | TNS=0.000 | WHS=-0.173 | THS=-267.755 |",
+    "INFO: [Physopt 32-669] Post Physical Optimization Timing Summary | WNS=0.167 | TNS=0.000 | WHS=-0.173 | THS=-267.755 |",
+    "INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.447  | TNS=0.000  | WHS=-0.085 | THS=-71.181|",
+    "INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.447  | TNS=0.000  | WHS=-0.143 | THS=-119.780|",
+    "INFO: [Route 35-416] Intermediate Timing Summary | WNS=-1.667 | TNS=-5302.739| WHS=N/A    | THS=N/A    |"
+   ],
+   "step_times": [
+    "phys_opt_design: Time (s): cpu = 00:01:08 ; elapsed = 00:00:31",
+    "route_design: Time (s): cpu = 06:14:42 ; elapsed = 02:43:48"
+   ]
+  },
+  "routed_dcp": null,
+  "bitstream": null,
+  "write_bitstream_step_complete": false,
+  "flow_log": [
+   "2026-11-27 05:10:00 (+0 s) vivado 2025.2 pid 19864 args: -threads 4 -post_dir AggressiveExplore -from physopt -out <ABS>/attempt2_from_placed -route_dir Explore -physopt_dir AggressiveExplore -post2_dir AggressiveFanoutOpt -start <ABS>/input_placed.dcp",
+   "2026-11-27 05:10:00 (+0 s) general.maxThreads = 4",
+   "2026-11-27 05:12:18 (+138 s) opened <ABS>/input_placed.dcp",
+   "2026-11-27 05:13:36 (+216 s) TIMING start: WNS=0.167 TNS=0.000 WHS=-0.629 THS=-269.641 met=0",
+   "2026-11-27 05:13:36 (+216 s) phys_opt_design -directive AggressiveExplore",
+   "2026-11-27 05:14:06 (+246 s) physopt done in 30 s",
+   "2026-11-27 05:14:57 (+297 s) TIMING physopt: WNS=0.167 TNS=0.000 fail=0 WHS=-0.173 THS=-267.755 fail=11095 WPWS=0.500 met=0",
+   "2026-11-27 05:14:57 (+297 s) route_design -directive Explore"
+  ]
+ },
+ "attempt3": {
+  "tag": "attempt3",
+  "dir": "<ABS>/attempt3_spread_high",
+  "log_facts": {
+   "log": "<ABS>/vivado.log",
+   "sessions": 0,
+   "commands": [
+    "phys_opt_design -directive AggressiveExplore",
+    "route_design -directive AlternateCLBRouting",
+    "write_bitstream -force <ABS>/system_wrapper.bit"
+   ],
+   "checkpoints_read": [],
+   "errors": [],
+   "critical_warnings": [
+    "CRITICAL WARNING: [Vivado 12-1790]"
+   ],
+   "evaluation_license_warning": true,
+   "timing_lines": [
+    "INFO: [Vivado_Tcl 4-2280] Estimated Timing Summary | WNS= 0.509 | TNS= 0.000 | WHS= -0.208 |",
+    "INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.656  | TNS=0.000  | WHS=-0.147 | THS=-58.046|",
+    "INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.656  | TNS=0.000  | WHS=-0.275 | THS=-104.647|",
+    "INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.710 | TNS=-555.111| WHS=-0.039 | THS=-3.835 |",
+    "INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.593 | TNS=-493.683| WHS=N/A    | THS=N/A    |",
+    "INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.428 | TNS=-368.968| WHS=N/A    | THS=N/A    |",
+    "INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.249 | TNS=-139.700| WHS=N/A    | THS=N/A    |",
+    "INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.214 | TNS=-63.438| WHS=N/A    | THS=N/A    |",
+    "INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.135 | TNS=-26.627| WHS=N/A    | THS=N/A    |",
+    "INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.041 | TNS=-0.521 | WHS=N/A    | THS=N/A    |",
+    "INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.017  | TNS=0.000  | WHS=N/A    | THS=N/A    |",
+    "INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.017  | TNS=0.000  | WHS=0.010  | THS=0.000  |",
+    "Phase 14 Post Router Timing",
+    "Phase 14 Post Router Timing | Checksum: 2dd9cf114"
+   ],
+   "step_times": [
+    "phys_opt_design: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06",
+    "route_design: Time (s): cpu = 01:19:29 ; elapsed = 00:36:42",
+    "write_bitstream: Time (s): cpu = 00:03:49 ; elapsed = 00:01:19"
+   ]
+  },
+  "routed_dcp": {
+   "path": "<ABS>/final_routed.dcp",
+   "bytes": 213807898,
+   "mtime": "2026-11-27 09:21:45",
+   "sha256": "33D637DE6752BE90ED383983DCBB4AF6A58219800F7FD96799AAC64AAEB53703"
+  },
+  "bitstream": {
+   "path": "<ABS>/system_wrapper.bit",
+   "bytes": 26510915,
+   "mtime": "2026-11-27 09:23:04",
+   "sha256": "3AD2DCBA7F13FE68D7A542E8DA888411E478060DC615D4983D7FC7568848F6E6",
+   "header": {
+    "design": "system_wrapper;UserID=0XFFFFFFFF;Version=2025.2;SW_CRC=cc72a72f",
+    "part": "xczu9eg-ffvb1156-2-e",
+    "date": "2026/11/27",
+    "time": "09:22:59",
+    "config_bytes": 26510780,
+    "header_bytes": 135
+   }
+  },
+  "timing": {
+   "file": "<WS>/verification/tcas1_new_psmix_build_20261126/reports/psmix_att3_timing_summary.rpt",
+   "design": {
+    "wns_ns": 0.022,
+    "tns_ns": 0.0,
+    "tns_failing": 0,
+    "tns_total": 791506,
+    "whs_ns": 0.01,
+    "ths_ns": 0.0,
+    "ths_failing": 0,
+    "ths_total": 791478,
+    "wpws_ns": 0.5,
+    "tpws_ns": 0.0,
+    "tpws_failing": 0,
+    "tpws_total": 231711
+   },
+   "all_constraints_met_text": true,
+   "not_met_text": false,
+   "clock_rows": {
+    "clk_out1_system_clk_wiz_0_0": "0.612 0.000 0 93286 0.010 0.000 0 93286 3.499 0.000 0 34967",
+    "clk_out2_system_clk_wiz_0_0": "0.022 0.000 0 698151 0.010 0.000 0 698151 1.958 0.000 0 196742",
+    "clk_out2_system_clk_wiz_0_0 -> clk_out1_system_clk_wiz_0_0": "3.560 0.000 0 15 0.095 0.000 0 1",
+    "clk_out1_system_clk_wiz_0_0 -> clk_out2_system_clk_wiz_0_0": "8.863 0.000 0 14"
+   },
+   "met": true
+  },
+  "route_status": {
+   "file": "<WS>/verification/tcas1_new_psmix_build_20261126/reports/psmix_att3_route_status.rpt",
+   "logical_nets": 1975561,
+   "nets_not_needing_routing": 1495050,
+   "internally_routed_nets": 1280712,
+   "nets_with_no_loads": 214338,
+   "routable_nets": 480511,
+   "fully_routed_nets": 480511,
+   "nets_with_routing_errors": 0
+  },
+  "bus_skew": {
+   "file": "<WS>/verification/tcas1_new_psmix_build_20261126/reports/psmix_att3_bus_skew.rpt",
+   "constraints": 4,
+   "min_slack_ns": 3.794,
+   "met": true
+  },
+  "drc": {
+   "file": "<WS>/verification/tcas1_new_psmix_build_20261126/reports/psmix_att3_drc.rpt",
+   "checks_found": 2395,
+   "by_severity": {
+    "Warning": 2329,
+    "Advisory": 66
+   },
+   "rules": [
+    {
+     "rule": "DPIP-2",
+     "severity": "Warning",
+     "description": "Input pipelining",
+     "checks": 1859
+    },
+    {
+     "rule": "DPOP-3",
+     "severity": "Warning",
+     "description": "PREG Output pipelining",
+     "checks": 277
+    },
+    {
+     "rule": "DPOP-4",
+     "severity": "Warning",
+     "description": "MREG Output pipelining",
+     "checks": 187
+    },
+    {
+     "rule": "REQP-1857",
+     "severity": "Warning",
+     "description": "RAMB18E2_writefirst_collision_advisory",
+     "checks": 2
+    },
+    {
+     "rule": "REQP-1934",
+     "severity": "Warning",
+     "description": "RAMB18E2_nochange_collision_advisory",
+     "checks": 1
+    },
+    {
+     "rule": "REQP-1935",
+     "severity": "Warning",
+     "description": "RAMB36E2_nochange_collision_advisory",
+     "checks": 2
+    },
+    {
+     "rule": "RTSTAT-10",
+     "severity": "Warning",
+     "description": "No routable loads",
+     "checks": 1
+    },
+    {
+     "rule": "AVAL-155",
+     "severity": "Advisory",
+     "description": "enum_AMULTSEL_BMULTSEL_enum_DREG_ADREG_0_connects_CED_CEAD_RSTD_GND",
+     "checks": 66
+    }
+   ]
+  },
+  "utilization": {
+   "file": "<WS>/verification/tcas1_new_psmix_build_20261126/reports/psmix_att3_utilization_flat.rpt",
+   "LUT": 208275,
+   "LUT_logic": 197262,
+   "LUT_memory": 11013,
+   "FF": 209633,
+   "CARRY8": 10945,
+   "BRAM_tiles": 555.5,
+   "RAMB36": 12,
+   "RAMB18": 1087,
+   "DSP": 1748,
+   "BUFGCE": 11,
+   "MMCM": 1
+  },
+  "hierarchy": {
+   "system_wrapper": {
+    "LUT": 208275,
+    "LUT_logic": 197262,
+    "LUTRAM": 6049,
+    "SRL": 4964,
+    "FF": 209633,
+    "RAMB36": 12,
+    "RAMB18": 1087,
+    "URAM": 0,
+    "DSP": 1748,
+    "module": "(top)"
+   },
+   "sc_mem": {
+    "LUT": 1835,
+    "LUT_logic": 1407,
+    "LUTRAM": 412,
+    "SRL": 16,
+    "FF": 3036,
+    "RAMB36": 0,
+    "RAMB18": 0,
+    "URAM": 0,
+    "DSP": 0,
+    "module": "system_sc_mem_0"
+   },
+   "axi_dma_0": {
+    "LUT": 1620,
+    "LUT_logic": 1492,
+    "LUTRAM": 8,
+    "SRL": 120,
+    "FF": 2487,
+    "RAMB36": 2,
+    "RAMB18": 1,
+    "URAM": 0,
+    "DSP": 0,
+    "module": "system_axi_dma_0_0"
+   },
+   "ofdm_rx_dma_bridge_0": {
+    "LUT": 1774,
+    "LUT_logic": 1166,
+    "LUTRAM": 608,
+    "SRL": 0,
+    "FF": 712,
+    "RAMB36": 0,
+    "RAMB18": 0,
+    "URAM": 0,
+    "DSP": 0,
+    "module": "system_ofdm_rx_dma_bridge_0_0"
+   },
+   "openofdm_rx_0": {
+    "LUT": 202278,
+    "LUT_logic": 192432,
+    "LUTRAM": 5021,
+    "SRL": 4825,
+    "FF": 202466,
+    "RAMB36": 10,
+    "RAMB18": 1086,
+    "URAM": 0,
+    "DSP": 1748,
+    "module": "system_openofdm_rx_0_0"
+   },
+   "u_core": {
+    "LUT": 182339,
+    "LUT_logic": 173523,
+    "LUTRAM": 4476,
+    "SRL": 4340,
+    "FF": 178359,
+    "RAMB36": 3,
+    "RAMB18": 1081,
+    "URAM": 0,
+    "DSP": 1639,
+    "module": "system_openofdm_rx_0_0_ce_core_cf_adapter"
+   },
+   "u_accelerator": {
+    "LUT": 178992,
+    "LUT_logic": 170248,
+    "LUTRAM": 4404,
+    "SRL": 4340,
+    "FF": 171539,
+    "RAMB36": 0,
+    "RAMB18": 1080,
+    "URAM": 0,
+    "DSP": 1639,
+    "module": "system_openofdm_rx_0_0_ce_cf_accelerator"
+   },
+   "sc_ctrl": {
+    "LUT": 748,
+    "LUT_logic": 747,
+    "LUTRAM": 0,
+    "SRL": 1,
+    "FF": 862,
+    "RAMB36": 0,
+    "RAMB18": 0,
+    "URAM": 0,
+    "DSP": 0,
+    "module": "system_sc_ctrl_0"
+   }
+  },
+  "netlist_facts": [
+   "top system_wrapper",
+   "part xczu9eg-ffvb1156-2-e",
+   "design_state ",
+   "vivado 2025.2",
+   "-- top-level block-design instances (instance : REF_NAME : is_black_box)",
+   "system_i/GND : GND : 0",
+   "system_i/axi_dma_0 : system_axi_dma_0_0 : 0",
+   "system_i/clk_wiz_0 : system_clk_wiz_0_0 : 0",
+   "system_i/ofdm_rx_dma_bridge_0 : system_ofdm_rx_dma_bridge_0_0 : 0",
+   "system_i/openofdm_rx_0 : system_openofdm_rx_0_0 : 0",
+   "system_i/rst_100 : system_rst_100_0 : 0",
+   "system_i/rst_200 : system_rst_200_0 : 0",
+   "system_i/sc_ctrl : system_sc_ctrl_0 : 0",
+   "system_i/sc_mem : system_sc_mem_0 : 0",
+   "system_i/zynq_ultra_ps_e_0 : system_zynq_ultra_ps_e_0_0 : 0",
+   "-- primitive counts",
+   "PS8 1",
+   "MMCME4_ADV 1",
+   "BSCANE2 0",
+   "RAMB18E2 1087",
+   "RAMB36E2 12",
+   "DSP48E2 1748",
+   "black_boxes 0",
+   "clock clk_out1_system_clk_wiz_0_0 period_ns 9.999",
+   "clock clk_out2_system_clk_wiz_0_0 period_ns 4.999",
+   "clock clk_pl_0 period_ns 10.000",
+   "clock user_si570_sysclk_clk_p period_ns 3.333"
+  ],
+  "write_bitstream_step_complete": true,
+  "retry_input_checkpoint": {
+   "path": "<ABS>/placed.dcp",
+   "bytes": 163918568,
+   "mtime": "2026-11-27 08:34:56",
+   "sha256": "33DA1C6D4ADE5C229115B36FEB8EA3CCA98E84D92225746CABAED937AA9E3FBC"
+  },
+  "flow_log": [
+   "2026-11-27 08:38:10 (+0 s) vivado 2025.2 pid 26928 args: -threads 4 -post_dir AggressiveExplore -from physopt -out <ABS>/attempt3_spread_high -route_dir AlternateCLBRouting -physopt_dir AggressiveExplore -post2_dir AggressiveFanoutOpt -start <ABS>/placed.dcp",
+   "2026-11-27 08:38:10 (+0 s) general.maxThreads = 4",
+   "2026-11-27 08:40:27 (+137 s) opened <ABS>/placed.dcp",
+   "2026-11-27 08:41:46 (+216 s) TIMING start: WNS=0.509 TNS=0.000 WHS=-0.208 THS=-234.099 met=0",
+   "2026-11-27 08:41:46 (+216 s) phys_opt_design -directive AggressiveExplore",
+   "2026-11-27 08:41:52 (+222 s) physopt done in 6 s",
+   "2026-11-27 08:42:42 (+272 s) TIMING physopt: WNS=0.509 TNS=0.000 fail=0 WHS=-0.208 THS=-234.099 fail=10150 WPWS=0.500 met=0",
+   "2026-11-27 08:42:42 (+272 s) route_design -directive AlternateCLBRouting",
+   "2026-11-27 09:19:23 (+2473 s) routed done in 2201 s",
+   "2026-11-27 09:20:21 (+2531 s) TIMING routed: WNS=0.022 TNS=0.000 fail=0 WHS=0.010 THS=0.000 fail=0 WPWS=0.500 met=1",
+   "2026-11-27 09:20:21 (+2531 s) CLOSED=1 final stage routed",
+   "2026-11-27 09:23:05 (+2695 s) bitstream <ABS>/system_wrapper.bit (26510915 B)",
+   "2026-11-27 09:23:05 (+2695 s) RESULT closed=1 WNS=0.022 TNS=0.000 WHS=0.010 runtime 2695 s"
+  ],
+  "placement": {
+   "completed": true,
+   "log": "<ABS>/psmix_spread_place.vivado.log",
+   "input_checkpoint": {
+    "path": "<ABS>/input_opt.dcp",
+    "bytes": 61853556,
+    "mtime": "2026-11-27 00:07:22",
+    "sha256": "33FD874B3CB51CB2F03BBD15E384DF3C126FBF31A5E0467245896E1947F4603B"
+   },
+   "output_checkpoint": {
+    "path": "<ABS>/placed.dcp",
+    "bytes": 163918568,
+    "mtime": "2026-11-27 08:34:56",
+    "sha256": "33DA1C6D4ADE5C229115B36FEB8EA3CCA98E84D92225746CABAED937AA9E3FBC"
+   }
+  }
+ },
+ "g3_reference": {
+  "timing": {
+   "file": "<WS>/verification/tcas1_new_psbuild_20261126/reports/g3_timing_summary.rpt",
+   "design": {
+    "wns_ns": 0.029,
+    "tns_ns": 0.0,
+    "tns_failing": 0,
+    "tns_total": 787266,
+    "whs_ns": 0.006,
+    "ths_ns": 0.0,
+    "ths_failing": 0,
+    "ths_total": 787238,
+    "wpws_ns": 0.5,
+    "tpws_ns": 0.0,
+    "tpws_failing": 0,
+    "tpws_total": 232135
+   },
+   "all_constraints_met_text": true,
+   "not_met_text": false,
+   "clock_rows": {
+    "clk_out1_system_clk_wiz_0_0": "1.309 0.000 0 93286 0.010 0.000 0 93286 3.499 0.000 0 34967",
+    "clk_out2_system_clk_wiz_0_0": "0.029 0.000 0 693911 0.006 0.000 0 693911 1.958 0.000 0 197166",
+    "clk_out2_system_clk_wiz_0_0 -> clk_out1_system_clk_wiz_0_0": "3.537 0.000 0 15 0.091 0.000 0 1",
+    "clk_out1_system_clk_wiz_0_0 -> clk_out2_system_clk_wiz_0_0": "9.058 0.000 0 14"
+   },
+   "met": true
+  },
+  "route_status": {
+   "file": "<WS>/verification/tcas1_new_psbuild_20261126/reports/g3_route_status.rpt",
+   "logical_nets": 1963726,
+   "nets_not_needing_routing": 1483704,
+   "internally_routed_nets": 1270966,
+   "nets_with_no_loads": 212738,
+   "routable_nets": 480022,
+   "fully_routed_nets": 480022,
+   "nets_with_routing_errors": 0
+  },
+  "drc": {
+   "file": "<WS>/verification/tcas1_new_psbuild_20261126/reports/g3_drc.rpt",
+   "checks_found": 2364,
+   "by_severity": {
+    "Warning": 2298,
+    "Advisory": 66
+   },
+   "rules": [
+    {
+     "rule": "DPIP-2",
+     "severity": "Warning",
+     "description": "Input pipelining",
+     "checks": 1825
+    },
+    {
+     "rule": "DPOP-3",
+     "severity": "Warning",
+     "description": "PREG Output pipelining",
+     "checks": 275
+    },
+    {
+     "rule": "DPOP-4",
+     "severity": "Warning",
+     "description": "MREG Output pipelining",
+     "checks": 192
+    },
+    {
+     "rule": "REQP-1857",
+     "severity": "Warning",
+     "description": "RAMB18E2_writefirst_collision_advisory",
+     "checks": 2
+    },
+    {
+     "rule": "REQP-1934",
+     "severity": "Warning",
+     "description": "RAMB18E2_nochange_collision_advisory",
+     "checks": 1
+    },
+    {
+     "rule": "REQP-1935",
+     "severity": "Warning",
+     "description": "RAMB36E2_nochange_collision_advisory",
+     "checks": 2
+    },
+    {
+     "rule": "RTSTAT-10",
+     "severity": "Warning",
+     "description": "No routable loads",
+     "checks": 1
+    },
+    {
+     "rule": "AVAL-155",
+     "severity": "Advisory",
+     "description": "enum_AMULTSEL_BMULTSEL_enum_DREG_ADREG_0_connects_CED_CEAD_RSTD_GND",
+     "checks": 66
+    }
+   ]
+  },
+  "utilization": {
+   "file": "<WS>/verification/tcas1_new_psbuild_20261126/reports/g3_utilization_flat.rpt",
+   "LUT": 208403,
+   "LUT_logic": 197384,
+   "LUT_memory": 11019,
+   "FF": 210068,
+   "CARRY8": 11140,
+   "BRAM_tiles": 555.5,
+   "RAMB36": 12,
+   "RAMB18": 1087,
+   "DSP": 1731,
+   "BUFGCE": 13,
+   "MMCM": 1
+  },
+  "hierarchy": {
+   "system_wrapper": {
+    "LUT": 208403,
+    "LUT_logic": 197384,
+    "LUTRAM": 6049,
+    "SRL": 4970,
+    "FF": 210068,
+    "RAMB36": 12,
+    "RAMB18": 1087,
+    "URAM": 0,
+    "DSP": 1731,
+    "module": "(top)"
+   },
+   "sc_mem": {
+    "LUT": 1829,
+    "LUT_logic": 1401,
+    "LUTRAM": 412,
+    "SRL": 16,
+    "FF": 3036,
+    "RAMB36": 0,
+    "RAMB18": 0,
+    "URAM": 0,
+    "DSP": 0,
+    "module": "system_sc_mem_0"
+   },
+   "axi_dma_0": {
+    "LUT": 1615,
+    "LUT_logic": 1487,
+    "LUTRAM": 8,
+    "SRL": 120,
+    "FF": 2487,
+    "RAMB36": 2,
+    "RAMB18": 1,
+    "URAM": 0,
+    "DSP": 0,
+    "module": "system_axi_dma_0_0"
+   },
+   "ofdm_rx_dma_bridge_0": {
+    "LUT": 1775,
+    "LUT_logic": 1167,
+    "LUTRAM": 608,
+    "SRL": 0,
+    "FF": 712,
+    "RAMB36": 0,
+    "RAMB18": 0,
+    "URAM": 0,
+    "DSP": 0,
+    "module": "system_ofdm_rx_dma_bridge_0_0"
+   },
+   "openofdm_rx_0": {
+    "LUT": 202416,
+    "LUT_logic": 192564,
+    "LUTRAM": 5021,
+    "SRL": 4831,
+    "FF": 202901,
+    "RAMB36": 10,
+    "RAMB18": 1086,
+    "URAM": 0,
+    "DSP": 1731,
+    "module": "system_openofdm_rx_0_0"
+   },
+   "u_core": {
+    "LUT": 182469,
+    "LUT_logic": 173651,
+    "LUTRAM": 4476,
+    "SRL": 4342,
+    "FF": 178794,
+    "RAMB36": 3,
+    "RAMB18": 1081,
+    "URAM": 0,
+    "DSP": 1622,
+    "module": "system_openofdm_rx_0_0_ce_core_cf_adapter"
+   },
+   "u_accelerator": {
+    "LUT": 179189,
+    "LUT_logic": 170443,
+    "LUTRAM": 4404,
+    "SRL": 4342,
+    "FF": 172363,
+    "RAMB36": 0,
+    "RAMB18": 1080,
+    "URAM": 0,
+    "DSP": 1622,
+    "module": "system_openofdm_rx_0_0_ce_cf_accelerator"
+   },
+   "sc_ctrl": {
+    "LUT": 744,
+    "LUT_logic": 743,
+    "LUTRAM": 0,
+    "SRL": 1,
+    "FF": 862,
+    "RAMB36": 0,
+    "RAMB18": 0,
+    "URAM": 0,
+    "DSP": 0,
+    "module": "system_sc_ctrl_0"
+   }
+  },
+  "netlist_facts": [
+   "top system_wrapper",
+   "part xczu9eg-ffvb1156-2-e",
+   "design_state ",
+   "vivado 2025.2",
+   "-- top-level block-design instances (instance : REF_NAME : is_black_box)",
+   "system_i/GND : GND : 0",
+   "system_i/axi_dma_0 : system_axi_dma_0_0 : 0",
+   "system_i/clk_wiz_0 : system_clk_wiz_0_0 : 0",
+   "system_i/ofdm_rx_dma_bridge_0 : system_ofdm_rx_dma_bridge_0_0 : 0",
+   "system_i/openofdm_rx_0 : system_openofdm_rx_0_0 : 0",
+   "system_i/rst_100 : system_rst_100_0 : 0",
+   "system_i/rst_200 : system_rst_200_0 : 0",
+   "system_i/sc_ctrl : system_sc_ctrl_0 : 0",
+   "system_i/sc_mem : system_sc_mem_0 : 0",
+   "system_i/zynq_ultra_ps_e_0 : system_zynq_ultra_ps_e_0_0 : 0",
+   "-- primitive counts",
+   "PS8 1",
+   "MMCME4_ADV 1",
+   "BSCANE2 0",
+   "RAMB18E2 1087",
+   "RAMB36E2 12",
+   "DSP48E2 1731",
+   "black_boxes 0",
+   "clock clk_out1_system_clk_wiz_0_0 period_ns 9.999",
+   "clock clk_out2_system_clk_wiz_0_0 period_ns 4.999",
+   "clock clk_pl_0 period_ns 10.000",
+   "clock user_si570_sysclk_clk_p period_ns 3.333"
+  ]
+ },
+ "psu_init": {
+  "psmix": {
+   "path": "<ABS>/psu_init.tcl",
+   "bytes": 905277,
+   "mtime": "2026-10-23 19:39:06",
+   "sha256": "B8E6CBB05F14B360700B5FCB295D9288FB37C45007063D14350C236018944EDB"
+  },
+  "g3_sha256": "B8E6CBB05F14B360700B5FCB295D9288FB37C45007063D14350C236018944EDB",
+  "equal": true
+ },
+ "verification": {
+  "artifact": "attempt3",
+  "build": "attempt3",
+  "passed": true,
+  "checks": {
+   "all_scheduled_synthesis_runs_completed": true,
+   "mixed_parameters_bound": true,
+   "linked_core_matches_synthesis": true,
+   "same_ps_init_as_g3": true,
+   "same_clock_periods_as_g3": true,
+   "timing_closed": true,
+   "bus_skew_constraints_met": true,
+   "routing_complete": true,
+   "no_drc_errors": true,
+   "contains_ps_with_no_black_boxes": true,
+   "routed_checkpoint_available": true,
+   "bitstream_complete": true,
+   "fresh_placement_uses_original_optimized_netlist": true
+  }
+ }
+}

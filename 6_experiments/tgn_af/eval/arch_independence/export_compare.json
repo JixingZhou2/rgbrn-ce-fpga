@@ -1,0 +1,2762 @@
+{
+  "schema_version": 1,
+  "analysis": "architecture_independence_export_compare",
+  "generated_utc": "2026-11-23T07:14:09Z",
+  "out_dir": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.2",
+    "torch": "2.14.0+cu130",
+    "platform": "win32"
+  },
+  "upstream": {
+    "files": {
+      "2_training/paper_experiments/models.py": "0475eb4b3b4b52f38ca702e1998c81b89f858c6b2419effebe5012ec6d16e2fb",
+      "2_training/paper_experiments/export_cpp.py": "dcdca8091a3d2fa21e019e3d26a28a9ff674397638d67b59acb0dfe83ca6f704",
+      "3_simulation/paper_experiments/models.py": "0475eb4b3b4b52f38ca702e1998c81b89f858c6b2419effebe5012ec6d16e2fb",
+      "3_simulation/paper_experiments/export_cpp.py": "dcdca8091a3d2fa21e019e3d26a28a9ff674397638d67b59acb0dfe83ca6f704",
+      "3_simulation/paper_experiments/data.py": "322cb3fb8756a55f87f3075591d9d435eac628ecfb1cfde43d6fad86ac479fa0",
+      "3_simulation/rtl_cosim/scripts/rtl_checkpoint_export.py": "bcc7b8e1f8eb46507c6e2d01920d00273062c98c2309c15132e06fc9b8610f47",
+      "3_simulation/tools/export_rtl_parameters.py": "71f864a166e65e948e56fe796e0297cb258ff3244aac1edf7fe2561819db9c7f",
+      "3_simulation/tools/rtl_export/export_rtl_params.py": "40b73bcbb95c6b3b26f281ed4faaa1dd6e1f13597d3851b1bf30f6e1e2c46d05",
+      "3_simulation/tools/rtl_export/export_snr_params.py": "45a4fa173f6320b166403f29bf866a2254586a9fa057a603b5170cb72e9034b7",
+      "3_simulation/tools/rtl_export/mem2hdr.py": "7ddc672bb0a0d5f41ef677cddf30927c1a24bb2022965dac7c2133e0df84d5d9",
+      "3_simulation/tools/rtl_export/hdrparse.py": "b16f8a4372cd5e106d1fe8011a56299d71973b4e54872c9e10729c36c2598672"
+    },
+    "missing": [],
+    "training_and_simulation_copies_identical": {
+      "2_training/paper_experiments/models.py": true,
+      "2_training/paper_experiments/export_cpp.py": true
+    }
+  },
+  "export_chain": {
+    "entry_point": "3_simulation/rtl_cosim/scripts/rtl_checkpoint_export.py::export_checkpoint",
+    "steps": [
+      "checkpoint -> normalized_checkpoint.pt (float32/int64 tensors copied exactly)",
+      "normalized_checkpoint.pt -> ce_core_weights_s16mr_pc.h via paper_experiments/export_cpp.py",
+      "float header -> six fixed-point MEM files via tools/rtl_export/export_rtl_params.py and export_snr_params.py",
+      "six MEM files -> ce_core_params_fx.h via tools/rtl_export/mem2hdr.py"
+    ],
+    "quantization": "existing RTL formats; round-half-even; parameter export only"
+  },
+  "inputs": {
+    "paper_model": {
+      "checkpoint": "<WS>/rgbrn_tcas2_github_20261119/2_training/checkpoints/paper_model/model.pt",
+      "checkpoint_sha256": "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d",
+      "checkpoint_bytes": 788239,
+      "export_dir": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/exports/paper_model",
+      "manifest": {
+        "schema_version": 1,
+        "format": "rtl_checkpoint_export_v1",
+        "status": "PASS",
+        "checkpoint": "<WS>/rgbrn_tcas2_github_20261119/2_training/checkpoints/paper_model/model.pt",
+        "checkpoint_sha256": "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d",
+        "source_format": "paper_model_config",
+        "parameters_dir": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/exports/paper_model/params",
+        "float_header": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/exports/paper_model/ce_core_weights_s16mr_pc.h",
+        "fixed_header": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/exports/paper_model/params/ce_core_params_fx.h",
+        "normalized_checkpoint": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/exports/paper_model/normalized_checkpoint.pt",
+        "manifest": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/exports/paper_model/export_manifest.json",
+        "normalized_checkpoint_sha256": "b10784bef794c0a69818ae37c203a0376e26bcce799495fbebf7aa0b0504a3c7",
+        "model_config": {
+          "model": "binary",
+          "gate": "pc",
+          "channels": 64,
+          "blocks": 7,
+          "dilation": "mixed",
+          "uniform_dilation": 1,
+          "padding": "circular",
+          "fixed_gate": 0.5,
+          "mlp_width": 128,
+          "mlp_depth": 2
+        },
+        "batchnorm_epsilon": 1e-05,
+        "state_tensor_count": 249,
+        "parameter_word_count": 7576,
+        "saturation_count": 0,
+        "matches_canonical_parameters": false,
+        "canonical_parameters_dir": "<WS>/rgbrn_tcas2_github_20261119/3_simulation/rtl_cosim/openwifi-hw-cf2r2/channel_first/model/params",
+        "parameter_comparison": {
+          "bnn_weights.mem": {
+            "words": 2688,
+            "width": 64,
+            "mismatched_words": 2688,
+            "first_mismatched_addresses": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "words_sha256": "e1f6c5a1289d718d8f3ff6dc1b4adf39c54f08b659e0ffb95cb2fba1d91d713a",
+            "canonical_file_sha256": "9d2d8e88c6d38a1c50fc702126d47e8a782351afe005ccf8b9a67d6170b9243f"
+          },
+          "bnn_rsign.mem": {
+            "words": 896,
+            "width": 16,
+            "mismatched_words": 894,
+            "first_mismatched_addresses": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "words_sha256": "a7e2ab64a45584748828c14c984db78d1d048989a5f6fb59145da7248ee72a93",
+            "canonical_file_sha256": "5edaf885898170ce8b2abca26c5d083b0aac9e1514d68c87e85520f4ace20b67"
+          },
+          "bnn_rprelu.mem": {
+            "words": 896,
+            "width": 48,
+            "mismatched_words": 896,
+            "first_mismatched_addresses": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "words_sha256": "38410bc99d99aa01cccb44591628d14655ae6e8002dceb3a1fe9a06d71467aa4",
+            "canonical_file_sha256": "806c58b1a622dc61094a42c27ec5b388b0f583b5c0b26c5a63351b23aac6c0e8"
+          },
+          "bnn_affine.mem": {
+            "words": 960,
+            "width": 36,
+            "mismatched_words": 960,
+            "first_mismatched_addresses": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "words_sha256": "86f548d0057f24eddaecacfbeec23da95745480f41050b5ea2aebddb91710ed4",
+            "canonical_file_sha256": "4c97f62882c828ae6f5873c8547cf59de62ff1d715a7f72e80bd06b7728681fc"
+          },
+          "bnn_fp_layers.mem": {
+            "words": 2008,
+            "width": 16,
+            "mismatched_words": 2007,
+            "first_mismatched_addresses": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "words_sha256": "24a32f2bec192a6f63954ce2b305ddc493ab9fbc14421757b529f7be8a44544f",
+            "canonical_file_sha256": "491698dfd1ae2978fb9bd7117ff234659cc870504e022df926995be61d387893"
+          },
+          "bnn_snr.mem": {
+            "words": 128,
+            "width": 60,
+            "mismatched_words": 45,
+            "first_mismatched_addresses": [
+              64,
+              65,
+              66,
+              73,
+              74,
+              75,
+              76,
+              77
+            ],
+            "words_sha256": "789511ce25131382b3fc61e60969e7dbd4d9b28f1667d82e340d1216de43babb",
+            "canonical_file_sha256": "259b43c4740c94e6db391b7ddf510d1c08bd79bce536ef1fd20f1306e2169eff"
+          }
+        },
+        "source_sha256": {
+          "rtl_cosim/scripts/rtl_checkpoint_export.py": "bcc7b8e1f8eb46507c6e2d01920d00273062c98c2309c15132e06fc9b8610f47",
+          "paper_experiments/export_cpp.py": "dcdca8091a3d2fa21e019e3d26a28a9ff674397638d67b59acb0dfe83ca6f704",
+          "paper_experiments/models.py": "0475eb4b3b4b52f38ca702e1998c81b89f858c6b2419effebe5012ec6d16e2fb",
+          "paper_experiments/data.py": "322cb3fb8756a55f87f3075591d9d435eac628ecfb1cfde43d6fad86ac479fa0",
+          "tools/rtl_export/hdrparse.py": "b16f8a4372cd5e106d1fe8011a56299d71973b4e54872c9e10729c36c2598672",
+          "tools/rtl_export/export_rtl_params.py": "40b73bcbb95c6b3b26f281ed4faaa1dd6e1f13597d3851b1bf30f6e1e2c46d05",
+          "tools/rtl_export/export_snr_params.py": "45a4fa173f6320b166403f29bf866a2254586a9fa057a603b5170cb72e9034b7",
+          "tools/rtl_export/mem2hdr.py": "7ddc672bb0a0d5f41ef677cddf30927c1a24bb2022965dac7c2133e0df84d5d9"
+        },
+        "artifact_sha256": {
+          "ce_core_weights_s16mr_pc.h": "d1d2fd74a800cf5ea2db7c2e56047052f24c82efba0a94e500204ec20071388a",
+          "ce_core_weights_s16mr_pc.manifest.json": "309d392e5d386bc25e07370cf3381acc14cb8613e9720d9f15d6ea9dbf2c626d",
+          "normalized_checkpoint.pt": "b10784bef794c0a69818ae37c203a0376e26bcce799495fbebf7aa0b0504a3c7",
+          "params/ce_core_params_fx.h": "ea0794a1340d6799e9b6f76a15d0449718bf71c85ef23f64efe5e32f46d5e886",
+          "params/bnn_params.json": "fdb2e4d35e029f871b5c2c536eed0af9875a102224c2604108bddcf5faea9469",
+          "params/bnn_weights.mem": "42ff595bef69bc141c2e422a0a76f006d89b3914f01e803a38224d3b9bb3e5a7",
+          "params/bnn_rsign.mem": "a649b6b165a0c56deb7aef04c5a65e29d7b05308c171db33b1d50ef6b7da7b10",
+          "params/bnn_rprelu.mem": "6eff75b220c7e984faa75b6c88d5d0fe13260139a5985f8bebdef819122389dd",
+          "params/bnn_affine.mem": "7509a503ce0561d9eb08a679e52a91a4fe1103229e5a7ebb2e22a44868e62790",
+          "params/bnn_fp_layers.mem": "ddc1f7c59133ec1065d88ec72e9ac1b312cddd5696d54bbd4b8d9859fa7ec0c9",
+          "params/bnn_snr.mem": "ec9aa0f615fbe5a3d332ca765eafc76268996b621db3681d53d4561b0b83981d"
+        },
+        "normalization": "Stored float32/int64 tensors copied exactly; cfg records the validated RTL architecture. No training dataset used.",
+        "float_header_binding": "Adjacent export_cpp manifest binds normalized_checkpoint.pt; this manifest binds original input and every artifact."
+      },
+      "float_header": {
+        "path": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/exports/paper_model/ce_core_weights_s16mr_pc.h",
+        "sha256": "d1d2fd74a800cf5ea2db7c2e56047052f24c82efba0a94e500204ec20071388a",
+        "bytes": 282661
+      },
+      "fixed_header": {
+        "path": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/exports/paper_model/params/ce_core_params_fx.h",
+        "sha256": "ea0794a1340d6799e9b6f76a15d0449718bf71c85ef23f64efe5e32f46d5e886",
+        "bytes": 118862
+      },
+      "parameter_files": {
+        "bnn_weights.mem": {
+          "bytes": 47477,
+          "sha256": "42ff595bef69bc141c2e422a0a76f006d89b3914f01e803a38224d3b9bb3e5a7"
+        },
+        "bnn_rsign.mem": {
+          "bytes": 24986,
+          "sha256": "a649b6b165a0c56deb7aef04c5a65e29d7b05308c171db33b1d50ef6b7da7b10"
+        },
+        "bnn_rprelu.mem": {
+          "bytes": 60980,
+          "sha256": "6eff75b220c7e984faa75b6c88d5d0fe13260139a5985f8bebdef819122389dd"
+        },
+        "bnn_affine.mem": {
+          "bytes": 48190,
+          "sha256": "7509a503ce0561d9eb08a679e52a91a4fe1103229e5a7ebb2e22a44868e62790"
+        },
+        "bnn_fp_layers.mem": {
+          "bytes": 16159,
+          "sha256": "ddc1f7c59133ec1065d88ec72e9ac1b312cddd5696d54bbd4b8d9859fa7ec0c9"
+        },
+        "bnn_snr.mem": {
+          "bytes": 5761,
+          "sha256": "ec9aa0f615fbe5a3d332ca765eafc76268996b621db3681d53d4561b0b83981d"
+        }
+      }
+    },
+    "mixed_af": {
+      "checkpoint": "6_experiments/tgn_af/runs/mixed_af/best.pt",
+      "checkpoint_sha256": "127248e1db405153bf32ee5fbc33af6286f8822d70d6a8423181cdf758463480",
+      "checkpoint_bytes": 854029,
+      "export_dir": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/exports/mixed_af",
+      "manifest": {
+        "schema_version": 1,
+        "format": "rtl_checkpoint_export_v1",
+        "status": "PASS",
+        "checkpoint": "6_experiments/tgn_af/runs/mixed_af/best.pt",
+        "checkpoint_sha256": "127248e1db405153bf32ee5fbc33af6286f8822d70d6a8423181cdf758463480",
+        "source_format": "paper_model_config",
+        "parameters_dir": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/exports/mixed_af/params",
+        "float_header": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/exports/mixed_af/ce_core_weights_s16mr_pc.h",
+        "fixed_header": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/exports/mixed_af/params/ce_core_params_fx.h",
+        "normalized_checkpoint": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/exports/mixed_af/normalized_checkpoint.pt",
+        "manifest": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/exports/mixed_af/export_manifest.json",
+        "normalized_checkpoint_sha256": "5714e00053842b3d0283b584a9f0099259cf0b935868dc6226f0fe5f8d6c82fa",
+        "model_config": {
+          "model": "binary",
+          "gate": "pc",
+          "channels": 64,
+          "blocks": 7,
+          "dilation": "mixed",
+          "uniform_dilation": 1,
+          "padding": "circular",
+          "fixed_gate": 0.5,
+          "mlp_width": 128,
+          "mlp_depth": 2
+        },
+        "batchnorm_epsilon": 1e-05,
+        "state_tensor_count": 249,
+        "parameter_word_count": 7576,
+        "saturation_count": 0,
+        "matches_canonical_parameters": false,
+        "canonical_parameters_dir": "<WS>/rgbrn_tcas2_github_20261119/3_simulation/rtl_cosim/openwifi-hw-cf2r2/channel_first/model/params",
+        "parameter_comparison": {
+          "bnn_weights.mem": {
+            "words": 2688,
+            "width": 64,
+            "mismatched_words": 2688,
+            "first_mismatched_addresses": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "words_sha256": "6799bf2ac96c4432cac1ddbcabf290dd4b46daa7960fa613ac98ce2dfc48c6d3",
+            "canonical_file_sha256": "9d2d8e88c6d38a1c50fc702126d47e8a782351afe005ccf8b9a67d6170b9243f"
+          },
+          "bnn_rsign.mem": {
+            "words": 896,
+            "width": 16,
+            "mismatched_words": 895,
+            "first_mismatched_addresses": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "words_sha256": "e9cd4ab81bab26512be39a588d98cb1fe6de12683c0e968ac2a3dc0c9dfc7e8a",
+            "canonical_file_sha256": "5edaf885898170ce8b2abca26c5d083b0aac9e1514d68c87e85520f4ace20b67"
+          },
+          "bnn_rprelu.mem": {
+            "words": 896,
+            "width": 48,
+            "mismatched_words": 896,
+            "first_mismatched_addresses": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "words_sha256": "4569d99060842309274cb9551f80c67b53c7d5ceacb092e6168aef4700af63ac",
+            "canonical_file_sha256": "806c58b1a622dc61094a42c27ec5b388b0f583b5c0b26c5a63351b23aac6c0e8"
+          },
+          "bnn_affine.mem": {
+            "words": 960,
+            "width": 36,
+            "mismatched_words": 960,
+            "first_mismatched_addresses": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "words_sha256": "ffacbf0d5e0e149e7ff3b9b8e959661fe240a8fb3dbf7bd67a290378a5cdeed7",
+            "canonical_file_sha256": "4c97f62882c828ae6f5873c8547cf59de62ff1d715a7f72e80bd06b7728681fc"
+          },
+          "bnn_fp_layers.mem": {
+            "words": 2008,
+            "width": 16,
+            "mismatched_words": 2007,
+            "first_mismatched_addresses": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "words_sha256": "2a8041caa8e352b51fda737ac2c5dc2c5597378f84c91630f328b3811af76915",
+            "canonical_file_sha256": "491698dfd1ae2978fb9bd7117ff234659cc870504e022df926995be61d387893"
+          },
+          "bnn_snr.mem": {
+            "words": 128,
+            "width": 60,
+            "mismatched_words": 45,
+            "first_mismatched_addresses": [
+              64,
+              65,
+              66,
+              73,
+              74,
+              75,
+              76,
+              77
+            ],
+            "words_sha256": "a28ef8a9a31bbb15ec5e2e345c70e9e952b46626cb273acb5a933bbe85b1e03a",
+            "canonical_file_sha256": "259b43c4740c94e6db391b7ddf510d1c08bd79bce536ef1fd20f1306e2169eff"
+          }
+        },
+        "source_sha256": {
+          "rtl_cosim/scripts/rtl_checkpoint_export.py": "bcc7b8e1f8eb46507c6e2d01920d00273062c98c2309c15132e06fc9b8610f47",
+          "paper_experiments/export_cpp.py": "dcdca8091a3d2fa21e019e3d26a28a9ff674397638d67b59acb0dfe83ca6f704",
+          "paper_experiments/models.py": "0475eb4b3b4b52f38ca702e1998c81b89f858c6b2419effebe5012ec6d16e2fb",
+          "paper_experiments/data.py": "322cb3fb8756a55f87f3075591d9d435eac628ecfb1cfde43d6fad86ac479fa0",
+          "tools/rtl_export/hdrparse.py": "b16f8a4372cd5e106d1fe8011a56299d71973b4e54872c9e10729c36c2598672",
+          "tools/rtl_export/export_rtl_params.py": "40b73bcbb95c6b3b26f281ed4faaa1dd6e1f13597d3851b1bf30f6e1e2c46d05",
+          "tools/rtl_export/export_snr_params.py": "45a4fa173f6320b166403f29bf866a2254586a9fa057a603b5170cb72e9034b7",
+          "tools/rtl_export/mem2hdr.py": "7ddc672bb0a0d5f41ef677cddf30927c1a24bb2022965dac7c2133e0df84d5d9"
+        },
+        "artifact_sha256": {
+          "ce_core_weights_s16mr_pc.h": "5a552d8e632b96783e1371c871328eb0fb343d6bd560a0bb567328e4c843acee",
+          "ce_core_weights_s16mr_pc.manifest.json": "52f94e24611498b3abc25beb8a0e9eda0dcd543c8149d214f963a9401952279d",
+          "normalized_checkpoint.pt": "5714e00053842b3d0283b584a9f0099259cf0b935868dc6226f0fe5f8d6c82fa",
+          "params/ce_core_params_fx.h": "a2f1bfa74272a941a25415812f4aa97477b246bc1c41cdc8587d73c61296a79b",
+          "params/bnn_params.json": "3d6a280517cf4af761e9d632c60400d01e959b69e781f4a23b077e11877838f7",
+          "params/bnn_weights.mem": "16c1c9a08c91efbaf1885435af734916ecae2824ffeae81b7a8060c53655d291",
+          "params/bnn_rsign.mem": "75b792eaa1a889747b13e893f0c89d4a06dbec7cce280fad371f2b37af845c19",
+          "params/bnn_rprelu.mem": "5f2a5b8957dc47dad45d18d8b6bbbcf499fbf92452bee47a68eeb9426751cf49",
+          "params/bnn_affine.mem": "e7a29f19d7e7b11ea39754b5d990afd28ed3772862240beea06ac72616cc0520",
+          "params/bnn_fp_layers.mem": "1112c44712949f10eec603a1dea781b9988d22b60276166de867412cc35f7bc0",
+          "params/bnn_snr.mem": "222462ef5a05fec2eaf2b3dfa552d55c7277315bbd59eac6593d108de953574b"
+        },
+        "normalization": "Stored float32/int64 tensors copied exactly; cfg records the validated RTL architecture. No training dataset used.",
+        "float_header_binding": "Adjacent export_cpp manifest binds normalized_checkpoint.pt; this manifest binds original input and every artifact."
+      },
+      "float_header": {
+        "path": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/exports/mixed_af/ce_core_weights_s16mr_pc.h",
+        "sha256": "5a552d8e632b96783e1371c871328eb0fb343d6bd560a0bb567328e4c843acee",
+        "bytes": 282575
+      },
+      "fixed_header": {
+        "path": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/exports/mixed_af/params/ce_core_params_fx.h",
+        "sha256": "a2f1bfa74272a941a25415812f4aa97477b246bc1c41cdc8587d73c61296a79b",
+        "bytes": 118818
+      },
+      "parameter_files": {
+        "bnn_weights.mem": {
+          "bytes": 47477,
+          "sha256": "16c1c9a08c91efbaf1885435af734916ecae2824ffeae81b7a8060c53655d291"
+        },
+        "bnn_rsign.mem": {
+          "bytes": 24986,
+          "sha256": "75b792eaa1a889747b13e893f0c89d4a06dbec7cce280fad371f2b37af845c19"
+        },
+        "bnn_rprelu.mem": {
+          "bytes": 60980,
+          "sha256": "5f2a5b8957dc47dad45d18d8b6bbbcf499fbf92452bee47a68eeb9426751cf49"
+        },
+        "bnn_affine.mem": {
+          "bytes": 48190,
+          "sha256": "e7a29f19d7e7b11ea39754b5d990afd28ed3772862240beea06ac72616cc0520"
+        },
+        "bnn_fp_layers.mem": {
+          "bytes": 16159,
+          "sha256": "1112c44712949f10eec603a1dea781b9988d22b60276166de867412cc35f7bc0"
+        },
+        "bnn_snr.mem": {
+          "bytes": 5759,
+          "sha256": "222462ef5a05fec2eaf2b3dfa552d55c7277315bbd59eac6593d108de953574b"
+        }
+      }
+    }
+  },
+  "exported_parameter_counts": {
+    "state_tensor_count": [
+      249,
+      249
+    ],
+    "parameter_word_count": [
+      7576,
+      7576
+    ],
+    "rtl_mem_files": 6,
+    "rtl_mem_words": 7576,
+    "rtl_mem_depths": [
+      2688,
+      896,
+      896,
+      960,
+      2008,
+      128
+    ],
+    "rtl_mem_widths": [
+      64,
+      16,
+      48,
+      36,
+      16,
+      60
+    ],
+    "float_header_symbols": [
+      44,
+      44
+    ],
+    "float_header_array_scalars": 13158,
+    "float_header_bytes": [
+      282661,
+      282575
+    ],
+    "fixed_header_bytes": [
+      118862,
+      118818
+    ],
+    "saturation_count": [
+      0,
+      0
+    ]
+  },
+  "structural_comparison": {
+    "manifest_fields": {
+      "schema_version": {
+        "a": 1,
+        "b": 1,
+        "equal": true
+      },
+      "format": {
+        "a": "rtl_checkpoint_export_v1",
+        "b": "rtl_checkpoint_export_v1",
+        "equal": true
+      },
+      "status": {
+        "a": "PASS",
+        "b": "PASS",
+        "equal": true
+      },
+      "source_format": {
+        "a": "paper_model_config",
+        "b": "paper_model_config",
+        "equal": true
+      },
+      "batchnorm_epsilon": {
+        "a": 1e-05,
+        "b": 1e-05,
+        "equal": true
+      },
+      "state_tensor_count": {
+        "a": 249,
+        "b": 249,
+        "equal": true
+      },
+      "parameter_word_count": {
+        "a": 7576,
+        "b": 7576,
+        "equal": true
+      },
+      "saturation_count": {
+        "a": 0,
+        "b": 0,
+        "equal": true
+      },
+      "normalization": {
+        "a": "Stored float32/int64 tensors copied exactly; cfg records the validated RTL architecture. No training dataset used.",
+        "b": "Stored float32/int64 tensors copied exactly; cfg records the validated RTL architecture. No training dataset used.",
+        "equal": true
+      },
+      "float_header_binding": {
+        "a": "Adjacent export_cpp manifest binds normalized_checkpoint.pt; this manifest binds original input and every artifact.",
+        "b": "Adjacent export_cpp manifest binds normalized_checkpoint.pt; this manifest binds original input and every artifact.",
+        "equal": true
+      },
+      "model_config": {
+        "a": {
+          "model": "binary",
+          "gate": "pc",
+          "channels": 64,
+          "blocks": 7,
+          "dilation": "mixed",
+          "uniform_dilation": 1,
+          "padding": "circular",
+          "fixed_gate": 0.5,
+          "mlp_width": 128,
+          "mlp_depth": 2
+        },
+        "b": {
+          "model": "binary",
+          "gate": "pc",
+          "channels": 64,
+          "blocks": 7,
+          "dilation": "mixed",
+          "uniform_dilation": 1,
+          "padding": "circular",
+          "fixed_gate": 0.5,
+          "mlp_width": 128,
+          "mlp_depth": 2
+        },
+        "equal": true
+      }
+    },
+    "manifest_differing_fields_expected": [
+      "artifact_sha256",
+      "checkpoint",
+      "checkpoint_sha256",
+      "fixed_header",
+      "float_header",
+      "manifest",
+      "normalized_checkpoint",
+      "normalized_checkpoint_sha256",
+      "parameter_comparison",
+      "parameters_dir"
+    ],
+    "manifest_differing_fields_unexpected": [],
+    "float_header_manifest_fields": {
+      "schema_version": {
+        "a": 1,
+        "b": 1,
+        "equal": true
+      },
+      "format": {
+        "a": "paper_float_cpp_header_v1",
+        "b": "paper_float_cpp_header_v1",
+        "equal": true
+      },
+      "model_config": {
+        "a": {
+          "model": "binary",
+          "gate": "pc",
+          "channels": 64,
+          "blocks": 7,
+          "dilation": "mixed",
+          "uniform_dilation": 1,
+          "padding": "circular",
+          "fixed_gate": 0.5,
+          "mlp_width": 128,
+          "mlp_depth": 2
+        },
+        "b": {
+          "model": "binary",
+          "gate": "pc",
+          "channels": 64,
+          "blocks": 7,
+          "dilation": "mixed",
+          "uniform_dilation": 1,
+          "padding": "circular",
+          "fixed_gate": 0.5,
+          "mlp_width": 128,
+          "mlp_depth": 2
+        },
+        "equal": true
+      },
+      "real_parameter_encoding": {
+        "a": "round-trip double literals of stored parameters; per-output binary alpha calculated in float64",
+        "b": "round-trip double literals of stored parameters; per-output binary alpha calculated in float64",
+        "equal": true
+      },
+      "binary_sign_encoding": {
+        "a": "uint64 bit c is (latent_weight[o,c,t] >= 0)",
+        "b": "uint64 bit c is (latent_weight[o,c,t] >= 0)",
+        "equal": true
+      },
+      "scope": {
+        "a": "standalone floating C++ behavioral reference; no integer network or hardware implementation",
+        "b": "standalone floating C++ behavioral reference; no integer network or hardware implementation",
+        "equal": true
+      },
+      "exporter_sha256": {
+        "a": "dcdca8091a3d2fa21e019e3d26a28a9ff674397638d67b59acb0dfe83ca6f704",
+        "b": "dcdca8091a3d2fa21e019e3d26a28a9ff674397638d67b59acb0dfe83ca6f704",
+        "equal": true
+      },
+      "source_hashes": {
+        "a": {
+          "models.py": "0475eb4b3b4b52f38ca702e1998c81b89f858c6b2419effebe5012ec6d16e2fb",
+          "data.py": "322cb3fb8756a55f87f3075591d9d435eac628ecfb1cfde43d6fad86ac479fa0"
+        },
+        "b": {
+          "models.py": "0475eb4b3b4b52f38ca702e1998c81b89f858c6b2419effebe5012ec6d16e2fb",
+          "data.py": "322cb3fb8756a55f87f3075591d9d435eac628ecfb1cfde43d6fad86ac479fa0"
+        },
+        "equal": true
+      }
+    },
+    "float_header": {
+      "symbol_names_equal": true,
+      "declaration_order_equal": true,
+      "symbol_count": [
+        44,
+        44
+      ],
+      "define_count": [
+        12,
+        12
+      ],
+      "array_count": [
+        32,
+        32
+      ],
+      "total_array_scalars": 13158,
+      "all_types_and_shapes_equal": true,
+      "differing_defines": [
+        "CE_TAG",
+        "CE_MU",
+        "CE_S_RAW"
+      ],
+      "differing_arrays": [
+        "CE_STEM_W",
+        "CE_STEM_B",
+        "CE_RS1_BETA",
+        "CE_RS2_BETA",
+        "CE_C1_W",
+        "CE_C1_ALPHA",
+        "CE_C2_W",
+        "CE_C2_ALPHA",
+        "CE_BN1_WEIGHT",
+        "CE_BN1_BIAS",
+        "CE_BN1_RUNNING_MEAN",
+        "CE_BN1_RUNNING_VAR",
+        "CE_BN2_WEIGHT",
+        "CE_BN2_BIAS",
+        "CE_BN2_RUNNING_MEAN",
+        "CE_BN2_RUNNING_VAR",
+        "CE_ACT1_GAMMA",
+        "CE_ACT1_ZETA",
+        "CE_ACT1_SLOPE",
+        "CE_ACTO_GAMMA",
+        "CE_ACTO_ZETA",
+        "CE_ACTO_SLOPE",
+        "CE_BNOUT_WEIGHT",
+        "CE_BNOUT_BIAS",
+        "CE_BNOUT_RUNNING_MEAN",
+        "CE_BNOUT_RUNNING_VAR",
+        "CE_HEAD_W",
+        "CE_HEAD_B"
+      ],
+      "defines": [
+        {
+          "name": "CE_TAG",
+          "kind": "derived",
+          "equal": false,
+          "value_a": "paper_b10784bef794",
+          "value_b": "paper_5714e0005384"
+        },
+        {
+          "name": "CE_NOISE_MODE",
+          "kind": "architecture",
+          "equal": true,
+          "value_a": 2,
+          "value_b": 2
+        },
+        {
+          "name": "CE_NBLOCK",
+          "kind": "architecture",
+          "equal": true,
+          "value_a": 7,
+          "value_b": 7
+        },
+        {
+          "name": "CE_CH",
+          "kind": "architecture",
+          "equal": true,
+          "value_a": 64,
+          "value_b": 64
+        },
+        {
+          "name": "CE_NFFT",
+          "kind": "architecture",
+          "equal": true,
+          "value_a": 64,
+          "value_b": 64
+        },
+        {
+          "name": "CE_GROUPS",
+          "kind": "architecture",
+          "equal": true,
+          "value_a": 8,
+          "value_b": 8
+        },
+        {
+          "name": "CE_CPG",
+          "kind": "architecture",
+          "equal": true,
+          "value_a": 8,
+          "value_b": 8
+        },
+        {
+          "name": "CE_K",
+          "kind": "architecture",
+          "equal": true,
+          "value_a": 3,
+          "value_b": 3
+        },
+        {
+          "name": "CE_KIO",
+          "kind": "architecture",
+          "equal": true,
+          "value_a": 5,
+          "value_b": 5
+        },
+        {
+          "name": "CE_BN_EPS",
+          "kind": "architecture",
+          "equal": true,
+          "value_a": 1e-05,
+          "value_b": 1e-05
+        },
+        {
+          "name": "CE_MU",
+          "kind": "derived",
+          "equal": false,
+          "value_a": 11.676444053649902,
+          "value_b": 11.47845458984375
+        },
+        {
+          "name": "CE_S_RAW",
+          "kind": "derived",
+          "equal": false,
+          "value_a": 10.661911010742188,
+          "value_b": 10.368608474731445
+        }
+      ],
+      "arrays": [
+        {
+          "name": "CE_DILS_C1",
+          "type_a": "int",
+          "type_b": "int",
+          "shape_a": [
+            8
+          ],
+          "shape_b": [
+            8
+          ],
+          "numel": 8,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": true,
+          "count": 8,
+          "differing_count": 0,
+          "l1": 0.0,
+          "l2": 0.0,
+          "max_abs_diff": 0.0,
+          "left_l1": 51.0,
+          "right_l1": 51.0,
+          "left_l2": 22.516660498395403,
+          "right_l2": 22.516660498395403,
+          "relative_l2": 0.0
+        },
+        {
+          "name": "CE_DILS_C2",
+          "type_a": "int",
+          "type_b": "int",
+          "shape_a": [
+            8
+          ],
+          "shape_b": [
+            8
+          ],
+          "numel": 8,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": true,
+          "count": 8,
+          "differing_count": 0,
+          "l1": 0.0,
+          "l2": 0.0,
+          "max_abs_diff": 0.0,
+          "left_l1": 63.0,
+          "right_l1": 63.0,
+          "left_l2": 26.095976701399778,
+          "right_l2": 26.095976701399778,
+          "relative_l2": 0.0
+        },
+        {
+          "name": "CE_TONE_MASK",
+          "type_a": "int",
+          "type_b": "int",
+          "shape_a": [
+            64
+          ],
+          "shape_b": [
+            64
+          ],
+          "numel": 64,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": true,
+          "count": 64,
+          "differing_count": 0,
+          "l1": 0.0,
+          "l2": 0.0,
+          "max_abs_diff": 0.0,
+          "left_l1": 52.0,
+          "right_l1": 52.0,
+          "left_l2": 7.211102550927978,
+          "right_l2": 7.211102550927978,
+          "relative_l2": 0.0
+        },
+        {
+          "name": "CE_LTS_SIGN",
+          "type_a": "int",
+          "type_b": "int",
+          "shape_a": [
+            64
+          ],
+          "shape_b": [
+            64
+          ],
+          "numel": 64,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": true,
+          "count": 64,
+          "differing_count": 0,
+          "l1": 0.0,
+          "l2": 0.0,
+          "max_abs_diff": 0.0,
+          "left_l1": 52.0,
+          "right_l1": 52.0,
+          "left_l2": 7.211102550927978,
+          "right_l2": 7.211102550927978,
+          "relative_l2": 0.0
+        },
+        {
+          "name": "CE_STEM_W",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            64,
+            4,
+            5
+          ],
+          "shape_b": [
+            64,
+            4,
+            5
+          ],
+          "numel": 1280,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 1280,
+          "differing_count": 1280,
+          "l1": 15.213409641801263,
+          "l2": 0.5498711569462439,
+          "max_abs_diff": 0.04983986169099808,
+          "left_l1": 344.86618757281394,
+          "right_l1": 343.0992338161741,
+          "left_l2": 12.79310566867817,
+          "right_l2": 12.756650333612878,
+          "relative_l2": 0.04298183499668213
+        },
+        {
+          "name": "CE_STEM_B",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            64
+          ],
+          "shape_b": [
+            64
+          ],
+          "numel": 64,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 64,
+          "differing_count": 64,
+          "l1": 0.9045618248637766,
+          "l2": 0.15387128597139707,
+          "max_abs_diff": 0.059936314821243286,
+          "left_l1": 15.455127127235755,
+          "right_l1": 15.353344086557627,
+          "left_l2": 2.233609306215756,
+          "right_l2": 2.2158107110659944,
+          "relative_l2": 0.06888907811370565
+        },
+        {
+          "name": "CE_RS1_BETA",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            64
+          ],
+          "shape_b": [
+            7,
+            64
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 448,
+          "l1": 8.603070493132691,
+          "l2": 0.544402342441705,
+          "max_abs_diff": 0.11862450838088989,
+          "left_l1": 158.44526053116715,
+          "right_l1": 158.65152165287873,
+          "left_l2": 9.713009402830066,
+          "right_l2": 9.72689401974094,
+          "relative_l2": 0.05596877495908035
+        },
+        {
+          "name": "CE_RS2_BETA",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            64
+          ],
+          "shape_b": [
+            7,
+            64
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 448,
+          "l1": 6.823904287244659,
+          "l2": 0.4104609944186643,
+          "max_abs_diff": 0.07367441058158875,
+          "left_l1": 58.02217582013691,
+          "right_l1": 57.582959620514885,
+          "left_l2": 3.4152220760334577,
+          "right_l2": 3.3976951601248673,
+          "relative_l2": 0.12018574056987419
+        },
+        {
+          "name": "CE_C1_W",
+          "type_a": "uint64_t",
+          "type_b": "uint64_t",
+          "shape_a": [
+            7,
+            8,
+            8,
+            3
+          ],
+          "shape_b": [
+            7,
+            8,
+            8,
+            3
+          ],
+          "numel": 1344,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "sign_mask",
+          "equal": false,
+          "differing_words": 1338,
+          "differing_word_fraction": 0.9955357142857143,
+          "hamming_bits": 7778,
+          "total_bits": 86016
+        },
+        {
+          "name": "CE_C1_ALPHA",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            8,
+            8
+          ],
+          "shape_b": [
+            7,
+            8,
+            8
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 448,
+          "l1": 0.2949324536005862,
+          "l2": 0.01862251808077912,
+          "max_abs_diff": 0.004957558211045321,
+          "left_l1": 80.83895691624174,
+          "right_l1": 80.9079560914015,
+          "left_l2": 3.864976386088136,
+          "right_l2": 3.868167751776341,
+          "relative_l2": 0.004814299501935324
+        },
+        {
+          "name": "CE_C2_W",
+          "type_a": "uint64_t",
+          "type_b": "uint64_t",
+          "shape_a": [
+            7,
+            8,
+            8,
+            3
+          ],
+          "shape_b": [
+            7,
+            8,
+            8,
+            3
+          ],
+          "numel": 1344,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "sign_mask",
+          "equal": false,
+          "differing_words": 1333,
+          "differing_word_fraction": 0.9918154761904762,
+          "hamming_bits": 7449,
+          "total_bits": 86016
+        },
+        {
+          "name": "CE_C2_ALPHA",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            8,
+            8
+          ],
+          "shape_b": [
+            7,
+            8,
+            8
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 448,
+          "l1": 0.33113448479756813,
+          "l2": 0.02329257463767538,
+          "max_abs_diff": 0.006181563887656699,
+          "left_l1": 99.34138611865922,
+          "right_l1": 99.23812213788125,
+          "left_l2": 4.999650142446361,
+          "right_l2": 4.9949462555832795,
+          "relative_l2": 0.004658840913672046
+        },
+        {
+          "name": "CE_BN1_WEIGHT",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            64
+          ],
+          "shape_b": [
+            7,
+            64
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 448,
+          "l1": 8.008229672908783,
+          "l2": 0.49288907732884535,
+          "max_abs_diff": 0.09878253936767578,
+          "left_l1": 505.39822697639465,
+          "right_l1": 504.8696748614311,
+          "left_l2": 24.33301553638825,
+          "right_l2": 24.315153322267896,
+          "relative_l2": 0.020255980052770923
+        },
+        {
+          "name": "CE_BN1_BIAS",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            64
+          ],
+          "shape_b": [
+            7,
+            64
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 448,
+          "l1": 6.826235725435254,
+          "l2": 0.41035532260930524,
+          "max_abs_diff": 0.07356285862624645,
+          "left_l1": 63.181577603230835,
+          "right_l1": 62.569093693025934,
+          "left_l2": 4.001841769793577,
+          "right_l2": 3.9790609214795394,
+          "relative_l2": 0.10254161613952872
+        },
+        {
+          "name": "CE_BN1_RUNNING_MEAN",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            64
+          ],
+          "shape_b": [
+            7,
+            64
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 448,
+          "l1": 378.41851232689805,
+          "l2": 22.399573473517023,
+          "max_abs_diff": 3.2036333084106445,
+          "left_l1": 1026.7061372470343,
+          "right_l1": 980.7926513693528,
+          "left_l2": 61.76793800034093,
+          "right_l2": 58.95084530898159,
+          "relative_l2": 0.36264078417824774
+        },
+        {
+          "name": "CE_BN1_RUNNING_VAR",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            64
+          ],
+          "shape_b": [
+            7,
+            64
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 448,
+          "l1": 728.6497484445572,
+          "l2": 57.28441894163132,
+          "max_abs_diff": 20.508808135986328,
+          "left_l1": 4207.002619743347,
+          "right_l1": 4010.210173010826,
+          "left_l2": 242.82558491977608,
+          "right_l2": 233.3400531525831,
+          "relative_l2": 0.23590767406390378
+        },
+        {
+          "name": "CE_BN2_WEIGHT",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            64
+          ],
+          "shape_b": [
+            7,
+            64
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 448,
+          "l1": 6.46760343387723,
+          "l2": 0.4085685768243803,
+          "max_abs_diff": 0.07845175266265869,
+          "left_l1": 308.66462852805853,
+          "right_l1": 308.83157066628337,
+          "left_l2": 15.674986331160312,
+          "right_l2": 15.660157292149117,
+          "relative_l2": 0.02606500370671371
+        },
+        {
+          "name": "CE_BN2_BIAS",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            64
+          ],
+          "shape_b": [
+            7,
+            64
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 448,
+          "l1": 7.765335494117608,
+          "l2": 0.5232081956554027,
+          "max_abs_diff": 0.12632843852043152,
+          "left_l1": 83.53220947585578,
+          "right_l1": 84.78626268476364,
+          "left_l2": 4.839715884936729,
+          "right_l2": 4.9077467545325915,
+          "relative_l2": 0.10660863769553497
+        },
+        {
+          "name": "CE_BN2_RUNNING_MEAN",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            64
+          ],
+          "shape_b": [
+            7,
+            64
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 448,
+          "l1": 246.54561770451255,
+          "l2": 15.548819090474964,
+          "max_abs_diff": 2.6540799140930176,
+          "left_l1": 774.9380953698419,
+          "right_l1": 713.7567877767142,
+          "left_l2": 55.97434873459091,
+          "right_l2": 51.717423318613015,
+          "relative_l2": 0.2777847253605675
+        },
+        {
+          "name": "CE_BN2_RUNNING_VAR",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            64
+          ],
+          "shape_b": [
+            7,
+            64
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 448,
+          "l1": 4552.639286875725,
+          "l2": 403.1666506462796,
+          "max_abs_diff": 127.86907958984375,
+          "left_l1": 31570.261855840683,
+          "right_l1": 29354.211426854134,
+          "left_l2": 2566.657187026824,
+          "right_l2": 2352.73594818622,
+          "relative_l2": 0.15707849598461632
+        },
+        {
+          "name": "CE_ACT1_GAMMA",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            64
+          ],
+          "shape_b": [
+            7,
+            64
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 448,
+          "l1": 6.826234786258283,
+          "l2": 0.4103552910585433,
+          "max_abs_diff": 0.07356283627450466,
+          "left_l1": 63.18157870833238,
+          "right_l1": 62.569093761096156,
+          "left_l2": 4.00184171953209,
+          "right_l2": 3.9790609058023145,
+          "relative_l2": 0.10254160954334884
+        },
+        {
+          "name": "CE_ACT1_ZETA",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            64
+          ],
+          "shape_b": [
+            7,
+            64
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 448,
+          "l1": 6.823904287244659,
+          "l2": 0.4104609944186643,
+          "max_abs_diff": 0.07367441058158875,
+          "left_l1": 58.02217582013691,
+          "right_l1": 57.582959620514885,
+          "left_l2": 3.4152220760334577,
+          "right_l2": 3.3976951601248673,
+          "relative_l2": 0.12018574056987419
+        },
+        {
+          "name": "CE_ACT1_SLOPE",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            64
+          ],
+          "shape_b": [
+            7,
+            64
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 445,
+          "l1": 7.340327322483063,
+          "l2": 0.45281215305245515,
+          "max_abs_diff": 0.07629060745239258,
+          "left_l1": 426.43488252162933,
+          "right_l1": 425.0463796257973,
+          "left_l2": 20.849085561189153,
+          "right_l2": 20.782460005375437,
+          "relative_l2": 0.02171856179128407
+        },
+        {
+          "name": "CE_ACTO_GAMMA",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            64
+          ],
+          "shape_b": [
+            7,
+            64
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 448,
+          "l1": 7.765337104217906,
+          "l2": 0.5232081586500261,
+          "max_abs_diff": 0.12632834911346436,
+          "left_l1": 83.53221962066164,
+          "right_l1": 84.78626924545097,
+          "left_l2": 4.839716914814071,
+          "right_l2": 4.907747492042267,
+          "relative_l2": 0.1066086141347714
+        },
+        {
+          "name": "CE_ACTO_ZETA",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            64
+          ],
+          "shape_b": [
+            7,
+            64
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 448,
+          "l1": 6.752127919424126,
+          "l2": 0.4840921629854092,
+          "max_abs_diff": 0.09112779796123505,
+          "left_l1": 59.46721079370903,
+          "right_l1": 60.99033101586208,
+          "left_l2": 3.8779749578024862,
+          "right_l2": 3.9821043106371006,
+          "relative_l2": 0.12156692171329857
+        },
+        {
+          "name": "CE_ACTO_SLOPE",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            7,
+            64
+          ],
+          "shape_b": [
+            7,
+            64
+          ],
+          "numel": 448,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 448,
+          "differing_count": 447,
+          "l1": 10.610271727200598,
+          "l2": 0.7196264012628046,
+          "max_abs_diff": 0.17982468008995056,
+          "left_l1": 329.7221538318554,
+          "right_l1": 329.188890810241,
+          "left_l2": 18.59420901129749,
+          "right_l2": 18.583724871047306,
+          "relative_l2": 0.03870164096927023
+        },
+        {
+          "name": "CE_BNOUT_WEIGHT",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            64
+          ],
+          "shape_b": [
+            64
+          ],
+          "numel": 64,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 64,
+          "differing_count": 64,
+          "l1": 0.4184979796409607,
+          "l2": 0.0849858490985158,
+          "max_abs_diff": 0.03718361258506775,
+          "left_l1": 34.68388630449772,
+          "right_l1": 34.64733727276325,
+          "left_l2": 4.55718364187356,
+          "right_l2": 4.554296938010175,
+          "relative_l2": 0.018648765504559787
+        },
+        {
+          "name": "CE_BNOUT_BIAS",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            64
+          ],
+          "shape_b": [
+            64
+          ],
+          "numel": 64,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 64,
+          "differing_count": 64,
+          "l1": 0.1149565833620727,
+          "l2": 0.019555503264839506,
+          "max_abs_diff": 0.009198542567901313,
+          "left_l1": 7.078285403549671,
+          "right_l1": 7.0434167014900595,
+          "left_l2": 1.0746791858394356,
+          "right_l2": 1.070961366501839,
+          "relative_l2": 0.018196596270322885
+        },
+        {
+          "name": "CE_BNOUT_RUNNING_MEAN",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            64
+          ],
+          "shape_b": [
+            64
+          ],
+          "numel": 64,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 64,
+          "differing_count": 64,
+          "l1": 9.300745718712278,
+          "l2": 1.5953675017904188,
+          "max_abs_diff": 0.7300337553024292,
+          "left_l1": 86.74015161005809,
+          "right_l1": 84.38788025383838,
+          "left_l2": 14.241723409236453,
+          "right_l2": 14.168567721190541,
+          "relative_l2": 0.11202067726970073
+        },
+        {
+          "name": "CE_BNOUT_RUNNING_VAR",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            64
+          ],
+          "shape_b": [
+            64
+          ],
+          "numel": 64,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 64,
+          "differing_count": 64,
+          "l1": 23.20025536045432,
+          "l2": 4.240537250009942,
+          "max_abs_diff": 1.9411911964416504,
+          "left_l1": 133.05686713010073,
+          "right_l1": 129.70114285871387,
+          "left_l2": 20.417639378638494,
+          "right_l2": 20.271000612836662,
+          "relative_l2": 0.2076898886972463
+        },
+        {
+          "name": "CE_HEAD_W",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            2,
+            66,
+            5
+          ],
+          "shape_b": [
+            2,
+            66,
+            5
+          ],
+          "numel": 660,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 660,
+          "differing_count": 660,
+          "l1": 2.8122131447616994,
+          "l2": 0.1684499008142022,
+          "max_abs_diff": 0.03607533639296889,
+          "left_l1": 14.38651576698976,
+          "right_l1": 14.222435841160404,
+          "left_l2": 1.857974140942843,
+          "right_l2": 1.8492586194465743,
+          "relative_l2": 0.09066321059168295
+        },
+        {
+          "name": "CE_HEAD_B",
+          "type_a": "double",
+          "type_b": "double",
+          "shape_a": [
+            2
+          ],
+          "shape_b": [
+            2
+          ],
+          "numel": 2,
+          "type_equal": true,
+          "shape_equal": true,
+          "kind": "float",
+          "equal": false,
+          "count": 2,
+          "differing_count": 2,
+          "l1": 0.0025404817424714565,
+          "l2": 0.0018036142363608045,
+          "max_abs_diff": 0.0013842596672475338,
+          "left_l1": 0.019868735689669847,
+          "right_l1": 0.02009677328169346,
+          "left_l2": 0.014568064446416132,
+          "right_l2": 0.014358605514805486,
+          "relative_l2": 0.12380603085569881
+        }
+      ],
+      "architecture_defines_identical": true,
+      "architecture_arrays_identical": true,
+      "all_values_identical": false
+    },
+    "fixed_cpp_header": {
+      "symbol_names_equal": true,
+      "all_types_and_shapes_equal": true,
+      "defines": [
+        {
+          "name": "CEF_N_W",
+          "equal": true,
+          "value_a": 2688,
+          "value_b": 2688
+        },
+        {
+          "name": "CEF_SUM_W",
+          "equal": false,
+          "value_a": 16862148309523296528,
+          "value_b": 203680335301225584
+        },
+        {
+          "name": "CEF_N_RS",
+          "equal": true,
+          "value_a": 896,
+          "value_b": 896
+        },
+        {
+          "name": "CEF_SUM_RS",
+          "equal": false,
+          "value_a": 24311514,
+          "value_b": 24702987
+        },
+        {
+          "name": "CEF_N_ACT",
+          "equal": true,
+          "value_a": 896,
+          "value_b": 896
+        },
+        {
+          "name": "CEF_SUM_ACT",
+          "equal": false,
+          "value_a": 92051414195349854,
+          "value_b": 89809406800597383
+        },
+        {
+          "name": "CEF_N_AFF",
+          "equal": true,
+          "value_a": 960,
+          "value_b": 960
+        },
+        {
+          "name": "CEF_SUM_AFF",
+          "equal": false,
+          "value_a": 322258075056,
+          "value_b": 330478295611
+        },
+        {
+          "name": "CEF_N_FP",
+          "equal": true,
+          "value_a": 2008,
+          "value_b": 2008
+        },
+        {
+          "name": "CEF_SUM_FP",
+          "equal": false,
+          "value_a": 65619144,
+          "value_b": 64443981
+        },
+        {
+          "name": "CEF_N_SNR",
+          "equal": true,
+          "value_a": 128,
+          "value_b": 128
+        },
+        {
+          "name": "CEF_SUM_SNR",
+          "equal": false,
+          "value_a": 12957013720572161,
+          "value_b": 12689776564462914
+        }
+      ],
+      "arrays": [
+        {
+          "name": "CEF_W",
+          "type_a": "uint64_t",
+          "type_b": "uint64_t",
+          "shape_a": [
+            2688
+          ],
+          "shape_b": [
+            2688
+          ],
+          "numel": 2688,
+          "differing_words": 2671,
+          "equal": false
+        },
+        {
+          "name": "CEF_RS",
+          "type_a": "uint16_t",
+          "type_b": "uint16_t",
+          "shape_a": [
+            896
+          ],
+          "shape_b": [
+            896
+          ],
+          "numel": 896,
+          "differing_words": 876,
+          "equal": false
+        },
+        {
+          "name": "CEF_ACT",
+          "type_a": "uint64_t",
+          "type_b": "uint64_t",
+          "shape_a": [
+            896
+          ],
+          "shape_b": [
+            896
+          ],
+          "numel": 896,
+          "differing_words": 895,
+          "equal": false
+        },
+        {
+          "name": "CEF_AFF",
+          "type_a": "uint64_t",
+          "type_b": "uint64_t",
+          "shape_a": [
+            960
+          ],
+          "shape_b": [
+            960
+          ],
+          "numel": 960,
+          "differing_words": 960,
+          "equal": false
+        },
+        {
+          "name": "CEF_FP",
+          "type_a": "uint16_t",
+          "type_b": "uint16_t",
+          "shape_a": [
+            2008
+          ],
+          "shape_b": [
+            2008
+          ],
+          "numel": 2008,
+          "differing_words": 1973,
+          "equal": false
+        },
+        {
+          "name": "CEF_SNR",
+          "type_a": "uint64_t",
+          "type_b": "uint64_t",
+          "shape_a": [
+            128
+          ],
+          "shape_b": [
+            128
+          ],
+          "numel": 128,
+          "differing_words": 45,
+          "equal": false
+        }
+      ],
+      "all_values_identical": false
+    },
+    "rtl_parameter_memories": {
+      "files": [
+        {
+          "file": "bnn_weights.mem",
+          "words": 2688,
+          "width_bits": 64,
+          "total_bits": 172032,
+          "canonical_words_sha256_a": "e1f6c5a1289d718d8f3ff6dc1b4adf39c54f08b659e0ffb95cb2fba1d91d713a",
+          "canonical_words_sha256_b": "6799bf2ac96c4432cac1ddbcabf290dd4b46daa7960fa613ac98ce2dfc48c6d3",
+          "differing_words": 2671,
+          "differing_word_fraction": 0.9936755952380952,
+          "differing_bits": 15227,
+          "file_bytes_a": 47477,
+          "file_bytes_b": 47477,
+          "identical": false,
+          "file_bytes_equal": true,
+          "per_layer": [
+            {
+              "layer": "L=0",
+              "words": 192,
+              "differing_words": 190,
+              "sign_bit_flips": 931,
+              "weight_count": 12288,
+              "sign_flip_fraction": 0.07576497395833333
+            },
+            {
+              "layer": "L=1",
+              "words": 192,
+              "differing_words": 192,
+              "sign_bit_flips": 1089,
+              "weight_count": 12288,
+              "sign_flip_fraction": 0.088623046875
+            },
+            {
+              "layer": "L=2",
+              "words": 192,
+              "differing_words": 192,
+              "sign_bit_flips": 1157,
+              "weight_count": 12288,
+              "sign_flip_fraction": 0.09415690104166667
+            },
+            {
+              "layer": "L=3",
+              "words": 192,
+              "differing_words": 188,
+              "sign_bit_flips": 1037,
+              "weight_count": 12288,
+              "sign_flip_fraction": 0.08439127604166667
+            },
+            {
+              "layer": "L=4",
+              "words": 192,
+              "differing_words": 189,
+              "sign_bit_flips": 1137,
+              "weight_count": 12288,
+              "sign_flip_fraction": 0.092529296875
+            },
+            {
+              "layer": "L=5",
+              "words": 192,
+              "differing_words": 192,
+              "sign_bit_flips": 1072,
+              "weight_count": 12288,
+              "sign_flip_fraction": 0.08723958333333333
+            },
+            {
+              "layer": "L=6",
+              "words": 192,
+              "differing_words": 192,
+              "sign_bit_flips": 1160,
+              "weight_count": 12288,
+              "sign_flip_fraction": 0.09440104166666667
+            },
+            {
+              "layer": "L=7",
+              "words": 192,
+              "differing_words": 190,
+              "sign_bit_flips": 1111,
+              "weight_count": 12288,
+              "sign_flip_fraction": 0.09041341145833333
+            },
+            {
+              "layer": "L=8",
+              "words": 192,
+              "differing_words": 192,
+              "sign_bit_flips": 1160,
+              "weight_count": 12288,
+              "sign_flip_fraction": 0.09440104166666667
+            },
+            {
+              "layer": "L=9",
+              "words": 192,
+              "differing_words": 192,
+              "sign_bit_flips": 1095,
+              "weight_count": 12288,
+              "sign_flip_fraction": 0.089111328125
+            },
+            {
+              "layer": "L=10",
+              "words": 192,
+              "differing_words": 192,
+              "sign_bit_flips": 1173,
+              "weight_count": 12288,
+              "sign_flip_fraction": 0.095458984375
+            },
+            {
+              "layer": "L=11",
+              "words": 192,
+              "differing_words": 190,
+              "sign_bit_flips": 1061,
+              "weight_count": 12288,
+              "sign_flip_fraction": 0.08634440104166667
+            },
+            {
+              "layer": "L=12",
+              "words": 192,
+              "differing_words": 191,
+              "sign_bit_flips": 1060,
+              "weight_count": 12288,
+              "sign_flip_fraction": 0.08626302083333333
+            },
+            {
+              "layer": "L=13",
+              "words": 192,
+              "differing_words": 189,
+              "sign_bit_flips": 984,
+              "weight_count": 12288,
+              "sign_flip_fraction": 0.080078125
+            }
+          ],
+          "total_sign_bit_flips": 15227
+        },
+        {
+          "file": "bnn_rsign.mem",
+          "words": 896,
+          "width_bits": 16,
+          "total_bits": 14336,
+          "canonical_words_sha256_a": "a7e2ab64a45584748828c14c984db78d1d048989a5f6fb59145da7248ee72a93",
+          "canonical_words_sha256_b": "e9cd4ab81bab26512be39a588d98cb1fe6de12683c0e968ac2a3dc0c9dfc7e8a",
+          "differing_words": 876,
+          "differing_word_fraction": 0.9776785714285714,
+          "differing_bits": 3183,
+          "file_bytes_a": 24986,
+          "file_bytes_b": 24986,
+          "identical": false,
+          "file_bytes_equal": true,
+          "fields": {
+            "beta_Q6_10": {
+              "count": 896,
+              "differing_count": 876,
+              "differing_fraction": 0.9776785714285714,
+              "max_abs_int_delta": 122,
+              "sum_abs_int_delta": 15811,
+              "equal": false
+            }
+          }
+        },
+        {
+          "file": "bnn_rprelu.mem",
+          "words": 896,
+          "width_bits": 48,
+          "total_bits": 43008,
+          "canonical_words_sha256_a": "38410bc99d99aa01cccb44591628d14655ae6e8002dceb3a1fe9a06d71467aa4",
+          "canonical_words_sha256_b": "4569d99060842309274cb9551f80c67b53c7d5ceacb092e6168aef4700af63ac",
+          "differing_words": 895,
+          "differing_word_fraction": 0.9988839285714286,
+          "differing_bits": 9908,
+          "file_bytes_a": 60980,
+          "file_bytes_b": 60980,
+          "identical": false,
+          "file_bytes_equal": true,
+          "fields": {
+            "gamma_Q6_10": {
+              "count": 896,
+              "differing_count": 881,
+              "differing_fraction": 0.9832589285714286,
+              "max_abs_int_delta": 130,
+              "sum_abs_int_delta": 14950,
+              "equal": false
+            },
+            "zeta_Q6_10": {
+              "count": 896,
+              "differing_count": 813,
+              "differing_fraction": 0.9073660714285714,
+              "max_abs_int_delta": 93,
+              "sum_abs_int_delta": 13922,
+              "equal": false
+            },
+            "slope_Q5_11": {
+              "count": 896,
+              "differing_count": 881,
+              "differing_fraction": 0.9832589285714286,
+              "max_abs_int_delta": 369,
+              "sum_abs_int_delta": 36753,
+              "equal": false
+            }
+          }
+        },
+        {
+          "file": "bnn_affine.mem",
+          "words": 960,
+          "width_bits": 36,
+          "total_bits": 34560,
+          "canonical_words_sha256_a": "86f548d0057f24eddaecacfbeec23da95745480f41050b5ea2aebddb91710ed4",
+          "canonical_words_sha256_b": "ffacbf0d5e0e149e7ff3b9b8e959661fe240a8fb3dbf7bd67a290378a5cdeed7",
+          "differing_words": 960,
+          "differing_word_fraction": 1.0,
+          "differing_bits": 10315,
+          "file_bytes_a": 48190,
+          "file_bytes_b": 48190,
+          "identical": false,
+          "file_bytes_equal": true,
+          "fields": {
+            "scale_Q4_16": {
+              "count": 960,
+              "differing_count": 958,
+              "differing_fraction": 0.9979166666666667,
+              "max_abs_int_delta": 41213,
+              "sum_abs_int_delta": 513521,
+              "equal": false
+            },
+            "bias_Q6_10": {
+              "count": 960,
+              "differing_count": 959,
+              "differing_fraction": 0.9989583333333333,
+              "max_abs_int_delta": 1622,
+              "sum_abs_int_delta": 197619,
+              "equal": false
+            }
+          }
+        },
+        {
+          "file": "bnn_fp_layers.mem",
+          "words": 2008,
+          "width_bits": 16,
+          "total_bits": 32128,
+          "canonical_words_sha256_a": "24a32f2bec192a6f63954ce2b305ddc493ab9fbc14421757b529f7be8a44544f",
+          "canonical_words_sha256_b": "2a8041caa8e352b51fda737ac2c5dc2c5597378f84c91630f328b3811af76915",
+          "differing_words": 1973,
+          "differing_word_fraction": 0.9825697211155379,
+          "differing_bits": 8244,
+          "file_bytes_a": 16159,
+          "file_bytes_b": 16159,
+          "identical": false,
+          "file_bytes_equal": true,
+          "fields": {
+            "stem_w_Q": {
+              "count": 1280,
+              "differing_count": 1268,
+              "differing_fraction": 0.990625,
+              "max_abs_int_delta": 204,
+              "sum_abs_int_delta": 62322,
+              "equal": false
+            },
+            "stem_b_Q": {
+              "count": 64,
+              "differing_count": 58,
+              "differing_fraction": 0.90625,
+              "max_abs_int_delta": 61,
+              "sum_abs_int_delta": 921,
+              "equal": false
+            },
+            "head_w_Q": {
+              "count": 660,
+              "differing_count": 643,
+              "differing_fraction": 0.9742424242424242,
+              "max_abs_int_delta": 148,
+              "sum_abs_int_delta": 11520,
+              "equal": false
+            },
+            "head_b_Q": {
+              "count": 2,
+              "differing_count": 2,
+              "differing_fraction": 1.0,
+              "max_abs_int_delta": 2,
+              "sum_abs_int_delta": 3,
+              "equal": false
+            },
+            "mu_Q": {
+              "count": 1,
+              "differing_count": 1,
+              "differing_fraction": 1.0,
+              "max_abs_int_delta": 203,
+              "sum_abs_int_delta": 203,
+              "equal": false
+            },
+            "gate_s_Q": {
+              "count": 1,
+              "differing_count": 1,
+              "differing_fraction": 1.0,
+              "max_abs_int_delta": 300,
+              "sum_abs_int_delta": 300,
+              "equal": false
+            }
+          }
+        },
+        {
+          "file": "bnn_snr.mem",
+          "words": 128,
+          "width_bits": 60,
+          "total_bits": 7680,
+          "canonical_words_sha256_a": "789511ce25131382b3fc61e60969e7dbd4d9b28f1667d82e340d1216de43babb",
+          "canonical_words_sha256_b": "a28ef8a9a31bbb15ec5e2e345c70e9e952b46626cb273acb5a933bbe85b1e03a",
+          "differing_words": 45,
+          "differing_word_fraction": 0.3515625,
+          "differing_bits": 707,
+          "file_bytes_a": 5761,
+          "file_bytes_b": 5759,
+          "identical": false,
+          "file_bytes_equal": false,
+          "fields": {
+            "KDB_constant_Q11_48": {
+              "count": 1,
+              "differing_count": 0,
+              "differing_fraction": 0.0,
+              "max_abs_int_delta": 0,
+              "sum_abs_int_delta": 0,
+              "equal": true
+            },
+            "TDB_constant_Q11_48": {
+              "count": 40,
+              "differing_count": 0,
+              "differing_fraction": 0.0,
+              "max_abs_int_delta": 0,
+              "sum_abs_int_delta": 0,
+              "equal": true
+            },
+            "MU_model_Q11_48": {
+              "count": 1,
+              "differing_count": 1,
+              "differing_fraction": 1.0,
+              "max_abs_int_delta": 55729079713792,
+              "sum_abs_int_delta": 55729079713792,
+              "equal": false
+            },
+            "TLN2_model_Q11_48": {
+              "count": 1,
+              "differing_count": 1,
+              "differing_fraction": 1.0,
+              "max_abs_int_delta": 57222819287754,
+              "sum_abs_int_delta": 57222819287754,
+              "equal": false
+            },
+            "GS_model_Q11_48": {
+              "count": 1,
+              "differing_count": 1,
+              "differing_fraction": 1.0,
+              "max_abs_int_delta": 82555077612130,
+              "sum_abs_int_delta": 82555077612130,
+              "equal": false
+            },
+            "FMT_constant_Q11_48": {
+              "count": 1,
+              "differing_count": 0,
+              "differing_fraction": 0.0,
+              "max_abs_int_delta": 0,
+              "sum_abs_int_delta": 0,
+              "equal": true
+            },
+            "TE_model_Q11_48": {
+              "count": 42,
+              "differing_count": 42,
+              "differing_fraction": 1.0,
+              "max_abs_int_delta": 33473203468880,
+              "sum_abs_int_delta": 71730179495571,
+              "equal": false
+            }
+          }
+        }
+      ],
+      "field_comparisons": [
+        {
+          "file": "bnn_weights.mem",
+          "field": "<words>",
+          "count": 2688,
+          "differing_count": 2671,
+          "max_abs_int_delta": ""
+        },
+        {
+          "file": "bnn_rsign.mem",
+          "field": "beta_Q6_10",
+          "count": 896,
+          "differing_count": 876,
+          "max_abs_int_delta": 122
+        },
+        {
+          "file": "bnn_rsign.mem",
+          "field": "<words>",
+          "count": 896,
+          "differing_count": 876,
+          "max_abs_int_delta": ""
+        },
+        {
+          "file": "bnn_rprelu.mem",
+          "field": "gamma_Q6_10",
+          "count": 896,
+          "differing_count": 881,
+          "max_abs_int_delta": 130
+        },
+        {
+          "file": "bnn_rprelu.mem",
+          "field": "zeta_Q6_10",
+          "count": 896,
+          "differing_count": 813,
+          "max_abs_int_delta": 93
+        },
+        {
+          "file": "bnn_rprelu.mem",
+          "field": "slope_Q5_11",
+          "count": 896,
+          "differing_count": 881,
+          "max_abs_int_delta": 369
+        },
+        {
+          "file": "bnn_rprelu.mem",
+          "field": "<words>",
+          "count": 896,
+          "differing_count": 881,
+          "max_abs_int_delta": ""
+        },
+        {
+          "file": "bnn_affine.mem",
+          "field": "scale_Q4_16",
+          "count": 960,
+          "differing_count": 958,
+          "max_abs_int_delta": 41213
+        },
+        {
+          "file": "bnn_affine.mem",
+          "field": "bias_Q6_10",
+          "count": 960,
+          "differing_count": 959,
+          "max_abs_int_delta": 1622
+        },
+        {
+          "file": "bnn_affine.mem",
+          "field": "<words>",
+          "count": 960,
+          "differing_count": 959,
+          "max_abs_int_delta": ""
+        },
+        {
+          "file": "bnn_fp_layers.mem",
+          "field": "stem_w_Q",
+          "count": 1280,
+          "differing_count": 1268,
+          "max_abs_int_delta": 204
+        },
+        {
+          "file": "bnn_fp_layers.mem",
+          "field": "stem_b_Q",
+          "count": 64,
+          "differing_count": 58,
+          "max_abs_int_delta": 61
+        },
+        {
+          "file": "bnn_fp_layers.mem",
+          "field": "head_w_Q",
+          "count": 660,
+          "differing_count": 643,
+          "max_abs_int_delta": 148
+        },
+        {
+          "file": "bnn_fp_layers.mem",
+          "field": "head_b_Q",
+          "count": 2,
+          "differing_count": 2,
+          "max_abs_int_delta": 2
+        },
+        {
+          "file": "bnn_fp_layers.mem",
+          "field": "mu_Q",
+          "count": 1,
+          "differing_count": 1,
+          "max_abs_int_delta": 203
+        },
+        {
+          "file": "bnn_fp_layers.mem",
+          "field": "gate_s_Q",
+          "count": 1,
+          "differing_count": 1,
+          "max_abs_int_delta": 300
+        },
+        {
+          "file": "bnn_fp_layers.mem",
+          "field": "<words>",
+          "count": 2008,
+          "differing_count": 1,
+          "max_abs_int_delta": ""
+        },
+        {
+          "file": "bnn_snr.mem",
+          "field": "KDB_constant_Q11_48",
+          "count": 1,
+          "differing_count": 0,
+          "max_abs_int_delta": 0
+        },
+        {
+          "file": "bnn_snr.mem",
+          "field": "TDB_constant_Q11_48",
+          "count": 40,
+          "differing_count": 0,
+          "max_abs_int_delta": 0
+        },
+        {
+          "file": "bnn_snr.mem",
+          "field": "MU_model_Q11_48",
+          "count": 1,
+          "differing_count": 1,
+          "max_abs_int_delta": 55729079713792
+        },
+        {
+          "file": "bnn_snr.mem",
+          "field": "TLN2_model_Q11_48",
+          "count": 1,
+          "differing_count": 1,
+          "max_abs_int_delta": 57222819287754
+        },
+        {
+          "file": "bnn_snr.mem",
+          "field": "GS_model_Q11_48",
+          "count": 1,
+          "differing_count": 1,
+          "max_abs_int_delta": 82555077612130
+        },
+        {
+          "file": "bnn_snr.mem",
+          "field": "FMT_constant_Q11_48",
+          "count": 1,
+          "differing_count": 0,
+          "max_abs_int_delta": 0
+        },
+        {
+          "file": "bnn_snr.mem",
+          "field": "TE_model_Q11_48",
+          "count": 42,
+          "differing_count": 42,
+          "max_abs_int_delta": 33473203468880
+        },
+        {
+          "file": "bnn_snr.mem",
+          "field": "<words>",
+          "count": 128,
+          "differing_count": 42,
+          "max_abs_int_delta": ""
+        }
+      ],
+      "file_count": 6,
+      "total_words": 7576,
+      "layout_equal": true,
+      "all_file_bytes_equal": false,
+      "all_values_identical": false,
+      "files_with_differences": [
+        "bnn_weights.mem",
+        "bnn_rsign.mem",
+        "bnn_rprelu.mem",
+        "bnn_affine.mem",
+        "bnn_fp_layers.mem",
+        "bnn_snr.mem"
+      ]
+    },
+    "bnn_params_json": {
+      "structure": {
+        "top_level_keys_equal": true,
+        "geometry_equal": true,
+        "formats_equal": true,
+        "dilations_equal": true,
+        "layer_count_equal": true,
+        "layer_keys_equal": true,
+        "layer_dilations_equal": true,
+        "tone_mask_equal": true,
+        "lts_sign_equal": true,
+        "saturated_equal": true,
+        "weights_hex_structure_equal": true,
+        "stem_head_keys_equal": true
+      },
+      "all_structure_equal": true,
+      "layers_with_numeric_differences": 14,
+      "gate_values": {
+        "a": {
+          "mu": 11.676444053649902,
+          "s_raw": 10.661911010742188,
+          "gate_s": 10.761934430683146
+        },
+        "b": {
+          "mu": 11.47845458984375,
+          "s_raw": 10.368608474731445,
+          "gate_s": 10.468639877196098
+        }
+      },
+      "formats_a": {
+        "act": "Q6.10 two's complement 16 bit",
+        "slope": "Q5.11 two's complement 16 bit",
+        "scale": "Q4.16 two's complement 20 bit",
+        "w": "Q4.12 two's complement 16 bit",
+        "frac_act": 10,
+        "frac_slope": 11,
+        "frac_scale": 16,
+        "frac_w": 12,
+        "w_act": 16,
+        "w_slope": 16,
+        "w_scale": 20,
+        "w_w": 16
+      },
+      "file_bytes": [
+        322419,
+        322305
+      ]
+    }
+  },
+  "shipped_snapshot_crosscheck": {
+    "paper_model": {
+      "label": "paper_model",
+      "snapshots": {
+        "hardware/params_v3": {
+          "available": true,
+          "path": "<WS>/rgbrn_tcas2_github_20261119/hardware/openwifi-hw-cf2r2/channel_first/model/params_v3",
+          "per_file": {
+            "bnn_weights.mem": {
+              "available": true,
+              "mismatched_words": 0,
+              "equal": true,
+              "canonical_words_sha256": "e1f6c5a1289d718d8f3ff6dc1b4adf39c54f08b659e0ffb95cb2fba1d91d713a"
+            },
+            "bnn_rsign.mem": {
+              "available": true,
+              "mismatched_words": 0,
+              "equal": true,
+              "canonical_words_sha256": "a7e2ab64a45584748828c14c984db78d1d048989a5f6fb59145da7248ee72a93"
+            },
+            "bnn_rprelu.mem": {
+              "available": true,
+              "mismatched_words": 0,
+              "equal": true,
+              "canonical_words_sha256": "38410bc99d99aa01cccb44591628d14655ae6e8002dceb3a1fe9a06d71467aa4"
+            },
+            "bnn_affine.mem": {
+              "available": true,
+              "mismatched_words": 0,
+              "equal": true,
+              "canonical_words_sha256": "86f548d0057f24eddaecacfbeec23da95745480f41050b5ea2aebddb91710ed4"
+            },
+            "bnn_fp_layers.mem": {
+              "available": true,
+              "mismatched_words": 0,
+              "equal": true,
+              "canonical_words_sha256": "24a32f2bec192a6f63954ce2b305ddc493ab9fbc14421757b529f7be8a44544f"
+            },
+            "bnn_snr.mem": {
+              "available": true,
+              "mismatched_words": 0,
+              "equal": true,
+              "canonical_words_sha256": "789511ce25131382b3fc61e60969e7dbd4d9b28f1667d82e340d1216de43babb"
+            }
+          },
+          "total_mismatched_words": 0,
+          "matches_exactly": true
+        },
+        "hardware/params_v6": {
+          "available": true,
+          "path": "<WS>/rgbrn_tcas2_github_20261119/hardware/openwifi-hw-cf2r2/channel_first/model/params_v6",
+          "per_file": {
+            "bnn_weights.mem": {
+              "available": true,
+              "mismatched_words": 2688,
+              "equal": false,
+              "canonical_words_sha256": "d0e53d78cae09afebb0d62bc171b517d1f4f01a496752f8eae203c14fce635b8"
+            },
+            "bnn_rsign.mem": {
+              "available": true,
+              "mismatched_words": 894,
+              "equal": false,
+              "canonical_words_sha256": "66a542d67f49a3c703e6d25f24b4b7313061db282c8c3e700f99c3eab13ab742"
+            },
+            "bnn_rprelu.mem": {
+              "available": true,
+              "mismatched_words": 896,
+              "equal": false,
+              "canonical_words_sha256": "637162ae4212894418c07b6ca20f14e781a69347b6368c3e0c85aacfed0b1471"
+            },
+            "bnn_affine.mem": {
+              "available": true,
+              "mismatched_words": 960,
+              "equal": false,
+              "canonical_words_sha256": "771a0ba33cc8113db409a7b7cddb1846bf1879a34689396c72dc904efbde58ec"
+            },
+            "bnn_fp_layers.mem": {
+              "available": true,
+              "mismatched_words": 2007,
+              "equal": false,
+              "canonical_words_sha256": "a8931429dcae4bd7c7a0f914f544b4798e27d0e04b63da0d98198865a78ab611"
+            },
+            "bnn_snr.mem": {
+              "available": true,
+              "mismatched_words": 45,
+              "equal": false,
+              "canonical_words_sha256": "c9194aa7b05e22d14662b1ecb5d0c8707b86823cbbe9adc0275e762693d1d2ff"
+            }
+          },
+          "total_mismatched_words": 7490,
+          "matches_exactly": false
+        },
+        "simulation/channel_first/model/params": {
+          "available": true,
+          "path": "<WS>/rgbrn_tcas2_github_20261119/3_simulation/rtl_cosim/openwifi-hw-cf2r2/channel_first/model/params",
+          "per_file": {
+            "bnn_weights.mem": {
+              "available": true,
+              "mismatched_words": 2688,
+              "equal": false,
+              "canonical_words_sha256": "d0e53d78cae09afebb0d62bc171b517d1f4f01a496752f8eae203c14fce635b8"
+            },
+            "bnn_rsign.mem": {
+              "available": true,
+              "mismatched_words": 894,
+              "equal": false,
+              "canonical_words_sha256": "66a542d67f49a3c703e6d25f24b4b7313061db282c8c3e700f99c3eab13ab742"
+            },
+            "bnn_rprelu.mem": {
+              "available": true,
+              "mismatched_words": 896,
+              "equal": false,
+              "canonical_words_sha256": "637162ae4212894418c07b6ca20f14e781a69347b6368c3e0c85aacfed0b1471"
+            },
+            "bnn_affine.mem": {
+              "available": true,
+              "mismatched_words": 960,
+              "equal": false,
+              "canonical_words_sha256": "771a0ba33cc8113db409a7b7cddb1846bf1879a34689396c72dc904efbde58ec"
+            },
+            "bnn_fp_layers.mem": {
+              "available": true,
+              "mismatched_words": 2007,
+              "equal": false,
+              "canonical_words_sha256": "a8931429dcae4bd7c7a0f914f544b4798e27d0e04b63da0d98198865a78ab611"
+            },
+            "bnn_snr.mem": {
+              "available": true,
+              "mismatched_words": 45,
+              "equal": false,
+              "canonical_words_sha256": "c9194aa7b05e22d14662b1ecb5d0c8707b86823cbbe9adc0275e762693d1d2ff"
+            }
+          },
+          "total_mismatched_words": 7490,
+          "matches_exactly": false
+        }
+      }
+    },
+    "mixed_af": {
+      "label": "mixed_af",
+      "snapshots": {
+        "hardware/params_v3": {
+          "available": true,
+          "path": "<WS>/rgbrn_tcas2_github_20261119/hardware/openwifi-hw-cf2r2/channel_first/model/params_v3",
+          "per_file": {
+            "bnn_weights.mem": {
+              "available": true,
+              "mismatched_words": 2671,
+              "equal": false,
+              "canonical_words_sha256": "e1f6c5a1289d718d8f3ff6dc1b4adf39c54f08b659e0ffb95cb2fba1d91d713a"
+            },
+            "bnn_rsign.mem": {
+              "available": true,
+              "mismatched_words": 876,
+              "equal": false,
+              "canonical_words_sha256": "a7e2ab64a45584748828c14c984db78d1d048989a5f6fb59145da7248ee72a93"
+            },
+            "bnn_rprelu.mem": {
+              "available": true,
+              "mismatched_words": 895,
+              "equal": false,
+              "canonical_words_sha256": "38410bc99d99aa01cccb44591628d14655ae6e8002dceb3a1fe9a06d71467aa4"
+            },
+            "bnn_affine.mem": {
+              "available": true,
+              "mismatched_words": 960,
+              "equal": false,
+              "canonical_words_sha256": "86f548d0057f24eddaecacfbeec23da95745480f41050b5ea2aebddb91710ed4"
+            },
+            "bnn_fp_layers.mem": {
+              "available": true,
+              "mismatched_words": 1973,
+              "equal": false,
+              "canonical_words_sha256": "24a32f2bec192a6f63954ce2b305ddc493ab9fbc14421757b529f7be8a44544f"
+            },
+            "bnn_snr.mem": {
+              "available": true,
+              "mismatched_words": 45,
+              "equal": false,
+              "canonical_words_sha256": "789511ce25131382b3fc61e60969e7dbd4d9b28f1667d82e340d1216de43babb"
+            }
+          },
+          "total_mismatched_words": 7420,
+          "matches_exactly": false
+        },
+        "hardware/params_v6": {
+          "available": true,
+          "path": "<WS>/rgbrn_tcas2_github_20261119/hardware/openwifi-hw-cf2r2/channel_first/model/params_v6",
+          "per_file": {
+            "bnn_weights.mem": {
+              "available": true,
+              "mismatched_words": 2688,
+              "equal": false,
+              "canonical_words_sha256": "d0e53d78cae09afebb0d62bc171b517d1f4f01a496752f8eae203c14fce635b8"
+            },
+            "bnn_rsign.mem": {
+              "available": true,
+              "mismatched_words": 895,
+              "equal": false,
+              "canonical_words_sha256": "66a542d67f49a3c703e6d25f24b4b7313061db282c8c3e700f99c3eab13ab742"
+            },
+            "bnn_rprelu.mem": {
+              "available": true,
+              "mismatched_words": 896,
+              "equal": false,
+              "canonical_words_sha256": "637162ae4212894418c07b6ca20f14e781a69347b6368c3e0c85aacfed0b1471"
+            },
+            "bnn_affine.mem": {
+              "available": true,
+              "mismatched_words": 960,
+              "equal": false,
+              "canonical_words_sha256": "771a0ba33cc8113db409a7b7cddb1846bf1879a34689396c72dc904efbde58ec"
+            },
+            "bnn_fp_layers.mem": {
+              "available": true,
+              "mismatched_words": 2007,
+              "equal": false,
+              "canonical_words_sha256": "a8931429dcae4bd7c7a0f914f544b4798e27d0e04b63da0d98198865a78ab611"
+            },
+            "bnn_snr.mem": {
+              "available": true,
+              "mismatched_words": 45,
+              "equal": false,
+              "canonical_words_sha256": "c9194aa7b05e22d14662b1ecb5d0c8707b86823cbbe9adc0275e762693d1d2ff"
+            }
+          },
+          "total_mismatched_words": 7491,
+          "matches_exactly": false
+        },
+        "simulation/channel_first/model/params": {
+          "available": true,
+          "path": "<WS>/rgbrn_tcas2_github_20261119/3_simulation/rtl_cosim/openwifi-hw-cf2r2/channel_first/model/params",
+          "per_file": {
+            "bnn_weights.mem": {
+              "available": true,
+              "mismatched_words": 2688,
+              "equal": false,
+              "canonical_words_sha256": "d0e53d78cae09afebb0d62bc171b517d1f4f01a496752f8eae203c14fce635b8"
+            },
+            "bnn_rsign.mem": {
+              "available": true,
+              "mismatched_words": 895,
+              "equal": false,
+              "canonical_words_sha256": "66a542d67f49a3c703e6d25f24b4b7313061db282c8c3e700f99c3eab13ab742"
+            },
+            "bnn_rprelu.mem": {
+              "available": true,
+              "mismatched_words": 896,
+              "equal": false,
+              "canonical_words_sha256": "637162ae4212894418c07b6ca20f14e781a69347b6368c3e0c85aacfed0b1471"
+            },
+            "bnn_affine.mem": {
+              "available": true,
+              "mismatched_words": 960,
+              "equal": false,
+              "canonical_words_sha256": "771a0ba33cc8113db409a7b7cddb1846bf1879a34689396c72dc904efbde58ec"
+            },
+            "bnn_fp_layers.mem": {
+              "available": true,
+              "mismatched_words": 2007,
+              "equal": false,
+              "canonical_words_sha256": "a8931429dcae4bd7c7a0f914f544b4798e27d0e04b63da0d98198865a78ab611"
+            },
+            "bnn_snr.mem": {
+              "available": true,
+              "mismatched_words": 45,
+              "equal": false,
+              "canonical_words_sha256": "c9194aa7b05e22d14662b1ecb5d0c8707b86823cbbe9adc0275e762693d1d2ff"
+            }
+          },
+          "total_mismatched_words": 7491,
+          "matches_exactly": false
+        }
+      }
+    }
+  },
+  "verdict": {
+    "both_exports_pass": true,
+    "same_export_schema_and_layout": true,
+    "same_tensor_ordering_and_declaration_order": true,
+    "same_quantization_configuration": true,
+    "architecture_constants_identical": true,
+    "all_exported_values_identical": false,
+    "only_values_differ": true,
+    "expected_manifest_fields_differ": [
+      "artifact_sha256",
+      "checkpoint",
+      "checkpoint_sha256",
+      "fixed_header",
+      "float_header",
+      "manifest",
+      "normalized_checkpoint",
+      "normalized_checkpoint_sha256",
+      "parameter_comparison",
+      "parameters_dir"
+    ],
+    "unexpected_manifest_fields_differ": [],
+    "shipped_snapshot_matches": {
+      "paper_model": [
+        "hardware/params_v3"
+      ],
+      "mixed_af": []
+    }
+  },
+  "scope": "The upstream exporter chain is executed end to end for both checkpoints. Structural equality of the generated C++ header symbols/types/shapes/order, the six MEM word counts and widths, the parameter JSON geometry/formats and the export manifests proves the layout and quantization are identical; parsed per-word/per-symbol value comparison quantifies what changes. No synthesis, timing or resource-equality claim is made by this export analysis."
+}

@@ -1,0 +1,28 @@
+method,label,snr_db,samples,nmse_db,ci_low,ci_high,source
+ls,Dual-L-LTF LS,0.0,1536,-4.012586815008671,-4.043306705732602,-3.983898152252249,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+ls,Dual-L-LTF LS,5.0,1536,-9.009668005604754,-9.039305835185926,-8.97875975816892,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+ls,Dual-L-LTF LS,10.0,1536,-14.048800004506873,-14.079796085296588,-14.017628789178987,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+ls,Dual-L-LTF LS,15.0,1536,-19.036929255216393,-19.066474931770582,-19.005773388055747,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+ls,Dual-L-LTF LS,20.0,1536,-24.056708736608584,-24.085403305328732,-24.02790007300996,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+ls,Dual-L-LTF LS,25.0,1536,-28.95210464803884,-28.983264839854673,-28.919108579865433,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+ls,Dual-L-LTF LS,30.0,1536,-33.70849092308243,-33.744676374693775,-33.67132557221049,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+ls,Dual-L-LTF LS,35.0,1536,-38.08046584847614,-38.16366451915897,-37.99164931092354,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+ls,Dual-L-LTF LS,40.0,1536,-41.63108498125232,-41.744925296578266,-41.519713740255874,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+openwifi_lltf,openwifi L-LTF smoothing,0.0,1536,-8.440140037581553,-8.482069509922955,-8.39779146146559,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+openwifi_lltf,openwifi L-LTF smoothing,5.0,1536,-13.476300514275179,-13.519200444432435,-13.434584145204308,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+openwifi_lltf,openwifi L-LTF smoothing,10.0,1536,-18.498253547640665,-18.541017589818065,-18.45088018197659,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+openwifi_lltf,openwifi L-LTF smoothing,15.0,1536,-23.459482115178204,-23.506172371571843,-23.413605338572,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+openwifi_lltf,openwifi L-LTF smoothing,20.0,1536,-28.35334714275912,-28.39655478737588,-28.311070312397067,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+openwifi_lltf,openwifi L-LTF smoothing,25.0,1536,-32.82531950578514,-32.88408053680206,-32.765143740698434,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+openwifi_lltf,openwifi L-LTF smoothing,30.0,1536,-36.3638497306937,-36.46295795450357,-36.25972654322978,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+openwifi_lltf,openwifi L-LTF smoothing,35.0,1536,-38.75918787715394,-38.96140117268902,-38.54016506777808,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+openwifi_lltf,openwifi L-LTF smoothing,40.0,1536,-39.727985850768704,-39.972345229869745,-39.47546614131256,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+tgnb_adapted,TGn-B-adapted BNN V3,0.0,1536,-15.268584896055437,-15.40101071733947,-15.138759296233564,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+tgnb_adapted,TGn-B-adapted BNN V3,5.0,1536,-19.536627490816382,-19.65499606540852,-19.42609731718612,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+tgnb_adapted,TGn-B-adapted BNN V3,10.0,1536,-23.454791612297228,-23.547638928921025,-23.36068352256416,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+tgnb_adapted,TGn-B-adapted BNN V3,15.0,1536,-26.716601527922702,-26.808320419896454,-26.61285967377288,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+tgnb_adapted,TGn-B-adapted BNN V3,20.0,1536,-29.341794503340687,-29.418245078405377,-29.25803482550046,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+tgnb_adapted,TGn-B-adapted BNN V3,25.0,1536,-32.048713933096764,-32.11527231776085,-31.980655296520283,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+tgnb_adapted,TGn-B-adapted BNN V3,30.0,1536,-34.93666536724892,-35.00511092886576,-34.8622407316146,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+tgnb_adapted,TGn-B-adapted BNN V3,35.0,1536,-38.041773459860785,-38.155221737986885,-37.92405918906132,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv
+tgnb_adapted,TGn-B-adapted BNN V3,40.0,1536,-40.55712801854013,-40.758601429352744,-40.32244546069343,results\openwifi_tgnb_nmse_20261009\nmse_by_snr.csv

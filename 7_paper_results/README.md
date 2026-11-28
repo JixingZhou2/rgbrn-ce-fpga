@@ -1,0 +1,134 @@
+# 7_paper_results - figures, tables and numbers of the paper
+
+The figures, the five tables and the numbers printed in the manuscript are regenerated here from files of this repository: no Vivado,
+MATLAB, GPU, board or research workspace is needed, and nothing outside the repository is read (`--isolated` enforces it). Run all
+commands from the repository root; the scripts locate their own folder.
+
+```text
+7_paper_results/
+  data/                 data bundle (+ SHA256SUMS.txt, DATA_INDEX.md, TABLE_INPUTS.md, PROVENANCE.md)
+  figures/              the eight final manuscript figure PDFs
+  plots/                one script per data plot + figstyle.py (shared style; palette identical to the TikZ diagrams)
+  diagrams/             TikZ sources of Figs. 1, 2, 3 and 4, figcommon.tex, FIGURE_GUIDE.md, build_diagrams.ps1
+  make_figures.py       all figures                -> figures_out/*.pdf, figures_out/preview/*.png   (git-ignored)
+  make_tables.py        Tables I-V (and tab_per)   -> tables/*.tex
+  tables/expected/      reference of --check: the table files that the manuscript includes, and tab_per
+  paper_numbers.json    printed numbers -> tracked file -> recipe
+  tools/check_numbers.py    recomputes every number of paper_numbers.json
+  tools/selftest_tables.py  pending-cell logic and machine checks of the table generator
+  tools/run_isolated.py     runs a script with every file read outside the repository refused
+  results_lib.py        shared helpers (CSV / JSON access, Wilson interval, McNemar test, rounding)
+  reproduce_all.py      one command for everything above
+  SCOPE.md              scope and known limits
+```
+
+## One command
+
+```powershell
+python -B 7_paper_results/reproduce_all.py --isolated                          # numbers, self-test, tables, Figs. 5, 6, 7, 8
+$env:TECTONIC = '<folder that holds tectonic.exe>'                             # or tectonic on PATH
+python -B 7_paper_results/reproduce_all.py --isolated --diagrams --strict      # plus Figs. 1, 2, 3, 4; a skip fails the run
+```
+
+The run ends with one PASS / FAIL line for each of the four steps (`numbers`, `selftest`, `tables`, `figures`). Recorded result of an
+isolated, strict run with diagrams on a copy of the repository (2026-11-27, Windows 11, Python 3.12.14, numpy 2.5.2, pandas 3.0.5,
+matplotlib 3.11.1, Tectonic 0.17.0 with `--only-cached`): 459 of 459 numeric checks passed; 6 of 6 self-test scenarios; 6 of 6 tables
+byte-identical to `tables/expected/` (487 machine checks); 8 of 8 figures with the page size of the manuscript's PDFs.
+In that run Tables I-V were byte-identical to those of the manuscript, and the eight rebuilt figure PDFs, rendered at 150 and 300 dpi, had
+the same words at the same positions as the manuscript's PDFs and no differing pixel.
+
+Requirements: Python 3.9+ and `pip install -r 7_paper_results/requirements.txt` (numpy, pandas, matplotlib). The tables use the standard
+library only (numpy optional); the number check needs numpy for its bootstrap entries and reports them as SKIP without it.
+
+## Figures
+
+[Final figure PDFs](figures/) are included alongside their sources.
+
+`python -B 7_paper_results/make_figures.py --only <id>` (`--list` prints inputs and page sizes; `--out DIR` writes elsewhere).
+
+| Paper | id | Source | Reads from `data/` |
+|---|---|---|---|
+| Fig. 1 overall architecture | `fig01_overview` | `diagrams/fig01_overview.tex` | - |
+| Fig. 2 network | `fig02_network` | `diagrams/fig02_network.tex` | - |
+| Fig. 3 engine datapath | `fig03_dataflow` | `diagrams/fig03_dataflow.tex` | - |
+| Fig. 4 integer reliability path | `fig05_relpath` | `diagrams/fig05_relpath.tex` | See `reliability/frontend_timing.json` |
+| Fig. 5 two-phase schedule and isolated latency at 32+32 and 64+64 PEs (64/4 banks) | `fig04_schedule` | `plots/plot_fig04_schedule.py` | `fig04_{iso,sat}_pipeline_overlap.csv`, `fig04_{iso,sat}_latency.csv`, `fig04_latency_breakdown.csv`, `dse_results.csv` |
+| Fig. 6 NMSE, advantage, common-phase stress | `fig06_nmse` | `plots/plot_fig06_nmse.py` | `nmse_by_snr.csv`, `nmse_by_snr_practical_baselines.csv`, `ablation_phase_stress.csv` |
+| Fig. 7 PER, MCS3 and MCS7 | `fig07_per` | `plots/plot_fig07_per.py` | `per_cpp_methods.csv`, `per_tgnb_mcs{3,7}_200_system.csv`, `per_board.csv` |
+| Fig. 8 TGn A-F: NMSE and board packet errors | `fig09_af` (file name keeps 09) | `plots/plot_fig09_af.py` | `af_macro_by_profile.csv`, `board_af2_pooled_overall.csv`, `board_af2_pooled_by_profile_mcs.csv` |
+| not in the paper: design space | `supp_dse` (`--supplementary`) | `plots/plot_supp_dse.py` | `dse_latency.csv`, `dse_results.csv`, `latency_constants.json` |
+
+The diagrams are drawings: the numbers inside them are labels of the TikZ sources and are not read from data files.
+
+## Tables
+
+`python -B 7_paper_results/make_tables.py [--check] [--only <id>] [--sources]`. Each `.tex` file of Tables I-V is the complete float that
+the manuscript includes with `\input{tables/<name>}`; `--check` compares the regenerated bytes with `tables/expected/`. The manuscript does
+not include `tab_per`; its note names the observations of the estimators as Sec. V-A does (LS and RG-BRN use the two L-LTF symbols and the
+HT-LTF edge tones). The files read per table are listed in `data/TABLE_INPUTS.md`.
+
+| Paper | id | Content | Main inputs |
+|---|---|---|---|
+| Table I | `tab_acc` | NMSE of eight estimators per SNR, macro, band, paired intervals | `nmse_by_snr*.csv`, `macro_summary_practical_baselines.csv`, per-sample files of the openwifi smoother and of LS / RG-BRN |
+| Table II | `tab_abl` | retrained controls, dense real-valued baselines, deployed row | `ablation_*.csv`, `ablation_af/`, `lsdnn_baseline/`, `6_experiments/gate_diag/results`, `complexity.json` |
+| Table III | `tab_impl` | routed implementation | `g3/` routed reports and cross-checks, plus `5_board/ps/evidence/power/power_report.json` |
+| Table IV | `tab_dse` | six configurations and the two 8/1 latency points in the note | `6_experiments/dse/results/results.csv` |
+| Table V | `tab_compare` | published FPGA channel-estimation hardware | `literature_comparison.csv` and this work's row from the files above |
+| not printed | `tab_per` | PER at the waterfall points, pooled errors, McNemar tests (numbers of Sec. V-D) | `per_cpp_methods.csv`, `per_packet_outcomes.csv`, `per_board.csv` |
+
+Rounding is half away from zero on the unrounded value, once. A cell whose input is missing prints `\pending{...}`.
+
+## Numbers
+
+```powershell
+python -B 7_paper_results/tools/check_numbers.py --sums        # checksums, copy consistency, every number
+python -B 7_paper_results/tools/check_numbers.py --coverage    # numbers per place of the paper and per file
+python -B 7_paper_results/tools/check_numbers.py --list        # id, printed value, place and source
+python -B 7_paper_results/tools/check_numbers.py --only per. --verbose
+```
+
+`paper_numbers.json` holds 459 numeric checks (plus 207 intermediate values) of the abstract, Sec. I-VI and the figure captions, and some table
+cells. Each entry has the printed value, its decimals, the comparison (`eq` unless stated; `le`, `ge`, `lt`, `gt` for statements such as "at
+most 0.24 dB"; `approx` with a tolerance for "about"), a recipe over tracked files and the places in the paper. Conditions that a recipe uses as a
+filter (for example "from 25 dB") are covered by that recipe; names, formula constants and procedure parameters are not entries. Table cells are
+additionally covered by the byte comparison of the tables. Recipes read the data bundle and recorded results of other folders (experiment records,
+dataset and training records, the board record files of the CSI read-back and of the paired PER batches, and, for structure facts of
+Secs. III-V and the PER receiver, the model and RTL sources of this repository). The `mixed.` entries bind the
+statements on the timing-closed mixture build to the records of `5_board/ps/evidence/{build,mixed_csi}`. Numbers drawn as labels inside the
+diagrams, and most labels of the data plots, are not entries (the plot scripts assert the values they draw).
+
+Recipes that resample, all with fixed seeds and the procedure written in the checker:
+
+| Printed intervals | Recipe |
+|---|---|
+| SNR gain at 50 % PER, [0.27, 0.61], [0.18, 0.76], [0.77, 1.09], [1.00, 1.51] dB | paired channel bootstrap: per MCS the 200 channels are resampled once for all SNR points and estimators, 10^6 resamples |
+| pooled packet-error reductions [14.8, 25.6], [33.7, 43.0] % | bootstrap over the 200 channels shared by both MCS, 10^6 resamples |
+| board A-F error reduction [11.4, 15.6] % | bootstrap over the 1,200 (profile, packet index) channel clusters, 20,000 resamples |
+| paired interval of the openwifi smoother in Table I | `make_tables.py`, 1,000 resamples within each SNR level |
+
+Other intervals (covariance LMMSE, A-F leads, integer datapath) are read from the recorded result of the experiment that computed them.
+
+The checker also prints `not_backed` (printed numbers that no tracked file backs, with the file that should hold them) and `wording_notes`
+(how a wording such as "level with" or "about" was turned into a comparison). Two items are listed as not backed: the values that Sec. II takes
+from other publications (52 channel coefficients, about 3 dB of mean-square error at 5 dB, a 2-bit equalizer) and the procedure parameters
+(95 % level, the PER interval (0.1, 0.9), 50 % PER, the 99th percentile, 10^6 resamples). The shaded SNR bands of Fig. 6(b) and the axis break of
+Fig. 7(b) are presentation constants; their entries read the plot scripts. The first equalizer read of the refined estimate (about 23.3 us) is
+checked against `data/rtl_equalizer_reads.csv` (160 packets of the RTL system simulation), and the bit-exact saturated 12- and 16-frame RTL runs
+(C++ fixed-point flag and zero mismatches of the independent integer model, both runs with the deployed weights) against
+`data/rtl_saturated12_check.json`, `data/tgn_af_cosim_invariance.json` and `data/rtl_saturated16_check.json`, whose latency and trace files are
+also checked to be byte-identical to those behind Fig. 5(b). Separately, the literature rows of Table V and the bit
+widths of prior hardware (`lit.min_bits`, `lit.max_bits`, `lit.soltani_bits`) are printed values of the cited publications: they rest on the
+transcription `data/literature_comparison.csv` and cannot be re-derived. The 412 / 261-cycle phases and other cycle and structure facts are checked against `data/rtl_facts.json`, which is a transcription of recorded values; its
+`tracked_backing` fields say which of them another tracked file supports.
+
+## Data bundle
+
+`data/DATA_INDEX.md` lists every file, what reads it and its content; `data/PROVENANCE.md` the origin and hashes; `data/SHA256SUMS.txt`
+the checksums that `make_figures.py` and `check_numbers.py --sums` verify. Several files are copies of recorded results of
+`6_experiments/` or `5_board/ps/evidence/`. `check_numbers.py` compares their rows with the shipped experiment records. The `dse_results.csv` mirror compares all eight current configurations selected in `paper_numbers.json`.
+
+Refreshing after a new result: copy it into `data/` with `python -B tools/scrub_paths.py --copy SRC --to ...`, update
+`tables/expected/` only when the manuscript's tables change (`make_tables.py --accept`), edit `paper_numbers.json`, run
+`python -B 7_paper_results/tools/check_numbers.py --write-sums`, then `reproduce_all.py`.
+
+Licences: scripts Apache-2.0, data and TikZ sources CC-BY-4.0 (see `NOTICE.md` of the repository root).

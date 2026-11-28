@@ -1,0 +1,164 @@
+{
+  "lsdnn1_s1": {
+    "training_config_differences": {
+      "gate": [
+        "none",
+        "pc"
+      ],
+      "model": [
+        "lsdnn1",
+        "binary"
+      ],
+      "out": [
+        "<WS>/verification/tcas1_new_mlp_baseline_20261126/runs/lsdnn1_s1/train",
+        "<WS>/verification/tcas1_new_ablation_20261125/runs/bin_pc_s1/train"
+      ]
+    },
+    "same_train_sha": true,
+    "same_val_sha": true,
+    "same_source_sha": true,
+    "same_environment": {
+      "torch": true,
+      "numpy": true,
+      "cuda_runtime": true,
+      "loss": true,
+      "optimizer": true,
+      "scheduler": true
+    }
+  },
+  "lsdnn1_s2": {
+    "training_config_differences": {
+      "gate": [
+        "none",
+        "pc"
+      ],
+      "model": [
+        "lsdnn1",
+        "binary"
+      ],
+      "out": [
+        "<WS>/verification/tcas1_new_mlp_baseline_20261126/runs/lsdnn1_s2/train",
+        "<WS>/verification/tcas1_new_ablation_20261125/runs/bin_pc_s2/train"
+      ]
+    },
+    "same_train_sha": true,
+    "same_val_sha": true,
+    "same_source_sha": true,
+    "same_environment": {
+      "torch": true,
+      "numpy": true,
+      "cuda_runtime": true,
+      "loss": true,
+      "optimizer": true,
+      "scheduler": true
+    }
+  },
+  "lsdnn1_s3": {
+    "training_config_differences": {
+      "gate": [
+        "none",
+        "pc"
+      ],
+      "model": [
+        "lsdnn1",
+        "binary"
+      ],
+      "out": [
+        "<WS>/verification/tcas1_new_mlp_baseline_20261126/runs/lsdnn1_s3/train",
+        "<WS>/verification/tcas1_new_ablation_20261125/runs/bin_pc_s3/train"
+      ]
+    },
+    "same_train_sha": true,
+    "same_val_sha": true,
+    "same_source_sha": true,
+    "same_environment": {
+      "torch": true,
+      "numpy": true,
+      "cuda_runtime": true,
+      "loss": true,
+      "optimizer": true,
+      "scheduler": true
+    }
+  },
+  "lsdnn2_s1": {
+    "training_config_differences": {
+      "gate": [
+        "none",
+        "pc"
+      ],
+      "model": [
+        "lsdnn2",
+        "binary"
+      ],
+      "out": [
+        "<WS>/verification/tcas1_new_mlp_baseline_20261126/runs/lsdnn2_s1/train",
+        "<WS>/verification/tcas1_new_ablation_20261125/runs/bin_pc_s1/train"
+      ]
+    },
+    "same_train_sha": true,
+    "same_val_sha": true,
+    "same_source_sha": true,
+    "same_environment": {
+      "torch": true,
+      "numpy": true,
+      "cuda_runtime": true,
+      "loss": true,
+      "optimizer": true,
+      "scheduler": true
+    }
+  },
+  "lsdnn2_s2": {
+    "training_config_differences": {
+      "gate": [
+        "none",
+        "pc"
+      ],
+      "model": [
+        "lsdnn2",
+        "binary"
+      ],
+      "out": [
+        "<WS>/verification/tcas1_new_mlp_baseline_20261126/runs/lsdnn2_s2/train",
+        "<WS>/verification/tcas1_new_ablation_20261125/runs/bin_pc_s2/train"
+      ]
+    },
+    "same_train_sha": true,
+    "same_val_sha": true,
+    "same_source_sha": true,
+    "same_environment": {
+      "torch": true,
+      "numpy": true,
+      "cuda_runtime": true,
+      "loss": true,
+      "optimizer": true,
+      "scheduler": true
+    }
+  },
+  "lsdnn2_s3": {
+    "training_config_differences": {
+      "gate": [
+        "none",
+        "pc"
+      ],
+      "model": [
+        "lsdnn2",
+        "binary"
+      ],
+      "out": [
+        "<WS>/verification/tcas1_new_mlp_baseline_20261126/runs/lsdnn2_s3/train",
+        "<WS>/verification/tcas1_new_ablation_20261125/runs/bin_pc_s3/train"
+      ]
+    },
+    "same_train_sha": true,
+    "same_val_sha": true,
+    "same_source_sha": true,
+    "same_environment": {
+      "torch": true,
+      "numpy": true,
+      "cuda_runtime": true,
+      "loss": true,
+      "optimizer": true,
+      "scheduler": true
+    }
+  }
+}

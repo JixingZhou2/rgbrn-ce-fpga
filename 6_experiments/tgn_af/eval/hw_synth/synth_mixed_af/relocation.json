@@ -1,0 +1,14 @@
+﻿{
+    "label":  "synth_mixed_af",
+    "relocated_utc":  "2026-11-23T08:02:24Z",
+    "staging_out_directory":  "<ABS>/synth_mixed_af_staging__________",
+    "final_out_directory":  "6_experiments/tgn_af/eval/hw_synth/synth_mixed_af",
+    "reason":  "build.tcl output-path policy (Tcl file normalize resolves junctions; external -out rejected)",
+    "evidence_sha256":  {
+                            "map_bram_inventory_synth.json":  "24d70b46c298c372b259b309b246e4dfaf4540edc8333b0fdd45feb5ee3ed234",
+                            "synthesized.dcp":  "3dbebf1842d10204d596d4d837c5d03cd3888290589af67fe00d0702dafbb7fc",
+                            "build_config.json":  "9a16edb06950852c81127d0bc844e26d178dfb3955609e3f5984699848e9f96e",
+                            "source_manifest.json":  "78516946a9450b0ddb7682a80b4aeb9deab943dca7b005a18bea4a53586cdd79",
+                            "build_result.json":  "11e5a6f3418edd76a6bf9a948a7bb835fc04489dafdaab1842ab01e25eb65b60"
+                        }
+}

@@ -1,0 +1,86 @@
+{
+ "rows": [
+  {
+   "stage": "S",
+   "point": "D_m3_snr10",
+   "shared_packets": 40,
+   "v3_outcome_differences": 0,
+   "mixed_outcome_differences": 0
+  },
+  {
+   "stage": "S",
+   "point": "D_m3_snr12",
+   "shared_packets": 40,
+   "v3_outcome_differences": 0,
+   "mixed_outcome_differences": 0
+  },
+  {
+   "stage": "S",
+   "point": "D_m3_snr14",
+   "shared_packets": 40,
+   "v3_outcome_differences": 0,
+   "mixed_outcome_differences": 0
+  },
+  {
+   "stage": "S",
+   "point": "F_m3_snr10",
+   "shared_packets": 40,
+   "v3_outcome_differences": 0,
+   "mixed_outcome_differences": 0
+  },
+  {
+   "stage": "S",
+   "point": "F_m3_snr12",
+   "shared_packets": 40,
+   "v3_outcome_differences": 0,
+   "mixed_outcome_differences": 0
+  },
+  {
+   "stage": "S",
+   "point": "F_m3_snr14",
+   "shared_packets": 40,
+   "v3_outcome_differences": 0,
+   "mixed_outcome_differences": 0
+  },
+  {
+   "stage": "S",
+   "point": "F_m3_snr16",
+   "shared_packets": 40,
+   "v3_outcome_differences": 0,
+   "mixed_outcome_differences": 0
+  },
+  {
+   "stage": "M",
+   "point": "D_m3_snr10",
+   "shared_packets": 160,
+   "v3_outcome_differences": 0,
+   "mixed_outcome_differences": 0
+  },
+  {
+   "stage": "M",
+   "point": "D_m3_snr12",
+   "shared_packets": 160,
+   "v3_outcome_differences": 0,
+   "mixed_outcome_differences": 0
+  },
+  {
+   "stage": "M",
+   "point": "F_m3_snr10",
+   "shared_packets": 160,
+   "v3_outcome_differences": 0,
+   "mixed_outcome_differences": 0
+  },
+  {
+   "stage": "M",
+   "point": "F_m3_snr12",
+   "shared_packets": 160,
+   "v3_outcome_differences": 0,
+   "mixed_outcome_differences": 0
+  }
+ ],
+ "total": {
+  "shared_packets": 920,
+  "v3_differences": 0,
+  "mixed_differences": 0
+ }
+}

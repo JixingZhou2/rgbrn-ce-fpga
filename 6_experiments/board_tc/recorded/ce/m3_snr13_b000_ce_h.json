@@ -1,0 +1,18 @@
+{
+ "schema": "p0_2.ce_bitexact/1",
+ "case": "m3_snr13_b000",
+ "board_records": "<WS>/verification/tcas1_new_board_tc_20261126/raw/ce/m3_snr13_b000_records.txt",
+ "board_records_sha256": "633009383fa6da5728bdda187084b38b3b79bbd3726e924dd728774b632d57f5",
+ "rtl_reference": "<WS>/verification/tcas1_supp_20261124/rtl_mixed_run_20261124/cases/m3_snr13_b000/new_lts.txt",
+ "rtl_reference_sha256": "c5db54b25782c6a0e3d09302af66dafd55bff071116889900a283094f01232e7",
+ "board_csi_words": 1280,
+ "rtl_reference_words": 1280,
+ "compared_words": 1280,
+ "payload_mismatches": 0,
+ "sample_index_mismatches": 0,
+ "first_mismatches": [],
+ "board_stream_sha256": "bff4ae3627d2bafc04c76ead6eb97343dfabe965c1cfbeba130e6178c5e24668",
+ "rtl_stream_sha256": "bff4ae3627d2bafc04c76ead6eb97343dfabe965c1cfbeba130e6178c5e24668",
+ "full_stream_identical": true,
+ "status": "PASS"
+}

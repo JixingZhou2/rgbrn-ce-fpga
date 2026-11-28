@@ -1,0 +1,655 @@
+{
+  "schema_version": 1,
+  "purpose": "Reference values of the finished paper runs. 'array_digest' is the SHA-256 over all arrays of a file (see 1_dataset_generation/dataset_tools.py); compare it with `dataset_tools.py digest` of a regenerated or downloaded file. 'original_file_sha256' belongs to the file as written on the research workstation (its metadata carries that machine's paths, so a regenerated file never has the same file hash); 'portable_asset_file_sha256' is the file that is published as a release asset.",
+  "status": "Bit-identity of a clean-machine regeneration at full scale has not been tested; the digests are the yardstick for doing so.",
+  "tgnb": {
+    "seed": 20261009,
+    "snr_grid_db": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40
+    ],
+    "waveforms": {
+      "templates": 96,
+      "matlab_version": "26.1.0.3346908 (R2026a) Update 5",
+      "generation_wall_seconds": 35.365,
+      "iq_file_sha256": {
+        "rxtgnb_test_000_iq.txt": "b8497da2b9a6650fd3760f90f52d4b7e8a375bc68ab968d178d1ef5120b496ac",
+        "rxtgnb_test_001_iq.txt": "116c2d19940f3745770a18eb68f76a369dbf5dbb69b94c4eed7380373b987cce",
+        "rxtgnb_test_002_iq.txt": "2190bc37961d32e70b956baa672ded8f68e173fee5b2564d9eac2d3528bb4713",
+        "rxtgnb_test_003_iq.txt": "24415434238317e07accc1f117c43973b42ac259695b805bac2d075e401e77d4",
+        "rxtgnb_test_004_iq.txt": "8f73d9d2a8f5129941b1cedaa9413f93b322a4e71770f1fba2200bf1a587795b",
+        "rxtgnb_test_005_iq.txt": "2f82add019a6b156280f082f2015bc4ac826ae98b17f8f998ff51f5fecf4e713",
+        "rxtgnb_test_006_iq.txt": "b372c76acf7806c22cd1ddb30b8033e6ba5eade40731cc0511a81f5ce78b6106",
+        "rxtgnb_test_007_iq.txt": "c30bc4fe451b5f26b93cf0969563f20d2acea1ea61a19bb8d39abaf868aabcfc",
+        "rxtgnb_test_008_iq.txt": "d623e7081a6eabccb104fdfa6f6c15eadae9ce4b7a56df5e9498bfe26c4710e6",
+        "rxtgnb_test_009_iq.txt": "de3a37503b1b822992e8dfb9af49c059052135dcdf19101a806080dfe7f7e46c",
+        "rxtgnb_test_010_iq.txt": "345ce6b4b07fa620c1819c155f363f550b2c88e05f0bb056bce5b7a20e796a65",
+        "rxtgnb_test_011_iq.txt": "14e27b63839b47dfb9e151c35ed0ddc7ffc49f60d80b03403b12e387b7c86bcb",
+        "rxtgnb_test_012_iq.txt": "55b316bad81cff7b89f31ce82569ad0cee7bfb47c9efd6b914a46a70f097ab53",
+        "rxtgnb_test_013_iq.txt": "2c9d3249687f44922f1d6b07ffb25669c863375383d8ebe418d007a9f53592e0",
+        "rxtgnb_test_014_iq.txt": "7ab14a09a8b486b4f7a14bf3628c91c6e1c348c3421efbf43c6a6643bf3eb536",
+        "rxtgnb_test_015_iq.txt": "031177f728b9f8e28340a6f6f6388929bc458dc10bd863760e9dac1e2fbbee98",
+        "rxtgnb_test_016_iq.txt": "4ef13cc723c2d3a7e2be6407ff5bef57e1906ab71a778b0b16ac527e5e22f4a1",
+        "rxtgnb_test_017_iq.txt": "c697880f6ead6d13c1509a87e6799a1a0787813e79dc4a688a1c727e3e3e404e",
+        "rxtgnb_test_018_iq.txt": "68822cc3f7924828d5414f684b6ac22d29392ca7aec79ff1fe6a1ae97ed93054",
+        "rxtgnb_test_019_iq.txt": "5e260a6a5ba104f90b7c27406c17b7a718cb81bd95dec9965c5fb8f4ceb8b5cb",
+        "rxtgnb_test_020_iq.txt": "7d3eeebf07f18497cdf85fd8f932bd4c438ae588acd57a07abc503fa0a9ed3b9",
+        "rxtgnb_test_021_iq.txt": "d1a665b348c75b35d0a5751a59137dc62c029c75159308255c2c80f647c125e2",
+        "rxtgnb_test_022_iq.txt": "392d4e5de6cbbf2202201879c87e26f50591a5b31c376f922afdf24441e83ee1",
+        "rxtgnb_test_023_iq.txt": "847af7f9160d715ced4bcc3153383121ac12be792e47ed83fedd2ed30d6149af",
+        "rxtgnb_test_024_iq.txt": "91d9f3f36e84ea61bf76d4399382d66a17d501cfe098ed6f585fee497089d99a",
+        "rxtgnb_test_025_iq.txt": "4e8921a326de7f17cd5fb816ab89f3c0d56f3fe442ff2eaee0fdef86f454a8f8",
+        "rxtgnb_test_026_iq.txt": "161b3f9c919a3197a8a5f7524a5127ddfbfb27b1df2ab4fa681c3a0d061bf13f",
+        "rxtgnb_test_027_iq.txt": "84446b4552ced77a8a38bd793ebc2c664df980ca9bd8a8fa4a246faec1c3921d",
+        "rxtgnb_test_028_iq.txt": "7a33b5537d62335ce4848540ac95ebaa22e5b544c5728147dd0a808eda2fded6",
+        "rxtgnb_test_029_iq.txt": "a7e5c4a4afe76ae6eb1e8754089c250772fe1c299420603ad4cf088045951e25",
+        "rxtgnb_test_030_iq.txt": "0c51b9b450ca3decf268d6377e13f81e486b69ad3be4eafaf2b817aef7c51a92",
+        "rxtgnb_test_031_iq.txt": "24586ccb7f6bf16391bd22d05137d7876879233d1cc6317f774de5d13f2b8b76",
+        "rxtgnb_train_000_iq.txt": "6ff13c3037c14e99cc4006d0ce5902b6428e8479fcd0ff155c6d2ddf71e2c7e5",
+        "rxtgnb_train_001_iq.txt": "00d6e688fb4337f4ac34d97b16b93ea075d45f405249aea43ebbaed2b18b1523",
+        "rxtgnb_train_002_iq.txt": "8bfdccd5839fa11f4cdc32c14ab92247cc2eda94b386e743af32b5136ca1700f",
+        "rxtgnb_train_003_iq.txt": "dbb45e33bcb56a7863ca88b61bdc81969382d2f6d69c0ab68999f6d302c612f7",
+        "rxtgnb_train_004_iq.txt": "235cb65de8d80f3f8a033eeeb75874fd9eb6e8b8e21fc468f072cefd7700c2af",
+        "rxtgnb_train_005_iq.txt": "7e57ede8277379b4d7e7f7ab0a2584bb95913750207c2b452fa1bd200e0afa08",
+        "rxtgnb_train_006_iq.txt": "1c38f9c674a994cb7875bd6ff9d93588abd5060ccdf90a85466e9f6f0c6e65de",
+        "rxtgnb_train_007_iq.txt": "a331442ba47230dd1227b53ac69df80cb6447cdc70bbca55c2f00f02ccba5c6d",
+        "rxtgnb_train_008_iq.txt": "c70c9c146b2620e3559eefcfc15fca7af12f1f48c3facd1fcd8cefe9258e2dab",
+        "rxtgnb_train_009_iq.txt": "8c9045306056e11f8d07f838bff469e41e398bbd6163992a2d2e79884db754c0",
+        "rxtgnb_train_010_iq.txt": "8bbea12ff57d3e1b23239cf604b83a304eaeacc79384d02114a4571b7ad11808",
+        "rxtgnb_train_011_iq.txt": "e7293800bcfe16a7063314a016072de08321632f623b456c76f858a0baf5cd55",
+        "rxtgnb_train_012_iq.txt": "601892e4da648386d6acd1289e72ccc0c05cf2c45e526d2132dc9705c639b6db",
+        "rxtgnb_train_013_iq.txt": "e927528d7ad76f9f8b43ec5555690b8989545ca6c4d58680cdddf79b1e9d7ac1",
+        "rxtgnb_train_014_iq.txt": "7df46dbbb3ab7343abeb1834c94fe0a4f097a3d3378efd190af5ca192dfe472c",
+        "rxtgnb_train_015_iq.txt": "7a0ba9a2d1abc54221f9813b21c3bc01032fe7596e2b97465eac1a29b8e101b7",
+        "rxtgnb_train_016_iq.txt": "6be7192d8a5fa28e5c70471fbdce92b8b9a1817ddae1cb5bb91c752bb265ec43",
+        "rxtgnb_train_017_iq.txt": "ac508320aa45cd33f69b2d92bec0efed4b3a05abd1cd077bb393a2bb71efea45",
+        "rxtgnb_train_018_iq.txt": "4e50d461c3aba92578a1cddd857f26ad1845977d1e1fba93106ddfcd5ff4ab28",
+        "rxtgnb_train_019_iq.txt": "91468536bd4047b1d49c521b61427428caae9afca7a48fd593cc862df5f2aa21",
+        "rxtgnb_train_020_iq.txt": "69ab2c682f8565399e389e8bf634fe13bf5e14f894ddbe5a51a99aa9fb39d70c",
+        "rxtgnb_train_021_iq.txt": "7f73f0a9e724dd7f4f927d0c87efc634f09227008d616039f5c26ec6d296e935",
+        "rxtgnb_train_022_iq.txt": "3c4b7c8882152cced14174e9ac77b4349b2de8df5948d9794d26b83fcd0845ff",
+        "rxtgnb_train_023_iq.txt": "5128bc44548df4fbbfb54494f06ae94e13deb21a7a9d7cd44aec98b7c8c59d9f",
+        "rxtgnb_train_024_iq.txt": "ec09a56badaeb61c2fc805168ef1c3fc120d0c9caf96fc0fbd6da4367cab1d97",
+        "rxtgnb_train_025_iq.txt": "894f85e1d960d27fb9e88fdd9130d3bae24d4142cf39896b56776ebbc781eb27",
+        "rxtgnb_train_026_iq.txt": "c770631aab514308cfaa5e5249d0375bb81b4a2032364459babb0809c7855ea0",
+        "rxtgnb_train_027_iq.txt": "214bdea981e878905500b8b4778465900e43288e44cc35ed124b048a1c38deca",
+        "rxtgnb_train_028_iq.txt": "c610ea67d8f829a12ad3d6c9a0a570a00c47327c6e6f2a00d4f07f3751122d16",
+        "rxtgnb_train_029_iq.txt": "1c279a2742c583b3b5189f7a68775c6e9c52533955f54b5fbda8ddf682b24ae0",
+        "rxtgnb_train_030_iq.txt": "f7f05f6f2d7e529cde980aa19c7377ed0ebc834c41f4b61e2b420b9022438f31",
+        "rxtgnb_train_031_iq.txt": "ef164589ac19e9e3e205670886c1e2b4672fd18020f2b7502ca2021789f0e1c5",
+        "rxtgnb_val_000_iq.txt": "0a9248b104080eb43a6aa883caf10522b320601e9f0df77db43ad3c751d3f691",
+        "rxtgnb_val_001_iq.txt": "f856704c362c163b2f3e451c70512ab511a785d701dbd115c36e45f94f463033",
+        "rxtgnb_val_002_iq.txt": "af78e87f6863890d2d7e7e3ce8f03d2e6b614ec125c2af6954401195d18f9356",
+        "rxtgnb_val_003_iq.txt": "9931a547a1755ab0db3b2804f03b51ebe3ce58332aacd5c2afea591e093c73fb",
+        "rxtgnb_val_004_iq.txt": "37473bbe2ed737a75b93d031413b85c3ec88296489e34968b8b6013b81229c26",
+        "rxtgnb_val_005_iq.txt": "853a8bb4edec7c7de7f6a53db799138c7799a2b7bcc39442098d84a153772fa0",
+        "rxtgnb_val_006_iq.txt": "859aeccd0571b6c38a0999a8fa295c613d6f8523151ebb97663fa007bc02ad45",
+        "rxtgnb_val_007_iq.txt": "92c053f2ebe2dbb662bde60668c7c72e60b1a5bd87185f7f4f46e316907df717",
+        "rxtgnb_val_008_iq.txt": "a11f10042de92a4f56639bbddafb89956cbe13fc2abdc86874d1b7bb0796500d",
+        "rxtgnb_val_009_iq.txt": "ce0d686c3ea5c8e4af4a295cc46357317b1599ff1846d872d015177b51212c58",
+        "rxtgnb_val_010_iq.txt": "65b0097b8289b373e5774f3202c29142412b30c444b716e5db354ebca6aa9f4e",
+        "rxtgnb_val_011_iq.txt": "b8ca069dc2c01983a49e05c57a19792c34deaa0cb6bc1d968a26d27b4638bf8d",
+        "rxtgnb_val_012_iq.txt": "13b8a67e34fee187d1ddf6f818bedfd04000fed0eefb3317bbac7e1a61013df5",
+        "rxtgnb_val_013_iq.txt": "7ae751d929d3963ee966ed68e0635b49fb61a5d044bb2ac67cc027a61bc5f79b",
+        "rxtgnb_val_014_iq.txt": "6ff0c991147d3cf4074ed3191d4a3baff473b51d0051bcda2cd90fdf3b72e477",
+        "rxtgnb_val_015_iq.txt": "17a058261c40aedd43e216cd6351865a4800d41bb55077060231aaf539126c73",
+        "rxtgnb_val_016_iq.txt": "5f9c64a07a33216ab482264c49c8d05948e86920b8e9e0b93e70e65c55e04840",
+        "rxtgnb_val_017_iq.txt": "4670aa991e0e465536764ec6f03c4128d949ca6d8b38c989776898e35b6e2245",
+        "rxtgnb_val_018_iq.txt": "f17e1d2fc0a1ba66c3e9fc4f703a08ffcfd518a89919d33b9f704d564b77aedb",
+        "rxtgnb_val_019_iq.txt": "54911c39e027d2516d7f48d5655c8a44147738bb14c81960f2d3b08b9c90eda5",
+        "rxtgnb_val_020_iq.txt": "ce05f588b7c4d8268daa7e1762d3fe832a73f04c6e0511595a1fcf55cbf21016",
+        "rxtgnb_val_021_iq.txt": "6c6ea06b5ba0c798211f0d53664dea723b50e1fb6c4a5655c35e88cc036f0291",
+        "rxtgnb_val_022_iq.txt": "1f345082a08ff57e2fadb70d702931b7b7f5988b308a6ad1fd86ab8d1ac686d5",
+        "rxtgnb_val_023_iq.txt": "16bc7b314607aca02fbed183d6099cf81153fbbc5e5fe3c84b5df170c9c38348",
+        "rxtgnb_val_024_iq.txt": "a462aa15d608836a9a044701fd8d79928ec2dbb0c19af335f4b459f9dc7fa756",
+        "rxtgnb_val_025_iq.txt": "2a04002b2f14bd625df247573360c0d86260e1cad2a1c6ee9a1f58d7ad601548",
+        "rxtgnb_val_026_iq.txt": "e2d739b1500806e4de7adb68189d4da615ccb316d309c32dd427d343db470804",
+        "rxtgnb_val_027_iq.txt": "bed8917de638ac3dc9d873aaf989a1f16e0cc56fa1ab0836b9e906c6a22b16ea",
+        "rxtgnb_val_028_iq.txt": "49f56812a13f31d67794f8a93dc2fa46b06316ccbd9fd2641243b9bcbeccb5e4",
+        "rxtgnb_val_029_iq.txt": "6e981d25f7654d7c8e6da10af90d118582362dff28958b43175ab6dd4eee897a",
+        "rxtgnb_val_030_iq.txt": "d4affe21a3e06bc3f9116f770cdea3fcfded59f5e4d4aadd45a6a7b7f32ed525",
+        "rxtgnb_val_031_iq.txt": "4d5f00ca3ed3f646286d42c88c005480950acf80af1838ae665c8e6f79de8ed8"
+      }
+    },
+    "channel_bank": {
+      "model": "TGn-B",
+      "matlab_version": "26.1.0.3346908 (R2026a) Update 5",
+      "wlan_toolbox": {
+        "Name": "WLAN Toolbox",
+        "Version": "26.1",
+        "Release": "(R2026a)",
+        "Date": "20-Nov-2025"
+      },
+      "splits": [
+        {
+          "name": "train",
+          "count": 162000,
+          "seed_start": 310000001
+        },
+        {
+          "name": "val",
+          "count": 20736,
+          "seed_start": 320000001
+        },
+        {
+          "name": "test",
+          "count": 41472,
+          "seed_start": 330000001
+        }
+      ],
+      "bank_npz_file_sha256": "63f9d90be7c9880a90cdbd8d5dc804ecb213621e9086a14639bae93edf015e3a",
+      "bank_npz_array_digest": "43066ee4e4f4786aab113d469ef46c7f3b6e7e0db5a0d5e0c26a93fdae127c4b",
+      "bank_npz_bytes": 60007860,
+      "matlab_loop_seconds": 169.628,
+      "matlab_validation_passed": true,
+      "completed_at_utc": "2026-10-08T21:57:50.854363+00:00"
+    },
+    "datasets": {
+      "train": {
+        "accepted_pairs": 54000,
+        "accepted_per_snr": 6000,
+        "candidates": 76313,
+        "acceptance_percent": 70.76,
+        "seed": 20261009,
+        "generation_wall_seconds": 54.125,
+        "original_file_sha256": "e5f87c1e143fdae25dcc45b976aecd875643b0864ef65af227dd0fe31ccfff17",
+        "original_file_bytes": 43945326,
+        "array_digest": "c0165fc808f1af59c564a2321ceacff5445cefa24a89917540faf2d44365fe90",
+        "portable_asset_file_sha256": "f7692a85ab32a54e7697990df8e65a79e0e658f7ec4d8884ffe566d0c22567e9",
+        "portable_asset_bytes": 43944666
+      },
+      "val": {
+        "accepted_pairs": 6912,
+        "accepted_per_snr": 768,
+        "candidates": 9955,
+        "acceptance_percent": 69.43,
+        "seed": 20261009,
+        "generation_wall_seconds": 7.219,
+        "original_file_sha256": "a71ce914841036c4d5a7df6974fb43e99604b135407cb8f3cb7bc6cfde6f5657",
+        "original_file_bytes": 5636371,
+        "array_digest": "51174a00ab5b8416111ca32ac63d5b0f0a167479894a81b0fe4d4d9bc24a4ed8",
+        "portable_asset_file_sha256": "78f2c082b52346263cff6eab806fe9756d0ab111eb2d4de4df88d76af5f255f3",
+        "portable_asset_bytes": 5635706
+      },
+      "test": {
+        "accepted_pairs": 13824,
+        "accepted_per_snr": 1536,
+        "candidates": 19947,
+        "acceptance_percent": 69.3,
+        "seed": 20261009,
+        "generation_wall_seconds": 14.203,
+        "original_file_sha256": "ff2680797d7157ee9603b30d48908e32428888e4a0a92c7ef4feae800e173e5d",
+        "original_file_bytes": 11265951,
+        "array_digest": "228117c4c2b8e1280c7e4b4990fb4b07840379d3faa6be8c85a3cfa504889fd5",
+        "portable_asset_file_sha256": "e4d6aad4ec78b3dff8c7783bc07c520aaa0947b0a65e35af7ce432e51673fc05",
+        "portable_asset_bytes": 11265271
+      }
+    }
+  },
+  "tgn_af": {
+    "dataset_seed": 20261123,
+    "probe_json_file_sha256": "0cd7a8234a881ceaac284c3d2a06d57b9b86a421ead67d58c5465c5d35ae16d8",
+    "profiles": {
+      "A": {
+        "model": "TGn-A",
+        "path_count": 1,
+        "rms_delay_spread_ns": 0.0,
+        "max_delay_ns": 0.0,
+        "filter_shape": [
+          1,
+          1
+        ],
+        "filter_delay_samples": 0,
+        "splits": [
+          {
+            "name": "train",
+            "count": 45000,
+            "seed_start": 610000001
+          },
+          {
+            "name": "val",
+            "count": 5760,
+            "seed_start": 620000001
+          },
+          {
+            "name": "test",
+            "count": 11520,
+            "seed_start": 630000001
+          }
+        ],
+        "bank_npz_file_sha256": "1d52e03d6a9fd9231c103eb1e26219bc3c189428f33b5db0c27a5c4f6bdab01b",
+        "bank_npz_array_digest": "fa5481d3d7027b9ec7c47be0ec1d8154d571c211fc5775eb5afb5842d158562d",
+        "bank_npz_bytes": 1298147,
+        "matlab_wall_seconds": 34.748,
+        "datasets": {
+          "train": {
+            "accepted_pairs": 9000,
+            "accepted_per_snr": 1000,
+            "candidates": 12917,
+            "generation_wall_seconds": 9.234,
+            "original_file_sha256": "ec1cdea9d41582b70089f4daed8152d1cc0b43f55e7041944052e22252b442fd",
+            "array_digest": "901627d47314b60d4d1e621ca3283898581602b42bc1e3f3e005bfe5fb4f9e21"
+          },
+          "val": {
+            "accepted_pairs": 1152,
+            "accepted_per_snr": 128,
+            "candidates": 1645,
+            "generation_wall_seconds": 1.797,
+            "original_file_sha256": "9fc06a227fab417edbd34be20d68df571c42b825745beefd24bcb7e17dc27963",
+            "array_digest": "93d2ca55dccef49c248bb064af23460e3b744715417d8ebd67d9cfe0a2f0e92b"
+          },
+          "test": {
+            "accepted_pairs": 2304,
+            "accepted_per_snr": 256,
+            "candidates": 3327,
+            "generation_wall_seconds": 2.671,
+            "original_file_sha256": "5fa8c0609b7ef8ebe8936959f597aeb7bef62c791940f97db2b1e1a6bff6e456",
+            "array_digest": "be822141a0bda17c2006c89335262e0ad3a32bec9b2e1204361a96550ded06b2"
+          }
+        }
+      },
+      "B": {
+        "model": "TGn-B",
+        "path_count": 9,
+        "rms_delay_spread_ns": 15.648224589509582,
+        "max_delay_ns": 80.0,
+        "filter_shape": [
+          9,
+          17
+        ],
+        "filter_delay_samples": 7,
+        "splits": [
+          {
+            "name": "train",
+            "count": 45000,
+            "seed_start": 611000001
+          },
+          {
+            "name": "val",
+            "count": 5760,
+            "seed_start": 621000001
+          },
+          {
+            "name": "test",
+            "count": 11520,
+            "seed_start": 631000001
+          }
+        ],
+        "bank_npz_file_sha256": "24af900dc866c0b43212c9c5911eee5d7125fdce57e180015f7bf288a36980fa",
+        "bank_npz_array_digest": "b83fe48fee75c35901edcfbdf636fa104c512c796b025cef1160e087295c9fa9",
+        "bank_npz_bytes": 16669645,
+        "matlab_wall_seconds": 51.024,
+        "datasets": {
+          "train": {
+            "accepted_pairs": 9000,
+            "accepted_per_snr": 1000,
+            "candidates": 12783,
+            "generation_wall_seconds": 9.719,
+            "original_file_sha256": "1110ce84a3cd3120dfa2b95f1b047468f244abfc8d8b11b92676693b93496626",
+            "array_digest": "d7de89573df109e68ecf042c7bc387b2ee4a53266dd235283b467b0319987ea2"
+          },
+          "val": {
+            "accepted_pairs": 1152,
+            "accepted_per_snr": 128,
+            "candidates": 1687,
+            "generation_wall_seconds": 1.657,
+            "original_file_sha256": "72cd688d279d23090e1f3edf979aeccec46f547adff93fa85b5df0cc3b829d13",
+            "array_digest": "751cd50242c0216dd3c00257d64ed69226b7c95ef60700b4bd909698dbf8b624"
+          },
+          "test": {
+            "accepted_pairs": 2304,
+            "accepted_per_snr": 256,
+            "candidates": 3239,
+            "generation_wall_seconds": 3.016,
+            "original_file_sha256": "20b10b45a29f1866d899e8709598ecbad4c903b808f06dc18972e3b0f0bfe723",
+            "array_digest": "adf117019c60a55d5831b82b4c7de9379aef11ce6d7ba3dc4da4b8617fafe6b2"
+          }
+        }
+      },
+      "C": {
+        "model": "TGn-C",
+        "path_count": 14,
+        "rms_delay_spread_ns": 33.432669218089934,
+        "max_delay_ns": 200.0,
+        "filter_shape": [
+          14,
+          19
+        ],
+        "filter_delay_samples": 7,
+        "splits": [
+          {
+            "name": "train",
+            "count": 45000,
+            "seed_start": 612000001
+          },
+          {
+            "name": "val",
+            "count": 5760,
+            "seed_start": 622000001
+          },
+          {
+            "name": "test",
+            "count": 11520,
+            "seed_start": 632000001
+          }
+        ],
+        "bank_npz_file_sha256": "3a8075898517eae4754530d65768c58b06b9e32ebba80c3eefa030f8ee080eb4",
+        "bank_npz_array_digest": "2359ef074509c53568254d1794fc27b2c29a8a9d5a55a1809ffcdc6016688fb4",
+        "bank_npz_bytes": 18596544,
+        "matlab_wall_seconds": 56.667,
+        "datasets": {
+          "train": {
+            "accepted_pairs": 9000,
+            "accepted_per_snr": 1000,
+            "candidates": 12627,
+            "generation_wall_seconds": 9.844,
+            "original_file_sha256": "fad93dc4012b610edd42aa6deefea7b863d3bed1a474f972e4f1bde3debb5010",
+            "array_digest": "706c229c99948c0c9781145a6d572fd2896f4d817f052e574f0540fca705e3f5"
+          },
+          "val": {
+            "accepted_pairs": 1152,
+            "accepted_per_snr": 128,
+            "candidates": 1668,
+            "generation_wall_seconds": 1.844,
+            "original_file_sha256": "0766fe20961d04043809d6fe87fc94b974bbe1b30aa2806e4439c148550581a0",
+            "array_digest": "d053a85dc936ce91879e62a26dacc4d82693363f76529de724d89d46eba2410e"
+          },
+          "test": {
+            "accepted_pairs": 2304,
+            "accepted_per_snr": 256,
+            "candidates": 3176,
+            "generation_wall_seconds": 2.875,
+            "original_file_sha256": "104c8aff86291afc74c57e8645a5eb4f5430de36906b33661a96e0404cc5d7c4",
+            "array_digest": "62e25fd75751daa5e1da295935b1a27309e591e95ae12634bdc3f1f4c392f85a"
+          }
+        }
+      },
+      "D": {
+        "model": "TGn-D",
+        "path_count": 18,
+        "rms_delay_spread_ns": 49.9530352228785,
+        "max_delay_ns": 390.0,
+        "filter_shape": [
+          18,
+          23
+        ],
+        "filter_delay_samples": 7,
+        "splits": [
+          {
+            "name": "train",
+            "count": 45000,
+            "seed_start": 613000001
+          },
+          {
+            "name": "val",
+            "count": 5760,
+            "seed_start": 623000001
+          },
+          {
+            "name": "test",
+            "count": 11520,
+            "seed_start": 633000001
+          }
+        ],
+        "bank_npz_file_sha256": "04b7d815e0475e9849abc156ed8dfa6ee0f0fde0ac8379523b8efc25d562102c",
+        "bank_npz_array_digest": "21be0daccbaacdc495a267bbd7ac4b617a1f8acdc14d735124020ba1fab5a87e",
+        "bank_npz_bytes": 22456959,
+        "matlab_wall_seconds": 65.978,
+        "datasets": {
+          "train": {
+            "accepted_pairs": 9000,
+            "accepted_per_snr": 1000,
+            "candidates": 12620,
+            "generation_wall_seconds": 10.125,
+            "original_file_sha256": "84ef5e0e181e837576e78beb388edab737b41bd36d2602c97480147e0d71e8df",
+            "array_digest": "6382304baf64c48a4365d78bf15f94d683f89f6ba0481e3d1f42b65ad13644dc"
+          },
+          "val": {
+            "accepted_pairs": 1152,
+            "accepted_per_snr": 128,
+            "candidates": 1650,
+            "generation_wall_seconds": 1.672,
+            "original_file_sha256": "0152ec297b586c15d05bb70b0b1b18e842ff0ec05720707da0e4fa98a9db1ea4",
+            "array_digest": "97efc961134123468281102fe60ddcdc10c7fbf1ff88dfa74f0be12813dafdd0"
+          },
+          "test": {
+            "accepted_pairs": 2304,
+            "accepted_per_snr": 256,
+            "candidates": 3281,
+            "generation_wall_seconds": 2.875,
+            "original_file_sha256": "8f8d1368ec8f34ad982f388106271106689045d1b8ce841141e3f022a1fd52e0",
+            "array_digest": "7ae0751b9a2dfb9e6772d13ae88c51720488b6f37f12b6c7306f6470814644ab"
+          }
+        }
+      },
+      "E": {
+        "model": "TGn-E",
+        "path_count": 18,
+        "rms_delay_spread_ns": 98.98977891368519,
+        "max_delay_ns": 730.0,
+        "filter_shape": [
+          18,
+          30
+        ],
+        "filter_delay_samples": 7,
+        "splits": [
+          {
+            "name": "train",
+            "count": 45000,
+            "seed_start": 614000001
+          },
+          {
+            "name": "val",
+            "count": 5760,
+            "seed_start": 624000001
+          },
+          {
+            "name": "test",
+            "count": 11520,
+            "seed_start": 634000001
+          }
+        ],
+        "bank_npz_file_sha256": "131ff765fb02de9bb35a352fd33e52297896341faca487aa6814eb22667eab22",
+        "bank_npz_array_digest": "c9f1a4bf1d47927bccdeb61f4156af353dd23e8c8a72fd630398cd51f7f0af96",
+        "bank_npz_bytes": 29125441,
+        "matlab_wall_seconds": 63.842,
+        "datasets": {
+          "train": {
+            "accepted_pairs": 9000,
+            "accepted_per_snr": 1000,
+            "candidates": 12677,
+            "generation_wall_seconds": 10.235,
+            "original_file_sha256": "554d13cd2767842811b00f69f2c8f0c2ca218fb61ccc15ed523a4708f520ac25",
+            "array_digest": "ace9cc84c5e0f48ac01c1e6fd13ba1d6e20ec03311a323d042fc99c31fdf9b11"
+          },
+          "val": {
+            "accepted_pairs": 1152,
+            "accepted_per_snr": 128,
+            "candidates": 1708,
+            "generation_wall_seconds": 1.922,
+            "original_file_sha256": "bc6ed7f64e672e4db31712b278f0af0c0879326c26241108b5c94108a27805de",
+            "array_digest": "5f21a61b6d3f05f779352297f0dd6637388ac6d4533861843d1ae7e9931d8a9d"
+          },
+          "test": {
+            "accepted_pairs": 2304,
+            "accepted_per_snr": 256,
+            "candidates": 3322,
+            "generation_wall_seconds": 3.218,
+            "original_file_sha256": "7097650578800160478cb7078d750c20ca121f4016cc80295056e87b99d9d2ea",
+            "array_digest": "e1ff480a6ebea7d91b981d6c9b17688d2874edffcd4e019f37009121bce27454"
+          }
+        }
+      },
+      "F": {
+        "model": "TGn-F",
+        "path_count": 18,
+        "rms_delay_spread_ns": 148.91807835952974,
+        "max_delay_ns": 1050.0,
+        "filter_shape": [
+          18,
+          33
+        ],
+        "filter_delay_samples": 7,
+        "splits": [
+          {
+            "name": "train",
+            "count": 45000,
+            "seed_start": 615000001
+          },
+          {
+            "name": "val",
+            "count": 5760,
+            "seed_start": 625000001
+          },
+          {
+            "name": "test",
+            "count": 11520,
+            "seed_start": 635000001
+          }
+        ],
+        "bank_npz_file_sha256": "66e6793118e6a20c81b4125dcebbde7424db1df3434c4656441ba22c93357417",
+        "bank_npz_array_digest": "fbdd826c8fd2c7bf6e737c0abfded771040db1f39161fc629778180b3e66bb88",
+        "bank_npz_bytes": 31923329,
+        "matlab_wall_seconds": 70.191,
+        "datasets": {
+          "train": {
+            "accepted_pairs": 9000,
+            "accepted_per_snr": 1000,
+            "candidates": 13163,
+            "generation_wall_seconds": 10.578,
+            "original_file_sha256": "a5c6b95f4b43b0fe36f3763a95286842f35188ce92716424555439def4be5cb8",
+            "array_digest": "969b4f31647fc7a0489a2f2a4c2dffc0f3090bdee097945ebcbfd82523bf9521"
+          },
+          "val": {
+            "accepted_pairs": 1152,
+            "accepted_per_snr": 128,
+            "candidates": 1607,
+            "generation_wall_seconds": 1.844,
+            "original_file_sha256": "a5f3af71be56643127c6f3ca2b344bd691799be9282fcdb55ed70353ed438f83",
+            "array_digest": "4895c09104f3552ad9b42e4a543b88c7ffecefc29a49487590a1cfe20bea50e1"
+          },
+          "test": {
+            "accepted_pairs": 2304,
+            "accepted_per_snr": 256,
+            "candidates": 3332,
+            "generation_wall_seconds": 3.11,
+            "original_file_sha256": "d3731fb11296f52383e30c70a0df8df5e0d60817839ef499ed55b025a4fbf25a",
+            "array_digest": "8162aa9534dfe884a864ed1da92035541235e0bc04258db92c9e54d94e9dcac0"
+          }
+        }
+      }
+    },
+    "mixed": {
+      "train": {
+        "samples": 54000,
+        "per_profile": {
+          "tgn_a": 9000,
+          "tgn_b": 9000,
+          "tgn_c": 9000,
+          "tgn_d": 9000,
+          "tgn_e": 9000,
+          "tgn_f": 9000
+        },
+        "per_snr": {
+          "0.0": 6000,
+          "5.0": 6000,
+          "10.0": 6000,
+          "15.0": 6000,
+          "20.0": 6000,
+          "25.0": 6000,
+          "30.0": 6000,
+          "35.0": 6000,
+          "40.0": 6000
+        },
+        "original_file_sha256": "430b338e899415aef102055ce206ee62ff069356aae2ba8e7ba6675f4bc970f8",
+        "original_file_bytes": 44540983,
+        "array_digest": "b4f2c0b4ee5440b9c122c3f2a94b25209b10e7b7d1cf552ebd7d45467b38b264",
+        "portable_asset_file_sha256": "1fac64549658a3e346402f933883b0ca1e15dcf69b7349c4cf56824cae68b2dd",
+        "portable_asset_bytes": 44540307
+      },
+      "val": {
+        "samples": 6912,
+        "per_profile": {
+          "tgn_a": 1152,
+          "tgn_b": 1152,
+          "tgn_c": 1152,
+          "tgn_d": 1152,
+          "tgn_e": 1152,
+          "tgn_f": 1152
+        },
+        "per_snr": {
+          "0.0": 768,
+          "5.0": 768,
+          "10.0": 768,
+          "15.0": 768,
+          "20.0": 768,
+          "25.0": 768,
+          "30.0": 768,
+          "35.0": 768,
+          "40.0": 768
+        },
+        "original_file_sha256": "6d594087c935687dc9250a659b34765e1328540be46871870134ea8d6c00ae15",
+        "original_file_bytes": 5721928,
+        "array_digest": "79b93bfcecef86c7952f65ad3c462b71a6c51d2bb831f5f9ea16b4fe9b65df2a",
+        "portable_asset_file_sha256": "579863242f4bcab67f320de00fc51eb32e5a086162d2089ea3eaecaf833d6ea0",
+        "portable_asset_bytes": 5721249
+      },
+      "test": {
+        "samples": 13824,
+        "per_profile": {
+          "tgn_a": 2304,
+          "tgn_b": 2304,
+          "tgn_c": 2304,
+          "tgn_d": 2304,
+          "tgn_e": 2304,
+          "tgn_f": 2304
+        },
+        "per_snr": {
+          "0.0": 1536,
+          "5.0": 1536,
+          "10.0": 1536,
+          "15.0": 1536,
+          "20.0": 1536,
+          "25.0": 1536,
+          "30.0": 1536,
+          "35.0": 1536,
+          "40.0": 1536
+        },
+        "original_file_sha256": "642b973a7949c915f4cfb8352851920fea9ab73cc811e69d9e91686fb5ed943e",
+        "original_file_bytes": 11404558,
+        "array_digest": "01bf544ee33a0a4d5dcc938c21a9730509db3fcbe38d8830cdbc41fc1695d43b",
+        "portable_asset_file_sha256": "ef7f9a908178e956269312300709dbf90cfeba5adb47f2951be5d2ae0ee8d0c0",
+        "portable_asset_bytes": 11403868
+      }
+    }
+  },
+  "portable_asset_maps": {
+    "tgnb": [
+      "results/tgnb_training_assets_20261008/channel_bank=work/channel_bank",
+      "results/tgnb_training_assets_20261008/waveforms=work/training_waveforms",
+      "claude_work/fe_model=1_dataset_generation/data_generation/frontend",
+      "paper_experiments=2_training/paper_experiments",
+      "results/receiver_tgnb_v3_20261008/data=work/data"
+    ],
+    "tgn_af_mixed": [
+      "results/tgn_generalization_20261123/scripts/data=1_dataset_generation/tgn_af/data",
+      "results/tgn_generalization_20261123/scripts=1_dataset_generation/tgn_af",
+      "results/tgn_generalization_20261123/_probe_tgn_models.json=1_dataset_generation/tgn_af/_probe_tgn_models.json",
+      "results/tgn_generalization_20261123/banks=work/tgn_af/banks",
+      "results/tgn_generalization_20261123/data/per_profile=work/tgn_af/data/per_profile",
+      "results/tgn_generalization_20261123/data/mixed=work/tgn_af/data/mixed",
+      "claude_work/fe_model=1_dataset_generation/data_generation/frontend",
+      "paper_experiments=2_training/paper_experiments",
+      "results/receiver_tgnb_v3_20261008/waveforms=work/training_waveforms",
+      "results/tgnb_training_assets_20261008/waveforms=work/training_waveforms"
+    ]
+  },
+  "portable_asset_note": "portable_asset_file_sha256 / portable_asset_bytes are the values of the release assets data_tgnb_v3 and tgn_af_data_mixed as published in release/assets.json (members of the archives). A file produced with dataset_tools.py portable carries the same arrays (same array_digest) but may differ in its metadata string and therefore in its file hash; compare regenerated data by array_digest."
+}

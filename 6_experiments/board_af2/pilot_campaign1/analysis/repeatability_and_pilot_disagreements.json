@@ -1,0 +1,96 @@
+{
+ "v3": {
+  "packets": 1800,
+  "differing_packets": 0,
+  "differing": [],
+  "fcs_record_rows_identical_incl_timestamp": true,
+  "counters_first": {
+   "batches": 180,
+   "packets_pkts": 1800,
+   "fcs_ok": 1296,
+   "underflow": 0,
+   "drops": 0,
+   "samples": 3780000,
+   "status_fail": 0,
+   "missed_detection_batches": 0,
+   "missed_packets": 0,
+   "records": 1980,
+   "flag_rows": 1800,
+   "slot_conflicts": 0,
+   "counter_flag_mismatch": 0,
+   "expected_packets": 1800
+  },
+  "counters_repeat": {
+   "batches": 180,
+   "packets_pkts": 1800,
+   "fcs_ok": 1296,
+   "underflow": 0,
+   "drops": 0,
+   "samples": 3780000,
+   "status_fail": 0,
+   "missed_detection_batches": 0,
+   "missed_packets": 0,
+   "records": 1980,
+   "flag_rows": 1800,
+   "slot_conflicts": 0,
+   "counter_flag_mismatch": 0,
+   "expected_packets": 1800
+  }
+ },
+ "mixed": {
+  "packets": 1800,
+  "differing_packets": 0,
+  "differing": [],
+  "fcs_record_rows_identical_incl_timestamp": true,
+  "counters_first": {
+   "batches": 180,
+   "packets_pkts": 1800,
+   "fcs_ok": 1393,
+   "underflow": 0,
+   "drops": 0,
+   "samples": 3780000,
+   "status_fail": 0,
+   "missed_detection_batches": 0,
+   "missed_packets": 0,
+   "records": 1980,
+   "flag_rows": 1800,
+   "slot_conflicts": 0,
+   "counter_flag_mismatch": 0,
+   "expected_packets": 1800
+  },
+  "counters_repeat": {
+   "batches": 180,
+   "packets_pkts": 1800,
+   "fcs_ok": 1393,
+   "underflow": 0,
+   "drops": 0,
+   "samples": 3780000,
+   "status_fail": 0,
+   "missed_detection_batches": 0,
+   "missed_packets": 0,
+   "records": 1980,
+   "flag_rows": 1800,
+   "slot_conflicts": 0,
+   "counter_flag_mismatch": 0,
+   "expected_packets": 1800
+  }
+ },
+ "board_pilot_disagreements": [
+  {
+   "point": "F_snr12",
+   "weights": "mixed",
+   "packet_index": 3,
+   "board_ok": 1,
+   "pilot_ok": 0,
+   "other_weights_board_ok": 0
+  },
+  {
+   "point": "F_snr15",
+   "weights": "mixed",
+   "packet_index": 9,
+   "board_ok": 0,
+   "pilot_ok": 1,
+   "other_weights_board_ok": 0
+  }
+ ]
+}

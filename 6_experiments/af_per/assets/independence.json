@@ -1,0 +1,238 @@
+{
+ "profiles": {
+  "A": {
+   "fir_length": 1,
+   "test_count": 11520,
+   "test_seed_range": [
+    630000001,
+    630011520
+   ],
+   "train_seed_range": [
+    610000001,
+    610045000
+   ],
+   "val_seed_range": [
+    620000001,
+    620005760
+   ],
+   "declared_test_seed_start": 630000001,
+   "seeds_disjoint": true,
+   "exact_fir_overlap_test_train": 0,
+   "exact_fir_overlap_test_val": 0,
+   "exact_fir_unique_in_test": true,
+   "main_positions_unique": true,
+   "pilot_positions_unique": true,
+   "main_pilot_channels_disjoint": true,
+   "bank_data_sha256": "1d52e03d6a9fd9231c103eb1e26219bc3c189428f33b5db0c27a5c4f6bdab01b",
+   "bank_manifest_sha256": "93a55d86253e77c15e2c0e2833d37cf2037997f4ef85e2d3a5a9a0f6b8b7c120",
+   "permutation_seed_sequence": [
+    20261125,
+    805393,
+    0
+   ],
+   "first5_main_bank_indices": [
+    2316,
+    2384,
+    9099,
+    7364,
+    1415
+   ]
+  },
+  "B": {
+   "fir_length": 17,
+   "test_count": 11520,
+   "test_seed_range": [
+    631000001,
+    631011520
+   ],
+   "train_seed_range": [
+    611000001,
+    611045000
+   ],
+   "val_seed_range": [
+    621000001,
+    621005760
+   ],
+   "declared_test_seed_start": 631000001,
+   "seeds_disjoint": true,
+   "exact_fir_overlap_test_train": 0,
+   "exact_fir_overlap_test_val": 0,
+   "exact_fir_unique_in_test": true,
+   "main_positions_unique": true,
+   "pilot_positions_unique": true,
+   "main_pilot_channels_disjoint": true,
+   "bank_data_sha256": "24af900dc866c0b43212c9c5911eee5d7125fdce57e180015f7bf288a36980fa",
+   "bank_manifest_sha256": "8495bf24072539609b1d2d170fa7878f57175fbfdef2ad3cb0ae0c1987610afc",
+   "permutation_seed_sequence": [
+    20261125,
+    805393,
+    1
+   ],
+   "first5_main_bank_indices": [
+    6220,
+    5371,
+    3711,
+    11219,
+    4998
+   ]
+  },
+  "C": {
+   "fir_length": 19,
+   "test_count": 11520,
+   "test_seed_range": [
+    632000001,
+    632011520
+   ],
+   "train_seed_range": [
+    612000001,
+    612045000
+   ],
+   "val_seed_range": [
+    622000001,
+    622005760
+   ],
+   "declared_test_seed_start": 632000001,
+   "seeds_disjoint": true,
+   "exact_fir_overlap_test_train": 0,
+   "exact_fir_overlap_test_val": 0,
+   "exact_fir_unique_in_test": true,
+   "main_positions_unique": true,
+   "pilot_positions_unique": true,
+   "main_pilot_channels_disjoint": true,
+   "bank_data_sha256": "3a8075898517eae4754530d65768c58b06b9e32ebba80c3eefa030f8ee080eb4",
+   "bank_manifest_sha256": "070deea522cafbd214c5294a79f9c78461693691f47499b0f0d31e9f2fb83be3",
+   "permutation_seed_sequence": [
+    20261125,
+    805393,
+    2
+   ],
+   "first5_main_bank_indices": [
+    8038,
+    574,
+    6371,
+    6745,
+    8170
+   ]
+  },
+  "D": {
+   "fir_length": 23,
+   "test_count": 11520,
+   "test_seed_range": [
+    633000001,
+    633011520
+   ],
+   "train_seed_range": [
+    613000001,
+    613045000
+   ],
+   "val_seed_range": [
+    623000001,
+    623005760
+   ],
+   "declared_test_seed_start": 633000001,
+   "seeds_disjoint": true,
+   "exact_fir_overlap_test_train": 0,
+   "exact_fir_overlap_test_val": 0,
+   "exact_fir_unique_in_test": true,
+   "main_positions_unique": true,
+   "pilot_positions_unique": true,
+   "main_pilot_channels_disjoint": true,
+   "bank_data_sha256": "04b7d815e0475e9849abc156ed8dfa6ee0f0fde0ac8379523b8efc25d562102c",
+   "bank_manifest_sha256": "b8d4808750335bfbde9486586136181bdd8eb70537aacf920a911c3a803024e3",
+   "permutation_seed_sequence": [
+    20261125,
+    805393,
+    3
+   ],
+   "first5_main_bank_indices": [
+    3904,
+    9384,
+    198,
+    7468,
+    7682
+   ]
+  },
+  "E": {
+   "fir_length": 30,
+   "test_count": 11520,
+   "test_seed_range": [
+    634000001,
+    634011520
+   ],
+   "train_seed_range": [
+    614000001,
+    614045000
+   ],
+   "val_seed_range": [
+    624000001,
+    624005760
+   ],
+   "declared_test_seed_start": 634000001,
+   "seeds_disjoint": true,
+   "exact_fir_overlap_test_train": 0,
+   "exact_fir_overlap_test_val": 0,
+   "exact_fir_unique_in_test": true,
+   "main_positions_unique": true,
+   "pilot_positions_unique": true,
+   "main_pilot_channels_disjoint": true,
+   "bank_data_sha256": "131ff765fb02de9bb35a352fd33e52297896341faca487aa6814eb22667eab22",
+   "bank_manifest_sha256": "968fb16d22eeeaad3124610fe6ece88a9482171fe87c44ee0828bb4c666487fe",
+   "permutation_seed_sequence": [
+    20261125,
+    805393,
+    4
+   ],
+   "first5_main_bank_indices": [
+    2920,
+    4414,
+    3003,
+    10884,
+    8197
+   ]
+  },
+  "F": {
+   "fir_length": 33,
+   "test_count": 11520,
+   "test_seed_range": [
+    635000001,
+    635011520
+   ],
+   "train_seed_range": [
+    615000001,
+    615045000
+   ],
+   "val_seed_range": [
+    625000001,
+    625005760
+   ],
+   "declared_test_seed_start": 635000001,
+   "seeds_disjoint": true,
+   "exact_fir_overlap_test_train": 0,
+   "exact_fir_overlap_test_val": 0,
+   "exact_fir_unique_in_test": true,
+   "main_positions_unique": true,
+   "pilot_positions_unique": true,
+   "main_pilot_channels_disjoint": true,
+   "bank_data_sha256": "66e6793118e6a20c81b4125dcebbde7424db1df3434c4656441ba22c93357417",
+   "bank_manifest_sha256": "0274ad8232897ea8e21e5a2c95a6a4edb3b3f241b910818aad5e4362ab5f9609",
+   "permutation_seed_sequence": [
+    20261125,
+    805393,
+    5
+   ],
+   "first5_main_bank_indices": [
+    4269,
+    2199,
+    6358,
+    3415,
+    6056
+   ]
+  }
+ },
+ "base_seed": 20261125,
+ "namespace": "tgn-af-per-v1",
+ "all_passed": true,
+ "b_only_control_train_data": {
+  "pretraining_overlap_audit": "identities_recorded"
+ }
+}

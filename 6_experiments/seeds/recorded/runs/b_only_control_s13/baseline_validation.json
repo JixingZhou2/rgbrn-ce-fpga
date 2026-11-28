@@ -1,0 +1,94 @@
+{
+  "epoch": 0,
+  "validation": {
+    "samples": 6912,
+    "mean_linear_nmse": 0.009452782268353001,
+    "linear_mean_nmse_db": -20.244403453584106,
+    "equalization_proxy": 0.011482439411416946,
+    "excess_residual": 0.0,
+    "by_snr": {
+      "0": {
+        "samples": 768,
+        "mean_linear_nmse": 0.05030731170803499,
+        "linear_mean_nmse_db": -12.983688896223725,
+        "equalization_proxy": 0.061417480098731124,
+        "excess_residual": 0.0
+      },
+      "5": {
+        "samples": 768,
+        "mean_linear_nmse": 0.01948786945239728,
+        "linear_mean_nmse_db": -17.102356383397776,
+        "equalization_proxy": 0.023325872402422943,
+        "excess_residual": 0.0
+      },
+      "10": {
+        "samples": 768,
+        "mean_linear_nmse": 0.008006966297658161,
+        "linear_mean_nmse_db": -20.96531999489819,
+        "equalization_proxy": 0.009818403813949363,
+        "excess_residual": 0.0
+      },
+      "15": {
+        "samples": 768,
+        "mean_linear_nmse": 0.0037055948513765448,
+        "linear_mean_nmse_db": -24.31142065705211,
+        "equalization_proxy": 0.004542411258948382,
+        "excess_residual": 0.0
+      },
+      "20": {
+        "samples": 768,
+        "mean_linear_nmse": 0.0018768979482825356,
+        "linear_mean_nmse_db": -27.2655934043281,
+        "equalization_proxy": 0.0022440179417917423,
+        "excess_residual": 0.0
+      },
+      "25": {
+        "samples": 768,
+        "mean_linear_nmse": 0.0009277907138118199,
+        "linear_mean_nmse_db": -30.325499786166418,
+        "equalization_proxy": 0.001092843845833744,
+        "excess_residual": 0.0
+      },
+      "30": {
+        "samples": 768,
+        "mean_linear_nmse": 0.00044347272141082044,
+        "linear_mean_nmse_db": -33.531330890343014,
+        "equalization_proxy": 0.0005208782754220396,
+        "excess_residual": 0.0
+      },
+      "35": {
+        "samples": 768,
+        "mean_linear_nmse": 0.00020978641984095207,
+        "linear_mean_nmse_db": -36.782226285305704,
+        "equalization_proxy": 0.0002522322822423957,
+        "excess_residual": 0.0
+      },
+      "40": {
+        "samples": 768,
+        "mean_linear_nmse": 0.00010935030236391105,
+        "linear_mean_nmse_db": -39.61180011759435,
+        "equalization_proxy": 0.0001278147834107965,
+        "excess_residual": 0.0
+      }
+    },
+    "by_profile": {
+      "tgn_b_nlos": {
+        "samples": 6912,
+        "mean_linear_nmse": 0.009452782268353001,
+        "linear_mean_nmse_db": -20.244403453584106,
+        "equalization_proxy": 0.011482439411416946,
+        "excess_residual": 0.0
+      }
+    },
+    "high_snr": {
+      "samples": 3072,
+      "mean_linear_nmse": 0.0004226000393568758,
+      "linear_mean_nmse_db": -33.740704668377205,
+      "equalization_proxy": 0.0004984422967272439,
+      "excess_residual": 0.0
+    },
+    "high_snr_threshold_db": 25.0
+  },
+  "seconds": 4.074590099975467,
+  "checkpoint_sha256": "6c91310c5af6acf434a83524fdea26310331134b43e45275a1b16c15bb6ed763"
+}

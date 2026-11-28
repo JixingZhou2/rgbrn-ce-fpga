@@ -1,0 +1,114 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+
+# Generated data / run outputs (root-level scratch)
+/work/
+/data/
+/runs/
+/build/
+/verification/
+_build_test/
+
+# Generated run directories only; source directories such as
+# board_zcu102/build/ and channel_first/validation/s1/ stay tracked.
+**/validation/run_*/
+**/validation/receiver_*/
+**/project/build_*/
+**/project/ip_generation/
+**/project/editable/
+
+# Tool and simulation products (stray files some Vivado/XSim steps write to
+# the process current directory; the flow keeps its runs inside work/)
+dfx_runtime.txt
+retry_open_fs.log
+.Xil/
+*.jou
+*.pb
+*.wdb
+*.wcfg
+*.dcp
+*.bit
+*.xsa
+*.exe
+*.dll
+*.a
+*.o
+*.obj
+xsim.dir/
+*.runs/
+*.gen/
+*.cache/
+*.ip_user_files/
+*.hw/
+*.sim/
+
+# More tool products that must never be tracked (large or vendor-generated)
+*.xdbg
+*.dbg
+*.sdf
+*.saif
+*.vcd
+*.elf
+*.log
+*.backup
+hw_server*
+
+# Release assets are downloaded/verified by tools/fetch_assets.py, never committed
+/release/*
+!/release/.gitkeep
+!/release/assets.json
+!/release/ASSETS.md
+
+# Local copies of release assets (also ignored by 5_board/.gitignore and by the .gitignore that
+# tools/fetch_assets.py writes into every extraction directory)
+5_board/per_campaign/iq_cohort/
+5_board/bitstreams/*
+!5_board/bitstreams/ASSETS.md
+*.ltx
+6_experiments/tgn_af/eval/af_test/predictions.npz
+
+# Figures written by 7_paper_results/make_figures.py into its default folder
+7_paper_results/figures/*
+!7_paper_results/figures/.gitkeep
+7_paper_results/figures_out/
+
+# Further run directories of the documented flows (see PREFIX_SCRATCH in verify_manifest.py)
+3_simulation/system_per_cpp/results/
+3_simulation/system_per_cpp/work/
+hardware/openwifi-hw-cf2r2/channel_first/project/
+hardware/openwifi-hw-cf2r2/channel_first/board_route_*/
+hardware/openwifi-hw-cf2r2/channel_first/board_impl_*/
+hardware/openwifi-hw-cf2r2/channel_first/board_export_*/
+hardware/openwifi-hw-cf2r2/channel_first/jt_*/
+hardware/openwifi-hw-cf2r2/results/
+5_board/harness/runs/
+
+# A maintainer's private rules of tools/scrub_paths.py (never committed)
+tools/private_rules.local.json
+
+# Release-asset archives and partial downloads, wherever they are put
+*.zip
+*.part
+release_assets/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 5_board: board-harness run products (never shipped)
+5_board/runs/
+5_board/paired/
+5_board/harness/iq_words/
+5_board/harness/*_job.json
+5_board/harness/*_launch.bat
+5_board/harness/dfx_runtime.txt
+5_board/harness/summary.json
+5_board/harness/board_per_batches.csv
+5_board/harness/board_per_runs.jsonl

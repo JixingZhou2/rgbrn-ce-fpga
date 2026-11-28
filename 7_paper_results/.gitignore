@@ -1,0 +1,11 @@
+# written by make_figures.py and diagrams/build_diagrams.ps1 (PDF bytes differ between runs; the figures are cheap to rebuild)
+figures_out/
+# The figures/ folder contains the eight final manuscript figure PDFs.
+figures/*
+!figures/*.pdf
+# TikZ compile products (the build scripts write to figures_out/; these lines only guard a manual TeX run inside diagrams/)
+diagrams/*.pdf
+diagrams/*.aux
+diagrams/*.log
+diagrams/preview/
+__pycache__/

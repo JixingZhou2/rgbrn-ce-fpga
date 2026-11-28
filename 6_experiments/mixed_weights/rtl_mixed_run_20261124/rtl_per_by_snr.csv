@@ -1,0 +1,4 @@
+scenario,mcs,snr_db,batches,transmitted_packets,packet_errors,detected_packets,payload_bit_errors,payload_observed_bits,payload_transmitted_bits,per,packet_successes,per_wilson95_low,per_wilson95_high,per_zero_error_upper95_one_sided,payload_ber,payload_coverage,per_definition,ber_definition
+tgn_b,3,11.0,1,10,0,10,0,9920,9920,0.0,10,2.7755575615628914e-17,0.27753279986288915,0.2588655508930522,0.0,1.0,packet_errors / all_transmitted_slots,sum_payload_bit_errors / observed_indexed_payload_bits
+tgn_b,3,13.0,1,10,0,10,0,9920,9920,0.0,10,2.7755575615628914e-17,0.27753279986288915,0.2588655508930522,0.0,1.0,packet_errors / all_transmitted_slots,sum_payload_bit_errors / observed_indexed_payload_bits
+tgn_b,7,22.0,1,10,2,10,110,9920,9920,0.2,8,0.056682151454375274,0.5098375284633582,,0.011088709677419355,1.0,packet_errors / all_transmitted_slots,sum_payload_bit_errors / observed_indexed_payload_bits

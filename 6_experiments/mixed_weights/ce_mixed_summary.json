@@ -1,0 +1,216 @@
+{
+ "schema": "tcas1_supp.ce_mixed/1",
+ "bit_expected": "<WS>/openwifi-hw-cf2r2/results/jtag_mixed_200/zcu102_jtag_full.bit",
+ "task": "E2 CE bit-exact under mixed A-F adapted weights (board vs mixed-weight RTL)",
+ "started": "2026-11-24T19:32:48",
+ "bit": "<WS>/openwifi-hw-cf2r2/results/jtag_mixed_200/zcu102_jtag_full.bit",
+ "bit_sha256": "7bd2762d0aa2fc540fb31db0fd65acdbbfae4084a8d859043eaf5d41ab845e44",
+ "rec_mask": "0x000000be",
+ "task_id": "E2",
+ "weights": "mixed A-F (results/tgn_generalization_20261123/runs/mixed_af/best.pt export)",
+ "rtl_reference_dir": "6_experiments/mixed_weights/rtl_mixed_run_20261124/cases",
+ "new_cases": {
+  "m7_snr22_b000": {
+   "case": "m7_snr22_b000",
+   "run_exit": 0,
+   "run_wall_s": 27.2,
+   "board_result": "6_experiments/mixed_weights/board_ce_mixed/m7_snr22_b000_board_result.json",
+   "board_status": "PASS",
+   "expect_checks": [
+    {
+     "id": "expect_samples",
+     "status": "PASS",
+     "detail": "samples presented expected 16200 got 16200"
+    },
+    {
+     "id": "expect_pkts",
+     "status": "PASS",
+     "detail": "bridge PKTS expected 10 got 0000000a"
+    },
+    {
+     "id": "expect_drops",
+     "status": "PASS",
+     "detail": "bridge DROPS expected 0 got 00000000"
+    },
+    {
+     "id": "expect_underflow",
+     "status": "PASS",
+     "detail": "bridge UNDERFLOW expected 0 got 00000000"
+    }
+   ],
+   "tcl_summary": {
+    "status": "PASS",
+    "records": 2701,
+    "reg_bridge_pkts": "0000000a",
+    "reg_bridge_fcs_ok": "00000008",
+    "reg_bridge_drops": "00000000",
+    "reg_bridge_underflow": "00000000",
+    "reg_bridge_samples": "00003f48",
+    "s2mm_length": 21608,
+    "iq_verify_mismatches": 0
+   },
+   "records_file": "6_experiments/mixed_weights/board_ce_mixed/m7_snr22_b000_records.txt",
+   "records_sha256": "7d5e90a93de957f2d50523f37e8ae0c5fc4fd9a13d096391314189d1abc600c2",
+   "record_counts": {
+    "records": 2701,
+    "counts_by_type": {
+     "BYTE": 1370,
+     "FCS": 10,
+     "HDR": 10,
+     "PHYLEN": 10,
+     "CSI": 1280,
+     "SYNC": 20,
+     "END": 1
+    }
+   },
+   "compare_exit": 0,
+   "ce_h": {
+    "status": "PASS",
+    "board_csi_words": 1280,
+    "rtl_reference_words": 1280,
+    "payload_mismatches": 0,
+    "sample_index_mismatches": 0,
+    "full_stream_identical": true,
+    "board_stream_sha256": "70324c4faa6a5b21c5e4410572dcb18023979b057cf0e132f122a94ce50b8b2d",
+    "rtl_stream_sha256": "70324c4faa6a5b21c5e4410572dcb18023979b057cf0e132f122a94ce50b8b2d",
+    "rtl_reference_sha256": "6ea9d02d500ce6a7c08d12db9d733c5eb1c700f85872f7f8aa1f7c9fd8f38e3f"
+   }
+  },
+  "m3_snr11_b000": {
+   "case": "m3_snr11_b000",
+   "run_exit": 0,
+   "run_wall_s": 27.3,
+   "board_result": "6_experiments/mixed_weights/board_ce_mixed/m3_snr11_b000_board_result.json",
+   "board_status": "PASS",
+   "expect_checks": [
+    {
+     "id": "expect_samples",
+     "status": "PASS",
+     "detail": "samples presented expected 21000 got 21000"
+    },
+    {
+     "id": "expect_pkts",
+     "status": "PASS",
+     "detail": "bridge PKTS expected 10 got 0000000a"
+    },
+    {
+     "id": "expect_drops",
+     "status": "PASS",
+     "detail": "bridge DROPS expected 0 got 00000000"
+    },
+    {
+     "id": "expect_underflow",
+     "status": "PASS",
+     "detail": "bridge UNDERFLOW expected 0 got 00000000"
+    }
+   ],
+   "tcl_summary": {
+    "status": "PASS",
+    "records": 2701,
+    "reg_bridge_pkts": "0000000a",
+    "reg_bridge_fcs_ok": "0000000a",
+    "reg_bridge_drops": "00000000",
+    "reg_bridge_underflow": "00000000",
+    "reg_bridge_samples": "00005208",
+    "s2mm_length": 21608,
+    "iq_verify_mismatches": 0
+   },
+   "records_file": "6_experiments/mixed_weights/board_ce_mixed/m3_snr11_b000_records.txt",
+   "records_sha256": "24ba4c3cde416bb9585c1d45064579c49972837bde20f11922baa6b3477b5107",
+   "record_counts": {
+    "records": 2701,
+    "counts_by_type": {
+     "BYTE": 1370,
+     "FCS": 10,
+     "HDR": 10,
+     "PHYLEN": 10,
+     "CSI": 1280,
+     "SYNC": 20,
+     "END": 1
+    }
+   },
+   "compare_exit": 0,
+   "ce_h": {
+    "status": "PASS",
+    "board_csi_words": 1280,
+    "rtl_reference_words": 1280,
+    "payload_mismatches": 0,
+    "sample_index_mismatches": 0,
+    "full_stream_identical": true,
+    "board_stream_sha256": "655c054fa51f718f920b4941c44ba593e2a41595adcada19a92b4c3204178c5c",
+    "rtl_stream_sha256": "655c054fa51f718f920b4941c44ba593e2a41595adcada19a92b4c3204178c5c",
+    "rtl_reference_sha256": "c448ea60cdc08ae4fc3ac442f609b499d57ba0cef0d3aa3da6cb3267d4cb8a39"
+   }
+  },
+  "m3_snr13_b000": {
+   "case": "m3_snr13_b000",
+   "run_exit": 0,
+   "run_wall_s": 27.3,
+   "board_result": "6_experiments/mixed_weights/board_ce_mixed/m3_snr13_b000_board_result.json",
+   "board_status": "PASS",
+   "expect_checks": [
+    {
+     "id": "expect_samples",
+     "status": "PASS",
+     "detail": "samples presented expected 21000 got 21000"
+    },
+    {
+     "id": "expect_pkts",
+     "status": "PASS",
+     "detail": "bridge PKTS expected 10 got 0000000a"
+    },
+    {
+     "id": "expect_drops",
+     "status": "PASS",
+     "detail": "bridge DROPS expected 0 got 00000000"
+    },
+    {
+     "id": "expect_underflow",
+     "status": "PASS",
+     "detail": "bridge UNDERFLOW expected 0 got 00000000"
+    }
+   ],
+   "tcl_summary": {
+    "status": "PASS",
+    "records": 2701,
+    "reg_bridge_pkts": "0000000a",
+    "reg_bridge_fcs_ok": "0000000a",
+    "reg_bridge_drops": "00000000",
+    "reg_bridge_underflow": "00000000",
+    "reg_bridge_samples": "00005208",
+    "s2mm_length": 21608,
+    "iq_verify_mismatches": 0
+   },
+   "records_file": "6_experiments/mixed_weights/board_ce_mixed/m3_snr13_b000_records.txt",
+   "records_sha256": "633009383fa6da5728bdda187084b38b3b79bbd3726e924dd728774b632d57f5",
+   "record_counts": {
+    "records": 2701,
+    "counts_by_type": {
+     "BYTE": 1370,
+     "FCS": 10,
+     "HDR": 10,
+     "PHYLEN": 10,
+     "CSI": 1280,
+     "SYNC": 20,
+     "END": 1
+    }
+   },
+   "compare_exit": 0,
+   "ce_h": {
+    "status": "PASS",
+    "board_csi_words": 1280,
+    "rtl_reference_words": 1280,
+    "payload_mismatches": 0,
+    "sample_index_mismatches": 0,
+    "full_stream_identical": true,
+    "board_stream_sha256": "bff4ae3627d2bafc04c76ead6eb97343dfabe965c1cfbeba130e6178c5e24668",
+    "rtl_stream_sha256": "bff4ae3627d2bafc04c76ead6eb97343dfabe965c1cfbeba130e6178c5e24668",
+    "rtl_reference_sha256": "c5db54b25782c6a0e3d09302af66dafd55bff071116889900a283094f01232e7"
+   }
+  }
+ },
+ "status": "PASS",
+ "error": "",
+ "wall_s": 83.6,
+ "finished": "2026-11-24T19:34:11"
+}

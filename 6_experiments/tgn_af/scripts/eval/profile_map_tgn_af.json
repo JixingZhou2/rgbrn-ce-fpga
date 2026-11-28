@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "tgn_a": {"letter": "A", "rms_delay_spread_ns": 0.0, "name": "TGn-A"},
+    "tgn_b": {"letter": "B", "rms_delay_spread_ns": 15.6, "name": "TGn-B"},
+    "tgn_c": {"letter": "C", "rms_delay_spread_ns": 33.4, "name": "TGn-C"},
+    "tgn_d": {"letter": "D", "rms_delay_spread_ns": 50.0, "name": "TGn-D"},
+    "tgn_e": {"letter": "E", "rms_delay_spread_ns": 99.0, "name": "TGn-E"},
+    "tgn_f": {"letter": "F", "rms_delay_spread_ns": 148.9, "name": "TGn-F"}
+  }
+}

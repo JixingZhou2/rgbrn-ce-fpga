@@ -1,0 +1,129 @@
+{
+  "epoch": 0,
+  "validation": {
+    "samples": 6912,
+    "mean_linear_nmse": 0.011133370289482235,
+    "linear_mean_nmse_db": -19.53373346307059,
+    "equalization_proxy": 0.015387599269158694,
+    "excess_residual": 2.0460662313943712e-07,
+    "by_snr": {
+      "0": {
+        "samples": 768,
+        "mean_linear_nmse": 0.058296086689841486,
+        "linear_mean_nmse_db": -12.34360597660363,
+        "equalization_proxy": 0.08031540478653418,
+        "excess_residual": 0.0
+      },
+      "5": {
+        "samples": 768,
+        "mean_linear_nmse": 0.023931333363471415,
+        "linear_mean_nmse_db": -16.21033103464881,
+        "equalization_proxy": 0.03327982167613335,
+        "excess_residual": 0.0
+      },
+      "10": {
+        "samples": 768,
+        "mean_linear_nmse": 0.009649582155443669,
+        "linear_mean_nmse_db": -20.154914919944446,
+        "equalization_proxy": 0.01341074463005855,
+        "excess_residual": 0.0
+      },
+      "15": {
+        "samples": 768,
+        "mean_linear_nmse": 0.0043475940738929774,
+        "linear_mean_nmse_db": -23.617510118944075,
+        "equalization_proxy": 0.006152668246929049,
+        "excess_residual": 0.0
+      },
+      "20": {
+        "samples": 768,
+        "mean_linear_nmse": 0.0020899621145915536,
+        "linear_mean_nmse_db": -26.798615864118936,
+        "equalization_proxy": 0.0028412327892029733,
+        "excess_residual": 0.0
+      },
+      "25": {
+        "samples": 768,
+        "mean_linear_nmse": 0.001009323554722114,
+        "linear_mean_nmse_db": -29.959695914386536,
+        "equalization_proxy": 0.0013659668084282908,
+        "excess_residual": 0.0
+      },
+      "30": {
+        "samples": 768,
+        "mean_linear_nmse": 0.00046918776470971393,
+        "linear_mean_nmse_db": -33.28653321766098,
+        "equalization_proxy": 0.0006244386010207224,
+        "excess_residual": 2.1411449854456493e-07
+      },
+      "35": {
+        "samples": 768,
+        "mean_linear_nmse": 0.00028928917689669616,
+        "linear_mean_nmse_db": -35.38667814198434,
+        "equalization_proxy": 0.00035229381242564596,
+        "excess_residual": 6.534727225725838e-07
+      },
+      "40": {
+        "samples": 768,
+        "mean_linear_nmse": 0.00011797371177049748,
+        "linear_mean_nmse_db": -39.28214756294985,
+        "equalization_proxy": 0.00014582207169550355,
+        "excess_residual": 9.738723871377854e-07
+      }
+    },
+    "by_profile": {
+      "tgn_a": {
+        "samples": 1152,
+        "mean_linear_nmse": 0.00349938387325451,
+        "linear_mean_nmse_db": -24.560084139355553,
+        "equalization_proxy": 0.0031962293779018154,
+        "excess_residual": 0.0
+      },
+      "tgn_b": {
+        "samples": 1152,
+        "mean_linear_nmse": 0.009152359490861815,
+        "linear_mean_nmse_db": -20.384669297845118,
+        "equalization_proxy": 0.011510820557521258,
+        "excess_residual": 0.0
+      },
+      "tgn_c": {
+        "samples": 1152,
+        "mean_linear_nmse": 0.009999345607855379,
+        "linear_mean_nmse_db": -20.000284208196693,
+        "equalization_proxy": 0.013101614845549982,
+        "excess_residual": 4.0324184783372125e-08
+      },
+      "tgn_d": {
+        "samples": 1152,
+        "mean_linear_nmse": 0.012220585548914724,
+        "linear_mean_nmse_db": -19.129079843905146,
+        "equalization_proxy": 0.016791319188811195,
+        "excess_residual": 1.05890618032494e-07
+      },
+      "tgn_e": {
+        "samples": 1152,
+        "mean_linear_nmse": 0.014046591714044892,
+        "linear_mean_nmse_db": -18.52429040837013,
+        "equalization_proxy": 0.02100813356725979,
+        "excess_residual": 3.042865877910715e-07
+      },
+      "tgn_f": {
+        "samples": 1152,
+        "mean_linear_nmse": 0.017881955501962095,
+        "linear_mean_nmse_db": -17.475849901668525,
+        "equalization_proxy": 0.02671747807790813,
+        "excess_residual": 7.771383482296852e-07
+      }
+    },
+    "high_snr": {
+      "samples": 3072,
+      "mean_linear_nmse": 0.0004714435520247554,
+      "linear_mean_nmse_db": -33.26570299770239,
+      "equalization_proxy": 0.0006221303233925408,
+      "excess_residual": 4.6036490206373353e-07
+    },
+    "high_snr_threshold_db": 25.0
+  },
+  "seconds": 5.5755048003047705,
+  "checkpoint_sha256": "6c91310c5af6acf434a83524fdea26310331134b43e45275a1b16c15bb6ed763"
+}

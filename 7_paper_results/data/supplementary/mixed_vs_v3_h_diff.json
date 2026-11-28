@@ -1,0 +1,39 @@
+{
+ "schema": "tcas1_supp.mixed_vs_v3_h/1",
+ "note": "H stream of the mixed A-F weights vs the deployed V3 weights, same cases/stimulus",
+ "cases": {
+  "m7_snr22_b000": {
+   "mixed_words": 1280,
+   "v3_words": 1280,
+   "compared": 1280,
+   "differing_words": 509,
+   "differing_fraction": 0.397656,
+   "window_a_differing": 0,
+   "window_b_differing": 509,
+   "mixed_sha256": "6ea9d02d500ce6a7c08d12db9d733c5eb1c700f85872f7f8aa1f7c9fd8f38e3f",
+   "v3_sha256": "e0ff7397e0baf88aea1178e533bac7efab4f5f45d3ce2f2cd42782ed0898c2a9"
+  },
+  "m3_snr11_b000": {
+   "mixed_words": 1280,
+   "v3_words": 1280,
+   "compared": 1280,
+   "differing_words": 515,
+   "differing_fraction": 0.402344,
+   "window_a_differing": 0,
+   "window_b_differing": 515,
+   "mixed_sha256": "c448ea60cdc08ae4fc3ac442f609b499d57ba0cef0d3aa3da6cb3267d4cb8a39",
+   "v3_sha256": "26205ba5a9ac87c390cbd628dfc35351e9910b2b7e0f51d91899edf27c8cc235"
+  },
+  "m3_snr13_b000": {
+   "mixed_words": 1280,
+   "v3_words": 1280,
+   "compared": 1280,
+   "differing_words": 517,
+   "differing_fraction": 0.403906,
+   "window_a_differing": 0,
+   "window_b_differing": 517,
+   "mixed_sha256": "c5db54b25782c6a0e3d09302af66dafd55bff071116889900a283094f01232e7",
+   "v3_sha256": "5634eb5fa4fc7ab0bc7c469e5e6702e9ebf474ed3ec62e95165e8cc17fbd1a93"
+  }
+ }
+}

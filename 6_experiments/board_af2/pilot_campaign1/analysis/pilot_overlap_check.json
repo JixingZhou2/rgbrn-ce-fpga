@@ -1,0 +1,20 @@
+{
+ "pilot_packets": 120,
+ "board_cohort_packets": 1800,
+ "shared": 90,
+ "mismatching": 0,
+ "shared_per_point": {
+  "tgn_d@12": 25,
+  "tgn_d@15": 15,
+  "tgn_f@12": 25,
+  "tgn_f@15": 25
+ },
+ "all_identical": true,
+ "compared": [
+  "IQ sample lines of the packet slot",
+  "header line",
+  "channel_id",
+  "psdu sha256",
+  "noise realization sha256"
+ ]
+}

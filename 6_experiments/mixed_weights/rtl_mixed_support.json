@@ -1,0 +1,138 @@
+{
+ "schema": "tcas1_supp.rtl_mixed_support/1",
+ "task": "E2 support: mixed-weight RTL full-receiver campaign on the same three cases, and MEM binding to the rebuilt board bitstream",
+ "checkpoint": "results/tgn_generalization_20261123/runs/mixed_af/best.pt",
+ "checkpoint_sha256": "127248e1db405153bf32ee5fbc33af6286f8822d70d6a8423181cdf758463480",
+ "rtl_run": "6_experiments/mixed_weights/rtl_mixed_run_20261124",
+ "rtl_run_summary_sha256": "6ba7c000f170b72f7ade013f063d1b55452e825276b218a30a79b81a566fe689",
+ "cases": [
+  {
+   "case": "m3_snr11_b000",
+   "mixed_rtl_trials": 10,
+   "mixed_rtl_errors": 0,
+   "mixed_rtl_per": 0.0,
+   "mixed_rtl_successes": 10,
+   "v3_rtl_trials": 10,
+   "v3_rtl_errors": 0,
+   "v3_rtl_per": 0.0,
+   "v3_rtl_successes": 10,
+   "new_lts": "6_experiments/mixed_weights/rtl_mixed_run_20261124/cases/m3_snr11_b000/new_lts.txt",
+   "new_lts_sha256": "c448ea60cdc08ae4fc3ac442f609b499d57ba0cef0d3aa3da6cb3267d4cb8a39",
+   "new_lts_words": 1280,
+   "model_records_sha256": "24ba4c3cde416bb9585c1d45064579c49972837bde20f11922baa6b3477b5107",
+   "ce_y_in_sha256": "e3ac805de7b677b8d854e1dc52db7d8369101aeee065c9f5d991c551306786b1",
+   "ce_shadow_h_sha256": "365e0249d9baea6ac0755094f182d7df12c5d11562ade92df7e6c2932507bc07"
+  },
+  {
+   "case": "m3_snr13_b000",
+   "mixed_rtl_trials": 10,
+   "mixed_rtl_errors": 0,
+   "mixed_rtl_per": 0.0,
+   "mixed_rtl_successes": 10,
+   "v3_rtl_trials": 10,
+   "v3_rtl_errors": 0,
+   "v3_rtl_per": 0.0,
+   "v3_rtl_successes": 10,
+   "new_lts": "6_experiments/mixed_weights/rtl_mixed_run_20261124/cases/m3_snr13_b000/new_lts.txt",
+   "new_lts_sha256": "c5db54b25782c6a0e3d09302af66dafd55bff071116889900a283094f01232e7",
+   "new_lts_words": 1280,
+   "model_records_sha256": "633009383fa6da5728bdda187084b38b3b79bbd3726e924dd728774b632d57f5",
+   "ce_y_in_sha256": "b91b552baf2204b5d8b524f156c99a0af40751e0f395e621dfd497fd9b11d638",
+   "ce_shadow_h_sha256": "939ff4268444e5483a4d487853c0bf0fd6ef4d9fe7c66509cb8dd3114f6f2d06"
+  },
+  {
+   "case": "m7_snr22_b000",
+   "mixed_rtl_trials": 10,
+   "mixed_rtl_errors": 2,
+   "mixed_rtl_per": 0.2,
+   "mixed_rtl_successes": 8,
+   "v3_rtl_trials": 10,
+   "v3_rtl_errors": 2,
+   "v3_rtl_per": 0.2,
+   "v3_rtl_successes": 8,
+   "new_lts": "6_experiments/mixed_weights/rtl_mixed_run_20261124/cases/m7_snr22_b000/new_lts.txt",
+   "new_lts_sha256": "6ea9d02d500ce6a7c08d12db9d733c5eb1c700f85872f7f8aa1f7c9fd8f38e3f",
+   "new_lts_words": 1280,
+   "model_records_sha256": "7d5e90a93de957f2d50523f37e8ae0c5fc4fd9a13d096391314189d1abc600c2",
+   "ce_y_in_sha256": "f9b98d9b392919b38b99a494eae2378e23974f73a50384861607f79a46bfdd73",
+   "ce_shadow_h_sha256": "7d863d43fdd822c3ea03094a38966940a5922c5934b1a3ae60761386bfa0aa7d"
+  }
+ ],
+ "totals": {
+  "cases": 3,
+  "packets": 30,
+  "mixed_rtl_errors": 2,
+  "mixed_rtl_per": 0.06666666666666667,
+  "v3_rtl_errors": 2,
+  "v3_rtl_per": 0.06666666666666667
+ },
+ "mems": {
+  "bnn_affine.mem": {
+   "build": "<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_affine.mem",
+   "build_sha256": "5029fbcff8f12dac7f4aa190ef4b143418754ef63d65e5431d8303ce35789b10",
+   "build_data_line_sha256": "9b16d137eab93fa44cf3a19d4cd77eb28bfda5f55c8f6bb882b6c1c0084a893a",
+   "mixed_export_sha256": "5029fbcff8f12dac7f4aa190ef4b143418754ef63d65e5431d8303ce35789b10",
+   "mixed_export_data_line_sha256": "9b16d137eab93fa44cf3a19d4cd77eb28bfda5f55c8f6bb882b6c1c0084a893a",
+   "v3_export_sha256": "627ab98644b41e70d40b1b21f878a2c6599f0038d372a611b9456ea5e980b0c5",
+   "rtl_sim_data_line_sha256": "9b16d137eab93fa44cf3a19d4cd77eb28bfda5f55c8f6bb882b6c1c0084a893a",
+   "build_equals_mixed_export": true,
+   "rtl_sim_equals_mixed_export": true
+  },
+  "bnn_fp_layers.mem": {
+   "build": "<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_fp_layers.mem",
+   "build_sha256": "abad9b82236c514f27ebcf55dc9f292eaca30523e25654dc0595f7284dbda304",
+   "build_data_line_sha256": "ead2d6926ecab1b79ed07eef455eb0f41b1fdbbd9bb09c5b78b5f75d1abfb2c2",
+   "mixed_export_sha256": "abad9b82236c514f27ebcf55dc9f292eaca30523e25654dc0595f7284dbda304",
+   "mixed_export_data_line_sha256": "ead2d6926ecab1b79ed07eef455eb0f41b1fdbbd9bb09c5b78b5f75d1abfb2c2",
+   "v3_export_sha256": "20615523e43656bbd78e14cce5d48c5269ba1861b8c7f75f385d7c4b6d0041d0",
+   "rtl_sim_data_line_sha256": "ead2d6926ecab1b79ed07eef455eb0f41b1fdbbd9bb09c5b78b5f75d1abfb2c2",
+   "build_equals_mixed_export": true,
+   "rtl_sim_equals_mixed_export": true
+  },
+  "bnn_rprelu.mem": {
+   "build": "<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_rprelu.mem",
+   "build_sha256": "6f81d47cd8512b55a82333b9e769fb38a316a80aa816da2e91fc54459b34ce83",
+   "build_data_line_sha256": "84d6def4d03660d69f1cb6da9f33ceb8bf5bfb44175f09ea9d46f7473fc1ca7d",
+   "mixed_export_sha256": "6f81d47cd8512b55a82333b9e769fb38a316a80aa816da2e91fc54459b34ce83",
+   "mixed_export_data_line_sha256": "84d6def4d03660d69f1cb6da9f33ceb8bf5bfb44175f09ea9d46f7473fc1ca7d",
+   "v3_export_sha256": "c5166117f01fcb4c8d83e7df8c5c149dfabf49613f7b7e0abd211fb68013af21",
+   "rtl_sim_data_line_sha256": "84d6def4d03660d69f1cb6da9f33ceb8bf5bfb44175f09ea9d46f7473fc1ca7d",
+   "build_equals_mixed_export": true,
+   "rtl_sim_equals_mixed_export": true
+  },
+  "bnn_rsign.mem": {
+   "build": "<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_rsign.mem",
+   "build_sha256": "5a73afce94038a0a1dc1f164f4c8110f3241ad2a14c4398b6018b2036b0e8316",
+   "build_data_line_sha256": "3a1158ff0de91420784dfea7c6bcea0648be1aefa2c067cb8367906b9d45ed0a",
+   "mixed_export_sha256": "5a73afce94038a0a1dc1f164f4c8110f3241ad2a14c4398b6018b2036b0e8316",
+   "mixed_export_data_line_sha256": "3a1158ff0de91420784dfea7c6bcea0648be1aefa2c067cb8367906b9d45ed0a",
+   "v3_export_sha256": "de4b2fd14d7e297f2e5063dd8eb47c56939c09c7af06750510c6eb937e58f229",
+   "rtl_sim_data_line_sha256": "3a1158ff0de91420784dfea7c6bcea0648be1aefa2c067cb8367906b9d45ed0a",
+   "build_equals_mixed_export": true,
+   "rtl_sim_equals_mixed_export": true
+  },
+  "bnn_snr.mem": {
+   "build": "<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_snr.mem",
+   "build_sha256": "342a50cfbea254c3b43e78d682fd9d06e55387e842c510aad4dc4fc4ff986336",
+   "build_data_line_sha256": "0892f02c9e3e1e2b01e0516146bf47556a4bfdebf23d26daeae11b01ba402640",
+   "mixed_export_sha256": "342a50cfbea254c3b43e78d682fd9d06e55387e842c510aad4dc4fc4ff986336",
+   "mixed_export_data_line_sha256": "0892f02c9e3e1e2b01e0516146bf47556a4bfdebf23d26daeae11b01ba402640",
+   "v3_export_sha256": "dc93e46b4809c32f96a8231d3b8b8d850846f2f211f062d08d2424dc0f198e9f",
+   "rtl_sim_data_line_sha256": "0892f02c9e3e1e2b01e0516146bf47556a4bfdebf23d26daeae11b01ba402640",
+   "build_equals_mixed_export": true,
+   "rtl_sim_equals_mixed_export": true
+  },
+  "bnn_weights.mem": {
+   "build": "<WS>/openwifi-hw-cf2r2/channel_first/jtm1/cf_config/params/bnn_weights.mem",
+   "build_sha256": "65f06dc330e795e07aa25444fbb68a2642a2b7fb37571f92af4dc823a71422ce",
+   "build_data_line_sha256": "293fa68f439edccc356558b4737256a5302839ca2457ccca89dbe647db9995cf",
+   "mixed_export_sha256": "65f06dc330e795e07aa25444fbb68a2642a2b7fb37571f92af4dc823a71422ce",
+   "mixed_export_data_line_sha256": "293fa68f439edccc356558b4737256a5302839ca2457ccca89dbe647db9995cf",
+   "v3_export_sha256": "7d33cfdf768f80b541020d4eccb3bb4d5460a887b10d22e0e438ecde033c94ff",
+   "rtl_sim_data_line_sha256": "293fa68f439edccc356558b4737256a5302839ca2457ccca89dbe647db9995cf",
+   "build_equals_mixed_export": true,
+   "rtl_sim_equals_mixed_export": true
+  }
+ },
+ "status": "PASS"
+}

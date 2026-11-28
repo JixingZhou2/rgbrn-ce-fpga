@@ -1,0 +1,134 @@
+\documentclass[tikz,border=1pt]{standalone}
+\input{figcommon}
+% keep math sub/superscripts >= 6 pt at print size (as in fig01/fig02; figcommon untouched)
+\DeclareMathSizes{7}{7}{6.1}{6.1}\DeclareMathSizes{6.2}{6.2}{6.1}{6.1}\DeclareMathSizes{8}{8}{6.3}{6.3}
+% ---------------------------------------------------------------------------
+% fig05_relpath (single column, 3.5 in): the reliability path in integer hardware.
+%   (a) integer circuit of the proxy q and the gate g (ce_snr_pc.sv) with the sums that also give
+%       the normalization energy (cf_frontend.sv, ce_bnn_rms, ce_bnn_xnorm).  Badges = iteration
+%       cycles of the sequential units: 37 + 55 + 40 + (4 + 42) + 17 = 195; with 12 control states
+%       207 cycles from the last accumulation (go) to done.
+%   (b) frontend timing in estimator clock cycles from frontend launch.  Stem writes (153..405) and
+%       done (410): RTL simulation trace tcas1_new_dse_20261125/iso_pe64x64_b64 (12 isolated frames,
+%       the trace of Fig. 4).  All other bars: RTL state sequence; a cycle model of the same registers
+%       reproduces the traced stem writes and done in all 12 frames
+%       (work/r9/figcheck/fe_timing_check.py).  Sums 2..66; |C|^2 68..105; sqrt 106..161; logs
+%       164..204; exp 207..254 (4 + 1 + 42); divide 255..272; q register written at 206, g at 273;
+%       RMS 70..135; input scaling 135..203.
+% Purple = reliability path (heavy lines, as in Fig. 2); grey = normalization; teal = memory.
+% Panel (a) number sources: 8 multipliers 17x17 and ROM 128 x 60 b = ce_snr_pc.sv / ce_core_rtl_defs.vh.
+% ---------------------------------------------------------------------------
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{
+  rel/.style={ref,line width=0.8pt,minimum height=0.64cm,inner xsep=1.2pt,inner ysep=0.3pt},
+  inp/.style={neu,minimum height=0.56cm,inner xsep=1.4pt,inner ysep=0.5pt},
+  lab/.style={font=\fA,inner sep=0.6pt},
+  rp/.style={->,draw=cPurple,line width=1.0pt,>={Stealth[length=3.2pt,width=2.8pt]}},
+  rom/.style={->,draw=cTeal,line width=0.7pt},
+  cyc/.style={fill=cPurple,text=white,rounded corners=1.2pt,font=\fA\bfseries,inner xsep=1.4pt,inner ysep=0.9pt,
+              anchor=north west},
+  seg/.style={draw=#1,fill=#1!13,line width=0.5pt},
+}
+\newcommand{\blkt}[2]{#1\\[-1pt]{\fA #2}}
+
+%% ===================================================================
+%% (a) integer circuit
+%% ===================================================================
+\def\ya{3.34}   % input / normalization row
+\def\yb{2.22}   % proxy-gate row
+\def\yr{1.41}   % ROM
+\node[ttl] at (0,3.76) {(a)};
+
+% row 1: observations -> sums -> normalization energy
+\node[inp,minimum width=1.14cm,anchor=west] (in) at (0,\ya) {\blkt{LS, 64 bins}{$H_1$, $H_2$}};
+\node[rel,minimum width=1.78cm,minimum height=0.56cm,anchor=west] (mac) at (1.35,\ya)
+  {\blkt{8 mult., 17$\times$17\,b}{accumulate $P$, $C$}};
+\node[inp,minimum width=1.16cm,anchor=west] (rms) at (4.17,\ya) {\blkt{RMS $\rho$}{integer $1/\rho$}};
+\node[inp,minimum width=1.22cm,anchor=west] (xn) at (5.55,\ya) {\blkt{$u_i{=}H_i/\rho$}{to stem, base}};
+\draw[flow] (in) -- (mac);
+\draw[flow] (mac) -- node[lab,above,inner sep=1pt] {$P{+}2\,\mathrm{Re}\,C$} (rms);
+\draw[flow] (rms) -- (xn);
+
+% row 2: |C|^2 -> integer square root -> logs -> exp2 -> divider
+\node[rel,minimum width=0.98cm,anchor=west] (sq) at (0,\yb) {\blkt{$|C|^2$}{shift-add}};
+\node[rel,minimum width=1.60cm,anchor=west] (rt) at (1.28,\yb)
+  {\blkt{integer $\sqrt{\;\cdot\;}$}{$S{=}\lfloor 2^{\eta}|C|\rfloor$}};
+\node[rel,minimum width=1.74cm,anchor=west] (lg) at (3.18,\yb) {\blkt{shift-add logs}{$q{=}10\log_{10}(2S/D)$}};
+\node[rel,minimum width=1.36cm,anchor=west] (ex) at (5.22,\yb) {\blkt{$2^{-|t|}$}{split, shift-add}};
+\node[rel,minimum width=1.74cm,anchor=west] (dv) at (6.88,\yb)
+  {\blkt{restoring divider}{$h{=}1/(1{+}2^{-|t|})$}};
+
+% reliability path (heavy purple)
+\draw[rp] ([xshift=-0.52cm]mac.south) -- ++(0,-0.15) -| node[lab,pos=0.25,below,inner sep=1pt] {$C$} (sq.north);
+\draw[rp] ([xshift=0.24cm]mac.south) -- node[lab,right,inner sep=1.2pt,pos=0.45] {$P$} ([xshift=0.24cm]mac.south |- rt.north);
+\draw[rp] (sq) -- (rt);
+\draw[rp] (rt) -- (lg);
+\draw[rp] (lg) -- node[lab,above,inner sep=1pt] {$q$} (ex);
+\draw[rp] (ex) -- (dv);
+\draw[rp] (dv.north) -- ++(0,0.40) node[lab,above,align=center,inner sep=0.8pt] (gout)
+  {$g{=}h$ ($q{\ge}\mu$) or $1{-}h$\\to head, blend};
+% definitions next to the blocks that use them
+\node[lab,anchor=south] at ([yshift=0.05cm]lg.north) {$D{=}2^{\eta}P{-}2S$};
+\node[lab,anchor=south] at ([yshift=0.05cm]ex.north) {$t{=}(q{-}\mu)/(s\ln 2)$};
+
+% coefficient ROM
+\node[mem,minimum width=3.10cm,minimum height=0.34cm,inner sep=0.5pt,font=\fA] (romn) at (4.97,\yr)
+  {ROM 128$\times$60\,b: tables, $\mu$, $s\ln 2$};
+\draw[rom] (lg.south |- romn.north) -- (lg.south);
+\draw[rom] ([xshift=0.14cm]ex.south |- romn.north) -- ([xshift=0.14cm]ex.south); % clear of the 4+42 badge
+
+% iteration cycles of the sequential units (hung under each unit)
+\foreach \n/\t in {sq/37,rt/55,lg/40,ex/4{+}42,dv/17}{
+  \node[cyc] at ([xshift=0.08cm,yshift=0.045cm]\n.south west) {\t};
+}
+
+%% ===================================================================
+%% (b) frontend timing (estimator cycles from frontend launch)
+%% ===================================================================
+\def\xo{1.52}\def\sc{0.017317}   % x of cycle 0; cm per cycle (cycle 410 at x = 8.62)
+\def\ra{0.695}\def\rb{0.378}\def\rc{0.061}\def\hh{0.150}  % row centres, half height
+\def\yax{-0.125}                 % cycle axis
+\node[ttl] at (0,1.10) {(b)};
+\newcommand{\tbar}[5]{% from, to, row, colour, label
+  \draw[seg=#4] ({\xo+\sc*#1},{#3-\hh}) rectangle ({\xo+\sc*#2},{#3+\hh});
+  \node[lab,inner sep=0pt] at ({\xo+\sc*(#1+#2)/2},{#3}) {#5};
+}
+% row labels
+\node[lab,anchor=east] at ({\xo-0.07},\ra) {proxy, gate};
+\node[lab,anchor=east] at ({\xo-0.07},\rb) {normalization};
+\node[lab,anchor=east] at ({\xo-0.07},\rc) {stem writes};
+% proxy and gate: sums, then the units of (a)
+\fill[cPurple!30] ({\xo+\sc*2},{\ra-\hh}) rectangle ({\xo+\sc*66},{\ra+\hh});
+\node[lab,inner sep=0pt] at ({\xo+\sc*34},\ra) {sums $P$, $C$};
+\tbar{68}{105}{\ra}{cPurple}{$|C|^2$}
+\tbar{106}{161}{\ra}{cPurple}{$\sqrt{\;\cdot\;}$}
+\tbar{164}{204}{\ra}{cPurple}{logs}
+\tbar{207}{254}{\ra}{cPurple}{$2^{-|t|}$}
+\tbar{255}{272}{\ra}{cPurple}{$\div$}
+% 207 cycles: from the last accumulation (go) to the registered gate (done)
+\draw[thin,draw=cPurple] ({\xo+\sc*66},0.87) -- ++(0,0.05) -- ({\xo+\sc*273},0.92) -- ++(0,-0.05);
+\node[lab,text=cPurple,anchor=south] at ({\xo+\sc*169.5},0.925) {207 cycles};
+% normalization
+\tbar{70}{135}{\rb}{cGrey}{RMS $\rho$}
+\tbar{135}{203}{\rb}{cGrey}{$u_i{=}H_i/\rho$}
+% stem: 64 column writes into the first boundary map (first and last write cycle inside the bar)
+\draw[seg=cTeal] ({\xo+\sc*153},{\rc-\hh}) rectangle ({\xo+\sc*405},{\rc+\hh});
+\node[lab,inner sep=0pt] at ({\xo+\sc*328},\rc) {64 column writes};
+\node[lab,anchor=west,inner sep=0pt] at ({\xo+\sc*157},\rc) {153};
+\node[lab,anchor=east,inner sep=0pt] at ({\xo+\sc*402},\rc) {405};
+% q and g ready while the stem writes
+\draw[draw=cPurple,line width=0.8pt,dsh] ({\xo+\sc*273},{\rc-\hh}) -- ({\xo+\sc*273},0.87);
+\node[lab,anchor=west,text=cPurple] at ({\xo+\sc*276},\ra) {$q$, $g$ ready: 273};
+% frontend done
+\draw[draw=cInk,line width=0.8pt,dsh] ({\xo+\sc*410},\yax) -- ({\xo+\sc*410},0.89);
+\node[lab,anchor=south east,text=cInk,inner sep=0.5pt] at ({\xo+\sc*410+0.04},0.91) {done: 410};
+% cycle axis
+\draw[thin] (\xo,\yax) -- ({\xo+\sc*410},\yax);
+\foreach \c in {0,100,200,300,400}{
+  \draw[thin] ({\xo+\sc*\c},\yax) -- ++(0,-0.05);
+  \node[lab,anchor=north,inner sep=0.6pt] at ({\xo+\sc*\c},{\yax-0.05}) {\c};
+}
+\node[lab,anchor=north east] at ({\xo-0.16},{\yax-0.03}) {cycle};
+\end{tikzpicture}
+\end{document}

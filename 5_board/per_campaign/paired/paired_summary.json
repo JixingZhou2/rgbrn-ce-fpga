@@ -1,0 +1,302 @@
+{
+  "schema": "p0_2.paired_per_summary/1",
+  "status": "PASS",
+  "started": "2026-11-21T23:14:13",
+  "purpose": "packet-level paired PER vs the 2026-11-19 RTL campaign (b000/b001, 8 points)",
+  "bitstream": "5_board/bitstreams/zcu102_jtag_full.bit",
+  "bitstream_sha256": "b355228fce9f7c441d0b2adfa0916a6a5a4a85b7004b35d5e5bbfcc042aea8c1",
+  "rec_mask": "0x00000004",
+  "rec_bytes": 4096,
+  "case_list": "5_board/per_campaign/cases_p0_2_per_200_resolved.json",
+  "paired_dir": "5_board/per_campaign/paired",
+  "paired_csv_file": "5_board/per_campaign/paired/paired_fcs_flags.csv",
+  "command": "<PYTHON> 5_board/harness/run_paired_per.py --timeout-s 600",
+  "cases": [],
+  "error": "",
+  "case_list_sha256": "86398b1b4b352fbd11b427a642802f768fe2c0aa039bae8c38d48493ffff7130",
+  "job_file": "5_board/per_campaign/paired/paired_job.json",
+  "batches": 16,
+  "launcher": "5_board/per_campaign/paired/paired_per_launch.bat",
+  "vivado_log": "5_board/per_campaign/paired/paired_per_vivado.log",
+  "hw_server_started_by_driver": true,
+  "vivado": {
+    "launcher": "5_board/per_campaign/paired/paired_per_launch.bat",
+    "log": "5_board/per_campaign/paired/paired_per_vivado.log",
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 45.08,
+    "timeout_s": 600
+  },
+  "tcl_result": {
+    "schema": "hwaxi.result/1",
+    "script": "board_per_batch",
+    "name": "paired_per",
+    "vivado": "2025.2",
+    "tcl": "8.6.13",
+    "started": "2026-11-21T23:14:19",
+    "dry": 0,
+    "url": "localhost:3121",
+    "max_burst_beats": 256,
+    "bitstream": "5_board/bitstreams/zcu102_jtag_full.bit",
+    "bitstream_sha256": "b355228fce9f7c441d0b2adfa0916a6a5a4a85b7004b35d5e5bbfcc042aea8c1",
+    "csv_file": "5_board/per_campaign/paired/paired_batches.csv",
+    "jsonl_file": "5_board/per_campaign/paired/paired_runs.jsonl",
+    "rec_bytes": 4096,
+    "rec_mask": "00000004",
+    "batches_total": 16,
+    "bit": "5_board/bitstreams/zcu102_jtag_full.bit",
+    "ltx": "5_board/bitstreams/zcu102_jtag_full.ltx",
+    "target": "localhost:3121/xilinx_tcf/Digilent/<JTAG_SERIAL>",
+    "device": "xczu9_0",
+    "device_part": "xczu9",
+    "device_idcode": 24738093,
+    "hw_axi": "hw_axi_1",
+    "hw_axi_protocol": "AXI4_Full",
+    "program_ms": 24815,
+    "burst_len_words": 256,
+    "batches_run": 16,
+    "batches_passed": 16,
+    "batches_failed": 0,
+    "full_verifies": 0,
+    "ax_wall_ms": 15782,
+    "batch_total_ms": 15759,
+    "failures": [],
+    "records_exported": 16,
+    "fcs_rows": 160,
+    "paired_csv_file": "5_board/per_campaign/paired/paired_fcs_flags.csv",
+    "record_export_dir": "5_board/per_campaign/paired",
+    "checks_total": 16,
+    "checks_failed": 0,
+    "status": "PASS",
+    "error": "",
+    "elapsed_s": 40.943,
+    "checks": []
+  },
+  "wall_s": 46.95,
+  "finished": "2026-11-21T23:15:00",
+  "batches_passed": 16,
+  "batches_failed": 0,
+  "paired_csv_rows": 160,
+  "expected_packets": 160,
+  "paired_csv_sha256": "ea6337fb76cf9488e546bbe14082e5ead4e37e9665cde9d61a264c0c405c304e",
+  "record_files": [
+    {
+      "case_id": "m3_snr9_b000",
+      "file": "5_board/per_campaign/paired/m3_snr9_b000_fcs_records.txt",
+      "records": 11,
+      "sha256": "6a2de5346bcc1b6b8e79bffb61b46b43e69aa1d95bf0968402dc3e266b60dafe",
+      "fcs_records": 10,
+      "last_is_end": true
+    },
+    {
+      "case_id": "m3_snr9_b001",
+      "file": "5_board/per_campaign/paired/m3_snr9_b001_fcs_records.txt",
+      "records": 11,
+      "sha256": "c1ed282908db27cda35fae306c582b81e270b9e12b4020206daf78acfe9d54ac",
+      "fcs_records": 10,
+      "last_is_end": true
+    },
+    {
+      "case_id": "m3_snr10_b000",
+      "file": "5_board/per_campaign/paired/m3_snr10_b000_fcs_records.txt",
+      "records": 11,
+      "sha256": "81bf2144598853681ea4c77165ccac04571dba9d1de1109eddb35f17cc708cb9",
+      "fcs_records": 10,
+      "last_is_end": true
+    },
+    {
+      "case_id": "m3_snr10_b001",
+      "file": "5_board/per_campaign/paired/m3_snr10_b001_fcs_records.txt",
+      "records": 11,
+      "sha256": "150bf2264bdbd7d486817826b890dc8fed5ee59f1f942584e86f77e455ba17c0",
+      "fcs_records": 10,
+      "last_is_end": true
+    },
+    {
+      "case_id": "m3_snr11_b000",
+      "file": "5_board/per_campaign/paired/m3_snr11_b000_fcs_records.txt",
+      "records": 11,
+      "sha256": "c31b12d273875c966e1d6d35c710c7b11630f2f4ac4eb40384e57ba113404045",
+      "fcs_records": 10,
+      "last_is_end": true
+    },
+    {
+      "case_id": "m3_snr11_b001",
+      "file": "5_board/per_campaign/paired/m3_snr11_b001_fcs_records.txt",
+      "records": 11,
+      "sha256": "f831892bab99525a6fa082e8352a30cb8849835b69059caf3bb403281eecc323",
+      "fcs_records": 10,
+      "last_is_end": true
+    },
+    {
+      "case_id": "m3_snr13_b000",
+      "file": "5_board/per_campaign/paired/m3_snr13_b000_fcs_records.txt",
+      "records": 11,
+      "sha256": "c31b12d273875c966e1d6d35c710c7b11630f2f4ac4eb40384e57ba113404045",
+      "fcs_records": 10,
+      "last_is_end": true
+    },
+    {
+      "case_id": "m3_snr13_b001",
+      "file": "5_board/per_campaign/paired/m3_snr13_b001_fcs_records.txt",
+      "records": 11,
+      "sha256": "87540daca41e1daf069e75fa40ddc25e31b461a3234fbde1b8ade24d353d0eeb",
+      "fcs_records": 10,
+      "last_is_end": true
+    },
+    {
+      "case_id": "m7_snr18_b000",
+      "file": "5_board/per_campaign/paired/m7_snr18_b000_fcs_records.txt",
+      "records": 11,
+      "sha256": "65d5023810be3398dcfacd3a062505c8f8de7d76857607b5bf1bc1131ec183ce",
+      "fcs_records": 10,
+      "last_is_end": true
+    },
+    {
+      "case_id": "m7_snr18_b001",
+      "file": "5_board/per_campaign/paired/m7_snr18_b001_fcs_records.txt",
+      "records": 11,
+      "sha256": "e777590687cd8e23afcb4e6b504695c73f4c3acdbb47db8268f014982262ee8c",
+      "fcs_records": 10,
+      "last_is_end": true
+    },
+    {
+      "case_id": "m7_snr20_b000",
+      "file": "5_board/per_campaign/paired/m7_snr20_b000_fcs_records.txt",
+      "records": 11,
+      "sha256": "db62ca73a18dc1d5184c9abf5b37941e331ccb95dad95edb71769c7659512298",
+      "fcs_records": 10,
+      "last_is_end": true
+    },
+    {
+      "case_id": "m7_snr20_b001",
+      "file": "5_board/per_campaign/paired/m7_snr20_b001_fcs_records.txt",
+      "records": 11,
+      "sha256": "a12d6632b1095e8f2d603f1e56927a1aa60e323d7479f40969cb834bd3352f4b",
+      "fcs_records": 10,
+      "last_is_end": true
+    },
+    {
+      "case_id": "m7_snr22_b000",
+      "file": "5_board/per_campaign/paired/m7_snr22_b000_fcs_records.txt",
+      "records": 11,
+      "sha256": "1c2c62160eb930628fcd362167c10ef04df93120df05f275bb6c62d4877dd4ab",
+      "fcs_records": 10,
+      "last_is_end": true
+    },
+    {
+      "case_id": "m7_snr22_b001",
+      "file": "5_board/per_campaign/paired/m7_snr22_b001_fcs_records.txt",
+      "records": 11,
+      "sha256": "718c68de134a0b544814c123ee5314e985ec5aa5f653062921f2f7474aeabc89",
+      "fcs_records": 10,
+      "last_is_end": true
+    },
+    {
+      "case_id": "m7_snr25_b000",
+      "file": "5_board/per_campaign/paired/m7_snr25_b000_fcs_records.txt",
+      "records": 11,
+      "sha256": "1c2c62160eb930628fcd362167c10ef04df93120df05f275bb6c62d4877dd4ab",
+      "fcs_records": 10,
+      "last_is_end": true
+    },
+    {
+      "case_id": "m7_snr25_b001",
+      "file": "5_board/per_campaign/paired/m7_snr25_b001_fcs_records.txt",
+      "records": 11,
+      "sha256": "dd0c4c8a31fa067775f88d33a21894d32c149d0347c795bcad7a92f64f002f91",
+      "fcs_records": 10,
+      "last_is_end": true
+    }
+  ],
+  "per_point": [
+    {
+      "point": "mcs3_dense_snr9.0",
+      "packets": 20,
+      "fcs_ok": 8,
+      "sample_indices": [],
+      "fcs_ok_flags": null,
+      "per": 0.6
+    },
+    {
+      "point": "mcs3_200_snr10.0",
+      "packets": 20,
+      "fcs_ok": 11,
+      "sample_indices": [],
+      "fcs_ok_flags": null,
+      "per": 0.45
+    },
+    {
+      "point": "mcs3_dense_snr11.0",
+      "packets": 20,
+      "fcs_ok": 19,
+      "sample_indices": [],
+      "fcs_ok_flags": null,
+      "per": 0.05
+    },
+    {
+      "point": "mcs3_dense_snr13.0",
+      "packets": 20,
+      "fcs_ok": 20,
+      "sample_indices": [],
+      "fcs_ok_flags": null,
+      "per": 0
+    },
+    {
+      "point": "mcs7_snr18.0",
+      "packets": 20,
+      "fcs_ok": 0,
+      "sample_indices": [],
+      "fcs_ok_flags": null,
+      "per": 1
+    },
+    {
+      "point": "mcs7_snr20.0",
+      "packets": 20,
+      "fcs_ok": 11,
+      "sample_indices": [],
+      "fcs_ok_flags": null,
+      "per": 0.45
+    },
+    {
+      "point": "mcs7_snr22.0",
+      "packets": 20,
+      "fcs_ok": 17,
+      "sample_indices": [],
+      "fcs_ok_flags": null,
+      "per": 0.15
+    },
+    {
+      "point": "mcs7_snr25.0",
+      "packets": 20,
+      "fcs_ok": 18,
+      "sample_indices": [],
+      "fcs_ok_flags": null,
+      "per": 0.1
+    }
+  ],
+  "paired_batches_csv": "5_board/per_campaign/paired/paired_batches.csv",
+  "paired_runs_jsonl": "5_board/per_campaign/paired/paired_runs.jsonl",
+  "paired_batches_csv_sha256": "c23f28bb34822e5398ee8aafc1afec71ff12ecfd81a442130470eb867d1777d0",
+  "paired_runs_jsonl_sha256": "24e83bdfa66783c3d7dd7e7428aa91dce15cf5ffe7c7b17db591c65b9e686bac",
+  "used_case_list": "5_board/per_campaign/cases_p0_2_per_200_resolved.json",
+  "used_case_list_sha256": "86398b1b4b352fbd11b427a642802f768fe2c0aa039bae8c38d48493ffff7130",
+  "rec_mask_note": "Initial attempt used bridge_rec_mask=0x00000002 intending FCS records. In ofdm_rx_dma_bridge.v ev_valid[t] = strobe & r_mask[t], i.e. bit t enables record TYPE t (1=BYTE,2=FCS,3=HDR,4=PHYLEN,5=CSI,6=EQ,7=SYNC); 0x02 therefore enabled BYTE records (~137/packet), flooding the 4096-byte S2MM buffer so the END record could never drain and the bridge stayed in PLAY (STATUS 0x000002a1/0x00000381, END bit clear). Fixed to REC_MASK=0x00000004 (FCS bit), 10 FCS + END = 88 B. A DMA clean-restart (DMACR bit1 pulse + full DMASR write-1-to-clear) is now issued before every paired batch so a failed/halted DMA cannot wedge the next one.",
+  "first_attempt_failed": {
+    "note": "see harness/paired_hw.log (console), harness/diag_paired_hwaxi.log (mask=0x02 vs 0x00 diagnostic), harness/paired_dry.log",
+    "symptom": "bridge stuck in PLAY with input underflow and END timeout 20 s/batch; 13k-20k status polls; outer 600 s hard timeout killed Vivado before RESULT_JSON"
+  },
+  "canonical_analysis_input": {
+    "file": "5_board/per_campaign/paired/paired_fcs_flags_normalized.csv",
+    "sha256": "73887dfff59a13c5848e32f5528b55da549623c41d8b3d43d0898c99909361d9",
+    "rows": 160,
+    "columns": "case_id,packet_index,fcs_ok",
+    "source": "normalised by the lead from the 16 *_fcs_records.txt exports (no new board run)",
+    "comparator_verdict": "criterion 3 PASS_PACKET_LEVEL: 160/160 packet pairs agree (agreement 1.0), all 8 points inside the C++ Wilson 95% CI"
+  },
+  "board_evidence_csv": {
+    "file": "5_board/per_campaign/paired/paired_fcs_flags.csv",
+    "sha256": "ea6337fb76cf9488e546bbe14082e5ead4e37e9665cde9d61a264c0c405c304e",
+    "columns": "point,snr_db,batch,packet_ordinal,sample_index,fcs_ok"
+  }
+}

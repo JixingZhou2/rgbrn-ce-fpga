@@ -1,0 +1,178 @@
+{
+ "status": "completed",
+ "case_id": "main2_D_m3_snr12_p15-25",
+ "method": "mixed",
+ "mode": 1,
+ "backend": "s08_mixed",
+ "profile": "D",
+ "mcs": 3,
+ "segments": [
+  {
+   "snr": 12,
+   "start": 15,
+   "stop": 25
+  }
+ ],
+ "set": "main",
+ "packets": 10,
+ "errors": 3,
+ "clipped": 0,
+ "stimulus_sha256": "af6eabc9384ab4e23f48b51a6bf87ac2fd17657aeae597110024335e2eacf758",
+ "manifest_sha256": "b1183eaa6a6a6a84f31bf7871cc429dac576523e51f8c8d871d0d7462ca09b1e",
+ "raw_case_json": "work/af_per/backends/s08_mixed/cases/main2_D_m3_snr12_p15-25_mixed__a01/case.json",
+ "wall_seconds": 1388.338655299507,
+ "finished_utc": "2026-11-26T01:32:31+00:00",
+ "guard": {
+  "rejects": "0",
+  "accepts": "10",
+  "fft_inputs": "12160",
+  "fft_outputs": "12160",
+  "ltf_inputs": "2000",
+  "unknowns": "0"
+ },
+ "complete": "SYSTEM_CASE_COMPLETE iq_count=21300 time_ps=1065095000 fcs_records=10 fcs_ok=7",
+ "weights_sha256": "e229b9b11ae08dff36b1f79047a1fcc21536d0b5c16289bb87d902cab6dcaec6",
+ "per_packet": [
+  {
+   "packet_id": "tgn_d_mcs3_main:15@12dB",
+   "packet_index": 15,
+   "snr_db": 12.0,
+   "channel_id": "tgn_d:test:633011330",
+   "success": true,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": true,
+   "detected": true,
+   "reasons": []
+  },
+  {
+   "packet_id": "tgn_d_mcs3_main:16@12dB",
+   "packet_index": 16,
+   "snr_db": 12.0,
+   "channel_id": "tgn_d:test:633004001",
+   "success": true,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": true,
+   "detected": true,
+   "reasons": []
+  },
+  {
+   "packet_id": "tgn_d_mcs3_main:17@12dB",
+   "packet_index": 17,
+   "snr_db": 12.0,
+   "channel_id": "tgn_d:test:633004329",
+   "success": false,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": false,
+   "detected": true,
+   "reasons": [
+    "decoded_psdu_mismatch",
+    "missing_failed_or_ambiguous_fcs"
+   ]
+  },
+  {
+   "packet_id": "tgn_d_mcs3_main:18@12dB",
+   "packet_index": 18,
+   "snr_db": 12.0,
+   "channel_id": "tgn_d:test:633007185",
+   "success": true,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": true,
+   "detected": true,
+   "reasons": []
+  },
+  {
+   "packet_id": "tgn_d_mcs3_main:19@12dB",
+   "packet_index": 19,
+   "snr_db": 12.0,
+   "channel_id": "tgn_d:test:633008946",
+   "success": true,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": true,
+   "detected": true,
+   "reasons": []
+  },
+  {
+   "packet_id": "tgn_d_mcs3_main:20@12dB",
+   "packet_index": 20,
+   "snr_db": 12.0,
+   "channel_id": "tgn_d:test:633007432",
+   "success": true,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": true,
+   "detected": true,
+   "reasons": []
+  },
+  {
+   "packet_id": "tgn_d_mcs3_main:21@12dB",
+   "packet_index": 21,
+   "snr_db": 12.0,
+   "channel_id": "tgn_d:test:633004683",
+   "success": true,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": true,
+   "detected": true,
+   "reasons": []
+  },
+  {
+   "packet_id": "tgn_d_mcs3_main:22@12dB",
+   "packet_index": 22,
+   "snr_db": 12.0,
+   "channel_id": "tgn_d:test:633009919",
+   "success": false,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": false,
+   "detected": true,
+   "reasons": [
+    "decoded_psdu_mismatch",
+    "missing_failed_or_ambiguous_fcs"
+   ]
+  },
+  {
+   "packet_id": "tgn_d_mcs3_main:23@12dB",
+   "packet_index": 23,
+   "snr_db": 12.0,
+   "channel_id": "tgn_d:test:633000617",
+   "success": false,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": false,
+   "detected": true,
+   "reasons": [
+    "decoded_psdu_mismatch",
+    "missing_failed_or_ambiguous_fcs"
+   ]
+  },
+  {
+   "packet_id": "tgn_d_mcs3_main:24@12dB",
+   "packet_index": 24,
+   "snr_db": 12.0,
+   "channel_id": "tgn_d:test:633003372",
+   "success": true,
+   "header_ok": true,
+   "psdu_complete": true,
+   "fcs_pass": true,
+   "detected": true,
+   "reasons": []
+  }
+ ],
+ "diagnostics": {
+  "events_outside_transmission_slots": {
+   "header": 0,
+   "byte": 0,
+   "fcs": 0,
+   "demod": 0,
+   "preamble": 0
+  },
+  "iq_count_offset": 0,
+  "traditional_mixed_byte_log_used": false,
+  "simulation_completion_verified_by": "completed_case.json_and_caller"
+ }
+}

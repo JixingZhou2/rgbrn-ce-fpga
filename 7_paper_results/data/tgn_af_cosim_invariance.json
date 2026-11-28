@@ -1,0 +1,1235 @@
+{
+  "schema_version": 1,
+  "analysis": "rtl_cosimulation_cycle_count_comparison",
+  "generated_utc": "2026-11-23T07:19:09Z",
+  "labels": [
+    "v3_tgnb",
+    "mixed_af"
+  ],
+  "records": {
+    "a": "<WS>/results/tgn_generalization_20261123/eval/hw_synth/build_records/cosim_cosim_v3_tgnb.json",
+    "b": "<WS>/results/tgn_generalization_20261123/eval/hw_synth/build_records/cosim_cosim_mixed_af.json"
+  },
+  "runs": {
+    "a": {
+      "label": "cosim_v3_tgnb",
+      "checkpoint": "<WS>/rgbrn_tcas2_github_20261119/2_training/checkpoints/paper_model/model.pt",
+      "checkpoint_sha256": "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d",
+      "elapsed_seconds": 158.7,
+      "frames": 12,
+      "traffic": "saturated",
+      "output_directory": "<WS>/results/tgn_generalization_20261123/eval/hw_synth/cosim_env/rtl_cosim/verification/cosim_v3_tgnb",
+      "outer_summary": {
+        "status": "PASS_SIMULATION",
+        "simulation_status": "PASS",
+        "frames": 12,
+        "traffic": "saturated",
+        "period_ns": 5.0,
+        "synthesis_threads": 1
+      },
+      "parameter_sha256": {
+        "bnn_affine.mem": "48275419a340db9e45f7b62a1092d7cc55b93a65b3f04ba702f5332b965199ad",
+        "bnn_fp_layers.mem": "b7bf1c79d9241db2b6e56196d2d763ba552f2a925c49bce13f61846f55593d08",
+        "bnn_rprelu.mem": "fbb59cff356d1b2583e846a7a7631ea0ba1496f81122133a8de5154da5c4872d",
+        "bnn_rsign.mem": "3ed4c0a909425bfcda10c12a0b858a884526d84fe46704b1704a9e2ebb5ea47c",
+        "bnn_snr.mem": "2d01f2e7bee6ef6c405b7b0c15ed495ebd8493b1211a5ddc17a6b73b4ba21975",
+        "bnn_weights.mem": "d16fe1a6e6fd3b8d8184f85c67eefb984a33e3c757d89229d6ca0641dc31a423"
+      }
+    },
+    "b": {
+      "label": "cosim_mixed_af",
+      "checkpoint": "<WS>/results/tgn_generalization_20261123/runs/mixed_af/best.pt",
+      "checkpoint_sha256": "127248e1db405153bf32ee5fbc33af6286f8822d70d6a8423181cdf758463480",
+      "elapsed_seconds": 144.4,
+      "frames": 12,
+      "traffic": "saturated",
+      "output_directory": "<WS>/results/tgn_generalization_20261123/eval/hw_synth/cosim_env/rtl_cosim/verification/cosim_mixed_af",
+      "outer_summary": {
+        "status": "PASS_SIMULATION",
+        "simulation_status": "PASS",
+        "frames": 12,
+        "traffic": "saturated",
+        "period_ns": 5.0,
+        "synthesis_threads": 1
+      },
+      "parameter_sha256": {
+        "bnn_affine.mem": "e7a29f19d7e7b11ea39754b5d990afd28ed3772862240beea06ac72616cc0520",
+        "bnn_fp_layers.mem": "1112c44712949f10eec603a1dea781b9988d22b60276166de867412cc35f7bc0",
+        "bnn_rprelu.mem": "5f2a5b8957dc47dad45d18d8b6bbbcf499fbf92452bee47a68eeb9426751cf49",
+        "bnn_rsign.mem": "75b792eaa1a889747b13e893f0c89d4a06dbec7cce280fad371f2b37af845c19",
+        "bnn_snr.mem": "222462ef5a05fec2eaf2b3dfa552d55c7277315bbd59eac6593d108de953574b",
+        "bnn_weights.mem": "16c1c9a08c91efbaf1885435af734916ecae2824ffeae81b7a8060c53655d291"
+      }
+    }
+  },
+  "structural_match": true,
+  "cycle_counters_identical": true,
+  "cycle_counters": {
+    "timing_cycles": {
+      "identical": true,
+      "a": [
+        {
+          "frame": 0,
+          "accepted": 1,
+          "frontend_launch": 3,
+          "output_valid": 2653,
+          "output_handshake": 2653
+        },
+        {
+          "frame": 1,
+          "accepted": 415,
+          "frontend_launch": 546,
+          "output_valid": 3326,
+          "output_handshake": 3326
+        },
+        {
+          "frame": 2,
+          "accepted": 958,
+          "frontend_launch": 1219,
+          "output_valid": 3999,
+          "output_handshake": 12327
+        },
+        {
+          "frame": 3,
+          "accepted": 1631,
+          "frontend_launch": 1892,
+          "output_valid": 12416,
+          "output_handshake": 12416
+        },
+        {
+          "frame": 4,
+          "accepted": 2304,
+          "frontend_launch": 2565,
+          "output_valid": 12636,
+          "output_handshake": 12636
+        },
+        {
+          "frame": 5,
+          "accepted": 2977,
+          "frontend_launch": 3238,
+          "output_valid": 13028,
+          "output_handshake": 13028
+        },
+        {
+          "frame": 6,
+          "accepted": 3650,
+          "frontend_launch": 3911,
+          "output_valid": 13420,
+          "output_handshake": 13420
+        },
+        {
+          "frame": 7,
+          "accepted": 4323,
+          "frontend_launch": 4584,
+          "output_valid": 13942,
+          "output_handshake": 13942
+        },
+        {
+          "frame": 8,
+          "accepted": 4996,
+          "frontend_launch": 5257,
+          "output_valid": 14615,
+          "output_handshake": 14615
+        },
+        {
+          "frame": 9,
+          "accepted": 5669,
+          "frontend_launch": 5930,
+          "output_valid": 15137,
+          "output_handshake": 15137
+        },
+        {
+          "frame": 10,
+          "accepted": 6342,
+          "frontend_launch": 6473,
+          "output_valid": 15529,
+          "output_handshake": 15529
+        },
+        {
+          "frame": 11,
+          "accepted": 6885,
+          "frontend_launch": 13854,
+          "output_valid": 15791,
+          "output_handshake": 15794
+        }
+      ],
+      "b": [
+        {
+          "frame": 0,
+          "accepted": 1,
+          "frontend_launch": 3,
+          "output_valid": 2653,
+          "output_handshake": 2653
+        },
+        {
+          "frame": 1,
+          "accepted": 415,
+          "frontend_launch": 546,
+          "output_valid": 3326,
+          "output_handshake": 3326
+        },
+        {
+          "frame": 2,
+          "accepted": 958,
+          "frontend_launch": 1219,
+          "output_valid": 3999,
+          "output_handshake": 12327
+        },
+        {
+          "frame": 3,
+          "accepted": 1631,
+          "frontend_launch": 1892,
+          "output_valid": 12416,
+          "output_handshake": 12416
+        },
+        {
+          "frame": 4,
+          "accepted": 2304,
+          "frontend_launch": 2565,
+          "output_valid": 12636,
+          "output_handshake": 12636
+        },
+        {
+          "frame": 5,
+          "accepted": 2977,
+          "frontend_launch": 3238,
+          "output_valid": 13028,
+          "output_handshake": 13028
+        },
+        {
+          "frame": 6,
+          "accepted": 3650,
+          "frontend_launch": 3911,
+          "output_valid": 13420,
+          "output_handshake": 13420
+        },
+        {
+          "frame": 7,
+          "accepted": 4323,
+          "frontend_launch": 4584,
+          "output_valid": 13942,
+          "output_handshake": 13942
+        },
+        {
+          "frame": 8,
+          "accepted": 4996,
+          "frontend_launch": 5257,
+          "output_valid": 14615,
+          "output_handshake": 14615
+        },
+        {
+          "frame": 9,
+          "accepted": 5669,
+          "frontend_launch": 5930,
+          "output_valid": 15137,
+          "output_handshake": 15137
+        },
+        {
+          "frame": 10,
+          "accepted": 6342,
+          "frontend_launch": 6473,
+          "output_valid": 15529,
+          "output_handshake": 15529
+        },
+        {
+          "frame": 11,
+          "accepted": 6885,
+          "frontend_launch": 13854,
+          "output_valid": 15791,
+          "output_handshake": 15794
+        }
+      ]
+    },
+    "frontend_to_output_cycles": {
+      "identical": true,
+      "a": [
+        2650,
+        2780,
+        2780,
+        10524,
+        10071,
+        9790,
+        9509,
+        9358,
+        9358,
+        9207,
+        9056,
+        1937
+      ],
+      "b": [
+        2650,
+        2780,
+        2780,
+        10524,
+        10071,
+        9790,
+        9509,
+        9358,
+        9358,
+        9207,
+        9056,
+        1937
+      ]
+    },
+    "isolated_latency_cycles": {
+      "identical": true,
+      "a": null,
+      "b": null
+    },
+    "latency_definition": {
+      "identical": true,
+      "a": "core output_valid edge minus frontend job_go acceptance edge; input/output backpressure reported separately",
+      "b": "core output_valid edge minus frontend job_go acceptance edge; input/output backpressure reported separately"
+    },
+    "latency_target": {
+      "identical": true,
+      "a": {
+        "baseline_isolated_cycles": 3044,
+        "half_latency_target_cycles": 1522,
+        "same_clock_cycle_comparison": true,
+        "met_in_this_run": null
+      },
+      "b": {
+        "baseline_isolated_cycles": 3044,
+        "half_latency_target_cycles": 1522,
+        "same_clock_cycle_comparison": true,
+        "met_in_this_run": null
+      }
+    },
+    "overlap": {
+      "identical": true,
+      "a": {
+        "phase_reservation_peak": [
+          4,
+          5
+        ],
+        "queued_peak": [
+          2,
+          1
+        ],
+        "same_cycle_actual_launch": [
+          2,
+          4
+        ],
+        "actually_running_peak": [
+          2,
+          4
+        ],
+        "physical_block_engine_busy_peak": [
+          2,
+          2
+        ],
+        "both_engines_busy_with_queue_cycles": [
+          1280,
+          1024
+        ],
+        "simultaneous_map_writes": [
+          2,
+          2
+        ],
+        "logical_lifecycles": {
+          "frames": 12,
+          "admitted": 108,
+          "started": 108,
+          "completed": 108,
+          "unique_frame_participant": true
+        },
+        "reset_cancellation": {
+          "physical_engines_interrupted": 2,
+          "queued_jobs_cancelled": 1,
+          "stale_events": 0,
+          "reset_checked_cycles": 16
+        },
+        "definition": "Reservations include queued tasks; actual launch/running and physical block busy are separate measurements"
+      },
+      "b": {
+        "phase_reservation_peak": [
+          4,
+          5
+        ],
+        "queued_peak": [
+          2,
+          1
+        ],
+        "same_cycle_actual_launch": [
+          2,
+          4
+        ],
+        "actually_running_peak": [
+          2,
+          4
+        ],
+        "physical_block_engine_busy_peak": [
+          2,
+          2
+        ],
+        "both_engines_busy_with_queue_cycles": [
+          1280,
+          1024
+        ],
+        "simultaneous_map_writes": [
+          2,
+          2
+        ],
+        "logical_lifecycles": {
+          "frames": 12,
+          "admitted": 108,
+          "started": 108,
+          "completed": 108,
+          "unique_frame_participant": true
+        },
+        "reset_cancellation": {
+          "physical_engines_interrupted": 2,
+          "queued_jobs_cancelled": 1,
+          "stale_events": 0,
+          "reset_checked_cycles": 16
+        },
+        "definition": "Reservations include queued tasks; actual launch/running and physical block busy are separate measurements"
+      }
+    }
+  },
+  "per_frame": [
+    {
+      "frame": 0,
+      "a": {
+        "frame": 0,
+        "accepted": 1,
+        "frontend_launch": 3,
+        "output_valid": 2653,
+        "output_handshake": 2653
+      },
+      "b": {
+        "frame": 0,
+        "accepted": 1,
+        "frontend_launch": 3,
+        "output_valid": 2653,
+        "output_handshake": 2653
+      },
+      "equal": true
+    },
+    {
+      "frame": 1,
+      "a": {
+        "frame": 1,
+        "accepted": 415,
+        "frontend_launch": 546,
+        "output_valid": 3326,
+        "output_handshake": 3326
+      },
+      "b": {
+        "frame": 1,
+        "accepted": 415,
+        "frontend_launch": 546,
+        "output_valid": 3326,
+        "output_handshake": 3326
+      },
+      "equal": true
+    },
+    {
+      "frame": 2,
+      "a": {
+        "frame": 2,
+        "accepted": 958,
+        "frontend_launch": 1219,
+        "output_valid": 3999,
+        "output_handshake": 12327
+      },
+      "b": {
+        "frame": 2,
+        "accepted": 958,
+        "frontend_launch": 1219,
+        "output_valid": 3999,
+        "output_handshake": 12327
+      },
+      "equal": true
+    },
+    {
+      "frame": 3,
+      "a": {
+        "frame": 3,
+        "accepted": 1631,
+        "frontend_launch": 1892,
+        "output_valid": 12416,
+        "output_handshake": 12416
+      },
+      "b": {
+        "frame": 3,
+        "accepted": 1631,
+        "frontend_launch": 1892,
+        "output_valid": 12416,
+        "output_handshake": 12416
+      },
+      "equal": true
+    },
+    {
+      "frame": 4,
+      "a": {
+        "frame": 4,
+        "accepted": 2304,
+        "frontend_launch": 2565,
+        "output_valid": 12636,
+        "output_handshake": 12636
+      },
+      "b": {
+        "frame": 4,
+        "accepted": 2304,
+        "frontend_launch": 2565,
+        "output_valid": 12636,
+        "output_handshake": 12636
+      },
+      "equal": true
+    },
+    {
+      "frame": 5,
+      "a": {
+        "frame": 5,
+        "accepted": 2977,
+        "frontend_launch": 3238,
+        "output_valid": 13028,
+        "output_handshake": 13028
+      },
+      "b": {
+        "frame": 5,
+        "accepted": 2977,
+        "frontend_launch": 3238,
+        "output_valid": 13028,
+        "output_handshake": 13028
+      },
+      "equal": true
+    },
+    {
+      "frame": 6,
+      "a": {
+        "frame": 6,
+        "accepted": 3650,
+        "frontend_launch": 3911,
+        "output_valid": 13420,
+        "output_handshake": 13420
+      },
+      "b": {
+        "frame": 6,
+        "accepted": 3650,
+        "frontend_launch": 3911,
+        "output_valid": 13420,
+        "output_handshake": 13420
+      },
+      "equal": true
+    },
+    {
+      "frame": 7,
+      "a": {
+        "frame": 7,
+        "accepted": 4323,
+        "frontend_launch": 4584,
+        "output_valid": 13942,
+        "output_handshake": 13942
+      },
+      "b": {
+        "frame": 7,
+        "accepted": 4323,
+        "frontend_launch": 4584,
+        "output_valid": 13942,
+        "output_handshake": 13942
+      },
+      "equal": true
+    },
+    {
+      "frame": 8,
+      "a": {
+        "frame": 8,
+        "accepted": 4996,
+        "frontend_launch": 5257,
+        "output_valid": 14615,
+        "output_handshake": 14615
+      },
+      "b": {
+        "frame": 8,
+        "accepted": 4996,
+        "frontend_launch": 5257,
+        "output_valid": 14615,
+        "output_handshake": 14615
+      },
+      "equal": true
+    },
+    {
+      "frame": 9,
+      "a": {
+        "frame": 9,
+        "accepted": 5669,
+        "frontend_launch": 5930,
+        "output_valid": 15137,
+        "output_handshake": 15137
+      },
+      "b": {
+        "frame": 9,
+        "accepted": 5669,
+        "frontend_launch": 5930,
+        "output_valid": 15137,
+        "output_handshake": 15137
+      },
+      "equal": true
+    },
+    {
+      "frame": 10,
+      "a": {
+        "frame": 10,
+        "accepted": 6342,
+        "frontend_launch": 6473,
+        "output_valid": 15529,
+        "output_handshake": 15529
+      },
+      "b": {
+        "frame": 10,
+        "accepted": 6342,
+        "frontend_launch": 6473,
+        "output_valid": 15529,
+        "output_handshake": 15529
+      },
+      "equal": true
+    },
+    {
+      "frame": 11,
+      "a": {
+        "frame": 11,
+        "accepted": 6885,
+        "frontend_launch": 13854,
+        "output_valid": 15791,
+        "output_handshake": 15794
+      },
+      "b": {
+        "frame": 11,
+        "accepted": 6885,
+        "frontend_launch": 13854,
+        "output_valid": 15791,
+        "output_handshake": 15794
+      },
+      "equal": true
+    }
+  ],
+  "frontend_to_output_cycles": {
+    "a": [
+      2650,
+      2780,
+      2780,
+      10524,
+      10071,
+      9790,
+      9509,
+      9358,
+      9358,
+      9207,
+      9056,
+      1937
+    ],
+    "b": [
+      2650,
+      2780,
+      2780,
+      10524,
+      10071,
+      9790,
+      9509,
+      9358,
+      9358,
+      9207,
+      9056,
+      1937
+    ],
+    "identical": true
+  },
+  "expected_value_differences": {
+    "checkpoint_sha256": [
+      "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d",
+      "127248e1db405153bf32ee5fbc33af6286f8822d70d6a8423181cdf758463480"
+    ],
+    "parameter_sha256_differing_mems": [
+      "bnn_affine.mem",
+      "bnn_fp_layers.mem",
+      "bnn_rprelu.mem",
+      "bnn_rsign.mem",
+      "bnn_snr.mem",
+      "bnn_weights.mem"
+    ],
+    "python_accuracy_metrics": "weight-dependent by design; not part of the invariance claim"
+  },
+  "rows": [
+    {
+      "section": "run_status",
+      "item": "a.outer_status",
+      "value_a": "PASS",
+      "value_b": "PASS",
+      "equal": true,
+      "note": "co-simulation wrapper status"
+    },
+    {
+      "section": "run_status",
+      "item": "a.outer_summary_status",
+      "value_a": "PASS_SIMULATION",
+      "value_b": "PASS_SIMULATION",
+      "equal": true,
+      "note": ""
+    },
+    {
+      "section": "run_status",
+      "item": "a.simulation_status",
+      "value_a": "PASS",
+      "value_b": "PASS",
+      "equal": true,
+      "note": ""
+    },
+    {
+      "section": "run_status",
+      "item": "b.outer_status",
+      "value_a": "PASS",
+      "value_b": "PASS",
+      "equal": true,
+      "note": "co-simulation wrapper status"
+    },
+    {
+      "section": "run_status",
+      "item": "b.outer_summary_status",
+      "value_a": "PASS_SIMULATION",
+      "value_b": "PASS_SIMULATION",
+      "equal": true,
+      "note": ""
+    },
+    {
+      "section": "run_status",
+      "item": "b.simulation_status",
+      "value_a": "PASS",
+      "value_b": "PASS",
+      "equal": true,
+      "note": ""
+    },
+    {
+      "section": "simulation_config",
+      "item": "architecture",
+      "value_a": "channel_first_spatial2_grouped",
+      "value_b": "channel_first_spatial2_grouped",
+      "equal": true,
+      "note": "frozen co-simulation binding; must be identical"
+    },
+    {
+      "section": "simulation_config",
+      "item": "spatial_lanes",
+      "value_a": 2,
+      "value_b": 2,
+      "equal": true,
+      "note": "frozen co-simulation binding; must be identical"
+    },
+    {
+      "section": "simulation_config",
+      "item": "engine_pe",
+      "value_a": [
+        64,
+        64
+      ],
+      "value_b": [
+        64,
+        64
+      ],
+      "equal": true,
+      "note": "frozen co-simulation binding; must be identical"
+    },
+    {
+      "section": "simulation_config",
+      "item": "engine_owners",
+      "value_a": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "value_b": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "equal": true,
+      "note": "frozen co-simulation binding; must be identical"
+    },
+    {
+      "section": "simulation_config",
+      "item": "banks",
+      "value_a": [
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64
+      ],
+      "value_b": [
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64,
+        4,
+        64
+      ],
+      "equal": true,
+      "note": "frozen co-simulation binding; must be identical"
+    },
+    {
+      "section": "simulation_config",
+      "item": "banks_per_lane",
+      "value_a": true,
+      "value_b": true,
+      "equal": true,
+      "note": "frozen co-simulation binding; must be identical"
+    },
+    {
+      "section": "simulation_config",
+      "item": "frames",
+      "value_a": 12,
+      "value_b": 12,
+      "equal": true,
+      "note": "frozen co-simulation binding; must be identical"
+    },
+    {
+      "section": "simulation_config",
+      "item": "traffic",
+      "value_a": "saturated",
+      "value_b": "saturated",
+      "equal": true,
+      "note": "frozen co-simulation binding; must be identical"
+    },
+    {
+      "section": "simulation_config",
+      "item": "cpp_bit_exact",
+      "value_a": true,
+      "value_b": true,
+      "equal": true,
+      "note": "frozen co-simulation binding; must be identical"
+    },
+    {
+      "section": "simulation_config",
+      "item": "python_integer_values",
+      "value_a": 344064,
+      "value_b": 344064,
+      "equal": true,
+      "note": "frozen co-simulation binding; must be identical"
+    },
+    {
+      "section": "simulation_config",
+      "item": "spatial_coverage",
+      "value_a": {
+        "columns": 6144,
+        "committed": 6144,
+        "lane_columns": [
+          3072,
+          3072
+        ],
+        "unique_frame_map_bin": true
+      },
+      "value_b": {
+        "columns": 6144,
+        "committed": 6144,
+        "lane_columns": [
+          3072,
+          3072
+        ],
+        "unique_frame_map_bin": true
+      },
+      "equal": true,
+      "note": "frozen co-simulation binding; must be identical"
+    },
+    {
+      "section": "cycle_counters",
+      "item": "timing_cycles",
+      "value_a": [
+        {
+          "frame": 0,
+          "accepted": 1,
+          "frontend_launch": 3,
+          "output_valid": 2653,
+          "output_handshake": 2653
+        },
+        {
+          "frame": 1,
+          "accepted": 415,
+          "frontend_launch": 546,
+          "output_valid": 3326,
+          "output_handshake": 3326
+        },
+        {
+          "frame": 2,
+          "accepted": 958,
+          "frontend_launch": 1219,
+          "output_valid": 3999,
+          "output_handshake": 12327
+        },
+        {
+          "frame": 3,
+          "accepted": 1631,
+          "frontend_launch": 1892,
+          "output_valid": 12416,
+          "output_handshake": 12416
+        },
+        {
+          "frame": 4,
+          "accepted": 2304,
+          "frontend_launch": 2565,
+          "output_valid": 12636,
+          "output_handshake": 12636
+        },
+        {
+          "frame": 5,
+          "accepted": 2977,
+          "frontend_launch": 3238,
+          "output_valid": 13028,
+          "output_handshake": 13028
+        },
+        {
+          "frame": 6,
+          "accepted": 3650,
+          "frontend_launch": 3911,
+          "output_valid": 13420,
+          "output_handshake": 13420
+        },
+        {
+          "frame": 7,
+          "accepted": 4323,
+          "frontend_launch": 4584,
+          "output_valid": 13942,
+          "output_handshake": 13942
+        },
+        {
+          "frame": 8,
+          "accepted": 4996,
+          "frontend_launch": 5257,
+          "output_valid": 14615,
+          "output_handshake": 14615
+        },
+        {
+          "frame": 9,
+          "accepted": 5669,
+          "frontend_launch": 5930,
+          "output_valid": 15137,
+          "output_handshake": 15137
+        },
+        {
+          "frame": 10,
+          "accepted": 6342,
+          "frontend_launch": 6473,
+          "output_valid": 15529,
+          "output_handshake": 15529
+        },
+        {
+          "frame": 11,
+          "accepted": 6885,
+          "frontend_launch": 13854,
+          "output_valid": 15791,
+          "output_handshake": 15794
+        }
+      ],
+      "value_b": [
+        {
+          "frame": 0,
+          "accepted": 1,
+          "frontend_launch": 3,
+          "output_valid": 2653,
+          "output_handshake": 2653
+        },
+        {
+          "frame": 1,
+          "accepted": 415,
+          "frontend_launch": 546,
+          "output_valid": 3326,
+          "output_handshake": 3326
+        },
+        {
+          "frame": 2,
+          "accepted": 958,
+          "frontend_launch": 1219,
+          "output_valid": 3999,
+          "output_handshake": 12327
+        },
+        {
+          "frame": 3,
+          "accepted": 1631,
+          "frontend_launch": 1892,
+          "output_valid": 12416,
+          "output_handshake": 12416
+        },
+        {
+          "frame": 4,
+          "accepted": 2304,
+          "frontend_launch": 2565,
+          "output_valid": 12636,
+          "output_handshake": 12636
+        },
+        {
+          "frame": 5,
+          "accepted": 2977,
+          "frontend_launch": 3238,
+          "output_valid": 13028,
+          "output_handshake": 13028
+        },
+        {
+          "frame": 6,
+          "accepted": 3650,
+          "frontend_launch": 3911,
+          "output_valid": 13420,
+          "output_handshake": 13420
+        },
+        {
+          "frame": 7,
+          "accepted": 4323,
+          "frontend_launch": 4584,
+          "output_valid": 13942,
+          "output_handshake": 13942
+        },
+        {
+          "frame": 8,
+          "accepted": 4996,
+          "frontend_launch": 5257,
+          "output_valid": 14615,
+          "output_handshake": 14615
+        },
+        {
+          "frame": 9,
+          "accepted": 5669,
+          "frontend_launch": 5930,
+          "output_valid": 15137,
+          "output_handshake": 15137
+        },
+        {
+          "frame": 10,
+          "accepted": 6342,
+          "frontend_launch": 6473,
+          "output_valid": 15529,
+          "output_handshake": 15529
+        },
+        {
+          "frame": 11,
+          "accepted": 6885,
+          "frontend_launch": 13854,
+          "output_valid": 15791,
+          "output_handshake": 15794
+        }
+      ],
+      "equal": true,
+      "note": "per-frame / per-protocol cycle data; must be identical"
+    },
+    {
+      "section": "cycle_counters",
+      "item": "frontend_to_output_cycles",
+      "value_a": [
+        2650,
+        2780,
+        2780,
+        10524,
+        10071,
+        9790,
+        9509,
+        9358,
+        9358,
+        9207,
+        9056,
+        1937
+      ],
+      "value_b": [
+        2650,
+        2780,
+        2780,
+        10524,
+        10071,
+        9790,
+        9509,
+        9358,
+        9358,
+        9207,
+        9056,
+        1937
+      ],
+      "equal": true,
+      "note": "per-frame / per-protocol cycle data; must be identical"
+    },
+    {
+      "section": "cycle_counters",
+      "item": "isolated_latency_cycles",
+      "value_a": null,
+      "value_b": null,
+      "equal": true,
+      "note": "per-frame / per-protocol cycle data; must be identical"
+    },
+    {
+      "section": "cycle_counters",
+      "item": "latency_definition",
+      "value_a": "core output_valid edge minus frontend job_go acceptance edge; input/output backpressure reported separately",
+      "value_b": "core output_valid edge minus frontend job_go acceptance edge; input/output backpressure reported separately",
+      "equal": true,
+      "note": "per-frame / per-protocol cycle data; must be identical"
+    },
+    {
+      "section": "cycle_counters",
+      "item": "latency_target",
+      "value_a": {
+        "baseline_isolated_cycles": 3044,
+        "half_latency_target_cycles": 1522,
+        "same_clock_cycle_comparison": true,
+        "met_in_this_run": null
+      },
+      "value_b": {
+        "baseline_isolated_cycles": 3044,
+        "half_latency_target_cycles": 1522,
+        "same_clock_cycle_comparison": true,
+        "met_in_this_run": null
+      },
+      "equal": true,
+      "note": "per-frame / per-protocol cycle data; must be identical"
+    },
+    {
+      "section": "cycle_counters",
+      "item": "overlap",
+      "value_a": {
+        "phase_reservation_peak": [
+          4,
+          5
+        ],
+        "queued_peak": [
+          2,
+          1
+        ],
+        "same_cycle_actual_launch": [
+          2,
+          4
+        ],
+        "actually_running_peak": [
+          2,
+          4
+        ],
+        "physical_block_engine_busy_peak": [
+          2,
+          2
+        ],
+        "both_engines_busy_with_queue_cycles": [
+          1280,
+          1024
+        ],
+        "simultaneous_map_writes": [
+          2,
+          2
+        ],
+        "logical_lifecycles": {
+          "frames": 12,
+          "admitted": 108,
+          "started": 108,
+          "completed": 108,
+          "unique_frame_participant": true
+        },
+        "reset_cancellation": {
+          "physical_engines_interrupted": 2,
+          "queued_jobs_cancelled": 1,
+          "stale_events": 0,
+          "reset_checked_cycles": 16
+        },
+        "definition": "Reservations include queued tasks; actual launch/running and physical block busy are separate measurements"
+      },
+      "value_b": {
+        "phase_reservation_peak": [
+          4,
+          5
+        ],
+        "queued_peak": [
+          2,
+          1
+        ],
+        "same_cycle_actual_launch": [
+          2,
+          4
+        ],
+        "actually_running_peak": [
+          2,
+          4
+        ],
+        "physical_block_engine_busy_peak": [
+          2,
+          2
+        ],
+        "both_engines_busy_with_queue_cycles": [
+          1280,
+          1024
+        ],
+        "simultaneous_map_writes": [
+          2,
+          2
+        ],
+        "logical_lifecycles": {
+          "frames": 12,
+          "admitted": 108,
+          "started": 108,
+          "completed": 108,
+          "unique_frame_participant": true
+        },
+        "reset_cancellation": {
+          "physical_engines_interrupted": 2,
+          "queued_jobs_cancelled": 1,
+          "stale_events": 0,
+          "reset_checked_cycles": 16
+        },
+        "definition": "Reservations include queued tasks; actual launch/running and physical block busy are separate measurements"
+      },
+      "equal": true,
+      "note": "per-frame / per-protocol cycle data; must be identical"
+    },
+    {
+      "section": "expected_value_difference",
+      "item": "checkpoint_sha256",
+      "value_a": "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d",
+      "value_b": "127248e1db405153bf32ee5fbc33af6286f8822d70d6a8423181cdf758463480",
+      "equal": true,
+      "note": "different checkpoints by design"
+    },
+    {
+      "section": "expected_value_difference",
+      "item": "parameter_sha256",
+      "value_a": 6,
+      "value_b": true,
+      "equal": true,
+      "note": "the frozen flow re-hashes the simulated MEM words; all six hashes differ"
+    }
+  ],
+  "verdict": {
+    "both_arms_pass": true,
+    "same_simulation_configuration": true,
+    "identical_per_frame_cycle_counts": true,
+    "identical_protocol_overlap_counters": true,
+    "claim": "Changing only the six parameter MEM contents leaves the RTL co-simulation per-frame cycle counts and protocol counters identical."
+  },
+  "scope": "RTL co-simulation of the fixed CF2 CE core (XSim 2025.2, 12 frames, saturated traffic). The cycle counters are the testbench latency.csv counters surfaced by the frozen flow as timing_cycles; no hardware measurement, synthesis or routed timing is claimed here."
+}

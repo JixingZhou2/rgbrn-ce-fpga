@@ -1,0 +1,44 @@
+# s9_status.xsdb -- read-only diagnosis (safe to run after any STOP): target list, A53 state, the PS
+# registers of the harness, PL configuration status, state files; -hb adds the PL-TAP heartbeat observation,
+# -smmu adds the SMMU control registers. NO PL AXI access, no write of any kind. Stops at the first PS read
+# that fails (a stuck debug port): do not loop it.
+#
+#   xsdb.bat s9_status.xsdb [-live] [-hb] [-smmu]
+
+set bu_here [file dirname [file normalize [info script]]]
+foreach bu_f {bu_regs bu_common bu_hw bu_checks bu_bscan bu_run} { source [file join $bu_here lib $bu_f.tcl] }
+set bu_args [expr {[info exists argv] ? $argv : ""}]
+if {[llength $bu_args] && [file normalize [lindex $bu_args 0]] eq [file normalize [info script]]} {
+    set bu_args [lrange $bu_args 1 end]
+}
+
+::bu::main s9 $bu_here $bu_args {
+    foreach n {PL_LOCKOUT PL_INFLIGHT last_programmed g3_loaded s1_pass s2_pass s4_pass} {
+        set p [::bu::state_path $n]
+        if {[file exists $p]} { ::bu::log "state $n: [::bu::state_read $n]" }
+    }
+    ::bu::connect_hw
+    ::bu::log [::bu::hw TGT "debug target list" targets]
+    ::bu::sel_target psu
+    set l [::bu::hw TGT "A53 state" targets -nocase -timeout 5 -filter [::bu::tfilter "Cortex-A53*"] -target-properties]
+    foreach t $l { ::bu::log "  $t" }
+    dict for {a info} $::bu::reg::ps {
+        if {[string match SMMU_* [lindex $info 0]] && !$::bu::o(smmu)} continue
+        if {[lindex $info 1] eq "w1"} continue   ;# request registers: nothing to learn from a read
+        if {[::bu::block_in_reset $a]} {
+            ::bu::log "  [lindex $info 0] not read: its block is held in reset"
+            continue
+        }
+        ::bu::ps_rd $a
+    }
+    set st [::bu::fpga_state]
+    if {![string match -nocase "*not configured*" $st]} {
+        ::bu::need pl
+        set s [::bu::hw FPGA "configuration status" fpga -config-status]
+        ::bu::log $s
+    }
+    if {$::bu::o(hb)} {
+        set hb [::bu::bscan_heartbeat 4000 {} s9]
+        ::bu::log "heartbeat: $hb"
+    }
+}

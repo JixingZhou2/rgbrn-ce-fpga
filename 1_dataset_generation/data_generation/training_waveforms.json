@@ -1,0 +1,484 @@
+{
+  "packets": [
+    {
+      "packet_id": "rxtgnb_train_000",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_001",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_002",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_003",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_004",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_005",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_006",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_007",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_008",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_009",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_010",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_011",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_012",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_013",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_014",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_015",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_016",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_017",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_018",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_019",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_020",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_021",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_022",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_023",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_024",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_025",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_026",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_027",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_028",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_029",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_030",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_train_031",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_000",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_001",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_002",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_003",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_004",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_005",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_006",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_007",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_008",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_009",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_010",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_011",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_012",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_013",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_014",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_015",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_016",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_017",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_018",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_019",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_020",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_021",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_022",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_023",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_024",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_025",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_026",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_027",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_028",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_029",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_030",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_val_031",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_000",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_001",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_002",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_003",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_004",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_005",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_006",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_007",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_008",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_009",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_010",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_011",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_012",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_013",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_014",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_015",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_016",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_017",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_018",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_019",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_020",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_021",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_022",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_023",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_024",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_025",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_026",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_027",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_028",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_029",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_030",
+      "mcs": 7,
+      "payload_length": 124
+    },
+    {
+      "packet_id": "rxtgnb_test_031",
+      "mcs": 7,
+      "payload_length": 124
+    }
+  ]
+}

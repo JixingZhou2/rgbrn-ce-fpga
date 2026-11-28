@@ -1,0 +1,15 @@
+{
+    "run":  "pe64x64_b16",
+    "tag":  "pe64x64_b16",
+    "stage":  "synth",
+    "period_ns":  "5",
+    "engine_pe":  "64,64",
+    "banks":  "16,1,16,1,16,1,16,1,16,1,16,1,16,1,16",
+    "synthesis_threads":  2,
+    "min_free_ram_gb_guard":  12,
+    "start":  "2026-11-25T17:54:06",
+    "end":  "2026-11-25T19:17:15",
+    "wall_s":  4989,
+    "exit_code_inferred":  0,
+    "runner":  "run_synth_queue.ps1 (v2) started the job; run_synth_queue_v3.ps1 recorded its end"
+}

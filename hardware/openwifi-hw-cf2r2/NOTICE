@@ -1,0 +1,17 @@
+NOTICE - hardware/openwifi-hw-cf2r2
+===================================
+
+Overview of the licences in this tree (the repository-level NOTICE.md and LICENSE are
+authoritative):
+
+  channel_first/                authors' original work: code Apache-2.0, weight images (model/)
+                                CC-BY-4.0                                    -> channel_first/NOTICE
+  ip/openofdm_rx/verilog/       openwifi-hw (AGPL-3.0) and OpenOFDM (Apache-2.0) files, the authors'
+                                original CE files (Apache-2.0, SPDX in file) and weight images
+                                (bnn_params/, CC-BY-4.0)                     -> ip/openofdm_rx/NOTICE
+  ip/openofdm_rx/ip_repo/       AMD IP customization inputs, not AMD-generated products
+  ip/openofdm_rx/board_zcu102/  authors' original board harness, Apache-2.0  -> board_zcu102/NOTICE
+
+A bitstream built from this tree is a work based on AGPL-3.0 code; the corresponding source is this
+repository at the tagged commit plus the build recipe in 4_fpga/ (see ip/openofdm_rx/NOTICE).
+Licence texts: repository-level LICENSES/.

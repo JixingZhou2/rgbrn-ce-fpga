@@ -1,0 +1,36 @@
+{
+  "schema": "board.case/1",
+  "name": "m7_snr20_b000",
+  "description": "Full-design PS-free JTAG-to-AXI case (MCS7 TGn-B, 20 dB, 16200 samples, 10 packets).",
+  "stimulus": "5_board/ce_coverage/stimuli/m7_snr20_b000.txt",
+  "max_samples": 16200,
+  "bit": "5_board/bitstreams/zcu102_jtag_full.bit",
+  "ltx": "5_board/bitstreams/zcu102_jtag_full.ltx",
+  "timeout_s": 900,
+  "addresses": {
+    "iq_base": "0x00000000",
+    "rec_base": "0x00040000",
+    "bridge_base": "0x00080000",
+    "dma_base": "0x00090000",
+    "rx_base": "0x000A0000",
+    "status_base": "0x000B0000"
+  },
+  "rec_bytes": 262144,
+  "settle_ms": 5,
+  "end_timeout_ms": 120000,
+  "dma_timeout_ms": 120000,
+  "poll_interval_ms": 20,
+  "verify_iq_full": 1,
+  "verify_iq_words": 16,
+  "end_record_check": 1,
+  "expect": {
+    "samples": 16200,
+    "pkts": 10,
+    "fcs_ok": 7,
+    "drops": 0,
+    "underflow": 0,
+    "records": 2701,
+    "s2mm_length": 21608
+  },
+  "compare_case": "m7_snr20_b000"
+}

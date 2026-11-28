@@ -1,0 +1,204 @@
+{
+ "schema": "tcas1_supp.e1_sysmon/1",
+ "task": "E1 partial: measured on-chip SYSMON operating point (temperature and rail voltages) idle vs under the full 160-batch PER load",
+ "important_limit": "hw_sysmon has no current channel: this cannot produce measured power. The paper's power values remain Vivado vectorless estimates. Measured power requires an external V/I instrument, a current probe, or an I2C/PMBus master on the ZCU102 System Controller bus.",
+ "bitstream": "<WS>/openwifi-hw-cf2r2/results/jtag_full_200/zcu102_jtag_full.bit",
+ "bitstream_sha256": "b355228fce9f7c441d0b2adfa0916a6a5a4a85b7004b35d5e5bbfcc042aea8c1",
+ "campaign_batches": 160,
+ "campaign_failures": 0,
+ "sysmon_csv": "<WS>/verification/tcas1_supp_20261124/e1_sysmon/sysmon.csv",
+ "samples": {
+  "idle": 6,
+  "load": 324,
+  "post_run_idle": 0
+ },
+ "idle": {
+  "pl_temp_c": {
+   "n": 6,
+   "mean": 33.2833,
+   "min": 31.7,
+   "max": 34.2
+  },
+  "pl_vccint_v": {
+   "n": 6,
+   "mean": 0.844,
+   "min": 0.844,
+   "max": 0.844
+  },
+  "pl_vccaux_v": {
+   "n": 6,
+   "mean": 1.793,
+   "min": 1.793,
+   "max": 1.793
+  },
+  "pl_vccbram_v": {
+   "n": 6,
+   "mean": 0.847,
+   "min": 0.847,
+   "max": 0.847
+  },
+  "pl_vcc_psintfp_v": {
+   "n": 6,
+   "mean": 0.847,
+   "min": 0.847,
+   "max": 0.847
+  },
+  "pl_vcc_psintlp_v": {
+   "n": 6,
+   "mean": 0.8495,
+   "min": 0.847,
+   "max": 0.85
+  },
+  "pl_vcc_psaux_v": {
+   "n": 6,
+   "mean": 1.816,
+   "min": 1.816,
+   "max": 1.816
+  },
+  "ps_temp_c": {
+   "n": 6,
+   "mean": 34.35,
+   "min": 33.6,
+   "max": 35.1
+  },
+  "ps_vcc_psintfp_v": {
+   "n": 6,
+   "mean": 0.844,
+   "min": 0.844,
+   "max": 0.844
+  },
+  "ps_vcc_psintlp_v": {
+   "n": 6,
+   "mean": 0.847,
+   "min": 0.847,
+   "max": 0.847
+  },
+  "ps_vcc_psaux_v": {
+   "n": 6,
+   "mean": 1.815,
+   "min": 1.813,
+   "max": 1.816
+  },
+  "ps_vcco_psddr_v": {
+   "n": 6,
+   "mean": 1.1883,
+   "min": 1.187,
+   "max": 1.189
+  },
+  "ps_mgtravcc_v": {
+   "n": 6,
+   "mean": 0.847,
+   "min": 0.847,
+   "max": 0.847
+  },
+  "ps_mgtravtt_v": {
+   "n": 6,
+   "mean": 1.808,
+   "min": 1.808,
+   "max": 1.808
+  }
+ },
+ "load": {
+  "pl_temp_c": {
+   "n": 324,
+   "mean": 33.879,
+   "min": 33.2,
+   "max": 34.2
+  },
+  "pl_vccint_v": {
+   "n": 324,
+   "mean": 0.8442,
+   "min": 0.844,
+   "max": 0.847
+  },
+  "pl_vccaux_v": {
+   "n": 324,
+   "mean": 1.793,
+   "min": 1.79,
+   "max": 1.796
+  },
+  "pl_vccbram_v": {
+   "n": 324,
+   "mean": 0.847,
+   "min": 0.844,
+   "max": 0.847
+  },
+  "pl_vcc_psintfp_v": {
+   "n": 324,
+   "mean": 0.8467,
+   "min": 0.844,
+   "max": 0.847
+  },
+  "pl_vcc_psintlp_v": {
+   "n": 324,
+   "mean": 0.8496,
+   "min": 0.847,
+   "max": 0.85
+  },
+  "pl_vcc_psaux_v": {
+   "n": 324,
+   "mean": 1.8161,
+   "min": 1.816,
+   "max": 1.819
+  },
+  "ps_temp_c": {
+   "n": 324,
+   "mean": 34.6432,
+   "min": 33.1,
+   "max": 36.6
+  },
+  "ps_vcc_psintfp_v": {
+   "n": 324,
+   "mean": 0.8454,
+   "min": 0.841,
+   "max": 0.85
+  },
+  "ps_vcc_psintlp_v": {
+   "n": 324,
+   "mean": 0.8471,
+   "min": 0.847,
+   "max": 0.85
+  },
+  "ps_vcc_psaux_v": {
+   "n": 324,
+   "mean": 1.8142,
+   "min": 1.813,
+   "max": 1.816
+  },
+  "ps_vcco_psddr_v": {
+   "n": 324,
+   "mean": 1.1875,
+   "min": 1.184,
+   "max": 1.189
+  },
+  "ps_mgtravcc_v": {
+   "n": 324,
+   "mean": 0.8469,
+   "min": 0.844,
+   "max": 0.85
+  },
+  "ps_mgtravtt_v": {
+   "n": 324,
+   "mean": 1.8091,
+   "min": 1.805,
+   "max": 1.813
+  }
+ },
+ "post_run_idle": {
+  "pl_temp_c": null,
+  "pl_vccint_v": null,
+  "pl_vccaux_v": null,
+  "pl_vccbram_v": null,
+  "pl_vcc_psintfp_v": null,
+  "pl_vcc_psintlp_v": null,
+  "pl_vcc_psaux_v": null,
+  "ps_temp_c": null,
+  "ps_vcc_psintfp_v": null,
+  "ps_vcc_psintlp_v": null,
+  "ps_vcc_psaux_v": null,
+  "ps_vcco_psddr_v": null,
+  "ps_mgtravcc_v": null,
+  "ps_mgtravtt_v": null
+ },
+ "status": "PASS"
+}

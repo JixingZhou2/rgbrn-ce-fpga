@@ -1,0 +1,13 @@
+{
+  "attempt": "att2_from_placed",
+  "incremental": 0,
+  "directives": {"place": "default", "phys_opt": "AggressiveExplore", "route": "Explore", "post_route_phys_opt": "AggressiveExplore", "post_route_phys_opt_2": "AggressiveFanoutOpt"},
+  "threads": 4,
+  "wns_ns": 0.000, "tns_ns": 0.000, "tns_failing_endpoints": 0,
+  "whs_ns": 0.006, "ths_ns": 0.000, "ths_failing_endpoints": 0,
+  "wpws_ns": 0.500, "tpws_ns": 0.000,
+  "all_constraints_met_text": 1,
+  "closed": 1,
+  "runtime_s": 20273,
+  "bitstream": "<WS>/openwifi-hw-cf2r2/results/jtag_mixed_200_r2/zcu102_jtag_full.bit"
+}

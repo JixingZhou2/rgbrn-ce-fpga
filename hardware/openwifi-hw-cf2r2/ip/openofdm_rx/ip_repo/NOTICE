@@ -1,0 +1,8 @@
+NOTICE - ip/openofdm_rx/ip_repo
+===============================
+
+AMD IP customization inputs (.xci, .coe; Vivado 2025.2) and one AMD-generated wrapper source,
+div_gen_new/src/div_gen.v (header: Copyright Xilinx, Inc.).  They are shipped only so that users can
+regenerate the IP products with their own licensed Vivado installation.  AMD-generated libraries,
+netlists, checkpoints and simulation models are not distributed here; the AMD terms apply to them.
+See ../NOTICE.

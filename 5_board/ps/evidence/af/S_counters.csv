@@ -1,0 +1,3 @@
+weights,stage,batches,expected_packets,pkts,fcs_ok,underflow,drops,status_not_pass,batches_pkts_lt10,missed_packets,records,flag_rows,slot_conflicts,counter_flag_mismatch
+v3,S,288,2880,2875,2112,0,0,5,5,5,3163,2875,0,0
+mixed,S,288,2880,2875,2176,0,0,5,5,5,3163,2875,0,0

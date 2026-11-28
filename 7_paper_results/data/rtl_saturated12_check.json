@@ -1,0 +1,51 @@
+{
+ "schema": "rgbrn.rtl_saturated_check/1",
+ "description": "Bit-exactness record of the saturated 12-frame RTL co-simulation (Vivado XSim) of the deployed weights: run \"a\" of tgn_af_cosim_invariance.json (checkpoint 2_training/checkpoints/paper_model/model.pt; its six parameter files hold the values of hardware/openwifi-hw-cf2r2/channel_first/model/params_v3). Fields extracted from the summary.json and python_integer_comparison.json of that run; local paths are replaced by file names.",
+ "status": "PASS",
+ "architecture": "channel_first_spatial2_grouped",
+ "engine_pe": [
+  64,
+  64
+ ],
+ "frames": 12,
+ "traffic": "saturated",
+ "checkpoint_sha256": "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d",
+ "cpp_bit_exact": true,
+ "python_full_integer": {
+  "status": "PASS",
+  "reference": "independent_python_integer_complete_ce",
+  "scope": "Raw signed LTF -> fixed SNR/noise/gate, RMS/normalization, stem, seven blocks, BN/head and H reconstruction. No observed intermediate feeds the reference.",
+  "frames": 12,
+  "h_components": 1536,
+  "scalar_values": 36,
+  "scalar_record_checks": 2304,
+  "map_values": 393216,
+  "mismatches": 0
+ },
+ "python_integer_residual_body": {
+  "status": "PASS",
+  "reference": "independent_python_integer_residual_body",
+  "scope": "Observed RTL map0 is the input; all 7 blocks are recomputed sequentially. Frontend, SNR, final bn_out/head, scheduling and timing are outside this check.",
+  "frames": 12,
+  "blocks_per_frame": 7,
+  "compared_values": 344064,
+  "mismatches": 0
+ },
+ "source_sha256": {
+  "summary.json": "cd026ee80bc55143dd39cd4afc4bc629a91df80a7cd143a299f6d426683dc255",
+  "python_integer_comparison.json": "7e1808556c9f38297e6fcdd248817a11f02022aad4e7f888066e002b1613aa9a",
+  "latency.csv": "74f387eb2b1aacb0b649d749d42cb2cdc800a02594ad79aab7223c5aafbb49fd",
+  "pipeline_overlap.csv": "d9774a733437f192f1812f9cbec6bddf49a97cb9dfa651755f810749c185f5f8",
+  "inputs.npy": "02550e7f396e02b0e7c49981a5604ee1dddf4dc1235c82d570393e6508512ab3",
+  "maps.txt": "49a5be6134eb87c11b1e681d6f80373b551c05b93cce95d5a6f66efbc650398f",
+  "outputs.csv": "886e08ba16d06d7ec497e5c89b5315c96e21061728843c340ea93668d728abf3",
+  "check_integer_maps.py": "6b28a5f0c662fbb01f1be9a42dff5bbd23f6c96721245c551e8aa775991a5f49",
+  "check_integer_model.py": "e5c61c46aa0334426d0c6a6a974ec847784dab6a5984e44480a1c767aca2fef4",
+  "source/params/bnn_affine.mem": "48275419a340db9e45f7b62a1092d7cc55b93a65b3f04ba702f5332b965199ad",
+  "source/params/bnn_fp_layers.mem": "b7bf1c79d9241db2b6e56196d2d763ba552f2a925c49bce13f61846f55593d08",
+  "source/params/bnn_rprelu.mem": "fbb59cff356d1b2583e846a7a7631ea0ba1496f81122133a8de5154da5c4872d",
+  "source/params/bnn_rsign.mem": "3ed4c0a909425bfcda10c12a0b858a884526d84fe46704b1704a9e2ebb5ea47c",
+  "source/params/bnn_snr.mem": "2d01f2e7bee6ef6c405b7b0c15ed495ebd8493b1211a5ddc17a6b73b4ba21975",
+  "source/params/bnn_weights.mem": "d16fe1a6e6fd3b8d8184f85c67eefb984a33e3c757d89229d6ca0641dc31a423"
+ }
+}

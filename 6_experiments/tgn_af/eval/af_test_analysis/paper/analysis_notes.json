@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "run": "6_experiments/tgn_af/eval/af_test",
+  "per_sample_errors_sha256": "88e35436c797b2caf43dc7244e4196e66c64ecf225e41bfffe3f65f10db585a9",
+  "methods": [
+    "ls",
+    "RG-BRN-TGnB",
+    "RG-BRN-Bonly",
+    "RG-BRN-MixedAF"
+  ],
+  "method_labels": {
+    "ls": "LS (dual L-LTF)",
+    "RG-BRN-TGnB": "TGn-B trained (zero-shot)",
+    "RG-BRN-Bonly": "TGn-B only, same recipe",
+    "RG-BRN-MixedAF": "Mixed A-F trained"
+  },
+  "profiles": [
+    "tgn_a",
+    "tgn_b",
+    "tgn_c",
+    "tgn_d",
+    "tgn_e",
+    "tgn_f"
+  ],
+  "profile_map": "6_experiments/tgn_af/scripts/eval/profile_map_tgn_af.json",
+  "snr_levels": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    40.0
+  ],
+  "bootstrap": 1000,
+  "bootstrap_seed": 20261002,
+  "metric": "equal-SNR macro of per-sample linear NMSE (52 active tones) in dB; equal-profile weighting for the A-F row; 95 % percentile CI from a channel-clustered bootstrap (channels resampled with replacement).",
+  "outputs": {
+    "regression.json": "0804ddbc811ef330e06f53aea5d6b73074f5918c180fc1abea3e26baffbf7fba",
+    "table1_macro_nmse.csv": "78979a0a24ca1b1e311fb7b4e4fe5174cd15c98571639e844b92d5cc05b4bc0e",
+    "table1_macro_nmse.md": "5b8dd75ca4258369158dc80b8a222b9de50de948977655a90f3aa50af8c62e5d",
+    "table1_macro_nmse.tex": "c325fe8776817af697ac5b55f085ba59e6f1ab969e5cc225996d05f6626b6b84",
+    "table2_gains.csv": "df1133b129f58d747d47040220b2112b1525a25331c6b027b3c00f4462f7f7ba"
+  }
+}

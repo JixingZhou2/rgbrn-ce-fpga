@@ -1,0 +1,121 @@
+# s3_g3.xsdb -- stage 3: program the g3 bitstream, release it, first PL access, idle checks, clock check.
+#
+#   xsdb.bat s3_g3.xsdb [-live] [-check-only] [-prior psaxi|g3]
+#                       [-atb on|off] [-atb-prescale N] [-iso-restore on|off]
+#   (or run_stage.ps1 -Stage s3 [-Live]). Without -live this is a DRY RUN. Needs s1 and s2 on this power-up.
+#
+# Order (plan phase 5): bitstream and psu_init SHA-256; PS preconditions; if g3 is already loaded: heartbeat,
+# then bridge idle or done and DMA halted or idle (5.1); PS-PL isolation restore (PMU request, -iso-restore
+# off skips it) and program (5.2); isolation removal and fabric reset (5.3); register checks (5.4); PL-TAP
+# checks instead of the operator LED check (5.5): while the PS holds pl_resetn0 low all LEDs are off, after the
+# release LED0 toggles every 0.671 s +-4 % and LED1..7 are idle; AXI timeout block armed; ONE read of the
+# bridge ID 0xA001003C (5.6); idle-state reads (5.7); 100-MHz clock check: DRAIN = 500,000,000 on a
+# 1,000-sample run must end after 5.0 s +-0.1 s with SAMPLES 1000, END record checked, registers restored
+# (5.8).
+# Any PL access error, or a debug-port error after a PL access: STOP, lockout file written, no further PL
+# access by any stage.
+
+set bu_here [file dirname [file normalize [info script]]]
+foreach bu_f {bu_regs bu_common bu_hw bu_checks bu_bscan bu_run} { source [file join $bu_here lib $bu_f.tcl] }
+set bu_args [expr {[info exists argv] ? $argv : ""}]
+if {[llength $bu_args] && [file normalize [lindex $bu_args 0]] eq [file normalize [info script]]} {
+    set bu_args [lrange $bu_args 1 end]
+}
+
+::bu::main s3 $bu_here $bu_args {
+    if {!$::bu::o(check_only)} {
+        ::bu::require [expr {[::bu::state_read s1_pass] ne ""}] "s1 PS width and DDR check passed in this board session"
+        ::bu::require [expr {[::bu::state_read s2_pass] ne ""}] "s2 PS-to-PL path check passed in this board session"
+    }
+    ::bu::begin_session
+    set bit [expr {$::bu::o(bit) ne "" ? [file normalize $::bu::o(bit)] : [file join $::bu::ws $::bu::art::g3_bit]}]
+    ::bu::verify_sha $bit $::bu::art::g3_sha "g3 bitstream"
+    ::bu::load_psu_init
+    set prior [::bu::resolve_prior {psaxi g3}]
+    ::bu::require [expr {$prior eq [::bu::state_read last_programmed]}] "programmed design agrees with the recorded board state"
+    ::bu::log "---- PS preconditions (read only) ----"
+    ::bu::check_boot_mode
+    ::bu::check_ddr
+    ::bu::check_widths 1
+    ::bu::check_gpio_block
+
+    if {$prior eq "g3"} {
+        ::bu::log "---- g3 already loaded: show it is idle before reprogramming (plan 5.1) ----"
+        ::bu::gate_reset
+        ::bu::ps_checks_after_program g3
+        ::bu::check_config "before checking the loaded g3"
+        set hb [::bu::bscan_heartbeat 4000 {1} s3_before_reprogram]
+        ::bu::require [dict get $hb ok] "loaded g3 shows a healthy heartbeat and is not playing"
+        ::bu::gate_pass hb
+        if {!$::bu::o(check_only)} {
+            ::bu::atb_arm
+            ::bu::pl_open g3
+            set id [::bu::pl_rd [expr {$::bu::reg::BRG + 0x3C}] "loaded bridge ID"]
+            ::bu::atb_check "loaded bridge ID read"
+            ::bu::require [expr {$id == $::bu::reg::BRG_ID}] "loaded bridge ID [::bu::hex $::bu::reg::BRG_ID]"
+            ::bu::g3_ready_reads
+        }
+    }
+
+    if {$::bu::o(check_only)} {
+        ::bu::log "check-only: nothing programmed or written"
+    } else {
+        ::bu::iso_restore
+        ::bu::program $bit g3
+        ::bu::log "---- PS-PL isolation removal and fabric reset (g3 psu_init procedures) ----"
+        ::bu::psu_run psu_ps_pl_isolation_removal psu_ps_pl_isolation_removal_data $::bu::reg::iso_ops
+        ::bu::psu_run psu_ps_pl_reset_config psu_ps_pl_reset_config_data $::bu::reg::rst_ops
+        ::bu::nsleep 100
+        ::bu::log "---- register checks (5.4) ----"
+        ::bu::ps_checks_after_program g3
+        ::bu::check_config "before the first PL access"
+        ::bu::log "---- PL reset and heartbeat through the PL TAP (5.5, replaces the operator LED check) ----"
+        ::bu::reset_hold_check s3
+        set hb [::bu::bscan_heartbeat 6000 {1 2 3 4 5 6 7} s3]
+        ::bu::require [dict get $hb ok] "heartbeat at the 100-MHz rate and LED1..7 idle: MMCM clock running, receiver reset released"
+        ::bu::gate_pass hb
+        ::bu::atb_arm
+        ::bu::pl_open g3
+
+        ::bu::log "---- the single bridge-ID read (5.6) ----"
+        set id [::bu::pl_rd [expr {$::bu::reg::BRG + 0x3C}] "FIRST g3 PL ACCESS: bridge ID"]
+        ::bu::atb_check "bridge ID read"
+        ::bu::require [expr {$id == $::bu::reg::BRG_ID}] "bridge ID [::bu::hex $::bu::reg::BRG_ID]"
+
+        ::bu::log "---- idle-state reads (5.7) ----"
+        ::bu::g3_idle_reads
+
+        ::bu::log "---- clock check by DRAIN timing (5.8) ----"
+        set zf [file join $::bu::rundir zeros_1000_samples.bin]
+        set f [open $zf wb] ; puts -nonewline $f [binary format x4000] ; close $f
+        ::bu::ddr_wr_file $::bu::reg::iq_base $zf 1000 "1,000 zero samples"
+        set rb [file join $::bu::rundir zeros_1000_readback.bin]
+        ::bu::ddr_rd_file $::bu::reg::iq_base $rb 1000 "read-back of the samples"
+        set f [open $rb rb] ; set got [read $f] ; close $f
+        ::bu::require [expr {$got eq [binary format x4000]}] "IQ buffer read-back equals 4,000 zero bytes"
+        ::bu::ddr_wr $::bu::reg::rec_base [lrepeat 4 0xDEADBEEF] "poison the record buffer head"
+        set res [::bu::playback 1000 0x00 500000000 4500 4000 0x1000]
+        ::bu::require [expr {[dict get $res polls] >= 2}] "END was not already set at the first poll after 4.5 s"
+        set t_start [expr {([dict get $res t0a] + [dict get $res t0b]) / 2.0}]
+        set t_end [expr {([dict get $res t_miss] + [dict get $res t_hit]) / 2.0}]
+        set el [expr {($t_end - $t_start) / 1.0e6}]
+        set unc [expr {(([dict get $res t_hit] - [dict get $res t_miss]) + ([dict get $res t0b] - [dict get $res t0a])) / 2.0e6}]
+        ::bu::log [format "  run to END: %.3f s (+-%.3f s); expected %.5f s at 100.010 MHz; implied clock about %.2f MHz" \
+                       $el $unc [expr {(1000 * 5 + 500000000) / 100.01e6}] [expr {500.0 / $el}]]
+        ::bu::require [expr {$unc <= 0.05}] "timing uncertainty within 0.05 s (otherwise repeat: the host was too slow)"
+        ::bu::require [expr {abs($el - 5.0) <= 0.1}] "5.0 s within 0.1 s: receiver clock 100 MHz, so 20 Msps playback"
+        foreach {k want} {samples 1000 underflow 0 drops 0 records 1 s2mm_bytes 8} {
+            ::bu::require [expr {[dict get $res $k] == $want}] "$k = $want (read [dict get $res $k])"
+        }
+        set endrec [::bu::ddr_rd $::bu::reg::rec_base 2 "END record"]
+        ::bu::require [expr {[lindex $endrec 0] == 1000 && [lindex $endrec 1] == (0xF0000000 | 1000)}] "END record is {type 15, sample 1000, 1000 samples}"
+        ::bu::log "---- restore the bridge defaults ----"
+        ::bu::pl_wr [expr {$::bu::reg::BRG + 0x1C}] 20000 "DRAIN back to 20,000"
+        ::bu::pl_wr [expr {$::bu::reg::BRG + 0x18}] 0xBE "REC_MASK back to 0xBE"
+        ::bu::pl_wr [expr {$::bu::reg::BRG + 0x00}] 0x2 "bridge soft reset"
+        ::bu::require [expr {[::bu::pl_rd [expr {$::bu::reg::BRG + 0x1C}] "DRAIN"] == 20000}] "DRAIN restored"
+        ::bu::require [expr {([::bu::pl_rd [expr {$::bu::reg::BRG + 0x04}] "STATUS"] & 0x277) == 0}] "bridge idle again"
+        ::bu::atb_check "end of stage"
+        ::bu::state_write g3_loaded "[::bu::ts] g3 [string range $::bu::art::g3_sha 0 15] programmed and checked; Viterbi evaluation window started at programming"
+    }
+}

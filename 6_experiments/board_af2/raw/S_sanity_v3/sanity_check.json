@@ -1,0 +1,57 @@
+{
+ "weights": "v3",
+ "reference_batches_csv": "<WS>/verification/p0_2_board_per_20261121/board_per_batches.csv",
+ "batches": [
+  {
+   "case_id": "m3_snr11_b000",
+   "fcs_ok_now": 10,
+   "pkts_now": 10,
+   "underflow": 0,
+   "drops": 0,
+   "fcs_ok_reference": 10,
+   "match": true
+  },
+  {
+   "case_id": "m3_snr11_b001",
+   "fcs_ok_now": 9,
+   "pkts_now": 10,
+   "underflow": 0,
+   "drops": 0,
+   "fcs_ok_reference": 9,
+   "match": true
+  },
+  {
+   "case_id": "m3_snr11_b002",
+   "fcs_ok_now": 8,
+   "pkts_now": 10,
+   "underflow": 0,
+   "drops": 0,
+   "fcs_ok_reference": 8,
+   "match": true
+  },
+  {
+   "case_id": "m7_snr22_b000",
+   "fcs_ok_now": 8,
+   "pkts_now": 10,
+   "underflow": 0,
+   "drops": 0,
+   "fcs_ok_reference": 8,
+   "match": true
+  },
+  {
+   "case_id": "m7_snr22_b001",
+   "fcs_ok_now": 9,
+   "pkts_now": 10,
+   "underflow": 0,
+   "drops": 0,
+   "fcs_ok_reference": 9,
+   "match": true
+  }
+ ],
+ "packet_level": {
+  "shared_packets": 40,
+  "differences": 0,
+  "difference_keys": []
+ },
+ "all_match": true
+}

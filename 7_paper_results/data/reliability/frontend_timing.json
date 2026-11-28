@@ -1,0 +1,329 @@
+{
+  "rtl": {
+    "cf_frontend.sv": "d1cb1cb5cfadfc27",
+    "cf_map.sv": "517ca061bd7d3dcb",
+    "cf_backend.sv": "e6da2ce10ac48761",
+    "arithmetic/ce_snr_pc.sv": "98c571d66f238d3c",
+    "arithmetic/ce_bnn_prepost.sv": "5a3e8cfa7ff18ed3",
+    "arithmetic/ce_bnn_layers.sv": "0d5e3723ee8cb2a4",
+    "arithmetic/ce_core_rtl_defs.vh": "86908b686d3c8dbb"
+  },
+  "constants": {
+    "snr_multipliers": 8,
+    "operand_bits": 17,
+    "rom_words": 128,
+    "rom_bits": 60,
+    "log_iterations": 40,
+    "exp_iterations": 42
+  },
+  "snr_state_occupancy_edges_from_launch": {
+    "E_WAIT": [
+      66,
+      67,
+      1
+    ],
+    "E_PREP": [
+      67,
+      68,
+      1
+    ],
+    "E_SQR": [
+      68,
+      105,
+      37
+    ],
+    "E_RT0": [
+      105,
+      106,
+      1
+    ],
+    "E_ROOT": [
+      106,
+      161,
+      55
+    ],
+    "E_LG0": [
+      161,
+      162,
+      1
+    ],
+    "E_LG1": [
+      162,
+      163,
+      1
+    ],
+    "E_DMUL": [
+      163,
+      164,
+      1
+    ],
+    "E_LOG": [
+      164,
+      204,
+      40
+    ],
+    "E_LGF": [
+      204,
+      205,
+      1
+    ],
+    "E_GT0": [
+      205,
+      206,
+      1
+    ],
+    "E_GT1": [
+      206,
+      207,
+      1
+    ],
+    "E_TINT": [
+      207,
+      211,
+      4
+    ],
+    "E_EX0": [
+      211,
+      212,
+      1
+    ],
+    "E_EXP": [
+      212,
+      254,
+      42
+    ],
+    "E_DV0": [
+      254,
+      255,
+      1
+    ],
+    "E_DIV": [
+      255,
+      272,
+      17
+    ],
+    "E_FIN": [
+      272,
+      273,
+      1
+    ]
+  },
+  "snr_go_edge": 66,
+  "snr_done_edge": 273,
+  "snr_go_to_done_cycles": 207,
+  "snr_iterative_cycles": {
+    "E_SQR": 37,
+    "E_ROOT": 55,
+    "E_LOG": 40,
+    "E_TINT": 4,
+    "E_EXP": 42,
+    "E_DIV": 17
+  },
+  "snr_iterative_sum": 195,
+  "snr_control_cycles": 12,
+  "q_register_written_edge": 206,
+  "g_register_written_edge": 273,
+  "frontend_context_capture_edge": 274,
+  "accumulate_edges": [
+    3,
+    66,
+    64
+  ],
+  "rms": {
+    "go_edge": 70,
+    "done_edge": 135,
+    "cycles": 65
+  },
+  "normalization": {
+    "start_edge": 135,
+    "first_x_write": 140,
+    "last_x_write": 203,
+    "n_bins": 64
+  },
+  "stem": {
+    "first_issue": 145,
+    "last_issue": 400,
+    "first_write": 153,
+    "last_write": 405,
+    "n_writes": 64,
+    "write_spacing": [
+      4
+    ]
+  },
+  "frontend_states": [
+    [
+      0,
+      "IDLE",
+      "ACCUM"
+    ],
+    [
+      64,
+      "ACCUM",
+      "SNR_GO"
+    ],
+    [
+      65,
+      "SNR_GO",
+      "XSUM_WAIT"
+    ],
+    [
+      70,
+      "XSUM_WAIT",
+      "RMS_WAIT"
+    ],
+    [
+      135,
+      "RMS_WAIT",
+      "X_DRAIN"
+    ],
+    [
+      144,
+      "X_DRAIN",
+      "STEM_ISSUE"
+    ],
+    [
+      400,
+      "STEM_ISSUE",
+      "STEM_DRAIN"
+    ],
+    [
+      408,
+      "STEM_DRAIN",
+      "FINISH"
+    ],
+    [
+      409,
+      "FINISH",
+      "IDLE"
+    ]
+  ],
+  "model_done_edge": 410,
+  "trace": {
+    "path": "<WS>/verification/tcas1_new_dse_20261125/iso_pe64x64_b64",
+    "sha256_pipeline_overlap": "9563acdf285cbc4543e287c3892f821fe88035be64ce832615eabf438e77d882",
+    "same_file_as_paper_fig04_data": true,
+    "frames": [
+      {
+        "frame": 0,
+        "launch": 3,
+        "n_writes": 64,
+        "first_write": 153,
+        "last_write": 405,
+        "done": 410,
+        "writes_equal_model": true,
+        "done_equal_model": true
+      },
+      {
+        "frame": 1,
+        "launch": 1422,
+        "n_writes": 64,
+        "first_write": 153,
+        "last_write": 405,
+        "done": 410,
+        "writes_equal_model": true,
+        "done_equal_model": true
+      },
+      {
+        "frame": 2,
+        "launch": 2843,
+        "n_writes": 64,
+        "first_write": 153,
+        "last_write": 405,
+        "done": 410,
+        "writes_equal_model": true,
+        "done_equal_model": true
+      },
+      {
+        "frame": 3,
+        "launch": 11844,
+        "n_writes": 64,
+        "first_write": 153,
+        "last_write": 405,
+        "done": 410,
+        "writes_equal_model": true,
+        "done_equal_model": true
+      },
+      {
+        "frame": 4,
+        "launch": 13263,
+        "n_writes": 64,
+        "first_write": 153,
+        "last_write": 405,
+        "done": 410,
+        "writes_equal_model": true,
+        "done_equal_model": true
+      },
+      {
+        "frame": 5,
+        "launch": 14682,
+        "n_writes": 64,
+        "first_write": 153,
+        "last_write": 405,
+        "done": 410,
+        "writes_equal_model": true,
+        "done_equal_model": true
+      },
+      {
+        "frame": 6,
+        "launch": 16103,
+        "n_writes": 64,
+        "first_write": 153,
+        "last_write": 405,
+        "done": 410,
+        "writes_equal_model": true,
+        "done_equal_model": true
+      },
+      {
+        "frame": 7,
+        "launch": 17522,
+        "n_writes": 64,
+        "first_write": 153,
+        "last_write": 405,
+        "done": 410,
+        "writes_equal_model": true,
+        "done_equal_model": true
+      },
+      {
+        "frame": 8,
+        "launch": 18941,
+        "n_writes": 64,
+        "first_write": 153,
+        "last_write": 405,
+        "done": 410,
+        "writes_equal_model": true,
+        "done_equal_model": true
+      },
+      {
+        "frame": 9,
+        "launch": 20360,
+        "n_writes": 64,
+        "first_write": 153,
+        "last_write": 405,
+        "done": 410,
+        "writes_equal_model": true,
+        "done_equal_model": true
+      },
+      {
+        "frame": 10,
+        "launch": 21781,
+        "n_writes": 64,
+        "first_write": 153,
+        "last_write": 405,
+        "done": 410,
+        "writes_equal_model": true,
+        "done_equal_model": true
+      },
+      {
+        "frame": 11,
+        "launch": 23200,
+        "n_writes": 64,
+        "first_write": 153,
+        "last_write": 405,
+        "done": 410,
+        "writes_equal_model": true,
+        "done_equal_model": true
+      }
+    ],
+    "all_frames_match": true
+  }
+}

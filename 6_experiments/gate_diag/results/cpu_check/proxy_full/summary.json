@@ -1,0 +1,61 @@
+{
+ "mode": "proxy_only",
+ "checkpoint": "2_training/checkpoints/paper_model/model.pt",
+ "checkpoint_sha256": "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d",
+ "checkpoint_source_sha256": "b329c62f521a059c60065477a66b6192636bebc4d69c220471132438f74876ca",
+ "test_split": "dataset.npz",
+ "test_split_sha256": "e4d6aad4ec78b3dff8c7783bc07c520aaa0947b0a65e35af7ce432e51673fc05",
+ "n": 13824,
+ "n_test_split": 13824,
+ "subset_per_snr": 0,
+ "subset_seed": null,
+ "device": "cpu",
+ "torch_threads": 3,
+ "torch": "2.14.0+cu130",
+ "gate": {
+  "mu_db": 11.676444053649902,
+  "width_db": 10.761934852600097
+ },
+ "symbol_spacing_us": 3.2,
+ "cfo_formula": "equivalent_CFO_kHz = phi_deg/360 / 3.2 us / 1e3  (60 deg -> 52.08 kHz; 1 deg -> 0.868 kHz)",
+ "proxy_rmse_range_pc_db": [
+  1.0145164163080957,
+  1.5413479347480703
+ ],
+ "proxy_bias_range_pc_db": [
+  -0.30367811272541684,
+  1.1604380228867133
+ ],
+ "proxy_rmse_range_l2_db": [
+  1.016295952721223,
+  3.592628060374328
+ ],
+ "proxy_vs_activetone_bias_range_db": [
+  -1.357705266985912,
+  0.11704992366853247
+ ],
+ "gate_mean_by_snr": {
+  "0.0": 0.27319972873859416,
+  "5.0": 0.3745756521432971,
+  "10.0": 0.4880261539365165,
+  "15.0": 0.6023146359172339,
+  "20.0": 0.7061148061960315,
+  "25.0": 0.7921261052057768,
+  "30.0": 0.8569522532246386,
+  "35.0": 0.902131839771755,
+  "40.0": 0.9306786429757873
+ },
+ "gate_std_by_snr": {
+  "0.0": 0.019377836833010337,
+  "5.0": 0.016766755062799593,
+  "10.0": 0.015190694780081617,
+  "15.0": 0.013902023049822708,
+  "20.0": 0.011710885746401934,
+  "25.0": 0.009468139000677826,
+  "30.0": 0.0077084170223276904,
+  "35.0": 0.0068935745750671636,
+  "40.0": 0.008404858271762862
+ },
+ "wall_seconds": 4.1,
+ "stress_scope": "controlled constant frequency-domain rotation of the second L-LTF symbol (common phase error); not a full CFO simulation (no intra-symbol rotation/ICI, receiver CFO correction not re-simulated); target = pair-average plane"
+}

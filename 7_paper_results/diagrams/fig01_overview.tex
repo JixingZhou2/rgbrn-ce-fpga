@@ -1,0 +1,378 @@
+\documentclass[tikz,border=1pt]{standalone}
+\input{figcommon}
+% keep math sub/superscripts >= 6 pt at print size (figure-local; figcommon untouched)
+\DeclareMathSizes{7}{7}{6.1}{6.1}
+\DeclareMathSizes{6.2}{6.2}{6.1}{6.1}
+\DeclareMathSizes{8}{8}{6.1}{6.1}
+\DeclareMathSizes{5.6}{5.6}{5.6}{5.6}
+% ---------------------------------------------------------------------------
+% fig01_overview : opening figure (v3).  Graphics + short labels only (no text cards).
+%  (a) receive chain: data symbols bypass the estimator; the L-LTF pair is a tap that goes through
+%      FIFO - RG-BRN - FIFO into the H memory; clock domains; deadline bar; word format on the output FIFO
+%  (b) the estimator: reliability lane, 1-bit residual body (stage row), gate fusion glyphs,
+%      engine ownership brackets + stems, phase rail, engines, memory grid, scheduler glyph,
+%      parameter-ROM strip (bar length = words) with a bus into both engines
+% ---------------------------------------------------------------------------
+\tikzset{
+  flowP/.style={->,draw=cPurple,line width=0.9pt},
+  flowA/.style={->,draw=cAmber,line width=0.8pt},
+  gd/.style={draw=cBlue!70,line width=0.45pt,dash pattern=on 1.4pt off 1.4pt},
+  pe/.style={draw=cBlue,line width=0.4pt,minimum size=0.19cm,inner sep=0pt},
+  ph0/.style={circle,fill=cAmber!55,draw=cAmber,line width=0.8pt,text=cInk,inner sep=0pt,minimum size=0.34cm,font=\fA\bfseries},
+  ph1/.style={circle,fill=white,draw=cAmber,line width=0.8pt,text=cInk,inner sep=0pt,minimum size=0.34cm,font=\fA\bfseries},
+  st/.style={draw=cAmber,fill=white,rounded corners=1pt,line width=0.55pt,font=\fA,minimum height=0.30cm,minimum width=0.62cm,inner sep=1pt},
+  fifo/.style={neu,minimum width=0.82cm,minimum height=0.92cm,font=\fA,inner sep=1pt,align=center},
+  rom/.style={draw=cTeal,fill=tTeal,line width=0.55pt,minimum height=0.38cm,inner sep=1pt,font=\fA,align=center},
+  nm/.style={blk,minimum width=0.86cm,minimum height=0.86cm},
+  opn/.style={circle,draw=cPurple,fill=white,line width=0.7pt,minimum size=0.30cm,inner sep=0pt},
+}
+\colorlet{mBlue2}{cBlue!46}      % engine 1 tint (darker than engine 0: survives grayscale)
+% operator glyphs (x and +) drawn with lines so they stay crisp at any size
+\newcommand{\opx}[1]{\draw[cPurple,line width=0.6pt] ([shift={(-0.055,-0.055)}]#1.center) -- ([shift={(0.055,0.055)}]#1.center)
+  ([shift={(-0.055,0.055)}]#1.center) -- ([shift={(0.055,-0.055)}]#1.center);}
+\newcommand{\opp}[1]{\draw[cPurple,line width=0.6pt] ([shift={(-0.07,0)}]#1.center) -- ([shift={(0.07,0)}]#1.center)
+  ([shift={(0,-0.07)}]#1.center) -- ([shift={(0,0.07)}]#1.center);}
+% binary block: #1 index, #2 position, #3 fill (engine tint).
+% glyph = conv1 square -> 1-bit map (teal) -> conv2 square; shortcut lands on the + node on the top edge
+\newcommand{\bnode}[3]{%
+  \node[nm,fill=#3,#2] (b#1) {};%
+  \node[font=\fL,inner sep=0] at ([xshift=-0.06cm,yshift=0.13cm]b#1.center) {$B_{#1}$};%
+  \node[draw=cBlue,fill=cBlue!80,minimum size=0.15cm,inner sep=0,line width=0.35pt] (ca#1) at ([xshift=-0.23cm,yshift=-0.20cm]b#1.center) {};%
+  \node[draw=cTeal,fill=mTeal,minimum size=0.085cm,inner sep=0,line width=0.35pt] (cm#1) at ([yshift=-0.20cm]b#1.center) {};%
+  \node[draw=cBlue,fill=cBlue!80,minimum size=0.15cm,inner sep=0,line width=0.35pt] (cb#1) at ([xshift=0.23cm,yshift=-0.20cm]b#1.center) {};%
+  \draw[cBlue,line width=0.4pt] (ca#1.east) -- (cm#1.west);%
+  \draw[->,cBlue,line width=0.4pt,>={Stealth[length=2pt,width=1.6pt]}] (cm#1.east) -- (cb#1.west);%
+  \node[circle,draw=cPurple,fill=white,minimum size=0.155cm,inner sep=0,line width=0.5pt] (pl#1) at ([xshift=-0.17cm]b#1.north east) {};%
+  \draw[cPurple,line width=0.5pt] ([xshift=-0.045cm]pl#1.center) -- ([xshift=0.045cm]pl#1.center) ([yshift=-0.045cm]pl#1.center) -- ([yshift=0.045cm]pl#1.center);%
+}
+% boundary-map glyph in the stage row: bank bars at top and bottom around the label
+\newcommand{\mapnode}[3]{% #1 name, #2 label, #3 position spec
+  \node[mem,minimum width=0.42cm,minimum height=1.05cm,inner sep=0pt,#3] (#1) {#2};
+  \foreach \d in {0.10,0.18,0.26}{
+    \draw[cTeal!75,line width=0.35pt] ([xshift=0.05cm,yshift=-\d cm]#1.north west) -- ([xshift=-0.05cm,yshift=-\d cm]#1.north east);
+    \draw[cTeal!75,line width=0.35pt] ([xshift=0.05cm,yshift=\d cm]#1.south west) -- ([xshift=-0.05cm,yshift=\d cm]#1.south east);
+  }
+}
+% small stack of bank bars: #1 x-left, #2 y-top, #3 width, #4 number of bars
+\newcommand{\bankstack}[4]{%
+  \foreach \bi in {1,...,#4}{
+    \pgfmathsetmacro{\yy}{#2-(\bi-1)*0.105}
+    \draw[draw=cTeal,fill=mTeal,line width=0.35pt] ({#1},{\yy}) rectangle ({#1+#3},{\yy-0.075});
+  }
+}
+% one shared engine: #1 id, #2 x-west, #3 width, #4 number of 1-bit maps, #5 title, #6 PE tint, #7 RAMB18 of the 1-bit maps
+\newcommand{\engine}[7]{%
+  \pgfmathsetmacro{\ex}{#2}\pgfmathsetmacro{\ew}{#3}
+  \pgfmathsetmacro{\px}{#2+1.52}                     % left edge of window / PE array
+  \draw[draw=cBlue,fill=white,rounded corners=2pt,line width=0.85pt] (\ex,\yet) rectangle ({\ex+\ew},{\yet-\yeh});
+  \draw[draw=cBlue,fill=#6,line width=0.45pt] ({\ex+0.10},{\yet-0.09}) rectangle ++(0.15,-0.15);
+  \node[anchor=north west,font=\fL\bfseries,text=cBlue,inner sep=0] at ({\ex+0.31},{\yet-0.06}) {#5};
+  % 34-column window strip (one cell per column)
+  \begin{scope}[shift={({\px},{\yet-0.64})}]   % grid origin on the strip corner: 34 equal cells
+    \draw[draw=cBlue,line width=0.35pt,step=0.054412cm] (0,0) grid (1.85,0.14);
+  \end{scope}
+  \draw[draw=cBlue,line width=0.5pt] ({\px},{\yet-0.50}) rectangle ({\px+1.85},{\yet-0.64});
+  \node[tag,anchor=east,text=cInk] at ({\px-0.06},{\yet-0.57}) {34-col. window};
+  \draw[->,cBlue,line width=0.5pt] ({\px+0.925},{\yet-0.64}) -- ({\px+0.925},{\yet-0.80});
+  % PE array: two lanes (even / odd bins) x 64 channel PEs
+  \foreach \lab/\dy in {even/0.90, odd/1.14}{
+    \node[tag,anchor=east,text=cInk] at ({\px-0.06},{\yet-\dy}) {\lab\ lane};
+    \foreach \i in {0,...,5}{ \node[pe,fill=#6] at ({\px+0.12+\i*0.235},{\yet-\dy}) {}; }
+    \node[font=\fA,inner sep=0] at ({\px+0.12+6*0.235},{\yet-\dy}) {$\cdots$};
+    \node[pe,fill=#6] at ({\px+0.12+7*0.235},{\yet-\dy}) {};
+  }
+  \draw[decorate,decoration={brace,amplitude=2.5pt},line width=0.45pt,draw=cBlue] ({\px+1.93},{\yet-0.79}) -- ({\px+1.93},{\yet-1.25});
+  \node[tag,anchor=west,text=cInk,align=left,inner sep=0.5pt] at ({\px+2.07},{\yet-1.02}) {64 PEs,\\2 lanes};
+  % PE results are written to the 1-bit maps owned by this engine
+  \draw[->,cBlue,line width=0.5pt] ({\px+0.45},{\yet-1.25}) -- ({\px+0.45},{\yet-1.38});
+  \foreach \j in {1,...,#4}{ \pgfmathsetmacro{\bsx}{\px+0.05+(\j-1)*0.22} \bankstack{\bsx}{\yet-1.42}{0.15}{4} }
+  \node[tag,anchor=east,text=cInk,align=right,inner sep=0.5pt] at ({\px-0.06},{\yet-1.60}) {1-bit maps\\$\times$#4};
+  \node[tag,anchor=west,text=cInk,inner sep=0.5pt] at ({\px+0.05+#4*0.22+0.06},{\yet-1.60}) {#7 RAMB18};
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+%% ===================================================================================
+%% (a) receive chain, clock domains, deadline
+%% ===================================================================================
+\node[ttl] at (0,0) {(a)};
+
+\def\yp{-2.24}
+\node[neu,minimum width=1.15cm,minimum height=0.80cm,anchor=west] (iq)  at (0.25,\yp)  {baseband\\IQ};
+\node[neu,minimum width=1.55cm,minimum height=0.80cm,anchor=west] (syn) at (1.80,\yp)  {sync, CFO,\\FFT-64};
+\node[mem,minimum width=1.35cm,minimum height=0.80cm,anchor=west] (ltf) at (3.75,\yp)  {L-LTF RAM\\{\fA $y_1,y_2$}};
+\node[fifo,anchor=west] (ad1) at (5.45,\yp) {async\\FIFO\\128$\times$97\,b};
+\node[blk,minimum width=2.00cm,minimum height=1.04cm,anchor=west,line width=1.2pt,fill=mBlue] (ce) at (6.70,\yp) {\textbf{RG-BRN}\\{\fA channel-first}\\{\fA engine}};
+\node[fifo,anchor=west] (ad2) at (9.20,\yp) {async\\FIFO\\128$\times$129\,b};
+\node[neu,minimum width=1.70cm,minimum height=0.80cm,anchor=west] (eq)  at (10.40,\yp) {$\widehat{H}$ memory,\\equalizer};
+\node[neu,minimum width=1.55cm,minimum height=0.80cm,anchor=west] (dm)  at (12.45,\yp) {demap,\\deinterleave};
+\node[neu,minimum width=1.35cm,minimum height=0.80cm,anchor=west] (vit) at (14.40,\yp) {Viterbi\\decoder};
+\node[neu,minimum width=1.40cm,minimum height=0.80cm,anchor=west] (fcs) at (16.10,\yp) {FCS\\check};
+
+% --- clock-domain shading --------------------------------------------------------------------
+\def\zt{-0.97}\def\zb{-3.44}\def\zc{-1.42}
+\coordinate (zl) at ($(ad1.center)$);
+\coordinate (zr) at ($(ad2.center)$);
+\coordinate (zm) at ($(zl)!0.5!(zr)$);
+\begin{scope}[on background layer]
+  \fill[tGrey,zonefill] (0,\zt) rectangle (18.0,\zb);
+  \fill[cBlue!17] (zl |- 0,\zc) rectangle (zr |- 0,\zb);
+  \draw[cBlue!55,line width=0.5pt,dash pattern=on 3pt off 2pt] (zl |- 0,\zc) -- (zl |- 0,\zb+0.12);
+  \draw[cBlue!55,line width=0.5pt,dash pattern=on 3pt off 2pt] (zr |- 0,\zc) -- (zr |- 0,\zb+0.12);
+\end{scope}
+\node[tag,anchor=north west] at (0.10,\zt-0.03) {receiver, 100\,MHz};
+\node[tag,anchor=south,text=cBlue] at (zm |- 0,\zb+0.05) {estimator, 200\,MHz};
+\node[tag,anchor=north east] at (17.90,\zt-0.03) {receiver, 100\,MHz};
+
+% --- deadline bar (receive-cycle time axis, RTL system simulation) ---------------------------
+\pgfmathsetmacro{\xz}{3.75+1.35/2}               % t = 0 at the L-LTF read-out
+\pgfmathsetmacro{\xe}{10.40+0.85}                % 17.75 us above the equalizer
+\pgfmathsetmacro{\xr}{\xz+8.49/17.75*(\xe-\xz)}  % 8.49 us
+\pgfmathsetmacro{\xd}{\xz+17.08/17.75*(\xe-\xz)} % readiness deadline 17.08 us
+\def\yb{-0.42}
+\draw[fill=tBlue,draw=cBlue,line width=0.55pt] (\xz,\yb) rectangle (\xr,\yb-0.30);
+\draw[fill=tRed,draw=cRed,line width=0.55pt]   (\xr,\yb) rectangle (\xd,\yb-0.30);
+\draw[fill=tGrey,draw=cGrey,line width=0.55pt] (\xd,\yb) rectangle (\xe,\yb-0.30);
+\node[font=\fA,text=cBlue] at ({(\xz+\xr)/2},\yb-0.15) {core + I/O + CDC};
+\node[font=\fA,text=cRed]  at ({(\xr+\xd)/2},\yb-0.15) {margin};
+\draw[line width=0.5pt,draw=cInk]  (\xz,\yb-0.34) -- (\xz,\yb+0.12);
+\draw[line width=0.5pt,draw=cBlue] (\xr,\yb-0.30) -- (\xr,\yb+0.12);
+\draw[line width=0.5pt,draw=cRed]  (\xe,\yb-0.34) -- (\xe,\yb+0.12);
+\node[anchor=south west,font=\fA,text=cInk,inner sep=1pt]  at (\xz+0.03,\yb+0.08) {$t{=}0$};
+\node[anchor=south west,font=\fA,text=cBlue,inner sep=1pt] at (\xr+0.03,\yb+0.08) {$\widehat{H}$ ready: 8.49\,\textmu s (cycle 849)};
+\node[anchor=south west,font=\fA,text=cRed,inner sep=1pt]  at (\xe+0.03,\yb+0.08) {written: 17.75\,\textmu s (cycle 1,775)};
+\node[anchor=east,font=\fA,text=cGrey,inner sep=1pt] at (\xz-0.10,\yb-0.15) {RTL system simulation};
+\draw[line width=0.5pt,draw=cRed] (\xd,\yb-0.30) -- (\xd,\yb-0.38);
+\node[anchor=north east,font=\fA,text=cRed,inner sep=1pt] at (\xd+0.12,\yb-0.38) {bound 17.08\,\textmu s};
+
+% --- drop lines tie the ticks to the blocks (drawn before the data bypass, which hops over them)
+\draw[draw=cInk,line width=0.5pt,->,dash pattern=on 1.6pt off 1.4pt] (\xz,\yb-0.34) -- (\xz,{\yp+0.40});
+\draw[draw=cRed,line width=0.5pt,->,dash pattern=on 1.6pt off 1.4pt] (\xe,\yb-0.34) -- (\xe,{\yp+0.40});
+% ready marker lands on the output FIFO (result words returned to the receiver domain)
+\draw[draw=cBlue,line width=0.5pt,->,dash pattern=on 1.6pt off 1.4pt] (\xr,\yb-0.30) -- (\xr,-1.54) -- ([xshift=-0.20cm]ad2.north |- 0,-1.54) -- ([xshift=-0.20cm]ad2.north);
+
+% --- data-symbol path bypasses the estimator (receiver domain, above the 200 MHz column) -----------
+\def\ybp{-1.30}
+\draw[draw=tGrey,line width=2.4pt] ([xshift=0.45cm]syn.north |- 0,\ybp) -- ([xshift=-0.45cm]eq.north |- 0,\ybp);
+\draw[flow] ([xshift=0.45cm]syn.north) -- ([xshift=0.45cm]syn.north |- 0,\ybp) -- ([xshift=-0.45cm]eq.north |- 0,\ybp) -- ([xshift=-0.45cm]eq.north);
+\node[tag,fill=tGrey,inner sep=1pt,text=cInk] at ({(\xz+\xr)/2},\ybp) {data symbols};
+
+% --- main chain arrows ----------------------------------------------------------------------------
+\foreach \a/\b in {iq/syn,syn/ltf,ltf/ad1,ad1/ce,ce/ad2,ad2/eq,eq/dm,dm/vit,vit/fcs}
+  \draw[flow] (\a.east) -- (\b.west);
+
+% --- what one output-FIFO word carries (label on the FIFO glyph; no consumer is implied) ----------
+\draw[thin,cGrey] ([xshift=0.22cm]ad2.south) -- ++(0,-0.30) coordinate (fl);
+\node[tag,anchor=west,text=cInk,inner sep=0.5pt] at ([xshift=0.04cm]fl) {FIFO word: $\widehat{H}$ + $g$, $q$, noise, tag};
+
+%% ===================================================================================
+%% (b) the estimator on the channel-first engines
+%% ===================================================================================
+\def\T{-3.66}                     % top of panel (b)
+\def\yl{-4.38}                    % reliability lane
+\def\ybase{-4.85}                 % LS-average bypass
+\def\ys{-5.91}                    % centre line of the stage row
+\def\yrail{-6.91}                 % phase rail
+\def\ybr{-7.25}                   % ownership brackets
+\def\yet{-7.61}                   % engine top
+\def\yeh{1.86}                    % engine height
+\def\yrt{-9.92}                   % ROM strip top
+\def\yfb{-10.87}                  % panel bottom
+\def\gap{0.18}
+
+\begin{scope}[on background layer]
+  \fill[cBlue!17] (zl |- 0,\zb) -- (zr |- 0,\zb) -- (18,\T) -- (0,\T) -- cycle;
+  \draw[gd] (zl |- 0,\zb) -- (0,\T);
+  \draw[gd] (zr |- 0,\zb) -- (18,\T);
+  \draw[zone,draw=cBlue!65,fill=tBlue!30] (0,\T) rectangle (18,\yfb);
+\end{scope}
+\node[ttl,text=cBlue] at (0.15,\T-0.26) {(b)};
+
+% legend: swatch + short word (swatches differ in luminance, texture and shape)
+\node[draw=cBlue,fill=mBlue,minimum size=0.20cm,inner sep=0,line width=0.4pt,anchor=west] (lg0) at (1.00,\T-0.26) {};
+\node[tag,anchor=west,text=cInk,right=0.05cm of lg0] (lt0) {\strut 1-bit block};
+\node[draw=cPurple,fill=tPurple,minimum size=0.20cm,inner sep=0,line width=0.4pt,anchor=west,right=0.26cm of lt0] (lg1) {};
+\node[tag,anchor=west,text=cInk,right=0.05cm of lg1] (lt1) {\strut real-valued};
+\node[draw=cTeal,fill=tTeal,minimum size=0.20cm,inner sep=0,line width=0.4pt,anchor=west,right=0.26cm of lt1] (lg2) {};
+\foreach \d in {-0.05,0,0.05}{ \draw[cTeal!80,line width=0.35pt] ([xshift=0.03cm,yshift=\d cm]lg2.west) -- ([xshift=-0.03cm,yshift=\d cm]lg2.east); }
+\node[tag,anchor=west,text=cInk,right=0.05cm of lg2] (lt2) {\strut memory};
+\node[circle,draw=cAmber,fill=cAmber!55,minimum size=0.20cm,inner sep=0,line width=0.5pt,anchor=west,right=0.26cm of lt2] (lg3) {};
+\node[tag,anchor=west,text=cInk,right=0.05cm of lg3] (lt3) {\strut control};
+\node[circle,draw=cPurple,fill=white,minimum size=0.155cm,inner sep=0,line width=0.5pt,anchor=west,right=0.26cm of lt3] (lg4) {};
+\draw[cPurple,line width=0.5pt] ([xshift=-0.045cm]lg4.center) -- ([xshift=0.045cm]lg4.center) ([yshift=-0.045cm]lg4.center) -- ([yshift=0.045cm]lg4.center);
+\node[tag,anchor=west,text=cInk,right=0.05cm of lg4] (lt4) {\strut identity shortcut};
+
+% ---------------- stage row ------------------------------------------------------------------
+\node[ref,minimum width=1.62cm,minimum height=0.86cm,anchor=west] (fe) at (0.50,\ys) {\textbf{frontend}\\[-1pt]{\fA LS, norm., stem}};
+\mapnode{m0}{$M_0$}{right=\gap cm of fe}
+\bnode{0}{right=\gap cm of m0}{mBlue}
+\foreach \k/\p/\fc in {1/0/mBlue,2/1/mBlue,3/2/mBlue,4/3/mBlue2,5/4/mBlue2,6/5/mBlue2}{
+  \mapnode{m\k}{$M_\k$}{right=\gap cm of b\p}
+  \bnode{\k}{right=\gap cm of m\k}{\fc}
+}
+\mapnode{m7}{$M_7$}{right=\gap cm of b6}
+\node[ref,minimum width=0.55cm,minimum height=0.86cm,right=\gap cm of m7] (bn) {BN};
+\node[ref,minimum width=0.70cm,minimum height=0.86cm,right=\gap cm of bn,font=\fA] (hd) {head\\{\fA 66$\to$2}};
+\node[opn,right=\gap cm of hd] (mx) {};   \opx{mx}
+\node[opn,right=\gap cm of mx] (ad) {};   \opp{ad}
+\node[neu,minimum width=0.85cm,minimum height=0.86cm,right=\gap cm of ad,font=\fA] (out) {$\widehat{H}$, $g$,\\$q$,\\noise};
+\draw[flow] (0.04,\ys) -- (fe.west);
+\foreach \a/\b in {fe/m0,m0/b0,b0/m1,m1/b1,b1/m2,m2/b2,b2/m3,m3/b3,b3/m4,m4/b4,b4/m5,m5/b5,b5/m6,m6/b6,b6/m7,m7/bn,bn/hd,hd/mx,mx/ad,ad/out}
+  \draw[flow] (\a.east) -- (\b.west);
+% backend enclosure
+\draw[draw=cPurple,line width=0.5pt,dash pattern=on 1.6pt off 1.4pt,rounded corners=1.5pt]
+  ([xshift=-0.04cm,yshift=-0.32cm]bn.south west) rectangle ([xshift=0.06cm,yshift=0.06cm]ad.east |- bn.north);
+\node[tag,anchor=south west,text=cPurple,inner sep=0.5pt] at ([xshift=-0.01cm,yshift=-0.295cm]bn.south west) {backend};
+\node[tag,anchor=south east,text=cPurple,inner sep=0.5pt] at ([xshift=0.03cm,yshift=-0.295cm]ad.east |- bn.south) {then $\times\rho$};
+\coordinate (bkc) at ($(bn.west)!0.5!(ad.east)$);
+
+% identity shortcut: boundary map k -> over B_k -> + node at the output edge of B_k (spans both convolutions)
+% (real-valued stream: purple, as in the legend and in fig02)
+\foreach \k in {0,1,2,3,4,5,6}{
+  \draw[flowB,draw=cPurple,line width=0.6pt,>={Stealth[length=2.2pt,width=1.8pt]}] (m\k.north) -- ++(0,0.20) -| (pl\k.north);
+}
+
+% ---------------- reliability lane and LS-average bypass -----------------------------------
+\node[ref,minimum width=2.45cm,minimum height=0.50cm,anchor=west] (qb) at (0.50,\yl) {\textbf{reliability proxy} $q$};
+\node[ref,minimum width=2.00cm,minimum height=0.50cm,anchor=east,align=left] (gb) at (17.30,\yl) {\textbf{gate} $g$\hspace{0.62cm}};
+\draw[cPurple,line width=0.6pt] ($(gb.east)+(-0.58,-0.09)$) .. controls +(0.17,0) and +(-0.17,0) .. +(0.36,0.18);
+% input junction feeds the stem and the proxy
+\fill[cInk] (0.20,\ys) circle (0.035);
+\draw[flowP] (0.20,\ys) -- (0.20,\yl) -- (qb.west);
+\node[tag,anchor=west,text=cInk,inner sep=0.5pt] at (0.27,{\ys+0.62}) {$y_1,y_2$};
+\draw[flowP] (qb.east) -- node[above=1pt,tag,text=cPurple,pos=0.45] {$q\!\to\! g$: head + blend only} (gb.west);
+% base bypass (dashed): LS average -> (x g) -> head input, and -> adder at the blend
+\draw[flow,dash pattern=on 2.2pt off 1.6pt,line width=0.7pt] ([xshift=-0.45cm]fe.north) -- ([xshift=-0.45cm]fe.north |- 0,\ybase) -| (ad.north);
+\node[tag,anchor=south,text=cInk] at (7.6,\ybase+0.01) {base $\tilde b=(u_1{+}u_2)/2$, \ $u_i=H_i/\rho$};
+% g -> multiplier before the head (g*base), g -> multiplier on the head output (1-g)
+\node[opn] (mg) at ([yshift=0.33cm]hd.north) {};  \opx{mg}
+\coordinate (tap) at ($(hd.north |- 0,\ybase)+(-0.36,0)$);
+\fill[cInk] (tap) circle (0.032);
+\draw[flow,dash pattern=on 2.2pt off 1.6pt,line width=0.7pt] (tap) -- (tap |- mg) -- (mg.west);
+\draw[flow,line width=0.7pt] (mg.south) -- (hd.north);
+% gaps in the dashed base line where the g wires cross it
+\draw[draw=tBlue!30,line width=4pt] (hd.north |- 0,{\ybase+0.07}) -- (hd.north |- 0,{\ybase-0.07});
+\draw[draw=tBlue!30,line width=4pt] (mx.north |- 0,{\ybase+0.07}) -- (mx.north |- 0,{\ybase-0.07});
+\draw[flowP] (hd.north |- gb.south) -- (mg.north);
+\draw[flowP] (mx.north |- gb.south) -- (mx.north);
+\node[tag,anchor=west,text=cPurple,inner sep=0.5pt] at ($(hd.north |- 0,{\yl-0.36})+(0.07,0)$) {$g$};
+\node[tag,anchor=east,text=cPurple,inner sep=0.5pt] at ($(mx.north |- 0,{\ybase-0.17})+(-0.04,0)$) {$1{-}g$};
+
+% ---------------- phase rail: one circle per scheduled stage; ownership brackets ---------------
+\foreach \n in {fe,b0,b1,b2,b3,b4,b5,b6}{
+  \draw[thin,cAmber!85!black] (\n.south) -- (\n.south |- 0,\yrail);
+}
+\draw[thin,cAmber!85!black] (bkc |- 0,{\ys-0.43-0.32}) -- (bkc |- 0,\yrail);
+\draw[line width=0.8pt,draw=cAmber,dash pattern=on 2.2pt off 1.6pt] (fe.south |- 0,\yrail) -- (bkc |- 0,\yrail);
+\foreach \n/\p in {fe/1,b0/0,b1/1,b2/0,b3/1,b4/0,b5/1,b6/0}{
+  \node[ph\p] at (\n.south |- 0,\yrail) {\p};
+}
+\node[ph1] (pbk) at (bkc |- 0,\yrail) {1};
+% bracket from the owned blocks down to the engine box (stem ends on the box edge)
+\foreach \a/\b in {b0/b3, b4/b6}{
+  \coordinate (bl) at (\a.west |- 0,\ybr);
+  \coordinate (brr) at (\b.east |- 0,\ybr);
+  \coordinate (bm) at ($(bl)!0.5!(brr)$);
+  \draw[line width=0.6pt,draw=cBlue] ([yshift=0.07cm]bl) -- (bl) -- (brr) -- ([yshift=0.07cm]brr);
+  \draw[->,line width=0.6pt,draw=cBlue] (bm) -- (bm |- 0,\yet);
+}
+
+% ---------------- engines ---------------------------------------------------------------------
+\engine{0}{3.00}{5.68}{4}{Engine 0 \;{\fA\mdseries\color{cInk}owns $B_0$--$B_3$}}{mBlue}{32}
+\engine{1}{8.90}{4.70}{3}{Engine 1 \;{\fA\mdseries\color{cInk}owns $B_4$--$B_6$}}{mBlue2}{24}
+
+% ---------------- memory zoom (left): one address -> one column of 64 channels ------------------
+\def\mx{0.15}\def\mw{2.68}
+\pgfmathsetmacro{\mb}{\yet-2.40}
+\draw[draw=cTeal,fill=tTeal,line width=0.65pt,rounded corners=1.5pt] (\mx,\yet) rectangle ({\mx+\mw},\mb);
+\node[anchor=north west,font=\fL\bfseries,text=cTeal,inner sep=0] at ({\mx+0.08},{\yet-0.06}) {$M_0$--$M_7$ \;{\fA\mdseries\color{cInk}1,024 RAMB18}};
+\foreach \gx/\lab in {0.80/even,1.86/odd}{
+  \pgfmathsetmacro{\gxa}{\mx+\gx}
+  \node[tag,text=cInk] at ({\gxa+0.38},{\yet-0.50}) {\lab};
+  \begin{scope}[shift={({\gxa},{\yet-1.95})}]   % grid origin on the bank-grid corner: 4 x 5 equal cells
+    \draw[draw=cTeal,line width=0.35pt,step=0.19cm] (0,0) grid (0.76,0.95);
+  \end{scope}
+  \draw[draw=cTeal,fill=cTeal!75,line width=0.35pt] ({\gxa+0.38},{\yet-1.00}) rectangle ({\gxa+0.57},{\yet-1.95});
+  \draw[draw=cTeal,line width=0.5pt] ({\gxa},{\yet-1.00}) rectangle ({\gxa+0.76},{\yet-1.95});
+  \draw[flowT,line width=0.8pt] ({\gxa+0.475},{\yet-0.66}) -- ({\gxa+0.475},{\yet-0.98});
+}
+\node[tag,anchor=west,text=cInk,inner sep=0.5pt] at ({\mx+1.32},{\yet-0.74}) {addr};
+\draw[decorate,decoration={brace,amplitude=2.5pt},line width=0.45pt,draw=cTeal] ({\mx+0.74},{\yet-1.95}) -- ({\mx+0.74},{\yet-1.00});
+\node[tag,anchor=east,text=cInk,inner sep=0.5pt,align=right] at ({\mx+0.68},{\yet-1.475}) {64\\banks};
+\node[tag,text=cInk] at ({\mx+1.34},{\yet-2.19}) {column = 64 channels};
+% link from the stage-row map glyph (each M_k) to its memory; hops over the phase rail
+\draw[draw=tBlue!30,line width=4pt] (m0.south |- 0,{\yrail+0.06}) -- (m0.south |- 0,{\yrail-0.06});
+\draw[draw=cTeal,line width=0.6pt,dash pattern=on 1.4pt off 1.4pt] (m0.south) -- (m0.south |- 0,\yet);
+\node[tag,anchor=east,text=cTeal,inner sep=0.5pt] at ([xshift=-0.05cm]m0.south |- 0,{(\yrail+\yet)/2-0.02}) {each $M_k$};
+
+% ---------------- scheduler glyph (right) ---------------------------------------------------
+\def\sx{14.00}\def\sw{3.85}
+\draw[draw=cAmber,fill=tAmber,line width=0.65pt,rounded corners=1.6pt] (\sx,\yet) rectangle ({\sx+\sw},{\yet-\yeh});
+\node[anchor=north west,font=\fL\bfseries,inner sep=0] at ({\sx+0.10},{\yet-0.06}) {two-phase scheduler};
+% SELECT -> RUN -> COMMIT -> back to SELECT with the phase toggle
+\node[st,anchor=west] (s1) at ({\sx+0.14},{\yet-0.58}) {SELECT};
+\node[st,right=0.30cm of s1] (s2) {RUN};
+\node[st,right=0.30cm of s2] (s3) {COMMIT};
+\draw[flowA] (s1.east) -- (s2.west);
+\draw[flowA] (s2.east) -- (s3.west);
+\draw[flowA] (s3.south) -- ++(0,-0.15) coordinate (lp) -| (s1.south);
+\node[tag,fill=tAmber,inner sep=1pt,text=cInk] at ($(s1.south)!0.5!(s3.south)+(0,-0.15)$) {phase $0\!\leftrightarrow\!1$};
+% two-row phase strip: which stages run together (inactive stages are empty chips)
+\foreach \ph/\yy in {0/1.16, 1/1.46}{
+  \node[ph\ph,minimum size=0.27cm] at ({\sx+0.30},{\yet-\yy}) {\ph};
+}
+\newcommand{\chip}[4]{% x, y, label, active(1/0)
+  \ifnum#4=1
+    \node[draw=cAmber,fill=cAmber!50,line width=0.5pt,minimum width=0.29cm,minimum height=0.25cm,inner sep=0pt,font=\fA,text=cInk] at (#1,#2) {#3};
+  \else
+    \node[draw=cGrey!60,fill=white,line width=0.4pt,minimum width=0.29cm,minimum height=0.25cm,inner sep=0pt] at (#1,#2) {};
+  \fi
+}
+\foreach \i/\lab/\aa/\ab in {0/FE/0/1, 1/{$B_0$}/1/0, 2/{$B_1$}/0/1, 3/{$B_2$}/1/0, 4/{$B_3$}/0/1, 5/{$B_4$}/1/0, 6/{$B_5$}/0/1, 7/{$B_6$}/1/0, 8/BE/0/1}{
+  \pgfmathsetmacro{\cxx}{\sx+0.66+\i*0.345}
+  \pgfmathsetmacro{\chyA}{\yet-1.16}
+  \pgfmathsetmacro{\chyB}{\yet-1.46}
+  \chip{\cxx}{\chyA}{\lab}{\aa}
+  \chip{\cxx}{\chyB}{\lab}{\ab}
+}
+% frames in flight
+\foreach \i in {0,...,4}{
+  \draw[draw=cBlue,fill=white,line width=0.4pt] ({\sx+0.16+\i*0.19},{\yet-1.66}) rectangle ++(0.14,-0.14);
+}
+\node[tag,anchor=west,text=cInk] at ({\sx+1.14},{\yet-1.73}) {up to 5 frames in flight};
+% the rail drives and collects every stage (launch down, done up)
+\draw[<->,line width=0.8pt,draw=cAmber] (pbk.south) -- (bkc |- 0,\yet);
+
+% ---------------- parameter ROM strip: six memories, bar length = words ---------------------
+\pgfmathsetmacro{\rs}{13.9/7576}
+\def\xcur{3.0}
+\foreach \wds/\cb/\lbl in {2688/cBlue/{weights\ 2{,}688}, 896/cBlue/{RSign\ 896}, 896/cBlue/{RPReLU\ 896}, 960/cBlue/{affine\ 960}, 2008/cPurple/{stem, head, gate\ 2{,}008}, 128/cPurple/{}}{
+  \pgfmathsetmacro{\wa}{\wds*\rs}
+  \node[rom,anchor=north west,minimum width=\wa cm,minimum height=0.38cm] at (\xcur,\yrt) {\lbl};
+  \fill[\cb] (\xcur,\yrt) rectangle ({\xcur+\wa},{\yrt-0.06});
+  \pgfmathsetmacro{\xn}{\xcur+\wa}
+  \xdef\xcur{\xn}
+}
+\node[tag,anchor=west,text=cInk,inner sep=0.5pt] at ({\xcur+0.05},{\yrt-0.19}) {$q,g$ 128};
+\draw[decorate,decoration={brace,mirror,amplitude=2.5pt},line width=0.5pt,draw=cTeal] (3.00,{\yrt-0.50}) -- (\xcur,{\yrt-0.50}) node[midway,below=4pt,tag,text=cInk] {6 parameter ROMs, 7,576 words};
+% one bus from the four engine ROMs (blue bar) into both engines
+\pgfmathsetmacro{\xbe}{3.0+(2688+896+896+960)*\rs}
+\def\ybus{-9.70}
+\draw[draw=cTeal,line width=0.8pt] (3.0,\ybus) -- (\xbe,\ybus);
+% stubs: each of the four blue-topped ROMs taps the bus at its cell centre
+\pgfmathsetmacro{\xrom}{3.0}
+\foreach \wds in {2688,896,896,960}{
+  \pgfmathsetmacro{\xc}{\xrom+\wds*\rs/2}
+  \draw[draw=cTeal,line width=0.8pt] (\xc,\ybus) -- (\xc,{\yrt});
+  \pgfmathsetmacro{\xn}{\xrom+\wds*\rs}
+  \xdef\xrom{\xn}
+}
+% both engines are fed from the bus (arrows leave the bus between the stubs)
+\fill[cTeal] (7.0,\ybus) circle (0.045);
+\fill[cTeal] (11.25,\ybus) circle (0.045);
+\draw[flowT,line width=0.8pt] (7.0,\ybus) -- (7.0,{\yet-\yeh});
+\draw[flowT,line width=0.8pt] (11.25,\ybus) -- (11.25,{\yet-\yeh});
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,13 @@
+# Generated co-simulation outputs (private run directories, logs, XSim products)
+verification/
+
+# Vivado products that a local run may leave next to the packaged sources
+openwifi-hw-cf2r2/channel_first/ip/cf_bram*/*.xml
+openwifi-hw-cf2r2/channel_first/ip/cf_bram*/sim/
+openwifi-hw-cf2r2/channel_first/ip/cf_bram*/simulation/
+openwifi-hw-cf2r2/channel_first/ip/cf_bram*/hdl/
+openwifi-hw-cf2r2/channel_first/ip/cf_bram*/synth/
+openwifi-hw-cf2r2/channel_first/ip/cf_bram*/misc/
+openwifi-hw-cf2r2/channel_first/ip/cf_bram*/*.xdc
+openwifi-hw-cf2r2/channel_first/ip/cf_bram*/*.sv
+openwifi-hw-cf2r2/channel_first/ip/ip_configuration.tsv

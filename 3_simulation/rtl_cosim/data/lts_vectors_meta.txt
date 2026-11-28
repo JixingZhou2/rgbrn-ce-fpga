@@ -1,0 +1,11 @@
+N 27000
+SCALE 28.845070422535212
+TABS 8.875203132629395
+REF_A 13500
+SOURCE dataset_test.mat (path of the original development workstation removed)
+FORMAT_IN int16 LE, per vector: y1_i[64] y1_q[64] y2_i[64] y2_q[64] (bin order = FFT natural = RAM address; DC/guard bins carry dataset noise content, C++ must mask them)
+FORMAT_HREF float32 LE, per vector: href_i[64] href_q[64] (y scale = Href * SCALE * TABS)
+FORMAT_REF float64 LE, per vector: h_i[64] h_q[64] snr_feat_dB g rms snr_db min_margin (h at y scale; rms = sqrt(mean_52 |Hav|^2) in y scale; min_margin = min over RSign inputs of |x-beta|, fp64)
+FORMAT_REF32 float32 LE, per vector: h_i[64] h_q[64] snr_feat_dB g
+LTS_SIGN 0 1 -1 -1 1 1 -1 1 -1 1 -1 -1 -1 -1 -1 1 1 -1 -1 1 -1 1 -1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 1 1 -1 -1 1 1 -1 1 -1 1 1 1 1 1 1 -1 -1 1 1 -1 1 -1 1 1 1 1
+MASK 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1

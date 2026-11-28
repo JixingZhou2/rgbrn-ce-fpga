@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "campaign": "tgn_multi_profile_generalization",
+  "data": "<WS>/results/tgn_generalization_20261123/data/mixed/test/dataset.npz",
+  "data_sha256": "642b973a7949c915f4cfb8352851920fea9ab73cc811e69d9e91686fb5ed943e",
+  "data_samples": 13824,
+  "data_profiles": [
+    "tgn_a",
+    "tgn_b",
+    "tgn_c",
+    "tgn_d",
+    "tgn_e",
+    "tgn_f"
+  ],
+  "data_profile_counts": {
+    "tgn_a": 2304,
+    "tgn_b": 2304,
+    "tgn_c": 2304,
+    "tgn_d": 2304,
+    "tgn_e": 2304,
+    "tgn_f": 2304
+  },
+  "data_snr_grid": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    40.0
+  ],
+  "checkpoints": {
+    "RG-BRN-Bonly-s11": {
+      "path": "<WS>/results/tgn_generalization_20261123/runs/b_only_control/best.pt",
+      "sha256": "fe9398ab66b7e8da51b8eeb75298133807574962b23b285e58295e0c430692e1"
+    },
+    "RG-BRN-MixedAF-s11": {
+      "path": "<WS>/results/tgn_generalization_20261123/runs/mixed_af/best.pt",
+      "sha256": "127248e1db405153bf32ee5fbc33af6286f8822d70d6a8423181cdf758463480"
+    },
+    "RG-BRN-Bonly-s12": {
+      "path": "<WS>/verification/tcas1_new_seeds_20261125/af_seeds/runs/b_only_control_s12/best.pt",
+      "sha256": "e76b659237d5d3150fea4f89ebc103ba96f5e4e88696adc267f190dd5c460267"
+    },
+    "RG-BRN-MixedAF-s12": {
+      "path": "<WS>/verification/tcas1_new_seeds_20261125/af_seeds/runs/mixed_af_s12/best.pt",
+      "sha256": "cda102d0b8b23f88f7096df86386e12e48e6d581cc23e091e5eef956c1600509"
+    },
+    "RG-BRN-Bonly-s13": {
+      "path": "<WS>/verification/tcas1_new_seeds_20261125/af_seeds/runs/b_only_control_s13/best.pt",
+      "sha256": "98bebc9c190bcab12373508dee70e8b58e72df5bfef66b03d4512f38c9e1ef1f"
+    },
+    "RG-BRN-MixedAF-s13": {
+      "path": "<WS>/verification/tcas1_new_seeds_20261125/af_seeds/runs/mixed_af_s13/best.pt",
+      "sha256": "67583b17c0b709e44b96c9e3c412913c104c36bb2fe487fc16ceb22b69955d69"
+    }
+  },
+  "evaluation": {
+    "output": "<WS>/verification/tcas1_new_seeds_20261125/af_seeds/eval/af_test_seeds",
+    "samples": 13824,
+    "methods": [
+      "ls",
+      "RG-BRN-Bonly-s11",
+      "RG-BRN-MixedAF-s11",
+      "RG-BRN-Bonly-s12",
+      "RG-BRN-MixedAF-s12",
+      "RG-BRN-Bonly-s13",
+      "RG-BRN-MixedAF-s13"
+    ],
+    "summary": [
+      {
+        "method": "ls",
+        "macro_linear_nmse_db": -11.921065225322922,
+        "macro_weighting": "equal_SNR_linear_means_then_dB",
+        "sample_count": 13824,
+        "unique_channels": 13824
+      },
+      {
+        "method": "RG-BRN-Bonly-s11",
+        "macro_linear_nmse_db": -17.58089554669143,
+        "macro_weighting": "equal_SNR_linear_means_then_dB",
+        "sample_count": 13824,
+        "unique_channels": 13824
+      },
+      {
+        "method": "RG-BRN-MixedAF-s11",
+        "macro_linear_nmse_db": -19.970232839295214,
+        "macro_weighting": "equal_SNR_linear_means_then_dB",
+        "sample_count": 13824,
+        "unique_channels": 13824
+      },
+      {
+        "method": "RG-BRN-Bonly-s12",
+        "macro_linear_nmse_db": -17.528127394695815,
+        "macro_weighting": "equal_SNR_linear_means_then_dB",
+        "sample_count": 13824,
+        "unique_channels": 13824
+      },
+      {
+        "method": "RG-BRN-MixedAF-s12",
+        "macro_linear_nmse_db": -19.980305004783517,
+        "macro_weighting": "equal_SNR_linear_means_then_dB",
+        "sample_count": 13824,
+        "unique_channels": 13824
+      },
+      {
+        "method": "RG-BRN-Bonly-s13",
+        "macro_linear_nmse_db": -17.493719297493925,
+        "macro_weighting": "equal_SNR_linear_means_then_dB",
+        "sample_count": 13824,
+        "unique_channels": 13824
+      },
+      {
+        "method": "RG-BRN-MixedAF-s13",
+        "macro_linear_nmse_db": -19.973912261708996,
+        "macro_weighting": "equal_SNR_linear_means_then_dB",
+        "sample_count": 13824,
+        "unique_channels": 13824
+      }
+    ]
+  },
+  "note": "Each profile is outside the training support of the TGn-B-trained checkpoints; identity and reference-plane audits are recorded by the frozen evaluator manifest. Test data is never used for checkpoint selection."
+}

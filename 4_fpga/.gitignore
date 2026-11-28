@@ -1,0 +1,13 @@
+# Generated build outputs (created by the rebuild scripts; never committed)
+_build_test/
+build/
+*.log
+*.jou
+*.str
+*.dcp
+*.bit
+*.xsa
+*.wdb
+*.rpt
+*.pb
+.Xil/

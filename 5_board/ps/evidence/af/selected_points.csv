@@ -1,0 +1,13 @@
+profile,mcs,n_qualifying,qualifying_snr_db,rule,main_snr_db
+A,3,2,8 10,2 qualify: all taken,8 10
+A,7,0,,no transition on the grid,
+B,3,2,10 12,2 qualify: all taken,10 12
+B,7,2,20 24,2 qualify: all taken,20 24
+C,3,2,10 12,2 qualify: all taken,10 12
+C,7,2,20 24,2 qualify: all taken,20 24
+D,3,2,10 12,2 qualify: all taken,10 12
+D,7,3,20 24 28,3 qualify: all taken,20 24 28
+E,3,2,10 12,2 qualify: all taken,10 12
+E,7,1,24,1 qualify: two grid points around the first 0.5 crossing,20 24
+F,3,1,12,1 qualify: two grid points around the first 0.5 crossing,10 12
+F,7,3,28 32 36,3 qualify: all taken,28 32 36

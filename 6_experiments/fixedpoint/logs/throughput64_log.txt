@@ -1,0 +1,1 @@
+﻿done 64 rows in 15.36s (0.2400 s/row)

@@ -1,0 +1,701 @@
+{
+ "schema_version": 1,
+ "purpose": "files of the C++-in-RTL receiver simulator tree that scripts/system_error_rate_backend.py opens",
+ "upstream_tree": "openwifi-hw-cesim (research copy; no Git metadata, upstream commit pin not recorded)",
+ "files": [
+  {
+   "path": "ce_dpi/ce_core.h",
+   "role": "dpi-cpp",
+   "sha256": "9633265f69941fb4799c96f18e85b398ce09ae9465fee9acf4632c68f3900d57",
+   "bytes": 2661,
+   "origin": "ce_dpi/ce_core.h",
+   "upstream_sha256": "9633265f69941fb4799c96f18e85b398ce09ae9465fee9acf4632c68f3900d57",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ce_dpi/ce_core_dpi.cpp",
+   "role": "dpi-cpp",
+   "sha256": "21f31c1098edffb57170c2deedb88faa35fe07e35d0daffffdbeb7906bd2a9a5",
+   "bytes": 1780,
+   "origin": "ce_dpi/ce_core_dpi.cpp",
+   "upstream_sha256": "21f31c1098edffb57170c2deedb88faa35fe07e35d0daffffdbeb7906bd2a9a5",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ce_dpi/ce_core_model.cpp",
+   "role": "dpi-cpp",
+   "sha256": "51fbdf5337529bce7c019bde5828378e307963077fc9d74648253ef939e119bb",
+   "bytes": 15185,
+   "origin": "ce_dpi/ce_core_model.cpp",
+   "upstream_sha256": "51fbdf5337529bce7c019bde5828378e307963077fc9d74648253ef939e119bb",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ce_dpi/ce_core_weights_s16mr_pc.h",
+   "role": "default-weights",
+   "sha256": "e66c9cb7e2f9cac5626e00eb3a86812ded992cdffa2d4d4dba7c85b77df7d9b3",
+   "bytes": 281029,
+   "origin": "ce_dpi/ce_core_weights_s16mr_pc.h",
+   "upstream_sha256": "e66c9cb7e2f9cac5626e00eb3a86812ded992cdffa2d4d4dba7c85b77df7d9b3",
+   "identical_to_upstream": true,
+   "note": "default weights of the backend (early v6 export, identical to ce_core_weights_s16mr_pc_v6.h of the full tree); the paper campaigns pass their own header with --weights-header"
+  },
+  {
+   "path": "ip/openofdm_rx/ip_repo/atan_lut/atan_lut.coe",
+   "role": "ip-data",
+   "sha256": "79d74754ff5c7ec8f2e2a5b32a7a7b3da1f7944f97eaee01ceed6606dd4de174",
+   "bytes": 6207,
+   "origin": "ip/openofdm_rx/ip_repo/atan_lut/atan_lut.coe",
+   "upstream_sha256": "79d74754ff5c7ec8f2e2a5b32a7a7b3da1f7944f97eaee01ceed6606dd4de174",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/ip_repo/atan_lut/atan_lut.xci",
+   "role": "ip-definition",
+   "sha256": "c58b5b112054af00229d8f958a8d24e9739fa33998c253725c11210f5cd7b32a",
+   "bytes": 22543,
+   "origin": "ip/openofdm_rx/ip_repo/atan_lut/atan_lut.xci",
+   "upstream_sha256": "c58b5b112054af00229d8f958a8d24e9739fa33998c253725c11210f5cd7b32a",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/ip_repo/complex_multiplier/complex_multiplier.xci",
+   "role": "ip-definition",
+   "sha256": "8dc192ef7fbca6d1524981901060f6a7b75158ca6639ed5706ce38fa06fb1e91",
+   "bytes": 18422,
+   "origin": "ip/openofdm_rx/ip_repo/complex_multiplier/complex_multiplier.xci",
+   "upstream_sha256": "8dc192ef7fbca6d1524981901060f6a7b75158ca6639ed5706ce38fa06fb1e91",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/ip_repo/deinter_lut/deinter_lut.coe",
+   "role": "ip-data",
+   "sha256": "1d41357102397246696bf01b9c1e5ddbe0f2b379605292dbf0b9f83830029794",
+   "bytes": 102461,
+   "origin": "ip/openofdm_rx/ip_repo/deinter_lut/deinter_lut.coe",
+   "upstream_sha256": "1d41357102397246696bf01b9c1e5ddbe0f2b379605292dbf0b9f83830029794",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/ip_repo/deinter_lut/deinter_lut.xci",
+   "role": "ip-definition",
+   "sha256": "a45a5d8c1ee9ba5bb1590749707a1dfd9f623a1c121cb535871aeceb5bbd1d59",
+   "bytes": 22583,
+   "origin": "ip/openofdm_rx/ip_repo/deinter_lut/deinter_lut.xci",
+   "upstream_sha256": "a45a5d8c1ee9ba5bb1590749707a1dfd9f623a1c121cb535871aeceb5bbd1d59",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/ip_repo/div_for_rotafft/div_for_rotafft.xci",
+   "role": "ip-definition",
+   "sha256": "156b1228f6cbcf55395c7f56e3850e92a773534365a2753ebaf1c2981e238354",
+   "bytes": 17601,
+   "origin": "ip/openofdm_rx/ip_repo/div_for_rotafft/div_for_rotafft.xci",
+   "upstream_sha256": "156b1228f6cbcf55395c7f56e3850e92a773534365a2753ebaf1c2981e238354",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/ip_repo/div_gen_csi_over_nova/div_gen_csi_over_nova.xci",
+   "role": "ip-definition",
+   "sha256": "1b371274cde0cbd612f511c5bfc51b573528efbbee9bdeafb522d41d6276cdd0",
+   "bytes": 17534,
+   "origin": "ip/openofdm_rx/ip_repo/div_gen_csi_over_nova/div_gen_csi_over_nova.xci",
+   "upstream_sha256": "1b371274cde0cbd612f511c5bfc51b573528efbbee9bdeafb522d41d6276cdd0",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/ip_repo/div_gen_new/src/div_gen.v",
+   "role": "rtl",
+   "sha256": "6e2c76cc89aa135299b3da78a654cf1a3ff381da9140a0bb71d97e20bbc4c667",
+   "bytes": 2752,
+   "origin": "ip/openofdm_rx/ip_repo/div_gen_new/src/div_gen.v",
+   "upstream_sha256": "6e2c76cc89aa135299b3da78a654cf1a3ff381da9140a0bb71d97e20bbc4c667",
+   "identical_to_upstream": true,
+   "note": "Vivado block-design wrapper of the divider; AMD notice in the header is kept"
+  },
+  {
+   "path": "ip/openofdm_rx/ip_repo/div_gen_new/src/div_gen_div_gen_0_0/div_gen_div_gen_0_0.xci",
+   "role": "ip-definition",
+   "sha256": "32d4c4ed068c16133770a088fcfc6527ad401c807108ded7c2b30fe0d9c18626",
+   "bytes": 17609,
+   "origin": "ip/openofdm_rx/ip_repo/div_gen_new/src/div_gen_div_gen_0_0/div_gen_div_gen_0_0.xci",
+   "upstream_sha256": "32d4c4ed068c16133770a088fcfc6527ad401c807108ded7c2b30fe0d9c18626",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/ip_repo/div_gen_new/src/div_gen_xlslice_0_0_standin.v",
+   "role": "authored-rtl",
+   "sha256": "d1430d901b81521d5ec7e57f809c1d5019408958509045cb61d18f6900fe9d58",
+   "bytes": 654,
+   "origin": "authored in this repository",
+   "upstream_sha256": null,
+   "identical_to_upstream": null,
+   "note": "authored: RTL equivalent (Dout = Din[55:24]) of the xlslice IP instance div_gen_xlslice_0_0; copy of hardware/openwifi-hw-cf2r2/ip/openofdm_rx/board_zcu102/div_gen_xlslice_0_0.v"
+  },
+  {
+   "path": "ip/openofdm_rx/ip_repo/rot_lut/rot_lut.coe",
+   "role": "ip-data",
+   "sha256": "6225dd4116ce8e481a2472af74ca26b687fc81e52b7026dd648eae27d7d4581f",
+   "bytes": 17981,
+   "origin": "ip/openofdm_rx/ip_repo/rot_lut/rot_lut.coe",
+   "upstream_sha256": "6225dd4116ce8e481a2472af74ca26b687fc81e52b7026dd648eae27d7d4581f",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/ip_repo/rot_lut/rot_lut.xci",
+   "role": "ip-definition",
+   "sha256": "290ed87970f22e8f119b726355614884e42f6745ff7381b8c6136b618fcab7b0",
+   "bytes": 24215,
+   "origin": "ip/openofdm_rx/ip_repo/rot_lut/rot_lut.xci",
+   "upstream_sha256": "290ed87970f22e8f119b726355614884e42f6745ff7381b8c6136b618fcab7b0",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/ip_repo/viterbi/viterbi_v7_0.xci",
+   "role": "ip-definition",
+   "sha256": "c0db6fe637ae6ec8f835c61021e82aa985522da40fb00aa1d3f12a50de1236a4",
+   "bytes": 27691,
+   "origin": "ip/openofdm_rx/ip_repo/viterbi/viterbi_v7_0.xci",
+   "upstream_sha256": "c0db6fe637ae6ec8f835c61021e82aa985522da40fb00aa1d3f12a50de1236a4",
+   "identical_to_upstream": true,
+   "note": "as-run Viterbi IP definition (2018.3 XML format; Vivado upgrades it on read); differs from the 2025.2 JSON xci of hardware/openwifi-hw-cf2r2"
+  },
+  {
+   "path": "ip/openofdm_rx/ip_repo/xfft/xfft_v9.xci",
+   "role": "ip-definition",
+   "sha256": "a74067216b3358e4848e28274e4507145c351219ed88f82758a227fb890bda23",
+   "bytes": 24964,
+   "origin": "ip/openofdm_rx/ip_repo/xfft/xfft_v9.xci",
+   "upstream_sha256": "a74067216b3358e4848e28274e4507145c351219ed88f82758a227fb890bda23",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/LICENSE.txt",
+   "role": "licence",
+   "sha256": "6d1d968fb225eca367cb7f0b8831ab012a35d92b547e945e17ef8e7b05c3e5cc",
+   "bytes": 10349,
+   "origin": "ip/openofdm_rx/LICENSE.txt",
+   "upstream_sha256": "6d1d968fb225eca367cb7f0b8831ab012a35d92b547e945e17ef8e7b05c3e5cc",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/bits_to_bytes.v",
+   "role": "rtl",
+   "sha256": "496f483c65613bbc398b82bd68aadaab7a72477c28a4d3f5dd32d233085d3dfe",
+   "bytes": 784,
+   "origin": "ip/openofdm_rx/verilog/bits_to_bytes.v",
+   "upstream_sha256": "496f483c65613bbc398b82bd68aadaab7a72477c28a4d3f5dd32d233085d3dfe",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/calc_mean.v",
+   "role": "rtl",
+   "sha256": "e67b5027d8f2a2b0b7ced4b6084c7fda5016b30a1c48e40f3d04aa9ee6eca49b",
+   "bytes": 881,
+   "origin": "ip/openofdm_rx/verilog/calc_mean.v",
+   "upstream_sha256": "e67b5027d8f2a2b0b7ced4b6084c7fda5016b30a1c48e40f3d04aa9ee6eca49b",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/ce_core_dpi.sv",
+   "role": "rtl",
+   "sha256": "3dad1424c49a0d198fcdb8e2504e8bbfaa0fb71b7e0a737abf543f783abbdf27",
+   "bytes": 4628,
+   "origin": "ip/openofdm_rx/verilog/ce_core_dpi.sv",
+   "upstream_sha256": "3dad1424c49a0d198fcdb8e2504e8bbfaa0fb71b7e0a737abf543f783abbdf27",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/chan_est_nn.v",
+   "role": "rtl",
+   "sha256": "e35b36bbc99d7fe5ab7374a6b1e9be0e7b07bea2dc5b84c93859aa62307b5dde",
+   "bytes": 8806,
+   "origin": "ip/openofdm_rx/verilog/chan_est_nn.v",
+   "upstream_sha256": "e35b36bbc99d7fe5ab7374a6b1e9be0e7b07bea2dc5b84c93859aa62307b5dde",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/chan_est_orig.v",
+   "role": "rtl",
+   "sha256": "c66d9e194f20ebbd1940f38b77d21906549317b38b1465a676c9dfd0577b555c",
+   "bytes": 22662,
+   "origin": "ip/openofdm_rx/verilog/chan_est_orig.v",
+   "upstream_sha256": "c66d9e194f20ebbd1940f38b77d21906549317b38b1465a676c9dfd0577b555c",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/common_defs.v",
+   "role": "rtl",
+   "sha256": "4b295c36d99ca395583feaea6b40f81f56a2ca645f3c7778881e0370aba4abde",
+   "bytes": 346,
+   "origin": "ip/openofdm_rx/verilog/common_defs.v",
+   "upstream_sha256": "4b295c36d99ca395583feaea6b40f81f56a2ca645f3c7778881e0370aba4abde",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/common_params.v",
+   "role": "rtl",
+   "sha256": "7c4d7f17bf76802888f94ce7d70898729766ec6c2f7342f7e21e1e6205fd8712",
+   "bytes": 3030,
+   "origin": "ip/openofdm_rx/verilog/common_params.v",
+   "upstream_sha256": "7c4d7f17bf76802888f94ce7d70898729766ec6c2f7342f7e21e1e6205fd8712",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/complex_mult.v",
+   "role": "rtl",
+   "sha256": "fe41dbdca2a6b56f60594362c77623bc417463dc6838b447ba6464ec51586d33",
+   "bytes": 2576,
+   "origin": "ip/openofdm_rx/verilog/complex_mult.v",
+   "upstream_sha256": "fe41dbdca2a6b56f60594362c77623bc417463dc6838b447ba6464ec51586d33",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/complex_to_mag.v",
+   "role": "rtl",
+   "sha256": "65e2120c7cc6f20487d5ee58af83d8817b5819f14ed3f6c01e97811bdf607c36",
+   "bytes": 1393,
+   "origin": "ip/openofdm_rx/verilog/complex_to_mag.v",
+   "upstream_sha256": "65e2120c7cc6f20487d5ee58af83d8817b5819f14ed3f6c01e97811bdf607c36",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/complex_to_mag_sq.v",
+   "role": "rtl",
+   "sha256": "042985a28bba69001a318b7cf9cc51719ded4dd6856aa7f266aa788c3d84abe5",
+   "bytes": 899,
+   "origin": "ip/openofdm_rx/verilog/complex_to_mag_sq.v",
+   "upstream_sha256": "042985a28bba69001a318b7cf9cc51719ded4dd6856aa7f266aa788c3d84abe5",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/cosim_defs.v",
+   "role": "rtl",
+   "sha256": "fa0c8455587fc3e5c052cf53386ec580474f34be759a725d71c980c455c788d3",
+   "bytes": 190,
+   "origin": "ip/openofdm_rx/verilog/cosim_defs.v",
+   "upstream_sha256": "0a3792eb322fb60913c720132b8654117d8300bc77d73dff7e9f65b0632d4c99",
+   "identical_to_upstream": false,
+   "note": "edited: the CE_DATA_DIR workstation path was replaced by ./ (macro unused by every compiled file; the backend rewrites this file per run)"
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/crc32.v",
+   "role": "rtl",
+   "sha256": "2901e4c8f40077cdaf20bbe6e96e63cccb6129ec54154f5038f15f7c65d573fe",
+   "bytes": 5085,
+   "origin": "ip/openofdm_rx/verilog/crc32.v",
+   "upstream_sha256": "2901e4c8f40077cdaf20bbe6e96e63cccb6129ec54154f5038f15f7c65d573fe",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/deinterleave.v",
+   "role": "rtl",
+   "sha256": "ecde2f68b8957f206b43f946f102288761792dc95ea941ce5187b14c723cad83",
+   "bytes": 7089,
+   "origin": "ip/openofdm_rx/verilog/deinterleave.v",
+   "upstream_sha256": "ecde2f68b8957f206b43f946f102288761792dc95ea941ce5187b14c723cad83",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/delayT.v",
+   "role": "rtl",
+   "sha256": "d15ae5131af2d04db612e7b6df0a450d255785a2eb281ac3a01d23f3614ffb8b",
+   "bytes": 594,
+   "origin": "ip/openofdm_rx/verilog/delayT.v",
+   "upstream_sha256": "d15ae5131af2d04db612e7b6df0a450d255785a2eb281ac3a01d23f3614ffb8b",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/demodulate.v",
+   "role": "rtl",
+   "sha256": "aa2d1aa9cedb3e8cb5df2a262eb3643fd0602b7715e63fae4a090104c96de642",
+   "bytes": 64384,
+   "origin": "ip/openofdm_rx/verilog/demodulate.v",
+   "upstream_sha256": "aa2d1aa9cedb3e8cb5df2a262eb3643fd0602b7715e63fae4a090104c96de642",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/descramble.v",
+   "role": "rtl",
+   "sha256": "d10b830a3d903a7e866ccb62161644e9b4da5f0fbd92dd83a537a79c43812baf",
+   "bytes": 1001,
+   "origin": "ip/openofdm_rx/verilog/descramble.v",
+   "upstream_sha256": "d10b830a3d903a7e866ccb62161644e9b4da5f0fbd92dd83a537a79c43812baf",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/divider.v",
+   "role": "rtl",
+   "sha256": "ee3e7ba3119288615498e14c0cd86e06b5d22e72b61d83b2b0799056133464ff",
+   "bytes": 967,
+   "origin": "ip/openofdm_rx/verilog/divider.v",
+   "upstream_sha256": "ee3e7ba3119288615498e14c0cd86e06b5d22e72b61d83b2b0799056133464ff",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/dot11.v",
+   "role": "rtl",
+   "sha256": "94699bb6620ba5706a6f7a0c07d57a34a48e091d001aa594b64a295a480a0638",
+   "bytes": 40551,
+   "origin": "ip/openofdm_rx/verilog/dot11.v",
+   "upstream_sha256": "117cdcf09a39da0dd369024f031df387470f66c2da34f0013cb710798e439899",
+   "identical_to_upstream": false,
+   "note": "modification notice appended to line 1 for publication (comment only); upstream_sha256 is the research copy without it"
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/dot11_setting_agent.v",
+   "role": "rtl",
+   "sha256": "1fc186aab1a6bc37594194ee80f6eee13a07fb2e12551a9e655ef0c3d50c3a36",
+   "bytes": 767,
+   "origin": "ip/openofdm_rx/verilog/dot11_setting_agent.v",
+   "upstream_sha256": "1fc186aab1a6bc37594194ee80f6eee13a07fb2e12551a9e655ef0c3d50c3a36",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/dot11_tb.v",
+   "role": "testbench",
+   "sha256": "55fa1d25a103a3c8078fb4ce2a0df491b00615b237e5e833fec4a9f8b97c6a50",
+   "bytes": 42782,
+   "origin": "ip/openofdm_rx/verilog/dot11_tb.v",
+   "upstream_sha256": "896e4d38b571f095c26df70774ae38ea1a37c5aa5b521ad791deee961df4bf8c",
+   "identical_to_upstream": false,
+   "note": "modification notice appended to line 1 for publication (comment only); upstream_sha256 is the research copy without it"
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/dpram.v",
+   "role": "rtl",
+   "sha256": "cc7b06a9827e61c85bee720683c340c8c531b9ea90c394d16a040b505159ffce",
+   "bytes": 2141,
+   "origin": "ip/openofdm_rx/verilog/dpram.v",
+   "upstream_sha256": "cc7b06a9827e61c85bee720683c340c8c531b9ea90c394d16a040b505159ffce",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/equalizer.v",
+   "role": "rtl",
+   "sha256": "816ab442f3f9f4fb4e35ca1104a52a085d155bde93469ea896a6dfc629c1a369",
+   "bytes": 19326,
+   "origin": "ip/openofdm_rx/verilog/equalizer.v",
+   "upstream_sha256": "09405373948714141dd863741e76630761bf580aa994d4f2aa82f495374af5c7",
+   "identical_to_upstream": false,
+   "note": "modification notice appended to line 1 for publication (comment only); upstream_sha256 is the research copy without it"
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/fifo_sample_delay.v",
+   "role": "rtl",
+   "sha256": "a8d084a073c2d127d20fffb0a228779c3af7c10052d47bf689beaac02eba0725",
+   "bytes": 2403,
+   "origin": "ip/openofdm_rx/verilog/fifo_sample_delay.v",
+   "upstream_sha256": "a8d084a073c2d127d20fffb0a228779c3af7c10052d47bf689beaac02eba0725",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/ht_sig_crc.v",
+   "role": "rtl",
+   "sha256": "62db3b7fb1b4b12bf18f076941beddf06bb167540c70acced2d78a01a4de3984",
+   "bytes": 604,
+   "origin": "ip/openofdm_rx/verilog/ht_sig_crc.v",
+   "upstream_sha256": "62db3b7fb1b4b12bf18f076941beddf06bb167540c70acced2d78a01a4de3984",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/mv_avg.v",
+   "role": "rtl",
+   "sha256": "432e89529898b21cb4a45f6eba27ee674a82cda4b82c28cb4cbaed7bfe36f5c8",
+   "bytes": 3231,
+   "origin": "ip/openofdm_rx/verilog/mv_avg.v",
+   "upstream_sha256": "432e89529898b21cb4a45f6eba27ee674a82cda4b82c28cb4cbaed7bfe36f5c8",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/mv_avg_dual_ch.v",
+   "role": "rtl",
+   "sha256": "60b39ff7b170c8eb4e5928017bc56ac088bb2369613c4d770f2dc7b9ea2fa6da",
+   "bytes": 4239,
+   "origin": "ip/openofdm_rx/verilog/mv_avg_dual_ch.v",
+   "upstream_sha256": "60b39ff7b170c8eb4e5928017bc56ac088bb2369613c4d770f2dc7b9ea2fa6da",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/ofdm_decoder.v",
+   "role": "rtl",
+   "sha256": "e06cd653bf47e775bcc752c14d8c153b2eccca8e9c4557131a6680bd5405ea9a",
+   "bytes": 10329,
+   "origin": "ip/openofdm_rx/verilog/ofdm_decoder.v",
+   "upstream_sha256": "e06cd653bf47e775bcc752c14d8c153b2eccca8e9c4557131a6680bd5405ea9a",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/openofdm_rx.v",
+   "role": "rtl",
+   "sha256": "e3223f4ed90bf5350ec0570e4a08806fc40398c243c16c48cb316135b086d111",
+   "bytes": 12224,
+   "origin": "ip/openofdm_rx/verilog/openofdm_rx.v",
+   "upstream_sha256": "30f51f1695ead26efea3f85545b57a9e01931f5874d5d936d1fbe5174c0dce0c",
+   "identical_to_upstream": false,
+   "note": "modification notice appended to line 1 for publication (comment only); upstream_sha256 is the research copy without it"
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/openofdm_rx_git_rev.v",
+   "role": "rtl",
+   "sha256": "8d41d75c928c28ffe07c2f2b3d57b2f9bc3c3b81856581649967cd5d0b5cb7eb",
+   "bytes": 44,
+   "origin": "ip/openofdm_rx/verilog/openofdm_rx_git_rev.v",
+   "upstream_sha256": "8d41d75c928c28ffe07c2f2b3d57b2f9bc3c3b81856581649967cd5d0b5cb7eb",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/openofdm_rx_pre_def.v",
+   "role": "rtl",
+   "sha256": "f26fe9ad22e4ba1e253415bed96751d693fbeee84e5a42cabe55b10372e8b0b3",
+   "bytes": 202,
+   "origin": "ip/openofdm_rx/verilog/openofdm_rx_pre_def.v",
+   "upstream_sha256": "f26fe9ad22e4ba1e253415bed96751d693fbeee84e5a42cabe55b10372e8b0b3",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/openofdm_rx_s_axi.v",
+   "role": "rtl",
+   "sha256": "ed0a696125a708702978a8dd0579cf1ae6e79f1dd0413f5e4503bd9b086f11b5",
+   "bytes": 33543,
+   "origin": "ip/openofdm_rx/verilog/openofdm_rx_s_axi.v",
+   "upstream_sha256": "ed0a696125a708702978a8dd0579cf1ae6e79f1dd0413f5e4503bd9b086f11b5",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/phase.v",
+   "role": "rtl",
+   "sha256": "13d275cb6aae10cce1a12512b28eb22a3e054f87debd9983b57ba1366a8848c4",
+   "bytes": 3623,
+   "origin": "ip/openofdm_rx/verilog/phase.v",
+   "upstream_sha256": "13d275cb6aae10cce1a12512b28eb22a3e054f87debd9983b57ba1366a8848c4",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/phy_len_calculation.v",
+   "role": "rtl",
+   "sha256": "b36593be7ebbfa6431dc472d7c17434a711af5152aa670e143ea2b74a347045f",
+   "bytes": 3392,
+   "origin": "ip/openofdm_rx/verilog/phy_len_calculation.v",
+   "upstream_sha256": "b36593be7ebbfa6431dc472d7c17434a711af5152aa670e143ea2b74a347045f",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/rot_after_fft.v",
+   "role": "rtl",
+   "sha256": "d82b91477335c91c000fcc7cd2eee2eefd5bac51385591c55d90fd7230089608",
+   "bytes": 9529,
+   "origin": "ip/openofdm_rx/verilog/rot_after_fft.v",
+   "upstream_sha256": "d82b91477335c91c000fcc7cd2eee2eefd5bac51385591c55d90fd7230089608",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/rotate.v",
+   "role": "rtl",
+   "sha256": "88c5696b8410079c8a2816df7118eddaa09bab27939b9e0d7adcc6bd2c77cc1d",
+   "bytes": 3962,
+   "origin": "ip/openofdm_rx/verilog/rotate.v",
+   "upstream_sha256": "88c5696b8410079c8a2816df7118eddaa09bab27939b9e0d7adcc6bd2c77cc1d",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/running_sum_dual_ch.v",
+   "role": "rtl",
+   "sha256": "29fc872faa8fd3ca4052d1232f5301186c6931a13f235186fda61d0d1b95ffa4",
+   "bytes": 3452,
+   "origin": "ip/openofdm_rx/verilog/running_sum_dual_ch.v",
+   "upstream_sha256": "29fc872faa8fd3ca4052d1232f5301186c6931a13f235186fda61d0d1b95ffa4",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/signal_watchdog.v",
+   "role": "rtl",
+   "sha256": "61faac638bbeb8484a5355474d592813c48ef3e497ac6c3d42e2a33a1d49cd24",
+   "bytes": 8885,
+   "origin": "ip/openofdm_rx/verilog/signal_watchdog.v",
+   "upstream_sha256": "61faac638bbeb8484a5355474d592813c48ef3e497ac6c3d42e2a33a1d49cd24",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/stage_mult.v",
+   "role": "rtl",
+   "sha256": "e66842d3466848832681002850608795df454ed42678fbe4692a7a7f16134697",
+   "bytes": 5532,
+   "origin": "ip/openofdm_rx/verilog/stage_mult.v",
+   "upstream_sha256": "e66842d3466848832681002850608795df454ed42678fbe4692a7a7f16134697",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/sync_long.v",
+   "role": "rtl",
+   "sha256": "4ed48ee4d58ab4051bcb8de039790f300debc6ec371921caf884df39fdea17f9",
+   "bytes": 23099,
+   "origin": "ip/openofdm_rx/verilog/sync_long.v",
+   "upstream_sha256": "4ed48ee4d58ab4051bcb8de039790f300debc6ec371921caf884df39fdea17f9",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "ip/openofdm_rx/verilog/sync_short.v",
+   "role": "rtl",
+   "sha256": "8cebfecfdb1048e58cab4175398377c03bb84c27cc55f1277b83838bb7b42f73",
+   "bytes": 5709,
+   "origin": "ip/openofdm_rx/verilog/sync_short.v",
+   "upstream_sha256": "8cebfecfdb1048e58cab4175398377c03bb84c27cc55f1277b83838bb7b42f73",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "sim_template/atan_lut.mif",
+   "role": "ip-data",
+   "sha256": "55ce222a4213d3dae9d7d7cda2e5e2631d3030a300e2301bbcbacc78740d9add",
+   "bytes": 5120,
+   "origin": "ip/openofdm_rx/openofdm_rx/openofdm_rx.sim/sim_2/behav/xsim/atan_lut.mif",
+   "upstream_sha256": "55ce222a4213d3dae9d7d7cda2e5e2631d3030a300e2301bbcbacc78740d9add",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "sim_template/compile.bat",
+   "role": "template",
+   "sha256": "537557fc0a8b643197686ff3af05184bbf32d419aa74ba7c8c30e17037ddb668",
+   "bytes": 486,
+   "origin": "authored from ip/openofdm_rx/openofdm_rx/openofdm_rx.sim/sim_2/behav/xsim/compile.bat (same file list/commands, relative paths of this tree)",
+   "upstream_sha256": "8f34f00d75f6b1feb51a036b7abd6dc8e82123deb13681079f6fa1d1c02cba78",
+   "identical_to_upstream": false
+  },
+  {
+   "path": "sim_template/deinter_lut.mif",
+   "role": "ip-data",
+   "sha256": "d3806b945392cb7ac575cda96265fad599e85ee545b697056941d9760b17df63",
+   "bytes": 94208,
+   "origin": "ip/openofdm_rx/openofdm_rx/openofdm_rx.sim/sim_2/behav/xsim/deinter_lut.mif",
+   "upstream_sha256": "d3806b945392cb7ac575cda96265fad599e85ee545b697056941d9760b17df63",
+   "identical_to_upstream": true
+  },
+  {
+   "path": "sim_template/dot11_tb_vhdl.prj",
+   "role": "template",
+   "sha256": "27db3267376bd3ee01dc695f1249ac7e596a4dc15c1c179ccfd0bd38a67d4f1f",
+   "bytes": 627,
+   "origin": "authored from ip/openofdm_rx/openofdm_rx/openofdm_rx.sim/sim_2/behav/xsim/dot11_tb_vhdl.prj (same file list/commands, relative paths of this tree)",
+   "upstream_sha256": "6a70197d525743ac2b79ad3bb883c41780481fa09818559f1db49114648c5f22",
+   "identical_to_upstream": false
+  },
+  {
+   "path": "sim_template/dot11_tb_vlog.prj",
+   "role": "template",
+   "sha256": "71f11fad661984c77c07aeee399ca2681b531717665c1de9de9704f7cf959d0c",
+   "bytes": 2968,
+   "origin": "authored from ip/openofdm_rx/openofdm_rx/openofdm_rx.sim/sim_2/behav/xsim/dot11_tb_vlog.prj (same file list/commands, relative paths of this tree)",
+   "upstream_sha256": "c65cfedd9d1692f4f2a0d1f03c2f29343bfa037cdc7ae5a87e7c8609bfa68aa9",
+   "identical_to_upstream": false
+  },
+  {
+   "path": "sim_template/elaborate.bat",
+   "role": "template",
+   "sha256": "5717a2a6c45140179018a98724978d3e58539cc164d395511679ce51ca6bcad0",
+   "bytes": 960,
+   "origin": "authored from ip/openofdm_rx/openofdm_rx/openofdm_rx.sim/sim_2/behav/xsim/elaborate.bat (same file list/commands, relative paths of this tree)",
+   "upstream_sha256": "c0a0a920c44a9efd21ce3e5b7c383e83cc687f497a24afe16eedb0970e6b370e",
+   "identical_to_upstream": false
+  },
+  {
+   "path": "sim_template/rot_lut.mif",
+   "role": "ip-data",
+   "sha256": "b1fa286dda13175351d0007c5049f49f931dc1859c9c8e0b332990df89bbbb1a",
+   "bytes": 16896,
+   "origin": "ip/openofdm_rx/openofdm_rx/openofdm_rx.sim/sim_2/behav/xsim/rot_lut.mif",
+   "upstream_sha256": "b1fa286dda13175351d0007c5049f49f931dc1859c9c8e0b332990df89bbbb1a",
+   "identical_to_upstream": true
+  }
+ ],
+ "not_shipped_generated": {
+  "ip_simulation_wrappers": 8,
+  "viterbi_functional_simulation_netlist": 1,
+  "how": "python -B cesim_min/tools/prepare_cesim_min.py"
+ },
+ "upstream_summary": {
+  "total_files": 6250,
+  "total_bytes": 343034425,
+  "groups": {
+   "(top-level files)": {
+    "files": 55,
+    "bytes": 9444707
+   },
+   ".github": {
+    "files": 1,
+    "bytes": 789
+   },
+   "adi-hdl": {
+    "files": 500,
+    "bytes": 3712008
+   },
+   "ber_results": {
+    "files": 277,
+    "bytes": 5336224
+   },
+   "ber_results2": {
+    "files": 105,
+    "bytes": 2463887
+   },
+   "ber_results3": {
+    "files": 291,
+    "bytes": 7019775
+   },
+   "ber_results4": {
+    "files": 365,
+    "bytes": 9135984
+   },
+   "ber_results5": {
+    "files": 119,
+    "bytes": 2811566
+   },
+   "ber_results6": {
+    "files": 545,
+    "bytes": 10306903
+   },
+   "boards": {
+    "files": 1,
+    "bytes": 0
+   },
+   "ce_cosim_results": {
+    "files": 1298,
+    "bytes": 58587658
+   },
+   "ce_dpi": {
+    "files": 14,
+    "bytes": 1498270
+   },
+   "fe_probe": {
+    "files": 112,
+    "bytes": 13844521
+   },
+   "ip/openofdm_rx": {
+    "files": 2554,
+    "bytes": 217897830
+   },
+   "ip/openofdm_tx": {
+    "files": 1,
+    "bytes": 0
+   },
+   "ip/rx_intf": {
+    "files": 1,
+    "bytes": 0
+   },
+   "ip/tx_intf": {
+    "files": 1,
+    "bytes": 0
+   },
+   "ip/xpu": {
+    "files": 1,
+    "bytes": 0
+   },
+   "simlogs": {
+    "files": 9,
+    "bytes": 974303
+   }
+  }
+ },
+ "shipped_summary": {
+  "files": 66,
+  "bytes": 1120370
+ }
+}

@@ -1,0 +1,31 @@
+[2026-11-25T19:03:13] gate start attempt=att1_incr minFreeGB=14 maxHours=6 skipQueueGate=False
+[2026-11-25T19:03:14] poll: predEnded=False dseVivado=1 freeRAM_GB=9.13 gateA=False gateB=False
+[2026-11-25T19:08:15] poll: predEnded=False dseVivado=1 freeRAM_GB=8.23 gateA=False gateB=False
+[2026-11-25T19:13:16] poll: predEnded=False dseVivado=1 freeRAM_GB=8.12 gateA=False gateB=False
+[2026-11-25T19:18:16] poll: predEnded=False dseVivado=1 freeRAM_GB=13.38 gateA=False gateB=False
+[2026-11-25T19:23:17] poll: predEnded=False dseVivado=1 freeRAM_GB=10.08 gateA=False gateB=False
+[2026-11-25T19:28:17] poll: predEnded=False dseVivado=1 freeRAM_GB=9.16 gateA=False gateB=False
+[2026-11-25T19:33:18] poll: predEnded=False dseVivado=1 freeRAM_GB=7.9 gateA=False gateB=False
+[2026-11-25T19:38:18] poll: predEnded=False dseVivado=1 freeRAM_GB=9.32 gateA=False gateB=False
+[2026-11-25T19:43:19] poll: predEnded=False dseVivado=1 freeRAM_GB=8.75 gateA=False gateB=False
+[2026-11-25T19:48:19] poll: predEnded=False dseVivado=1 freeRAM_GB=9.24 gateA=False gateB=False
+[2026-11-25T19:53:20] poll: predEnded=False dseVivado=1 freeRAM_GB=9.28 gateA=False gateB=False
+[2026-11-25T19:58:20] poll: predEnded=False dseVivado=1 freeRAM_GB=8.29 gateA=False gateB=False
+[2026-11-25T20:03:21] poll: predEnded=False dseVivado=1 freeRAM_GB=5.33 gateA=False gateB=False
+[2026-11-25T20:08:21] poll: predEnded=False dseVivado=1 freeRAM_GB=2.84 gateA=False gateB=False
+[2026-11-25T20:13:22] poll: predEnded=False dseVivado=1 freeRAM_GB=2.56 gateA=False gateB=False
+[2026-11-25T20:18:22] poll: predEnded=False dseVivado=1 freeRAM_GB=2.95 gateA=False gateB=False
+[2026-11-25T20:23:23] poll: predEnded=False dseVivado=1 freeRAM_GB=9.85 gateA=False gateB=False
+[2026-11-25T20:28:23] poll: predEnded=False dseVivado=1 freeRAM_GB=10.24 gateA=False gateB=False
+[2026-11-25T20:33:23] poll: predEnded=False dseVivado=1 freeRAM_GB=10.32 gateA=False gateB=False
+[2026-11-25T20:38:23] poll: predEnded=False dseVivado=1 freeRAM_GB=12.05 gateA=False gateB=False
+[2026-11-25T20:43:23] poll: predEnded=False dseVivado=1 freeRAM_GB=11.09 gateA=False gateB=False
+[2026-11-25T20:48:24] poll: predEnded=False dseVivado=1 freeRAM_GB=9.88 gateA=False gateB=False
+[2026-11-25T20:53:24] poll: predEnded=False dseVivado=1 freeRAM_GB=4.12 gateA=False gateB=False
+[2026-11-25T20:58:24] poll: predEnded=False dseVivado=1 freeRAM_GB=2.59 gateA=False gateB=False
+[2026-11-25T21:03:24] poll: predEnded=False dseVivado=1 freeRAM_GB=9.94 gateA=False gateB=False
+[2026-11-25T21:08:24] poll: predEnded=True dseVivado=0 freeRAM_GB=16.33 gateA=True gateB=True
+[2026-11-25T21:08:24] GATE OPEN -> launching att1_incr
+[2026-11-25T21:08:24] launched cmd pid=39204: "<VIVADO_ROOT>/bin/vivado.bat" -mode batch -log "<WS>/verification/tcas1_new_mixed_rebuild_20261125/att1_incr/vivado.log" -journal "<WS>/verification/tcas1_new_mixed_rebuild_20261125/att1_incr/vivado.jou" -source "<WS>/verification/tcas1_new_mixed_rebuild_20261125/scripts/flow.tcl" -tclargs -name att1_incr -incr 1 -incr_dir TimingClosure -place_dir default -physopt_dir default -route_dir Explore -post_dir AggressiveExplore > "<WS>/verification/tcas1_new_mixed_rebuild_20261125/att1_incr/vivado.console.log" 2>&1
+[2026-11-25T21:08:24] attempt att1_incr exited code=1
+[2026-11-25T21:08:24] no result.json (failed?)

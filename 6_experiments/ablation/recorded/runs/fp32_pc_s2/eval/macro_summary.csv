@@ -1,0 +1,13 @@
+split,metric,method,equal_snr_mean_linear,equal_snr_mean_db,count,snr_levels,weighting
+val,nmse,ls,0.0644082754053339,-11.910583293485802,6912,9,"equal SNR linear means, then dB; not mean per-sample dB"
+val,nmse,retained_receiver_v2,0.009452782280798877,-20.244403447866027,6912,9,"equal SNR linear means, then dB; not mean per-sample dB"
+val,nmse,tgnb_adapted,0.0047016689171597145,-23.27747956349551,6912,9,"equal SNR linear means, then dB; not mean per-sample dB"
+val,equalization_mismatch_proxy,ls,0.08121864678577508,-10.903442507283579,6912,9,"equal SNR linear means, then dB; not mean per-sample dB"
+val,equalization_mismatch_proxy,retained_receiver_v2,0.01148243941283372,-19.399658374616532,6912,9,"equal SNR linear means, then dB; not mean per-sample dB"
+val,equalization_mismatch_proxy,tgnb_adapted,0.005982465357118635,-22.23119807592214,6912,9,"equal SNR linear means, then dB; not mean per-sample dB"
+test,nmse,ls,0.06447427844389725,-11.906135095170868,13824,9,"equal SNR linear means, then dB; not mean per-sample dB"
+test,nmse,retained_receiver_v2,0.009328100716221737,-20.302067734487828,13824,9,"equal SNR linear means, then dB; not mean per-sample dB"
+test,nmse,tgnb_adapted,0.004589643183121213,-23.38221076908292,13824,9,"equal SNR linear means, then dB; not mean per-sample dB"
+test,equalization_mismatch_proxy,ls,0.08069777011719505,-10.93138465763399,13824,9,"equal SNR linear means, then dB; not mean per-sample dB"
+test,equalization_mismatch_proxy,retained_receiver_v2,0.011246888596037797,-19.4896760666066,13824,9,"equal SNR linear means, then dB; not mean per-sample dB"
+test,equalization_mismatch_proxy,tgnb_adapted,0.0057832746931908525,-22.378261791465587,13824,9,"equal SNR linear means, then dB; not mean per-sample dB"

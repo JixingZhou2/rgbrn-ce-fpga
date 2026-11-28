@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "analysis": "architecture_independence_evidence_verification",
+  "generated_utc": "2026-11-23T07:14:12Z",
+  "out_dir": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3",
+  "passed": true,
+  "check_count": 56,
+  "failed_checks": [],
+  "checks": [
+    {
+      "check": "artifact exists: checkpoint_compare.json",
+      "passed": true,
+      "detail": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/checkpoint_compare.json"
+    },
+    {
+      "check": "artifact exists: checkpoint_compare.csv",
+      "passed": true,
+      "detail": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/checkpoint_compare.csv"
+    },
+    {
+      "check": "artifact exists: export_compare.json",
+      "passed": true,
+      "detail": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/export_compare.json"
+    },
+    {
+      "check": "artifact exists: export_compare.csv",
+      "passed": true,
+      "detail": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/export_compare.csv"
+    },
+    {
+      "check": "artifact exists: rtl_weight_path_audit.json",
+      "passed": true,
+      "detail": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/rtl_weight_path_audit.json"
+    },
+    {
+      "check": "artifact exists: rtl_weight_path_audit.csv",
+      "passed": true,
+      "detail": "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3/rtl_weight_path_audit.csv"
+    },
+    {
+      "check": "checkpoint: all structural checks pass",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "checkpoint: model_config identical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "checkpoint: ordered state-dict keys identical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "checkpoint: shapes and dtypes identical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "checkpoint: 249 state tensors compared",
+      "passed": true,
+      "detail": "249"
+    },
+    {
+      "check": "checkpoint: per-tensor numel sums to the 181479-parameter total",
+      "passed": true,
+      "detail": "181479 vs 181479"
+    },
+    {
+      "check": "checkpoint: 172032 binary convolution weights",
+      "passed": true,
+      "detail": "172032"
+    },
+    {
+      "check": "checkpoint: 14 binary layers summarised",
+      "passed": true,
+      "detail": "14"
+    },
+    {
+      "check": "checkpoint: per-layer flips sum to the reported total",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "checkpoint: sign flips are a partial change (not identical, not disjoint)",
+      "passed": true,
+      "detail": "8.8513 %"
+    },
+    {
+      "check": "checkpoint: deterministic forward run finite for both models",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "checkpoint: forward outputs differ between the two models",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "checkpoint: CSV has one row per state tensor",
+      "passed": true,
+      "detail": "249"
+    },
+    {
+      "check": "export: both exporter runs report PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "export: identical schema and layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "export: identical declaration order",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "export: identical quantization configuration",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "export: architecture constants identical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "export: only numeric values differ",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "export: values are not identical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "export: identical 7576-word parameter count",
+      "passed": true,
+      "detail": "[7576, 7576]"
+    },
+    {
+      "check": "export: six MEM depths match the RTL layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "export: six MEM widths match the RTL layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "export: no parameter saturation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "export: identical floating-header symbol count",
+      "passed": true,
+      "detail": "[44, 44]"
+    },
+    {
+      "check": "export: floating-header scalar count recorded",
+      "passed": true,
+      "detail": "13158"
+    },
+    {
+      "check": "export: six parameter memories parsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "export: parsed MEM widths match the layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "export: all six MEM parsed depths/widths/word counts identical",
+      "passed": true,
+      "detail": "raw byte length depends on value text formatting and is excluded from the invariant"
+    },
+    {
+      "check": "cross-check: exported sign-bit flips equal checkpoint sign flips",
+      "passed": true,
+      "detail": "15227 vs 15227"
+    },
+    {
+      "check": "cross-check: per-layer sign flips agree between the two analyses",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "cross-check: floating-header mask bit flips equal checkpoint sign flips",
+      "passed": true,
+      "detail": "15227 vs 15227"
+    },
+    {
+      "check": "export: exactly one model reproduces a shipped parameter snapshot",
+      "passed": true,
+      "detail": "{\"paper_model\": [\"hardware/params_v3\"], \"mixed_af\": []}"
+    },
+    {
+      "check": "export: comparison CSV is non-empty",
+      "passed": true,
+      "detail": "119"
+    },
+    {
+      "check": "audit: the RTL reads all six MEM files",
+      "passed": true,
+      "detail": "[\"bnn_affine.mem\", \"bnn_fp_layers.mem\", \"bnn_rprelu.mem\", \"bnn_rsign.mem\", \"bnn_snr.mem\", \"bnn_weights.mem\"]"
+    },
+    {
+      "check": "audit: declared ROM depths and widths match the parameter layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "audit: 8 elaboration-time $readmemh loads in the grouped core",
+      "passed": true,
+      "detail": "8"
+    },
+    {
+      "check": "audit: no runtime weight-load path",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "audit: parameter arrays are never written outside initial",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "audit: top-level ports contain no weight/config interface",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "audit: binary weight magnitude is not used in the datapath",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "audit: no data-dependent control conditions",
+      "passed": true,
+      "detail": "195 conditions scanned"
+    },
+    {
+      "check": "audit: rebuild required, RTL redesign not required",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "audit: no runtime reconfiguration supported",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "audit: simulation and hardware RTL/IP copies byte-identical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "audit: frozen repository manifest verified unmodified",
+      "passed": true,
+      "detail": "checked 312 files: 0 mismatched, 0 missing"
+    },
+    {
+      "check": "audit: existing-measurement section present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "audit: audit CSV is non-empty",
+      "passed": true,
+      "detail": "38"
+    },
+    {
+      "check": "cross-check: model_config identical across both evidence files",
+      "passed": true,
+      "detail": "{\"model\": \"binary\", \"gate\": \"pc\", \"channels\": 64, \"blocks\": 7, \"dilation\": \"mixed\", \"uniform_dilation\": 1, \"padding\": \"circular\", \"fixed_gate\": 0.5, \"mlp_width\": 128, \"mlp_depth\": 2}"
+    },
+    {
+      "check": "cross-check: exported state-tensor count equals the compared tensor count",
+      "passed": true,
+      "detail": "[249]"
+    }
+  ],
+  "headline_numbers": {
+    "checkpoint_pair": [
+      "paper_model",
+      "mixed_af"
+    ],
+    "state_tensors": 249,
+    "parameters": 181479,
+    "binary_weights": 172032,
+    "binary_weights_flipped": 15227,
+    "binary_weight_flip_fraction": 0.08851260230654762,
+    "float_tensor_relative_l2": 0.15819883722564382,
+    "parameter_words_per_model": [
+      7576,
+      7576
+    ],
+    "differing_words_per_mem": {
+      "bnn_weights.mem": 2671,
+      "bnn_rsign.mem": 876,
+      "bnn_rprelu.mem": 895,
+      "bnn_affine.mem": 960,
+      "bnn_fp_layers.mem": 1973,
+      "bnn_snr.mem": 45
+    },
+    "mem_file_bytes": {
+      "bnn_weights.mem": [
+        47477,
+        47477
+      ],
+      "bnn_rsign.mem": [
+        24986,
+        24986
+      ],
+      "bnn_rprelu.mem": [
+        60980,
+        60980
+      ],
+      "bnn_affine.mem": [
+        48190,
+        48190
+      ],
+      "bnn_fp_layers.mem": [
+        16159,
+        16159
+      ],
+      "bnn_snr.mem": [
+        5761,
+        5759
+      ]
+    },
+    "shipped_snapshot_matches": {
+      "paper_model": [
+        "hardware/params_v3"
+      ],
+      "mixed_af": []
+    },
+    "readmemh_sites": 8,
+    "runtime_weight_load_path": false,
+    "data_dependent_control_conditions": 0,
+    "rebuild_required": true,
+    "rtl_redesign_required": false
+  }
+}

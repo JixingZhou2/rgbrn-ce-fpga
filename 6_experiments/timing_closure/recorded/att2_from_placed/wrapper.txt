@@ -1,0 +1,2 @@
+start ?? 2026/11/26  1:05:40.41 args: att2_from_placed -incr 0 -startdcp <WS>/verification/tcas1_new_mixed_rebuild_20261125/att1_incr/placed.dcp -from physopt -physopt_dir AggressiveExplore -route_dir Explore -post_dir AggressiveExplore -post2_dir AggressiveFanoutOpt 
+exit=0 end ?? 2026/11/26  6:43:49.27 

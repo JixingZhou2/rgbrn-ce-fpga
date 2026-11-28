@@ -1,0 +1,17 @@
+{
+ "schema": "rgbrn.latency_constants/1",
+ "note": "Constants that are printed in verification reports (not derivable from the shipped CSV traces). The receiver-slot cycles are RX-domain (100.01 MHz) figures of the RTL system simulation, not board time; cycle 1,775 is the adapter's done slot, by which the refined estimate has been written back to the channel memory (the equalizer first reads the refined values for a later HT data symbol).",
+ "rx_slot": {
+  "estimate_ready_rx_cycles": 849,
+  "estimate_written_back_rx_cycles": 1775,
+  "rx_clock_mhz": 100.01,
+  "source": "verification/p0_2_ce_bitexact_20261121/README.md line 126",
+  "source_sha256": "9639f1d8e52f0a092d55aa2e505dd8f51b8d7987500b479dc205f4d3d6973b46"
+ },
+ "rx_readiness_deadline": {
+  "rx_cycles": 1708,
+  "source": "hardware/openwifi-hw-cf2r2/ip/openofdm_rx/verilog/ce_core_cf_adapter.sv line 175 (age==1708 && !result_ready -> protocol_error)"
+ },
+ "ce_clock_mhz": 200.02,
+ "ce_clock_period_ns_nominal": 5.0
+}

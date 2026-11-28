@@ -1,0 +1,48 @@
+{
+ "schema": "rgbrn.timing_closure.status/1",
+ "recorded_utc": "2026-11-26T11:46:52Z",
+ "attempts": [
+  {
+   "attempt": "att1_incr",
+   "state": "ended without result.json",
+   "wrapper_exit_code": 0,
+   "timing_lines": [],
+   "last_flow_log_line": "2026-11-26 01:01:52 (+4512s) place_design done in 4006 s",
+   "result": null
+  },
+  {
+   "attempt": "att2_from_placed",
+   "state": "finished, timing closed",
+   "wrapper_exit_code": 0,
+   "timing_lines": [
+    {
+     "stage": "physopt",
+     "wns_ns": 0.271,
+     "tns_ns": 0.0,
+     "whs_ns": -0.21,
+     "ths_ns": -299.36,
+     "constraints_met": false
+    },
+    {
+     "stage": "routed",
+     "wns_ns": 0.0,
+     "tns_ns": 0.0,
+     "whs_ns": 0.006,
+     "ths_ns": 0.0,
+     "constraints_met": true
+    }
+   ],
+   "last_flow_log_line": "2026-11-26 06:43:36 (+20273s) RESULT attempt=att2_from_placed closed=1 WNS=0.000 TNS=0.000 WHS=0.006 runtime=20273s",
+   "result": {
+    "closed": 1,
+    "wns_ns": 0.0,
+    "tns_ns": 0.0,
+    "whs_ns": 0.006,
+    "ths_ns": 0.0,
+    "wpws_ns": 0.5
+   }
+  }
+ ],
+ "timing_closed": true,
+ "all_attempts_ended": true
+}

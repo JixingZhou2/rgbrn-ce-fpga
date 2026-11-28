@@ -1,0 +1,299 @@
+# Release assets
+
+The data archives are the attachments for GitHub Release `v1.0.0`. The catalogue in [assets.json](assets.json) records the size, SHA-256, licence, contents and extraction directory of each archive. Clones resolve data download URLs from their GitHub origin. Offline use takes `--local <release_assets directory>`. Entries marked `withheld` describe earlier PS-free bitstreams for provenance.
+
+```powershell
+python -B tools/fetch_assets.py --list                      # catalogue
+python -B tools/fetch_assets.py --verify --local <dir>      # offline: size + SHA-256 of the archives in <dir>
+python -B tools/fetch_assets.py --verify --deep             # ... and every member of every archive
+python -B tools/fetch_assets.py --extract --tier core       # verify, then unpack to the directories below
+python -B tools/fetch_assets.py --download                  # fetch missing data from the GitHub origin
+python -B tools/fetch_assets.py --regenerate data_tgnb_v3   # print the command that rebuilds an asset
+```
+
+Unpacked data lands in directories that are git-ignored (below `work/`, or a local `.gitignore` written by
+`--extract`).  Re-running `--extract` is idempotent; files that already exist with a different content are
+never overwritten without `--force`.
+
+## Catalogue
+
+Size column = archive bytes (zip, deflate; npz/zip/png/pdf members are stored).  Tier `core` assets are needed to
+reproduce a paper result without MATLAB or days of simulation; `optional` assets are conveniences; `withheld`
+archives are not published.
+
+| id | tier | archive | MiB | members | unpacks to | what it is |
+|---|---|---|---:|---:|---|---|
+| `bitstream_v3_full_200` | withheld | `bitstream_v3_full_200.zip` | 7.8 | 3 | `5_board/bitstreams` | PS-free full-design bitstream, V3 TGn-B weights, CE 200 MHz |
+| `bitstream_mixed_af_200` | withheld | `bitstream_mixed_af_200.zip` | 7.8 | 3 | `5_board/bitstreams` | PS-free full-design bitstream, mixed A-F weights, CE 200 MHz |
+| `bitstream_smoke_200` | withheld | `bitstream_smoke_200.zip` | 0.4 | 2 | `5_board/bitstreams` | PS-free smoke-test bitstream (JTAG-to-AXI path only) |
+| `tgnb_waveforms` | core | `tgnb_waveforms.zip` | 2.9 | 293 | `work/training_waveforms` | TGn-B training waveform templates (96 packets) |
+| `tgnb_channel_bank` | core | `tgnb_channel_bank.zip` | 143.1 | 38 | `work/channel_bank` | TGn-B channel candidate bank (224,208 CIRs) |
+| `data_tgnb_v3` | core | `data_tgnb_v3.zip` | 58.2 | 12 | `work/data` | TGn-B receiver-domain dataset (54,000 / 6,912 / 13,824 pairs) |
+| `tgn_af_banks` | core | `tgn_af_banks.zip` | 300.0 | 108 | `work/tgn_af/banks` | TGn A-F channel banks (6 profiles) |
+| `tgn_af_data_per_profile` | core | `tgn_af_data_per_profile.zip` | 59.4 | 73 | `work/tgn_af/data/per_profile` | TGn A-F per-profile receiver-domain datasets |
+| `tgn_af_data_mixed` | core | `tgn_af_data_mixed.zip` | 58.8 | 4 | `work/tgn_af/data/mixed` | TGn A-F mixed training / validation / test sets (54,000 / 6,912 / 13,824 pairs) |
+| `tgn_af_eval_predictions` | optional | `tgn_af_eval_predictions.zip` | 18.2 | 1 | `6_experiments/tgn_af/eval/af_test` | TGn A-F evaluation prediction blob |
+| `iq_cohort_8x200` | core | `iq_cohort_8x200.zip` | 14.3 | 320 | `5_board/per_campaign/iq_cohort` | Board PER IQ cohort (8 SNR points x 200 packets) |
+| `cpp_per_results` | core | `cpp_per_results.zip` | 15.7 | 1733 | `work/cpp_per_results` | C++ behavioural full-PHY PER campaign results (3 campaigns) |
+| `ps_board_iq` | core | `ps_board_iq.zip` | 59.6 | 929 | `work/ps_iq` | IQ for the final PS board replays |
+| | | **total including withheld entries** | **746.2** | | | 782,520,277 bytes |
+
+The 10 public archives hold 765,708,709 bytes. The included `SHA256SUMS` covers those archives.
+
+## Bitstreams
+
+The three catalogued bitstreams contain AMD IP: the JTAG-to-AXI master and other Vivado IP cores, and in the two full
+designs the Viterbi decoder.  No bitstream, netlist or checkpoint that contains AMD IP is shipped, neither in git nor
+as a release asset.  Their catalogue entries stay as records: the SHA-256 values identify the files that produced the
+historical PS-free board results (see [bitstream identities](../5_board/bitstreams/ASSETS.md)), and the regeneration commands rebuild a functionally equivalent,
+not byte-identical, bitstream with your own licensed Vivado installation.  A user who received an archive from the
+authors can check and unpack it with `--only <id> --local <dir>`; without `--only`, `fetch_assets.py` skips (and reports
+as `WITHHELD`) a withheld archive that it does not find.  The timing-closed mixture bitstream of 2026-11-26
+(`6_experiments/board_tc`) has no archive; its name, size and SHA-256 are listed in `5_board/bitstreams/ASSETS.md`.
+
+## Third-party content and provenance of the data
+
+| Content of the archives | Origin | Third-party software involved in its generation |
+|---|---|---|
+| waveforms, channel banks (TGn-B, TGn A-F), IQ cohort | generated by the generators of `1_dataset_generation/` with the seeds recorded in their manifests | MATLAB with WLAN Toolbox (The MathWorks); not redistributed under this licence statement |
+| receiver-domain datasets, mixed A-F split, evaluation predictions | computed in Python from the waveforms and banks | PyTorch, NumPy, SciPy |
+| C++ PER results | recorded campaigns of `3_simulation/system_per_cpp/`: openwifi / OpenOFDM receiver RTL in AMD XSim with C++ estimator models | AMD Vivado / XSim and the AMD Viterbi IP simulation model (neither is part of the archive) |
+| bitstreams (withheld) | built from `hardware/` with AMD Vivado 2025.2 | openwifi-hw (AGPL-3.0), OpenOFDM (Apache-2.0), AMD IP |
+
+## Per-asset notes
+
+### `bitstream_v3_full_200`
+
+ZCU102 (xczu9eg-ffvb1156-2-e) bitstream of the PS-free JTAG-to-AXI test architecture 'full' variant with the V3 TGn-B weights (zcu102_jtag_full.bit, probe file .ltx, weight image list). This is the bitstream that the 1,600-packet board PER case list is bound to by SHA-256, the default bitstream of the optional PS-free harness, with historical resource/timing numbers in docs/BOARD_TEST.md section 4.
+
+* archive `bitstream_v3_full_200.zip`, 8168651 bytes, SHA-256 `73e47c57442fb51e7ca921f11b0356765ced1fd9411a6613d634bba3a118d19b`
+* unpacks to `5_board/bitstreams/` (relative to the repository root); used for: board CE test, board PER cohort, routed resources/timing
+* licence: AGPL-3.0 (combined hardware work derived from openwifi-hw; corresponding source = hardware/ + 4_fpga/ of this repository) with Apache-2.0 OpenOFDM parts and AMD/Xilinx IP products; see NOTICE.md
+* needed only to regenerate: Vivado 2025.2 (only to rebuild)
+* regenerate with:
+  * `powershell -NoProfile -ExecutionPolicy Bypass -File 4_fpga\rebuild_board_psfree.ps1 -Stage route -Variant full -Weights v3 -CeMhz 200 -Jobs 4 -Project hardware/openwifi-hw-cf2r2/channel_first/jt_<name> -Out hardware/openwifi-hw-cf2r2/results/<name>`
+    docs/BOARD_TEST.md section 3; run from the repository root; replace <name> by a new name. Both folders must be new and inside hardware/openwifi-hw-cf2r2; keep them at channel_first/jt_<name> and results/<name>, which 'verify' and check C1 skip (files in other new folders of the tree are reported) (bash: 4_fpga/rebuild_board_psfree.sh). Vivado 2025.2 with an AMD Viterbi IP licence; the recorded build took about 3 h. A rebuild is functionally equivalent; byte-identity of the bitstream is not claimed.
+* note: SHA-256 of zcu102_jtag_full.bit is quoted in docs/BOARD_TEST.md section 4 and in the board case list. The research-workspace file name of this bitstream is jtag_full_200/zcu102_jtag_full.bit.
+
+| member | bytes | SHA-256 |
+|---|---:|---|
+| `zcu102_jtag_full.bit` | 26510915 | `b355228fce9f7c441d0b2adfa0916a6a5a4a85b7004b35d5e5bbfcc042aea8c1` |
+| `zcu102_jtag_full.ltx` | 1053 | `94e904718aaf44b4b1b26af2e4844bb0f5d2d3acc40e6a9d3a8a89b8619837df` |
+| `zcu102_jtag_full.weight_images.txt` | 215 | `ec03379f9692c91741a6c7ab751ec1d88fdc2bff861a39291b6b40d3dd02ae98` (source file before scrubbing: `761e72cbac7062369a7a94a6548bc6a06d78386c1b1abee110881b701761b89c`) |
+
+### `bitstream_mixed_af_200`
+
+Same architecture as bitstream_v3_full_200 with the six weight MEM images of the mixed TGn A-F model (zcu102_jtag_mixed.bit = research-workspace file jtag_mixed_200/zcu102_jtag_full.bit, renamed because both builds use the same file name there). First mixture build (2026-11-24): verified on the board; the routed build does not meet the 200 MHz setup timing constraint (see notes).
+
+* archive `bitstream_mixed_af_200.zip`, 8177818 bytes, SHA-256 `660a58b2a09bd63acd2607721345add7cdf9c55664a884e97e49ad08e52ec776`
+* unpacks to `5_board/bitstreams/` (relative to the repository root); used for: first mixed-weight build: CSI read-back and PER on the board (6_experiments/mixed_weights) and the first run of the TGn A-F board campaign (6_experiments/board_af2)
+* licence: AGPL-3.0 (combined hardware work derived from openwifi-hw; corresponding source = hardware/ + 4_fpga/ of this repository) with Apache-2.0 OpenOFDM parts and AMD/Xilinx IP products; see NOTICE.md
+* needed only to regenerate: Vivado 2025.2 (only to rebuild)
+* regenerate with:
+  * `powershell -NoProfile -ExecutionPolicy Bypass -File 4_fpga\rebuild_board_psfree_mixed.ps1 -Stage route -Variant full -CeMhz 200 -Jobs 4 -Project hardware/openwifi-hw-cf2r2/channel_first/jt_<name> -Out hardware/openwifi-hw-cf2r2/results/<name>`
+    the mixed-weight MEM directory is selected inside the script (see 6_experiments/mixed_weights); folders as for bitstream_v3_full_200 (bash: 4_fpga/rebuild_board_psfree_mixed.sh); Vivado 2025.2 with an AMD Viterbi IP licence.
+* note: Setup timing is not met for this build: WNS -0.172 ns with 2,541 failing endpoints (WNS: 6_experiments/mixed_weights/mixed_build_provenance.json; TNS and failing endpoints: 5_board/bitstreams/ASSETS.md). Board checks passed. A second implementation of the same design that meets all timing constraints (2026-11-26: WNS 0.000 ns, WHS +0.006 ns, WPWS +0.500 ns; bit SHA-256 8a27d850d17e4b309f205b759e4672ae90dad3624cfd4b9c9ab62dabb067fa93) reproduced the A-F main-stage outcomes (4,800 packets) of this build (6_experiments/timing_closure, 6_experiments/board_tc); it has no release archive.
+
+| member | bytes | SHA-256 |
+|---|---:|---|
+| `zcu102_jtag_mixed.bit` | 26510915 | `7bd2762d0aa2fc540fb31db0fd65acdbbfae4084a8d859043eaf5d41ab845e44` |
+| `zcu102_jtag_mixed.ltx` | 1053 | `94e904718aaf44b4b1b26af2e4844bb0f5d2d3acc40e6a9d3a8a89b8619837df` |
+| `zcu102_jtag_mixed.weight_images.txt` | 218 | `4df7bdbc106554293f3b677215307b6438e18f52403a63b61aab6325e73804ed` (source file before scrubbing: `6fa0c5399677418018f8b029e256b4551f24ec2648c12b341da6ae49bac623d3`) |
+
+### `bitstream_smoke_200`
+
+ZCU102 bitstream of the 'smoke' variant (clock wizard, JTAG-to-AXI master, SmartConnect, both AXI BRAMs, reset and status blocks; no receiver) used by 5_board/harness/smoke_check.py to prove the JTAG-AXI path before the full design is programmed.
+
+* archive `bitstream_smoke_200.zip`, 465099 bytes, SHA-256 `6ce59eeb5c19f3aa4db345b11687ba3bdfc447d38487a269b05627cc24b701b8`
+* unpacks to `5_board/bitstreams/` (relative to the repository root); used for: board bring-up check (BOARD_TEST.md)
+* licence: AGPL-3.0 (combined hardware work derived from openwifi-hw) with AMD/Xilinx IP products; see NOTICE.md
+* needed only to regenerate: Vivado 2025.2 (only to rebuild)
+* regenerate with:
+  * `powershell -NoProfile -ExecutionPolicy Bypass -File 4_fpga\rebuild_board_psfree.ps1 -Stage route -Variant smoke -CeMhz 200 -Jobs 4 -Project hardware/openwifi-hw-cf2r2/channel_first/jt_<name> -Out hardware/openwifi-hw-cf2r2/results/<name>`
+    docs/BOARD_TEST.md section 3; folders as for bitstream_v3_full_200; Vivado 2025.2.
+
+| member | bytes | SHA-256 |
+|---|---:|---|
+| `zcu102_jtag_smoke.bit` | 26510915 | `0e9b53739b0c6224fb5c3d7b3d94c6600e8853e2ab7bfd8cbef0f0e9a507109e` |
+| `zcu102_jtag_smoke.ltx` | 1053 | `94e904718aaf44b4b1b26af2e4844bb0f5d2d3acc40e6a9d3a8a89b8619837df` |
+
+### `tgnb_waveforms`
+
+Output of 1_dataset_generation/run_generate_waveforms.py with the 96-packet request (32 packets each for train/val/test, HT MCS7, CBW20, SISO): manifest.json, request.json, per-packet *_iq.txt, *_truth.json, *_waveform.mat and the MATLAB generation record. Input of the receiver-domain dataset generator.
+
+* archive `tgnb_waveforms.zip`, 3022245 bytes, SHA-256 `d6ba7d2628900c0acab4147198899bd00be284eaa5e59def9ae55fc4a1aabaed`
+* unpacks to `work/training_waveforms/` (relative to the repository root); used for: dataset generation (stage 1)
+* licence: CC-BY-4.0
+* needed only to regenerate: MATLAB R2026a with WLAN Toolbox (only to regenerate)
+* regenerate with:
+  * `python -B 1_dataset_generation/run_generate_waveforms.py --out work/training_waveforms --matlab <matlab.exe> --request 1_dataset_generation/data_generation/training_waveforms.json --seed 20261009`
+    1_dataset_generation/README.md step 1; MATLAB R2026a + WLAN Toolbox 26.1; about 20 s.
+* note: Absolute workstation paths inside the MATLAB manifests are replaced by <WS>/... placeholders; the quoted SHA-256 values of rewritten files are updated consistently.
+
+### `tgnb_channel_bank`
+
+Output of 1_dataset_generation/run_generate_channel_bank.py at paper scale: bank.npz (cir_{train,val,test} complex128 (N,64) and seeds), the MATLAB chunk files, validation evidence and manifest.json. The manifest binds every file by SHA-256, so the directory must be extracted completely.
+
+* archive `tgnb_channel_bank.zip`, 150025447 bytes, SHA-256 `6062ed0c2594f2ffd0bd4ceb536d489e9f6a2cc662dd6b4b15de8f8684769fe2`
+* unpacks to `work/channel_bank/` (relative to the repository root); used for: dataset generation (stage 1); TGn-B channel realisations
+* licence: CC-BY-4.0
+* needed only to regenerate: MATLAB R2026a with WLAN Toolbox (only to regenerate)
+* regenerate with:
+  * `python -B 1_dataset_generation/run_generate_channel_bank.py --out work/channel_bank --matlab <matlab.exe> --counts 162000 20736 41472 --seed-starts 310000001 320000001 330000001 --chunk-size 8192`
+    1_dataset_generation/README.md step 2; MATLAB R2026a + WLAN Toolbox 26.1; about 3 min (169.6 s MATLAB loop, 179 s wall, measured in the paper run).
+* note: request.json has its absolute output path replaced by a placeholder; manifest.json was updated to the scrubbed file's SHA-256 so that the generator's bank-binding check passes.
+
+### `data_tgnb_v3`
+
+train/val/test dataset.npz of the TGn-B receiver-domain channel-estimation dataset used to fine-tune and evaluate the V3 RG-BRN model, with generation_config.json, manifest.json and progress.json of each split (per-chunk evidence files are not included).
+
+* archive `data_tgnb_v3.zip`, 61050937 bytes, SHA-256 `1284226b6e4948fed45713f524fd8eed45c14fab5e9afe0498894c8f8b76783c`
+* unpacks to `work/data/` (relative to the repository root); used for: training, NMSE evaluation, C++ / RTL reference inputs
+* licence: CC-BY-4.0
+* regenerate with:
+  * `python -B 1_dataset_generation/run_generate_dataset.py --waveform-manifest work/training_waveforms/manifest.json --channel-bank work/channel_bank/manifest.json --out work/data --split all --counts 54000 6912 13824 --seed 20261009 --snrs 0 5 10 15 20 25 30 35 40 --batch-size 128`
+    1_dataset_generation/README.md step 3; needs the two assets above or their regeneration; about 75 s (54.1 + 7.2 + 14.2 s, measured in the paper run).
+* note: The per-chunk files that a resumable generation run keeps under <split>/chunks/ are not part of the asset, so --resume of the generator is not possible from this asset; training and evaluation only read dataset.npz and the manifests.
+
+| member | bytes | SHA-256 |
+|---|---:|---|
+| `train/dataset.npz` | 43944666 | `f7692a85ab32a54e7697990df8e65a79e0e658f7ec4d8884ffe566d0c22567e9` (source file before scrubbing: `e5f87c1e143fdae25dcc45b976aecd875643b0864ef65af227dd0fe31ccfff17`) |
+| `train/generation_config.json` | 13289 | `d8d176673dc76967a57568a17b740064667fca94bf0579b4177553c93c9acdb8` (source file before scrubbing: `822a2f77f4756c90d697ac0755ed3a6f91d77d9800af32c2e470ada94f3e2ab7`) |
+| `train/manifest.json` | 155517 | `69f1baeb84281b188ba20d2c07c7f64043a4c215e22d623a04f5765dea81615b` (source file before scrubbing: `93dfe5c4aff0b1ac70e36f6bfafde62bfdcf64983c6ee03238155b8180d36b59`) |
+| `train/progress.json` | 246287 | `4b0ac12c7f0bc8fb871a98b8be366d7b64b37c4f7930709dcaa880eb37170a3d` (source file before scrubbing: `2997c6d80e0ce52b5c25dcd772395cc85341277a9b3c13242273277cb8837e50`) |
+| `val/dataset.npz` | 5635706 | `78f2c082b52346263cff6eab806fe9756d0ab111eb2d4de4df88d76af5f255f3` (source file before scrubbing: `a71ce914841036c4d5a7df6974fb43e99604b135407cb8f3cb7bc6cfde6f5657`) |
+| `val/generation_config.json` | 13157 | `cbf8f7dd0ac89076eb224f6111f33899eee1d0979ea8977701f55aa8733af911` (source file before scrubbing: `e2a0820214e8102937581ae3866211c011d6bea7fe491f29e119a52870200ad2`) |
+| `val/manifest.json` | 40350 | `686baeb9effe6de82af7179ae1af4faf2fb5fd1598ca8dcc6d44c466fdf6c30a` (source file before scrubbing: `edad3d7420bc0320605d6320de1427bc82c3511d611e3fe4638b8bff31d7ebda`) |
+| `val/progress.json` | 40774 | `0a24ed971277845f06d035752637ec906e24ab78e9b0a056c01f6e0f9c9e58b2` (source file before scrubbing: `8cdae91daf48acf0ef190bc11ae5bf1be14645e83b28d02a2f5c2b2eaaecda01`) |
+| `test/dataset.npz` | 11265271 | `e4d6aad4ec78b3dff8c7783bc07c520aaa0947b0a65e35af7ce432e51673fc05` (source file before scrubbing: `ff2680797d7157ee9603b30d48908e32428888e4a0a92c7ef4feae800e173e5d`) |
+| `test/generation_config.json` | 13224 | `39e5b4af8a4341123d68a05b7b30570d771159435b660c3cc10c290ad9a37ea4` (source file before scrubbing: `4e22977ca16dfdd39fe65939cb9237990a43ad89e256de8efee35ac0ac1c39cf`) |
+| `test/manifest.json` | 58957 | `9a50e6cfff5bd8d3c4ea79af68f99057c0353c8ca86f7adc79ce64053e9efc23` (source file before scrubbing: `c8c6d9eb64eced0c5453f33af03c27e0beb7ab334c022e388e50ab47d8bcb2d4`) |
+| `test/progress.json` | 73456 | `556d67f00f6a6a50f2b9ee27ca4363064154393b948388ee49517461419089ee` (source file before scrubbing: `f301ab2823a74242386bac4d7396e5b6e3474ec9683061f6e0fe0e470785ff82`) |
+
+### `tgn_af_banks`
+
+Channel candidate banks of the TGn A-F generalisation campaign: one directory per profile (TGn-A ... TGn-F) with bank.npz, MATLAB chunks, validation evidence and a manifest that binds every file by SHA-256.
+
+* archive `tgn_af_banks.zip`, 314622106 bytes, SHA-256 `3e6a06a1a7fa69fbb782831e2699a9f1e68f10939b75bb58fbedcd8946e4b98e`
+* unpacks to `work/tgn_af/banks/` (relative to the repository root); used for: TGn A-F generalisation study
+* licence: CC-BY-4.0
+* needed only to regenerate: MATLAB R2026a with WLAN Toolbox (only to regenerate)
+* regenerate with:
+  * `python -B 1_dataset_generation/tgn_af/bank/gen_multiprofile_bank.py --out work/tgn_af/banks/TGn-A --model TGn-A --matlab <matlab.exe>`
+    repeat for TGn-B ... TGn-F (6_experiments/tgn_af/README.md, Reproduce step 1); MATLAB R2026a + WLAN Toolbox 26.1.
+
+### `tgn_af_data_per_profile`
+
+train/val/test dataset.npz (9,000 / 1,152 / 2,304 accepted pairs per profile) for each of TGn-A ... TGn-F with generation_config.json, manifest.json and progress.json of every split, plus generation_summary.json.
+
+* archive `tgn_af_data_per_profile.zip`, 62327452 bytes, SHA-256 `a92f43bece9547d35e54e1d95a395f190bee6e87453b3c2d74c8e72030a5ff43`
+* unpacks to `work/tgn_af/data/per_profile/` (relative to the repository root); used for: TGn A-F zero-shot and mixed evaluation; input of the mixed-set builder
+* licence: CC-BY-4.0
+* regenerate with:
+  * `python -B 1_dataset_generation/tgn_af/data/gen_multiprofile_dataset.py --waveform-manifest work/training_waveforms/manifest.json --bank-root work/tgn_af/banks --out work/tgn_af/data/per_profile --counts 9000 1152 2304`
+    6_experiments/tgn_af/README.md, Reproduce step 1.
+* note: Per-chunk evidence files are not included (see data_tgnb_v3).
+
+### `tgn_af_data_mixed`
+
+Balanced A-F mixture built from the per-profile datasets: train/val/test dataset.npz and combined_manifest.json.
+
+* archive `tgn_af_data_mixed.zip`, 61669877 bytes, SHA-256 `0e049ba1b9289e934acca53dcb97c9d8bc8280ed6e1437c25dc6d2af623077ff`
+* unpacks to `work/tgn_af/data/mixed/` (relative to the repository root); used for: training of the mixed A-F model (mixed_af arm), A-F evaluation
+* licence: CC-BY-4.0
+* regenerate with:
+  * `python -B 1_dataset_generation/tgn_af/data/build_combined_datasets.py --per-profile-root work/tgn_af/data/per_profile --out work/tgn_af/data/mixed`
+    6_experiments/tgn_af/README.md, Reproduce step 1.
+
+| member | bytes | SHA-256 |
+|---|---:|---|
+| `combined_manifest.json` | 11351 | `b6a9695416167d2e77c686c067b16adb3b0f3f39b3d814ba9877ade3cc2e8791` (source file before scrubbing: `fb33494dfabea15cffe53bf6b8922dd72216e790df64016ec3691203f96460b4`) |
+| `train/dataset.npz` | 44540307 | `1fac64549658a3e346402f933883b0ca1e15dcf69b7349c4cf56824cae68b2dd` (source file before scrubbing: `430b338e899415aef102055ce206ee62ff069356aae2ba8e7ba6675f4bc970f8`) |
+| `val/dataset.npz` | 5721249 | `579863242f4bcab67f320de00fc51eb32e5a086162d2089ea3eaecaf833d6ea0` (source file before scrubbing: `6d594087c935687dc9250a659b34765e1328540be46871870134ea8d6c00ae15`) |
+| `test/dataset.npz` | 11403868 | `ef7f9a908178e956269312300709dbf90cfeba5adb47f2951be5d2ae0ee8d0c0` (source file before scrubbing: `642b973a7949c915f4cfb8352851920fea9ab73cc811e69d9e91686fb5ed943e`) |
+
+### `tgn_af_eval_predictions`
+
+predictions.npz of the combined A-F test evaluation (LS, TGn-B model, B-only control, mixed A-F model). The summary CSV/JSON files of the same evaluation are tracked in git under 6_experiments/tgn_af/eval/af_test/.
+
+* archive `tgn_af_eval_predictions.zip`, 19058670 bytes, SHA-256 `06bab094a9c6450cc7198c81500fedbffcc9eb0c4c530ce6c1501741162bf921`
+* unpacks to `6_experiments/tgn_af/eval/af_test/` (relative to the repository root); used for: TGn A-F figures and tables (per-sample re-analysis)
+* licence: CC-BY-4.0
+* regenerate with:
+  * `python -B 6_experiments/tgn_af/scripts/eval/run_eval_campaign.py --out <new eval dir> --device cuda`
+    6_experiments/tgn_af/README.md, Reproduce step 3; needs the A-F test set, the checkpoints and a CUDA device (CPU is possible but slow).
+
+| member | bytes | SHA-256 |
+|---|---:|---|
+| `predictions.npz` | 19057933 | `38ac2fd5f05244c1e051283e8dcb4ce1ccb4d7b3e1d5acf0128c33df8567455d` |
+
+### `iq_cohort_8x200`
+
+The 160 stimulus batches (10 packets each, INT16 I/Q text) and their packet manifests of the 1,600-packet board PER campaign: MCS3 at 9/10/11/13 dB and MCS7 at 18/20/22/25 dB, laid out as <asset_tag>/stimuli/<stage>/{stimulus.txt,packet_manifest.json}, exactly as addressed by 5_board/per_campaign/cases_p0_2_per_200.json after replacing its 'iq_cohort/' prefix.
+
+* archive `iq_cohort_8x200.zip`, 15017489 bytes, SHA-256 `ae87e98683a4e7fa54462779feb202531fb62f62461eb8edacc3e0b601bff5e1`
+* unpacks to `5_board/per_campaign/iq_cohort/` (relative to the repository root); used for: board PER (Wilson-interval comparison against the C++ reference), RTL PER cohort
+* licence: CC-BY-4.0
+* needed only to regenerate: MATLAB R2026a with WLAN Toolbox (only to regenerate)
+* regenerate with:
+  * `python -B 1_dataset_generation/system_iq/prepare_tgnb_system_assets.py --out <new dir> --matlab <matlab.exe>`
+    MCS7 stimulus set (needs work/channel_bank and work/training_waveforms: assets tgnb_channel_bank and tgnb_waveforms, or steps 1-2 of 1_dataset_generation/README.md); the MCS3 sets are generated by prepare_tgnb_mcs3_system_assets.py (--paired-assets) and prepare_tgnb_mcs3_dense_assets.py (--base-assets) in the same directory; 5_board/per_campaign/make_cases.py --cohort-dir <dir> then selects the 160 batches from <dir>/{mcs7,mcs3_200,mcs3_dense}/stimuli (the stimuli/ folders of the three libraries, copied or linked there). MATLAB R2026a + WLAN Toolbox 26.1.
+* note: Each stimulus.txt SHA-256 is bound in the case list; fetch_assets.py --extract checks it again.
+
+### `cpp_per_results`
+
+Result trees (reports, stages with per-job result JSON, campaign config and delivery audits; no per-job backend run directories) of the three C++ full-PHY PER campaigns on TGn-B: the MCS7 campaign, the MCS3 200-packet campaign and the MCS3 dense 200-packet campaign (campaign directory names as in the research workspace). The C++ references for the paper's eight board points are rows of reports/cumulative200/summary.csv of the three campaigns (MCS3 9, 11 and 13 dB: dense; MCS3 10 dB: MCS3 200-packet; MCS7 18, 20, 22 and 25 dB: MCS7; copy in 7_paper_results/data/per_cpp_methods.csv). The pooled results of Sec. V-D read reports/cumulative200/per_packet.csv of the MCS7 and MCS3 200-packet campaigns and reports/combined200/per_packet.csv of the dense campaign.
+
+* archive `cpp_per_results.zip`, 16431461 bytes, SHA-256 `9443fc640f60ed6564c5a2d19012aabbe0d9f6af08e7b85c1b1142bf3c6c2553`
+* unpacks to `work/cpp_per_results/` (relative to the repository root); used for: C++ reference PER curves, Wilson intervals, board-vs-C++ comparison
+* licence: CC-BY-4.0
+* regenerate with:
+  * `python -B 3_simulation/system_per_cpp/cesim_min/tools/prepare_cesim_min.py`
+    prepares the Vivado-generated files of the simulator tree only (Vivado 2025.2 and an AMD Viterbi IP licence); single stimulus batches: Procedure 2 of 3_simulation/system_per_cpp/README.md (stimuli: asset iq_cohort_8x200). The three recorded campaigns cannot be repeated from this repository alone: run_tgnb_system_campaign.py (and the MCS3 and dense runners) take a prepared campaign directory and check launch evidence of an earlier campaign generation that is not released. Each campaign ran for hours to days on the author's machine.
+* note: Per-job backend directories (about 1.06 GB), preservation manifests, incident records and logs are not included.
+
+## What was done to the files (privacy and consistency)
+
+* Every text and JSON member, and every text/JSON member of a nested zip, went through `tools/scrub_paths.py`:
+  absolute workstation paths became `<WS>/...` (or `<ABS>/<name>` for other drives), tool installation paths
+  `<MATLAB_ROOT>/...`, `<VIVADO_ROOT>/...`, and the user name, host name and JTAG cable serial were removed.
+  Upstream licence e-mail addresses are untouched.  The unicode metadata arrays inside `.npz` datasets
+  (`metadata_json`) were scrubbed in the same way; every numeric array is copied byte for byte.
+* Binary members (bitstreams, `.mat`, `.npz`, `.pdf`, images) were scanned, including inside zip/npz containers
+  and MATLAB v5 compressed elements, as ASCII, UTF-16 and UTF-32, for the private literals; none remain.
+* Scrubbing changes the bytes of the rewritten files.  Wherever another member of the same set quotes the
+  SHA-256 of a rewritten file (channel-bank manifests, dataset manifests, campaign audits and bundles), the quoted
+  value was replaced by the new hash, so the generator's own binding checks (`read_channel_bank`, the
+  multi-profile bank reader) pass on the unpacked files.  Exception: the copies of `report_manifest.json` inside the
+  nested `*_public.zip` bundles of `cpp_per_results` still quote pre-scrub SHA-256 values (the files next to the bundles
+  are updated).  `contents[].source_sha256` in `assets.json` is the hash of the file as it was in the research
+  workspace; the SHA-256 of a rewritten `dataset.npz` is therefore not the value recorded in older checkpoint metadata,
+  while all arrays are identical.
+* Per-chunk evidence files of dataset generation (`<split>/chunks/`), Vivado reports/logs, per-job C++ backend
+  directories, DCP/netlist/XSim products, the AMD Viterbi funcsim model and PS initialisation sources are not
+  distributed; the commands that regenerate them are in the stage READMEs.
+
+## Licence and legal notes
+
+* Datasets, banks, waveforms, IQ cohort, result trees: CC-BY-4.0.
+* Bitstreams: they contain logic derived from openwifi-hw (AGPL-3.0) and OpenOFDM (Apache-2.0), the authors'
+  channel-estimation RTL and AMD/Xilinx IP products built with Vivado 2025.2.  Conveying a bitstream conveys
+  object code of an AGPL combined work: the corresponding source is the `hardware/` and `4_fpga/` trees of this
+  repository at the release tag, and the build script `build_zcu102_jtag*.tcl` (source offer; see `NOTICE.md`).
+* AMD terms: the licence probe recorded in `4_fpga/VALIDATION.md` found an AMD `Hardware_Evaluation` licence for the
+  Viterbi IP on the author's host; under which licence the recorded bitstreams were built is not recorded in the
+  repository.  The bitstream archives are therefore withheld.  Changing that is a decision of the authors under AMD's
+  terms; it would need the catalogue, `NOTICE.md`, `LICENSES/` and this page to be changed together.
+* The first mixed-weight bitstream (`bitstream_mixed_af_200`) does not meet its setup timing constraint (WNS -0.172 ns,
+  2,541 failing endpoints); it was used for the board checks of `6_experiments/mixed_weights` and for the first run of the
+  campaigns of `board_af2`.  The timing-closed implementation of the same design (WNS 0.000 ns, `6_experiments/timing_closure`)
+  reproduced the A-F main-stage outcomes (4,800 packets; `board_tc`).
+
+## PS board replay asset
+
+`ps_board_iq.zip` contains 928 exact replay files (160 TGn-B, 288 A-F screening, 480 A-F main) and their member checksum list. The two weight sets replay the same inputs. The archive SHA-256 is `c906bb087d3ada7a4d29adff89c9d7bec482800655334fe06752164f95602f29`. A-F records, CSI, paired verdicts and power readings are in the source tree. See the [PS board procedure](../5_board/ps/README.md).
+
+```powershell
+python -B tools/fetch_assets.py --verify --deep --only ps_board_iq --local <release_assets directory>
+python -B tools/fetch_assets.py --extract --only ps_board_iq --local <release_assets directory>
+```

@@ -1,0 +1,30 @@
+{
+ "schema": "rgbrn.openwifi_paired_interval/1",
+ "note": "Paired 95 % channel-bootstrap interval of (openwifi L-LTF smoother macro NMSE minus RG-BRN macro NMSE), dB, on the 13,824 TGn-B test pairs (Table I, last column of the openwifi smoother row). Computed with the procedure of 6_experiments/baselines_tgnb/tgnb_practical_baselines.py (1,000 resamples within each SNR level, seed 20261009, common resampling indices for all estimators, percentile interval); make_tables.py recomputes it from openwifi_per_sample_nmse.csv and the per-sample NMSE of 6_experiments/baselines_tgnb/recorded/v3_test_per_sample_nmse.csv when numpy is installed, checks it against this file (1e-6 dB) and uses this file when numpy is missing.",
+ "estimator_minus_rgbrn_macro_db": {
+  "point": 6.229464239676034,
+  "ci_low": 6.1493461054347565,
+  "ci_high": 6.305014564474831
+ },
+ "calibration_ls_minus_rgbrn_macro_db": {
+  "point": 10.659721064692512,
+  "ci_low": 10.580182607472366,
+  "ci_high": 10.740605268816227,
+  "stored_in": "6_experiments/baselines_tgnb/recorded/macro_summary_practical_baselines.csv (row ls, columns macro_minus_v3_db, macro_minus_v3_ci_low_db, macro_minus_v3_ci_high_db)"
+ },
+ "bootstrap": {
+  "resamples_per_snr_level": 1000,
+  "seed": 20261009,
+  "generator": "numpy.random.default_rng",
+  "quantiles": [
+   0.025,
+   0.975
+  ],
+  "numpy_version_of_this_record": "2.5.2"
+ },
+ "inputs": {
+  "openwifi_per_sample": "7_paper_results/data/openwifi_per_sample_nmse.csv",
+  "ls_and_rgbrn_per_sample": "6_experiments/baselines_tgnb/recorded/v3_test_per_sample_nmse.csv"
+ },
+ "origin_of_openwifi_per_sample": "per_sample_errors.csv of the openwifi TGn-B NMSE evaluation of the research workspace (column openwifi_lltf:linear_nmse; file sha256 191556a510f98b7c014b3342b5d6557e438d26c761f83df8183250ffa958e889); same 13,824 samples in the same order as v3_test_per_sample_nmse.csv (checked: sample ids, SNR labels, LS and RG-BRN values identical)"
+}

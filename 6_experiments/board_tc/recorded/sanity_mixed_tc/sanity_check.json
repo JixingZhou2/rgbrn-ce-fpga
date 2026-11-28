@@ -1,0 +1,53 @@
+{
+ "weights": "mixed",
+ "reference_batches_csv": "<WS>/verification/tcas1_supp_20261124/per_mixed/board_per_batches.csv",
+ "batches": [
+  {
+   "case_id": "m3_snr11_b000",
+   "fcs_ok_now": 10,
+   "pkts_now": 10,
+   "underflow": 0,
+   "drops": 0,
+   "fcs_ok_reference": 10,
+   "match": true
+  },
+  {
+   "case_id": "m3_snr11_b001",
+   "fcs_ok_now": 7,
+   "pkts_now": 10,
+   "underflow": 0,
+   "drops": 0,
+   "fcs_ok_reference": 7,
+   "match": true
+  },
+  {
+   "case_id": "m3_snr11_b002",
+   "fcs_ok_now": 8,
+   "pkts_now": 10,
+   "underflow": 0,
+   "drops": 0,
+   "fcs_ok_reference": 8,
+   "match": true
+  },
+  {
+   "case_id": "m7_snr22_b000",
+   "fcs_ok_now": 8,
+   "pkts_now": 10,
+   "underflow": 0,
+   "drops": 0,
+   "fcs_ok_reference": 8,
+   "match": true
+  },
+  {
+   "case_id": "m7_snr22_b001",
+   "fcs_ok_now": 8,
+   "pkts_now": 10,
+   "underflow": 0,
+   "drops": 0,
+   "fcs_ok_reference": 8,
+   "match": true
+  }
+ ],
+ "packet_level": null,
+ "all_match": true
+}

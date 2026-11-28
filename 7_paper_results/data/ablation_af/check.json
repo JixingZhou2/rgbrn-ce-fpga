@@ -1,0 +1,18 @@
+{
+  "dataset": "<WS>/results/tgn_generalization_20261123/data/mixed/test/dataset.npz",
+  "dataset_sha256": "642b973a7949c915f4cfb8352851920fea9ab73cc811e69d9e91686fb5ed943e",
+  "ls_max_abs_diff_linear": 9.990923019453923e-17,
+  "v3_max_abs_diff_linear_vs_retained": 9.996344030316351e-17,
+  "v3_checkpoint_sha256": "b329c62f521a059c60065477a66b6192636bebc4d69c220471132438f74876ca",
+  "runs": {
+    "bin_pc_s1": "463517557f4e2c041a5044697e9554f592e465838ce5e6134dbc21dff1e49fbc",
+    "fp32_pc_s1": "53a8ef3c30255c7787fdc0ea6c6f6ae4fe7ea1549e782647cb59c6a9b8ae7cf7",
+    "bin_nogate_s1": "4f2befad115f7f091d5113efd55a3eec514bce7e7d8c93b0935d7a3581208b1e",
+    "bin_pc_s2": "e8a0926decd3f98aa61a96d2cefb6be1c4ad7825c17633007b3f63f96c3e8ca7",
+    "bin_pc_s3": "87f54ad503f541f35f589aa6243a0f208ba5cfbbd7dca2692128a765c8cbacef",
+    "bin_l2gate_s1": "7747c9d85c0d9ebcc21732f9961bb187101b5e10a4539f2dd5ee619ca6b9d936",
+    "fp32_pc_s2": "03f127c31d567cd2c03141f3c00662fbba7203cff4d84938e213f1cf8157422a",
+    "bin_nogate_s2": "7da44fab5aedac5c5f5e8b1bc491f369d8a41b3692af7855cf95650b7d494479"
+  },
+  "seconds": 19.991513967514038
+}

@@ -1,0 +1,83 @@
+{
+    "schema_version":  1,
+    "generated_utc":  "2026-11-23T07:14:12Z",
+    "run_id":  "20261123_paper_model_vs_mixed_af_v3",
+    "run_dir":  "6_experiments/tgn_af/eval/arch_independence/runs/20261123_paper_model_vs_mixed_af_v3",
+    "elapsed_seconds":  7.5,
+    "python":  "<PYTHON>",
+    "repo_root":  "<WS>/rgbrn_tcas2_github_20261119",
+    "checkpoints":  {
+                        "paper_model":  {
+                                            "path":  "<WS>/rgbrn_tcas2_github_20261119/2_training/checkpoints/paper_model/model.pt",
+                                            "sha256":  "3d531722c673fdcee005939ca73ead7fc7253a497bf6a6f0500e2db1ad52a83d"
+                                        },
+                        "mixed_af":  {
+                                         "path":  "6_experiments/tgn_af/runs/mixed_af/best.pt",
+                                         "sha256":  "127248e1db405153bf32ee5fbc33af6286f8822d70d6a8423181cdf758463480"
+                                     }
+                    },
+    "headline":  {
+                     "state_tensors":  249,
+                     "parameters":  181479,
+                     "binary_weights":  172032,
+                     "binary_weights_flipped":  15227,
+                     "binary_weight_flip_fraction":  0.08851260230654762,
+                     "exported_parameter_words":  [
+                                                      7576,
+                                                      7576
+                                                  ],
+                     "differing_mem_words":  {
+                                                 "bnn_weights.mem":  2671,
+                                                 "bnn_rsign.mem":  876,
+                                                 "bnn_rprelu.mem":  895,
+                                                 "bnn_affine.mem":  960,
+                                                 "bnn_fp_layers.mem":  1973,
+                                                 "bnn_snr.mem":  45
+                                             },
+                     "shipped_snapshot_matches":  {
+                                                      "paper_model":  [
+                                                                          "hardware/params_v3"
+                                                                      ],
+                                                      "mixed_af":  [
+
+                                                                   ]
+                                                  },
+                     "readmemh_sites":  8,
+                     "runtime_weight_load_path":  false,
+                     "data_dependent_control_conditions":  0,
+                     "rebuild_required":  true,
+                     "rtl_redesign_required":  false
+                 },
+    "verification_passed":  true,
+    "verification_checks":  56,
+    "canonical_reports":  {
+                              "checkpoint_compare.json":  {
+                                                              "path":  "6_experiments/tgn_af/eval/arch_independence/checkpoint_compare.json",
+                                                              "sha256":  "e760c1d8d805ec0f0b90ab5a99a353608c468df1a2129c0f7b981027abf01b71"
+                                                          },
+                              "checkpoint_compare.csv":  {
+                                                             "path":  "6_experiments/tgn_af/eval/arch_independence/checkpoint_compare.csv",
+                                                             "sha256":  "2686faf62b39df60fbb86824d5f463c0bed9de1ecc49e2f702fcef3541a9f311"
+                                                         },
+                              "export_compare.json":  {
+                                                          "path":  "6_experiments/tgn_af/eval/arch_independence/export_compare.json",
+                                                          "sha256":  "974e3454f79a267234bf8cb77fe0ea691cc540e80e661e7715345842a8a5a66a"
+                                                      },
+                              "export_compare.csv":  {
+                                                         "path":  "6_experiments/tgn_af/eval/arch_independence/export_compare.csv",
+                                                         "sha256":  "5f8e6ff4e13d303cd21eae6cc75bb5a927f0341e3c302e9b63f7c4ba4572321c"
+                                                     },
+                              "rtl_weight_path_audit.json":  {
+                                                                 "path":  "6_experiments/tgn_af/eval/arch_independence/rtl_weight_path_audit.json",
+                                                                 "sha256":  "abbddfccac717796ab65715061a6abe14eeb407fde3a71b9fc15d1f66c2a1de6"
+                                                             },
+                              "rtl_weight_path_audit.csv":  {
+                                                                "path":  "6_experiments/tgn_af/eval/arch_independence/rtl_weight_path_audit.csv",
+                                                                "sha256":  "db220f61af50bfaf6c22e9a67b2faecf8ad558dc6e60c89e07c96b9af4184ef7"
+                                                            },
+                              "verification.json":  {
+                                                        "path":  "6_experiments/tgn_af/eval/arch_independence/verification.json",
+                                                        "sha256":  "5576fcee2c3d6ce59e3c3074a3ad287c8a895870f776de00f0cb68abb8fa7725"
+                                                    }
+                          }
+}

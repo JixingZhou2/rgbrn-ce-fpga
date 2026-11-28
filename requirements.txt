@@ -1,0 +1,15 @@
+# Python dependencies of the RG-BRN channel-estimation reproduction repository: the third-party modules
+# that the shipped .py files import. Tested with the exact versions in requirements-tested.txt (Python 3.12).
+# Python 3.11 or newer for the research code; tools/ and 7_paper_results/ are written for 3.9 or newer.
+# Install a PyTorch wheel that matches your CPU / CUDA platform separately if the default one does not.
+numpy>=1.26
+scipy>=1.11
+torch>=2.1
+matplotlib>=3.8
+h5py>=3.9
+pandas>=2.0
+# process and memory queries of the ablation queue runner (6_experiments/ablation/scheduler.py) and of the
+# optional memory guard (6_experiments/af_per/scripts/memguard.py)
+psutil>=5.9
+# Optional, not installed by this file: PyMuPDF (pymupdf), used only by 7_paper_results/diagrams/render_pdf.py
+# to render PNG previews of the compiled TikZ diagrams.
