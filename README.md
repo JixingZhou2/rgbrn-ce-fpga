@@ -25,7 +25,7 @@ For training or evaluation, install the [full Python dependencies](requirements.
 
 | Stage | What to do | Guide |
 |---|---|---|
-| Data | Extract the receiver-domain datasets from the release or generate them using MATLAB and WLAN Toolbox. | [Dataset generation](1_dataset_generation/README.md) · [Release assets](release/ASSETS.md) |
+| Datasets | Extract the receiver-domain datasets from the release or generate them using MATLAB and WLAN Toolbox. | [Dataset generation](1_dataset_generation/README.md) · [Release assets](release/ASSETS.md) |
 | Training | Fine-tune RG-BRN on the generated or extracted datasets using PyTorch and a CUDA GPU. | [Training](2_training/README.md) |
 | Evaluation and simulation | Evaluate a checkpoint, export FPGA parameters for custom weights, and run the C++ or RTL checks. | [Simulation and parameter export](3_simulation/README.md) |
 | FPGA | Generate and build the ZCU102 receiver project with Vivado 2025.2 and a Viterbi IP licence. | [FPGA build](4_fpga/README.md) |
