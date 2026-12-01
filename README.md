@@ -2,7 +2,7 @@
 
 RG-BRN is a reliability-gated binary residual network for IEEE 802.11 channel estimation. This repository integrates it into an openwifi receiver on the ZCU102, using a channel-first FPGA engine and baseband replay from the processing system's DDR memory.
 
-**Paper** · Link to be added.
+**Paper** · [arXiv:2611.38734](https://arxiv.org/abs/2611.38734)
 
 [![Figure 1. RG-BRN and its integration into the openwifi receiver on the ZCU102](docs/assets/fig01_overview.png)](7_paper_results/figures/fig01_overview.pdf)
 
