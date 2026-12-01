@@ -1,5 +1,6 @@
+
 cff-version: 1.2.0
-message: "If you use this repository in your research, please cite this project and acknowledge the upstream openwifi-hw and OpenOFDM projects (see NOTICE.md)."
+message: "If you use this repository in your research, please cite the paper below and acknowledge the upstream openwifi-hw and OpenOFDM projects (see NOTICE.md)."
 title: "FPGA-Based Wi-Fi Channel Estimation with a Reliability-Gated Binary Residual Network"
 type: software
 authors:
@@ -11,6 +12,7 @@ authors:
     affiliation: "Department of Electrical and Computer Engineering, Worcester Polytechnic Institute, Worcester, MA 01609 USA"
 license: Apache-2.0
 version: "1.0.0"
+repository-code: "https://github.com/JixingZhou2/rgbrn-ce-fpga"
 abstract: "A reproduction repository for the Reliability-Gated Binary Residual Network (RG-BRN) channel estimator, including dataset generation, training, simulation, FPGA implementation, board-level testing, power measurement, ablation and baseline experiments, TGn A-F channel studies, design-space exploration, and generation of research figures and tables."
 keywords:
   - binary neural network
@@ -19,3 +21,20 @@ keywords:
   - OFDM
   - IEEE 802.11
   - hardware accelerator
+preferred-citation:
+  type: article
+  title: "FPGA-Based Wi-Fi Channel Estimation with a Reliability-Gated Binary Residual Network"
+  authors:
+    - family-names: Zhou
+      given-names: Jixing
+      affiliation: "Department of Electrical and Computer Engineering, Worcester Polytechnic Institute, Worcester, MA 01609 USA"
+    - family-names: Huang
+      given-names: Xinming
+      affiliation: "Department of Electrical and Computer Engineering, Worcester Polytechnic Institute, Worcester, MA 01609 USA"
+  journal: "arXiv preprint arXiv:2611.38734"
+  year: 2026
+  month: 11
+  url: "https://arxiv.org/abs/2611.38734"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.38734"
